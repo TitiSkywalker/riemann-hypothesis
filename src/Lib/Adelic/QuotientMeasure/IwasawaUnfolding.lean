@@ -1,4 +1,4 @@
-import Lib.Adelic.QuotientMeasure.Basic
+import Lib.General.Measure.IdempotentKernel
 
 /-!
 # Unfolding over orbits and integration in Iwasawa coordinates

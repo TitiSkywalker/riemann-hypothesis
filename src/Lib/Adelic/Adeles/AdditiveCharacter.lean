@@ -1,5 +1,5 @@
 import Lib.Adelic.Adeles.Basic
-import Lib.Adelic.QuotientMeasure.Basic
+import Lib.General.Measure.IdempotentKernel
 import Lib.General.Groups.CongruenceSubgroups
 
 /-!

@@ -1,4 +1,4 @@
-import Lib.Adelic.QuotientMeasure.Basic
+import Lib.General.Measure.IdempotentKernel
 
 /-!
 # Moving a quotient from one variable to another

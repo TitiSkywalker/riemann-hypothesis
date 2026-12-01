@@ -1,4 +1,4 @@
-import Lib.Adelic.QuotientMeasure.Basic
+import Lib.General.Measure.IdempotentKernel
 
 /-!
 # Fourier inversion for periodic functions and decay of Fourier transforms

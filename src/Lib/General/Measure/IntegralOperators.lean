@@ -1,4 +1,4 @@
-import Lib.Adelic.QuotientMeasure.Basic
+import Lib.General.Measure.IdempotentKernel
 
 /-!
 # Product measures, layer cake bounds, cocompact subgroups and L² bounds of integral operators

@@ -1,4 +1,4 @@
-import Lib.Adelic.QuotientMeasure.Basic
+import Lib.General.Measure.IdempotentKernel
 
 /-!
 # Pushing forward quotient measures, unfolding in stages and vanishing criteria

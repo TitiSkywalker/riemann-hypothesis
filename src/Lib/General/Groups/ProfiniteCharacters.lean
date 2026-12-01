@@ -1,4 +1,4 @@
-import Lib.ClassField.GaloisCohomology.ContinuousCocycles
+import Lib.ClassField.Places.GaloisDefs
 import Lib.General.Topology
 
 /-!

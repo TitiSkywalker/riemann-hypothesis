@@ -1,4 +1,4 @@
-import Lib.ClassField.GaloisCohomology.ContinuousCocycles
+import Lib.ClassField.Places.GaloisDefs
 
 /-!
 # Higman's criterion, dévissage and multiplicative functions on finite modules (Cartan map)
