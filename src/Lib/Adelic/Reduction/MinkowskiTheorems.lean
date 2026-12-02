@@ -205,7 +205,7 @@ lemma ideleAbs_det_dyadicDiag (x : n → ℤ) :
   have h_two : ideleAbs (twoAtInfinity E) = 2 ^ (2 * numInfPlaces E) := by
     simp [ideleAbs, twoAtInfinity, pow_mul]
   have h_det : (dyadicDiag x : GL n (𝔸 E)).det = ∏ i : n, twoAtInfinity E ^ x i :=
-    Units.ext (by simp [dyadicDiag, diagGL])
+    Units.ext (by simp [dyadicDiag])
   simp [h_det, h_two, DiscreteSeries.zpow_sum_of_ne_zero]
 
 /-- The matrix `dyadicDiag x` for natural exponents `x i` has determinant of adelic absolute value
@@ -229,7 +229,7 @@ lemma dyadicDiag_inv_mem (x : n → ℕ) :
 `twoAtInfinity E ^ (-x i)`. -/
 lemma dyadicDiag_inv_mulVec_apply (x : n → ℤ) (v : n → 𝔸 E) (i : n) :
     ((dyadicDiag x)⁻¹.val *ᵥ v) i = (twoAtInfinity E ^ (-x i)).val * v i := by
-  simp [dyadicDiag, diagGL, mulVec_diagonal, ← map_inv, -map_zpow]
+  simp [dyadicDiag, mulVec_diagonal, ← map_inv, -map_zpow]
 
 /-- An invertible matrix with entries in `E` has, over the adeles, a determinant of absolute value
 `1`: this is the product formula for `det Y`. -/
@@ -484,14 +484,13 @@ lemma ideleAbs_det_mul_prod_le_of_le_frameLength (g : GL n (𝔸 E)) {ι : Type*
         ‖((b w)⁻¹.val *ᵥ fun k ↦ Φ w (c k)) l‖ < α l / R := by
       have h_scale : ((box⁻¹.val *ᵥ toAdele ∘ c) l).1 w =
           (R / α l : ℝ) * ((b w)⁻¹.val *ᵥ fun k ↦ Φ w (c k)) l := by
-        simp [box, D, ← map_inv, mkAdelicGL, mulVec, dotProduct, fst_sum, mul_sum, mul_assoc,
-          -coe_units_inv]
+        simp [box, D, ← map_inv, mkAdelicGL, mulVec, dotProduct, fst_sum, mul_sum, mul_assoc]
       have h_ball : ‖((box⁻¹.val *ᵥ toAdele ∘ c) l).1 w‖ < 1 :=
         (norm_le_pi_norm _ w).trans_lt (mem_ball_zero_iff.1 (hc l).1)
       rwa [h_scale, norm_mul, Complex.norm_of_nonneg (div_pos R_pos (α_pos l)).le,
         ← lt_inv_mul_iff₀ (div_pos R_pos (α_pos l)), mul_one, inv_div] at h_ball
     have c_mem : c ∈ frameLattice g := fun i ↦ by
-      simpa [box, g_fin, ← map_inv, mkAdelicGL, mulVec, dotProduct, snd_sum, -coe_units_inv]
+      simpa [box, g_fin, ← map_inv, mulVec, dotProduct, snd_sum, -coe_units_inv]
         using (hc i).2
     -- If `j` is the last index with `c j ≠ 0`, then `c` would be shorter than `α j`.
     obtain ⟨j, hj, j_last⟩ : ∃ j : n, c j ≠ 0 ∧ ∀ k : n, c k ≠ 0 → wt k ≤ wt j :=
@@ -646,7 +645,7 @@ lemma dyadicDiag_toNat_inv_mulVec_add_mem {B F : Set (n → 𝔸 E)} (x : n → 
   -- nonpositive powers of `twoAtInfinity E` lie in the box, and `-x⁺ = (-x⁺ + x) - x`
   set box : Set (n → 𝔸 E) := univ.pi fun _ ↦ closedBall 0 1 ×ˢ Ô E
   have pow_mem (m : n → ℤ) (hm : m ≤ 0) : (fun i ↦ (twoAtInfinity E ^ m i).val) ∈ box := by
-    simpa [box, field, twoAtInfinity, ← map_zpow, Pi.le_def] using hm
+    simpa [box, twoAtInfinity, ← map_zpow, Pi.le_def] using hm
   have h_eq : (dyadicDiag fun i ↦ ((x i).toNat : ℤ))⁻¹.val *ᵥ (u + v) =
       (fun i ↦ (twoAtInfinity E ^ (-x⁺ + x) i).val) *
           (fun i ↦ (twoAtInfinity E ^ (-x i)).val * u i) +

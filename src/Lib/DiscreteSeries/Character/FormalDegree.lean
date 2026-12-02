@@ -112,7 +112,7 @@ lemma lowerCount_dotProduct_lt_of_coeff_ne_zero [Nonempty n] {ε : n → ℤˣ} 
     have noncompact_nonneg : 0 ≤ (-l).lowerCount Ne a := lowerCount_nonneg _ Ne a
     gcongr <;> apply lowerCount_le_card
   calc o ⬝ᵥ ((-l).compactForm.lowerCount r + N • (-l).lowerCount Ne)
-      ≤ ∑ _a : n, c * (c + N * c) := sum_le_sum fun a _ ↦ by simpa using h_entry a
+      ≤ ∑ _a : n, c * (c + N * c) := sum_le_sum fun a _ ↦ h_entry a
     _ = c ^ 3 + 4 * c ^ 5 := by simp [c, hN]; ring
     _ < o ⬝ᵥ γ + (500 * card n ^ 3 + 10 * card n ^ 5 : ℕ) := by
       push_cast
@@ -260,7 +260,7 @@ lemma coeff_mul_alternant_of_level_le {ε : n → ℤˣ} {o κ : n → ℤ} {h m
       dotProduct_add_gain_le_comp_perm o κ ho v i
     rw [hv, dotProduct_add, dotProduct_neg] at gain
     linarith [level β hβ, gap i (v i) (Ne.symm ne)]
-  simp only [coeff_mul_apply_left, alternant_apply, Finsupp.sum]
+  simp only [coeff_mul_apply_left, alternant_apply]
   refine sum_congr rfl fun β hβ ↦ congrArg _ (sum_congr rfl fun v _ ↦ if_congr ?_ rfl rfl)
   simpa using fixes β (Finsupp.mem_support_iff.1 hβ) v
 
@@ -452,7 +452,7 @@ lemma formalDegree_mul_kTypeNormSq_and_isOrbitalLaurent [Nonempty n] {ε : n →
         (Λ.kTypeNormSq * Λ.kTypeChar (diagTorusK x) -
           offOrbitIntegral l (signMatrix ε * diagTorus ε x)) / σ :=
       eq_div_of_mul_eq σ_ne ((mul_comm _ _).trans (orbital x hx))
-    simp only [numerator, scalar, κ, Λ, map_sub, map_smul, map_mul, map_pow, hP.torusEval_eq,
+    simp only [numerator, scalar, κ, Λ, map_sub, map_smul, map_mul, hP.torusEval_eq,
       integral_eq, ← torusEval_rootProd_mul_kTypeChar hgap, ← prod_compact_mul_prod_noncompact l,
       pow_succ, D_eq, smul_eq_mul]
     ring

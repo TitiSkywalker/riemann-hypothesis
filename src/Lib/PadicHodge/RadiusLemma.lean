@@ -241,7 +241,7 @@ lemma pow_smul_mem_span_of_unit {N : ℕ} (hN : 0 < N) {ev₀ : c.S⟦X⟧ →�
   let M' : Matrix d d c.S := V.val.map s
   have hM : f V * g M = (p ^ (2 * δ) : ℕ) := by
     -- Without `-nsmul_eq_mul` simp loops (maximum recursion depth); the scalar stays as in `g_map`.
-    simp [M, g_map, ← f.map_mul, -nsmul_eq_mul, ← nsmul_one]
+    simp [M, g_map, ← f.map_mul, -nsmul_eq_mul]
   have hMM' : f V * g (p ^ (4 * δ) • 1 - M * M') = (0 : ℕ) := by
     simp [M, M', g_map, ← f.map_mul, -nsmul_eq_mul, ← nsmul_one, smul_smul, ← pow_add,
       ← add_mul]
@@ -334,7 +334,7 @@ lemma exists_ev_eq_frobEnd_pow (ht_fixes : c.FixesThetaZ t)
     p ^ (x.val.fst - padicValNat p x.val.fst ! + 2) * (frobEnd ^ l) (x.val.snd j)
   have h_start :
       ∀ k : d, ainfToBPlus (row 1 i k) = 1 • Y i k - ainfToBPlus c.z ^ (0 + 1) * W i k := by
-    simp [hYW, one_apply, apply_ite, -algebraMap_smul]
+    simp [hYW, one_apply, -algebraMap_smul]
   have h_ev_smul :
       ∀ F : c.S⟦X⟧, ev.toAddMonoidHom ((X : c.S⟦X⟧) • F) = ev X • ev.toAddMonoidHom F := by
     simp
@@ -415,7 +415,7 @@ private lemma exists_mul_eq_one_add_z_smul {Z Z' : Matrix d d BPlus} {h : ℕ}
       (simp [B, W, mul_apply, ← sub_eq_of_eq_add (h_dec _ _), mul_sub, mul_add, ← mul_assoc,
          ← mul_pow, hup, mul_sum, hu, hZ, mul_comm (Z' _ _), smul_def (A := BPlus),
          mul_right_comm _ (Z _ _), pow_mem, extendToBPlus_mul, sub_mul, Matrix.one_apply,
-       Subalgebra.algebraMap_def, ite_mem, extendedCoord_oneIndex_eq_self, sub_eq_zero]
+       Subalgebra.algebraMap_def, ite_mem, extendedCoord_oneIndex_eq_self]
        split
        · ring_nf
        · ring_nf) )

@@ -258,7 +258,7 @@ lemma Filling.isStable_hasCellRank {E : Type} [Field E] [CMType E] {S : Filling 
   -- right multiplication; the minors and `termDisc` do not change.
   have h_occurs : NormOnePairOccursFrom j.val (u⁻¹ * γ * u') ↔ NormOnePairOccursFrom j.val γ :=
     ⟨fun h ↦ by simpa [mul_assoc] using ((h.besselU_mul hu).inv.besselU_mul hu').inv, fun h ↦ by
-      simpa [mul_assoc] using ((h.besselU_mul (inv_mem hu)).inv.besselU_mul (inv_mem hu')).inv⟩
+      simpa using ((h.besselU_mul (inv_mem hu)).inv.besselU_mul (inv_mem hu')).inv⟩
   have h_minor : leadingMinor (S.frameProducts (u⁻¹ * γ * u')) j =
       leadingMinor (S.frameProducts γ) j := leadingMinor_frameGram_besselU_mul hu hu' j
   have h_disc : S.termDisc (u⁻¹ * γ * u') = S.termDisc γ :=

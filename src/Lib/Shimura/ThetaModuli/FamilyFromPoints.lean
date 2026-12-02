@@ -276,8 +276,8 @@ lemma exists_isAbelianScheme (j : ι → κ) (hη : IsDenseFamily fun i : ι ↦
       (lift (e z.1.1.1 z.2) (lift (e z.1.1.1 z.1.2) (e z.1.1.1 z.1.1.2))).left :=
     h_pairs.prod (y := fun s : (κ × V) × V ↦ lift (e s.1.1 s.2) (e s.1.1 s.1.2))
       (e := fun s : (κ × V) × V ↦ e s.1.1) hη h_red fun s : (κ × V) × V ↦ (he_sep s.1.1).right
-  have h_left : (λ_ A).inv = lift (toUnit A) (𝟙 A) := by aesop
-  have h_right : (ρ_ A).inv = lift (𝟙 A) (toUnit A) := by aesop
+  have h_left : (λ_ A).inv = lift (toUnit A) (𝟙 A) := by tauto
+  have h_right : (ρ_ A).inv = lift (𝟙 A) (toUnit A) := by tauto
   let _ : AddGrpObj A :=
     { zero := o
       add := m
@@ -512,7 +512,7 @@ lemma PEL.hasClassLaws_of_riemann_relation {S : Scheme} {A : Over S} [AddObj A]
   · -- Take `d = -star β` at `(z, z)`: as `star β = 1 - β`, `-star β • z + z = β • z`.
     have h_ev : c.atPoint (D.β • z) + c.atPoint (z + D.β • z) + 2 • c.atPoint (0 : T ⟶ A) =
         c.atPoint (D.β • z) + c.atPoint z + c.atPoint z + c.atPoint (D.β • z) := by
-      simpa [D.star_beta, sub_smul, add_comm z] using
+      simpa [D.star_beta, sub_smul] using
         h_diff hb (-star D.β) (by simp [mul_comm]) z z
     rw [Pic.pairing, add_comm (D.β • z) z]
     linear_combination (norm := abel) -h_ev
@@ -701,7 +701,7 @@ lemma Variety.exists_maps_of_riemann_relation
   refine ⟨fun l ↦ G ≫ Pi.π _ l, fun l i y z ↦ ?_, ?_⟩
   · rw [← assoc, hG ((i, y), z), Pi.lift_comp_π]
   · rw [← hM_class, ← hG_pull]
-    simp [← pull_comp, pull_pi]
+    simp [pull_pi]
 
 /-- The first two pairs of a padding tuple are `(1, 0)`. -/
 lemma paddingTuple_inl (a : Fin (D.paddedNorm - 3) → 𝓞 E) (d : 𝓞 E) (l : Bool) :
@@ -807,7 +807,7 @@ lemma Variety.hasClassLaws_picClass
   let cl (u : T ⟶ A) : Pic T.left := N.picClass.atPoint u
   have h_sum : ∑ l, cl (lift y z ≫ ψ (doubledCoeffs (paddingTuple a d) (paddingTuple 1 0) l)) =
       ∑ l, cl (lift y z ≫ ψ (doubledCoeffs (paddingTuple 1 0) (paddingTuple a d) l)) := by
-    simpa [-lift_left, ← pull_comp, cl, Pic.atPoint, hGψ] using
+    simpa [-lift_left, cl, Pic.atPoint, hGψ] using
       congrArg (Pic.pull (lift y z).left) hG_class
   -- Term by term this is the required relation, with the same extra terms on both sides.
   simp [cl, ψ, doubledCoeffs, paddingTuple, comp_add, ← sub_eq_add_neg] at h_sum

@@ -544,7 +544,7 @@ lemma _root_.New.NormOnePairOccursFrom.flagSpan_one_sup_commonIsotropic {j : Fin
     exists_frameImage_eq_of_normOnePairOccursFrom h_occurs.inv x
   have h_shared : frameImage 1 *ᵥ x' = frameImage γ *ᵥ w := by
     rw [frameImage_mulVec _ w, h_inv, frameImage_mulVec (γ⁻¹ : S.G E) x']
-    simp [mulVec_mulVec]
+    simp
   exact ⟨x', hx', frameImage_mulVec_mem_commonIsotropic h_shared (.inl ((hx' 𝔰.top hj).trans hx))⟩
 
 omit [CMType E] in

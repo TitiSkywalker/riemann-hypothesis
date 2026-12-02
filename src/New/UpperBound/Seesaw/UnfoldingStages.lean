@@ -83,7 +83,7 @@ lemma integrable_algFormCoeff_mul_theta_tripleWeil {κ : NumberField.InfinitePla
   refine integrable_of_isCocompact (isCocompact_prod (stdSpace E X).isCocompact_Gamma
     (stdSpace E X').isCocompact_Gamma) ?_ ?_
   · -- the coefficient is continuous and the Weil action is continuous in the group points
-    simp [tripleWeil, pairChar, mul_assoc, -circleChar_inv_apply]
+    simp [tripleWeil, pairChar, -circleChar_inv_apply]
     fun_prop
   · -- both factors are invariant under rational points
     rintro ⟨γ, δ⟩ ⟨hγ, hδ⟩ ⟨x, r⟩
@@ -224,8 +224,7 @@ lemma integral_theta_tripleWeil_eq_lift_comp {κ : NumberField.InfinitePlace E �
     refine integral_congr_ae (.of_forall fun r ↦ ?_)
     simp only [← ht', ← integral_const_mul]
     refine integral_congr_ae (.of_forall fun x ↦ ?_)
-    simp only [F, map_smul, smul_eq_mul, mul_assoc, _root_.smul_apply,
-      ContinuousLinearMap.comp_apply]
+    simp only [F, map_smul, smul_eq_mul, mul_assoc, _root_.smul_apply]
     have h_reorder (θQ θP c : ℂ) : z * (θQ * (θP * c)) = c * (z * (θP * θQ)) := by ring
     rw [h_reorder, ← hz, arrowProduct_twistedPairWeil, arrowProduct_integrated_polyVector]
     rfl
@@ -393,7 +392,7 @@ lemma mul_constTermAtStringMap_unipotent_mul {Y' : Grading V' N X' (s - 1)} (h_o
       W g * Y.constTermAtStringMap Y' (rankTwist a) f g.1 r := by
   have h_deg : HasDegreeGe Y.gradeOf Y.gradeOf 2 (V.ratCoordMatrix n - 1) :=
     Y.hasDegreeGe_two_of_odd h_odd hn
-  simp [constTermAtStringMap, homBicharacter_eq, hW.unipotent_mul_constTerm
+  simp [constTermAtStringMap, hW.unipotent_mul_constTerm
     Y'.gradeOf_stringReversal (u := ⟨n, Y.unipotent_le_besselGroup hn⟩) h_deg
     (Y.hasDegreeGe_neg_one_stringMap.mul h_deg (by omega))]
 
@@ -439,7 +438,7 @@ lemma DoubleLiftData.zeroTerm_stackedStringMap_planes (D : DoubleLiftData X'' q 
   rw [(heisenbergRep _).mul, ← homBicharacter, homBicharacter_eq, ← Matrix.mul_assoc,
     formAdjoint_stackedStringMap_mul_stackedStringMap D]
   simp [D.constTerm_mul_constTerm_eq_inv_mul_zeroTerm hz hθ, stackedStringMap, Matrix.mul_sub,
-    ← homHeisenbergOp_arrowProduct, formAdjoint_ratCoordMatrix_mul, GradeZeroPart.splitting]
+    ← homHeisenbergOp_arrowProduct, formAdjoint_ratCoordMatrix_mul]
 
 /-- Let `Y, Y', Y''` be gradings of the hermitian spaces `V, V', V''` over `E` with definite parts
 `X, X', X₀`, and let `D` be data for two consecutive lifts. There is a constant `z` with the
@@ -530,7 +529,7 @@ lemma DoubleLiftData.exists_integral_constTermAtStringMap_mul_eq
     (f_mean := fun g ↦ ⟨isContPeriodic_along_k .., ?_⟩) (M_cont := ?_) (M_inv := fun γ hγ g ↦ ?_)
   · -- `F (ι₀ x) (n * Y'.inclX g)` is a value of `Φ g`. Both constant terms absorb n into their
     -- frequency.
-    simpa [F, ι₀, Φ, planes, ω, ω', constTermAtStringMap_unipotent_mul_right (hn := hn),
+    simpa [F, ι₀, Φ, planes, ω, constTermAtStringMap_unipotent_mul_right (hn := hn),
       constTermAtStringMap_unipotent_mul_left (hn := hn), mul_assoc] using congrArg (W (ι₀ x) * ·)
         (D.zeroTerm_stackedStringMap_planes hz_ne hθ (ω g f) (ω' g f') hn).symm
   · -- the mean over the planes is the zero term along `D.splitting`, which intertwines the actions
@@ -541,7 +540,7 @@ lemma DoubleLiftData.exists_integral_constTermAtStringMap_mul_eq
       ← smul_eq_mul, ← map_smul, splitting, zeroTerm_comp]
     rfl
   · -- the mean is continuous in the point of U(X')
-    simp [tripleWeil, -circleChar_inv_apply, pairChar, mul_assoc]
+    simp [tripleWeil, -circleChar_inv_apply, pairChar]
     fun_prop
   · -- and invariant under its rational points
     congr 2
@@ -1032,7 +1031,7 @@ lemma unfoldStage_eq_zero_of_scalingGenerator (ϑ : D.TameChar)
   -- `ω(1, z_w)`, acting on the last lift alone, fixes the data, so the chain annihilates `φ`.
   have h_fix := map_evaluatedDatum_of_conj_mem ϑ y' j hj (by simpa only [y', update_self] using hx)
   rw [value, D.doubleLiftChain_eq_zero_of_ramified ϑ w j.lt_succ_self h_fix hφ]
-  simp [sourceFn, algFormCoeff_apply]
+  simp [sourceFn]
 
 /-- For consecutive gradings `D.gradingY k` and `D.gradingY (k + 1)`, the finite string map
 `stringMapFin` between them sends `latticePlus 1` of `Y_k` (the projection `Λ_k⁺` of the standard

@@ -248,7 +248,7 @@ lemma exists_isBaseAdapted (t : r → ℤˣ) (h_rank : card r = card n + 2 * car
   -- Relabel `hyperbolicSum p W` along a bijection of index sets that matches the signs.
   obtain ⟨ε, hε⟩ : ∃ ε : r ≃ (p ⊕ p) ⊕ n, (hyperbolicSigns p ⊕ᵥ s) ∘ ε = t :=
     exists_equiv_comp_eq_of_negCount_eq (by simpa +arith)
-      (by simpa [negCount_sumElim, negCount_one_and_neg_one])
+      (by simpa [negCount_sumElim])
   let W' : Space E r t := (hyperbolicSum p W).reindex ε.symm hε
   let A : W'.Splitting W p := splittingOfGram (submatrix 1 ε id) (by simp [W']) h_rank
   -- The frame of `A` is that of `removePlanes` with the rows permuted.
@@ -393,7 +393,7 @@ lemma theta_zeroTerm_stdColDatum_eq_zero (U : Space E b u) {μ : NumberField.Inf
         (vecToMatrix w * (1 : Matrix n n (𝔸 E)).map (RingHom.snd _ _)) ≠ 0 := by
     obtain ⟨-, -, h_subset⟩ := h_mem
     have h_ne : X.k ≠ 0 := fun h_zero ↦ by simpa [h_zero] using X.gram_lk
-    exact U.coordMatrix_mul_ne_zero (by simpa using h_ne) 1 (h_subset hw)
+    exact U.coordMatrix_mul_ne_zero (h_ne) 1 (h_subset hw)
   have h_kill (f : 𝒮 (W.hom U)) :
       ℓ (Space.schrodingerOp (W.hom U) (star ⁻¹' 𝔠.ramifiedPlaces) Ψ f) = 0 :=
     map_schrodingerOp_eq_zero_of_invariant hπ.disjoint_star (hΨ := hπ.isSchwartzBruhat h_mem) x 1

@@ -72,7 +72,7 @@ lemma mul_inv_mem_besselH_of_orbitPoint_eq {A : Type} {𝔰 : Shape} [SemilocalF
     (hl' : l' ∈ T.floorGroup 𝔰.ϱ) (h_point : orbitPoint 𝔰.top l' = orbitPoint 𝔰.top l) :
     l' * l⁻¹ ∈ T.besselH := by
   simpa only [inv_inv] using partialUnitriangularGroup_inf_floorGroup_last.le
-    (inv_mul_mem_of_orbitPoint_eq (inv_mem hl') (inv_mem hl) (by simpa using h_point))
+    (inv_mul_mem_of_orbitPoint_eq (inv_mem hl') (inv_mem hl) (h_point))
 
 /-- For `l` in the floor group G^(ϱ) = `T.floorGroup 𝔰.ϱ`, the fixer of the hyperbolic pairs,
 `fiberPairing Z p q` at `orbitPoint 𝔰.top l = l⁻¹ z` is the integral over `k` of the pairing of
@@ -224,7 +224,7 @@ lemma _root_.New.Floors.sum_indicator_mul_le_of_inv_mul_mem {G i : Type*} [Group
   by_cases h_mem : ∃ θ : i, g * β θ ∈ K
   · obtain ⟨θ, hθ⟩ := h_mem
     have h_other (θ' : i) (hθ' : θ' ≠ θ) : g * β θ' ∉ K := fun h_mem' ↦
-      hθ' (h_sep θ' θ (by simpa [mul_assoc] using mul_mem (inv_mem h_mem') hθ))
+      hθ' (h_sep θ' θ (by simpa using mul_mem (inv_mem h_mem') hθ))
     rw [Fintype.sum_eq_single θ fun θ' hθ' ↦ indicator_of_notMem (h_other θ' hθ') _,
       indicator_of_mem hθ]
     exact h_le θ hθ
@@ -260,7 +260,7 @@ lemma sum_headSumNormSq_le_fiberPairing {F : PlaceData ι T (m + 1)} (Z : F.Inte
     have h_arg : g * l₀ = g * β θ * l θ := by simp [β, mul_assoc]
     rw [h_arg, scaledOrbitalIntegral_mul_left Z r ⟨mul_mem hg (hβ θ), hgβ⟩]
   have β_sep (θ θ' : i) (h_quot : (β θ)⁻¹ * β θ' ∈ F.congruenceSubgroup) : θ = θ' :=
-    h_sep θ θ' (by simpa [β, mul_assoc] using h_quot)
+    h_sep θ θ' (by simpa [β] using h_quot)
   have h_mem : ∀ᵐ g : T.G ∂F.measureH, g ∈ besselH := F.ae_measureH_mem_besselH
   let I (g : T.G) : ℝ≥0∞ := ENNReal.ofReal (headSumNormSq Z R ω g).re
   calc F.measureH F.congruenceSubgroup * ∑ θ : i, I (l θ)
@@ -388,7 +388,7 @@ lemma exists_section_orbitPoint {F : PlaceData ι T (m + 1)} [h : P.IsLargeLatti
     have h_sends : (topEichler hu_dual hu_last e : GL 𝔰.BesselIndex A).val *ᵥ e = z :=
       orbitPoint_eq_iff.1 (orbitPoint_topEichler hu_dual hu_last h_norm hx_unit)
     rw [orbitPoint_eq_iff]
-    simpa [e, z, mul_assoc, ← mulVec_mulVec] using h_sends
+    simpa [z, mul_assoc, ← mulVec_mulVec] using h_sends
 
 /-- At a large lattice datum `F`, the fiber pairing `fiberPairing Z p q` is locally constant along
 the last vector quadric `lastVectorQuadric T` at the points `orbitPoint 𝔰.top l = l⁻¹ z`, for `l` in

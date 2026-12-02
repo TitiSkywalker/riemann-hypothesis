@@ -134,7 +134,7 @@ lemma besselU_mul_apply_eq_add {𝔰 : Shape} (x u : (𝔰.middleGram (1 : ℂ))
   -- It suffices that ((X − 1)(U' − 1))(e_a, j) = 0, and this holds term by term.
   suffices h_prod : ((X - 1) * (U' - 1)) (inl a) j = 0 by
     have h_ne : inl a ≠ j := by grind [IsFreeEntry]
-    simpa [hX, hU', Matrix.one_apply, h_ne, sub_eq_iff_eq_add', mul_sub, sub_mul] using h_prod
+    simpa [hU', Matrix.one_apply, h_ne, sub_eq_iff_eq_add', mul_sub, sub_mul] using h_prod
   -- Outside the columns e*_d, the rows of U' that matter below are those of 1.
   have h_row (k l : 𝔰.BesselIndex) (hk : ∀ b, k = inl b → a < b ∨ j = eStar b)
       (hl : ∀ d, l ≠ eStar d) : U' k l = if k = l then 1 else 0 := by
@@ -417,7 +417,7 @@ lemma unipotentCovolume_eq_prod (S : Filling E 𝔰) :
   rw [unipotentCovolume, ← sum_range_reflect, sum_range, frameScaleProd, prod_comm,
     Fin.prod_univ_castSucc]
   simp [div_pow, pow_mul', prod_pow, tsub_add_eq_tsub_tsub_swap, Finset.prod_mul_distrib,
-    Finset.sum_add_distrib, mul_pow, abs_div, pow_right_comm _ _ 2,
+    Finset.sum_add_distrib, abs_div, pow_right_comm _ _ 2,
     pow_succ _ (_ + _), prod_pow_eq_pow_sum, h_exponent]
   field [prod_eq_zero_iff, Nat.Prime.ne_zero]
 
@@ -452,7 +452,7 @@ lemma rowCoords_mul_fst (x : InfinitePlace E → (𝔰.middleGram (1 : ℂ)).bes
   refine besselU_mul_apply_eq_add (x v) (u v) (.inr j.2) (fun d hd ↦ congrFun (h_im d hd) v)
     fun d k hd hk ↦ congrFun₂ (h_free d ?_) ⟨k, hk⟩ v
   -- If the free column `j` is e*_d, then d > a.
-  grind
+  aesop
 
 omit [CMType E] in
 /-- If the free entries of `u` vanish in the rows e_d with d ≥ a and the imaginary parts at
@@ -547,7 +547,7 @@ lemma rowCoords_fst_mem_freeLattice (c : S.Classes) (a : Fin 𝔰.ϱ) (γ : S.cl
     simpa only [freeBlock_mulVec] using classUnipotent_sub_one_div_M_row_integral γ a j
   refine ⟨_, torsionClass_eq_zero.2 h_int, ?_⟩
   have hM : (S.M : ℂ) ≠ 0 := by simp [Nat.Prime.ne_zero]
-  simp [funext_iff, mul_assoc, freeRowCoords, coe_classUnipotentToInf_apply,
+  simp [funext_iff, freeRowCoords, coe_classUnipotentToInf_apply,
     inl_ne_coe_isFreeEntry, field, -Nat.cast_mul]
 
 /-- Let `E` contain a primitive 5040th root of unity and let `S` be admissible. Fix a class `c` and
@@ -580,8 +580,7 @@ lemma exists_rowCoords_fst_eq (c : S.Classes) (a : Fin 𝔰.ϱ)
   obtain ⟨γ, hγ⟩ :=
     exists_eichler_classUnipotent c a (fun _ hj ↦ extend_val_apply' (g := x) hj) hx_int 0
   refine ⟨γ, ?_, fun d hd ↦ ?_, fun d hd ↦ ?_⟩
-  · simp [funext_iff, mul_assoc, ← hxl, freeRowCoords, coe_classUnipotentToInf_apply, basisScale,
-      field, inl_ne_coe_isFreeEntry, coe_isFreeEntry_ne_eStar, hγ]
+  · simp [funext_iff, mul_assoc, ← hxl, freeRowCoords, coe_classUnipotentToInf_apply, field, inl_ne_coe_isFreeEntry, coe_isFreeEntry_ne_eStar, hγ]
   · have h_col (j : {j : 𝔰.BesselIndex // IsFreeEntry (d, j)}) : j.val ≠ eStar a := by grind
     simp [funext_iff, freeRowCoords, coe_classUnipotentToInf_apply, inl_ne_coe_isFreeEntry, hγ,
       h_col, hd.ne']

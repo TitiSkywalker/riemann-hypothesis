@@ -210,7 +210,7 @@ lemma mem_torsionBySet_of_pow_smul_eq_zero_of_torsionClass_inv_mulVec_eq_zero
     torsionClass v ∈ torsionBySet (𝓞 E) (AdelicTorsion E D.Index) w.val.asIdeal := by
   -- An integrality statement, checked place by place: `a • v` is integral at every place `u`.
   simp only [smul_torsionClass_eq_zero_iff, map_pow, torsionClass_eq_zero, mem_Ô,
-    mem_torsionBySet_iff, SetLike.coe_sort_coe, Subtype.forall] at hN h_zero ⊢
+    mem_torsionBySet_iff, Subtype.forall] at hN h_zero ⊢
   intro a ha i u
   rcases eq_or_ne u w with rfl | hu
   · -- At `w`, `v` is `(basicCosetRep C)⁻¹` applied to an integral vector; the simple pole of

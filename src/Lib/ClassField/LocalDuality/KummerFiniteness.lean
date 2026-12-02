@@ -80,8 +80,7 @@ lemma New.exists_local_root_near_one (Γ : Type*) {L Ω : Type} [Group Γ] [Topo
     ∃ x : L, a = x ^ l ∧ A.valuation (algebraMap L Ω x - 1) ≤ r := by
   have h_alg_closed : IsAlgClosed Ω := hLocal.toIsAlgClosed
   obtain ⟨z, hz_pow, hz⟩ := exists_root_near_one A hr ha
-  have val_z : A.valuation z = 1 := by
-    simpa using map_eq_of_sub_lt _ ((hz.trans_lt hr_lt).trans_le (by simp))
+  have val_z : A.valuation z = 1 := map_eq_of_sub_lt _ ((hz.trans_lt hr_lt).trans_le (by simp))
   have hz_ne : z ≠ 0 := by simp [← A.valuation.zero_iff, val_z]
   -- `g • z / z` is an `l`-th root of unity closer to `1` than `|l|`, so it is `1`.
   have h_fixed : ∀ g : Γ, g • z = z := by
@@ -134,13 +133,13 @@ lemma New.IsLocalGalois.exists_surjective_ord {Γ L Ω : Type} [Group Γ] [Topol
   have h_ord_exists : ∀ a : Y, ∃ n : ℤ, w (y a).toMul = w π ^ n :=
     fun a ↦ hπ.exists_valuationVia_eq_zpow hLocal _ (y a).toMul.ne_zero
   choose ord h_ord using h_ord_exists
-  have hπ_pos : 0 < w π := by simp [w, pos_iff]
+  have hπ_pos : 0 < w π := by simp [pos_iff]
   have ord_eq {a : Y} {n : ℤ} (h_val : w (y a).toMul = w π ^ n) : ord a = n :=
     zpow_right_injective₀ hπ_pos hπ.valuationVia_lt_one.ne ((h_ord a).symm.trans h_val)
   have ord_add (a b : Y) : ord (a + b) = ord a + ord b :=
     ord_eq <| by
       rw [zpow_add₀ hπ_pos.ne', ← h_ord, ← h_ord]
-      simp [w]
+      simp
   refine ⟨AddMonoidHom.mk' ord ord_add, fun n ↦ ?_, fun a n ↦ ⟨ord_eq, ?_⟩⟩
   · -- `f` is onto: `n` is the order of `π ^ n`.
     exact ⟨y.symm (n • .ofMul π), ord_eq (by simp)⟩
@@ -320,7 +319,7 @@ lemma card_kummer_cocycles [hLocal : IsLocalGalois Γ k A] (n : ℕ) [NeZero n] 
   -- What is left is an equation in `ℚ` for `c`, the number of cocycles killed by `n`.
   replace h_mul : (1 : ℚ) / n = n * Nat.card (valRingBelow k A ⧸ span {(n : valRingBelow k A)}) *
       (1 / Nat.card (n : Module.End ℤ (Z1 (unitsModule Γ).ρ)).ker) := by
-    simpa [Nat.card_unique] using h_mul
+    simpa using h_mul
   qify
   grind
 

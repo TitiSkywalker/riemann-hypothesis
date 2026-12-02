@@ -99,12 +99,12 @@ lemma card_le_mul_finrank_of_dual_rows {O X I E : Type*} [CommRing O] [IsLocalRi
   have h_indep : LinearIndependent (ResidueField O) v := by
     refine Fintype.linearIndependent_iff.2 fun c hc i ↦ ?_
     have h_entry (y : X × I) : ∑ j : s, c j * residue O (Q y j) = 0 := by
-      simpa [v] using congrArg (fun f : X → S ↦ S.subtype (f y.1) y.2) hc
+      simpa using congrArg (fun f : X → S ↦ S.subtype (f y.1) y.2) hc
     -- Pair the relation with row `i` of `R`: only the coefficient `c i` survives.
     calc c i = ∑ j : s, c j * residue O ((R * Q) i j) := by
-          simp [h_dual, apply_ite (residue O)]
+          simp [h_dual]
       _ = ∑ y : X × I, residue O (R i y) * ∑ j : s, c j * residue O (Q y j) := by
-          simp only [Matrix.mul_apply, map_sum, map_mul, mul_sum, mul_left_comm]
+          simp only [Matrix.mul_apply, map_sum, mul_sum, mul_left_comm]
           exact sum_comm
       _ = 0 := by simp only [h_entry, mul_zero, sum_const_zero]
   simpa [finrank_pi_fintype] using h_indep.fintype_card_le_finrank
@@ -344,7 +344,7 @@ lemma exists_isEdgePairing [IsDomain O] [ValuationRing O] [CharZero O] (hp : ¬I
   · have h_transpose (s : ZMod N) : T.letterMatrix s (transposeGL g) = (T.letterMatrix s g)ᵀ := by
       -- The simp lemma `coe_units_inv` would hide that the inverse is one in `GL`.
       by_cases h_even : T.isEven s <;>
-        simp [letterMatrix_apply, h_even, transposeGL, transpose_map, -coe_units_inv]
+        simp [letterMatrix_apply, h_even, transpose_map, -coe_units_inv]
     simp only [letterRep_apply, kroneckerPi, of_apply, ← prod_mul_distrib, h_transpose]
     refine prod_congr rfl fun s _ ↦ ?_
     have h_adj : b₀ (β s).val * symPowMatrix n (T.letterMatrix s g)ᵀ (β s) (α s) =
@@ -414,7 +414,7 @@ lemma transpose_edgeRestriction_mulVec [Fintype E] {r : ℕ} {src : E → X} {g 
     ((T.edgeRestriction n r src g)ᵀ *ᵥ ψ) (x, α) = ∑ e : E with src e = x,
       ((T.depthScaling k n r * T.letterRep n (g e))ᵀ *ᵥ
         fun β : Exponents N k n ↦ ψ (e, β)) α := by
-  simp [edgeRestriction, mulVec, dotProduct, Fintype.sum_prod_type, sum_filter, -transpose_mul]
+  simp [edgeRestriction, mulVec, dotProduct, Fintype.sum_prod_type, sum_filter]
 
 /-- From edges to all bases. Let the edge `e : E` have the origin `src e : X` and a change of basis
 `g e ∈ GL_k(W)`. With `ρ = T.letterRep n` and the diagonal matrix `Δ = T.depthScaling k n r`, which
@@ -433,7 +433,7 @@ lemma dvd_depthScaling_mulVec_of_dvd_edgeRestriction {r : ℕ} {src : E → X} {
   -- Write `γ = u * g e` with `u` parahoric and `src e = y`.
   obtain ⟨e, rfl, he⟩ : ∃ e : E, src e = y ∧ g e * γ⁻¹ ∈ parahoric W (twoBlock k r) := by
     simpa [QuotientGroup.eq] using h_surj (y, ↑γ⁻¹)
-  have hu : γ * (g e)⁻¹ ∈ parahoric W (twoBlock k r) := by simpa using inv_mem he
+  have hu : γ * (g e)⁻¹ ∈ parahoric W (twoBlock k r) := inv_mem he
   obtain ⟨A, hA : T.depthScaling k n r * T.letterRep n (γ * (g e)⁻¹) = A * T.depthScaling k n r⟩ :=
     T.exists_depthScaling_mul_letterRep_eq hu
   have h_translate : T.depthScaling k n r * T.letterRep n γ =
@@ -606,7 +606,7 @@ lemma pow_add_dvd_of_le_defect {m j : ℕ} (i : ZMod N) (ha : a < r) {F : Expone
   -- Hence the depth may be lowered by a third of the defect.
   set defect : ℝ := (exponentOf β).weight (T.defectWeight i a r) with h_defect
   have h_gain : T.sqrtPrime ^ ⌈m - (T.depth k n r β - defect / 3)⌉₊ ∣ (T.letterRep n g *ᵥ F) β := by
-    simpa [h_defect, weight_sub_defectWeight_div_three, h_depth, polyOfCoeffs, coeff_sum] using
+    simpa [weight_sub_defectWeight_div_three, h_depth, polyOfCoeffs, coeff_sum] using
       T.mem_gaussFiltration_sub_defect_div_three i ha.ne h_step h_translates (exponentOf β)
   have h_exponent : m + j ≤ T.depth k n r β + ⌈m - (T.depth k n r β - defect / 3)⌉₊ := by
     rify

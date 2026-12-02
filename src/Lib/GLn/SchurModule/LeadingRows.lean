@@ -146,7 +146,7 @@ lemma leadingWedge_injective (h_rank : ∀ τ : Φ, q τ + rankAt m τ = rankAt 
   refine Subtype.ext (funext fun s : Fin k ↦ ?_)
   have h_rows := congrArg (fun U : ColumnFilling n κ ↦
     (U τ (Fin.cast (h_rank τ) (Fin.natAdd (q τ) k)) j).1 (Fin.natAdd (q τ) s)) hT
-  simpa [leadingWedge_natAdd, Fin.ext_iff] using h_rows
+  simpa [leadingWedge_natAdd] using h_rows
 
 /-- A filling `U` is in the range of `leadingWedge h_rank`, which puts the first `q τ` rows on top
 of a filling of the later rows, if in every column of `U` the entry of index `a < q τ` is row
@@ -188,7 +188,7 @@ lemma mem_range_leadingWedge (h_rank : ∀ τ : Φ, q τ + rankAt m τ = rankAt 
     | left a =>
       simp only [Function.comp_apply, Fin.append_left, Fin.val_cast, Fin.val_castAdd]
       exact (h_fixed τ _ j a (Fin.castAdd k a).isLt a.isLt).symm
-    | right s => simpa [T] using Nat.add_sub_cancel' (h_le τ k j s)
+    | right s => simpa using Nat.add_sub_cancel' (h_le τ k j s)
 
 /-! ### The Schur complement of the top block -/
 

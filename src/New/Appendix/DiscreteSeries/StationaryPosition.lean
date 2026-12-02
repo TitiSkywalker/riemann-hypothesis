@@ -254,7 +254,7 @@ lemma isometryScale_mul_alternatingSignForm (h : AreOppositeNodes μ μ') (hL : 
     derivative_nodal_sign_of_strictMono h.strictMono j
   have hQ_ne : Q ≠ 0 := right_ne_zero_of_mul hQ_sign.ne'
   have hQ_abs : |Q| = (-1) ^ (L' - 1 - (j : ℕ)) * Q := by
-    simpa [abs_mul] using abs_of_pos hQ_sign
+    simpa using abs_of_pos hQ_sign
   have h_scale : isometryScale μ μ' j * isometryScale μ μ' j =
       P / ((-1) ^ (L' - 1 - (j : ℕ)) * Q) := by
     rw [isometryScale, ← hP, ← hQ, Real.mul_self_sqrt (abs_nonneg _), abs_div, abs_of_pos hP_pos,

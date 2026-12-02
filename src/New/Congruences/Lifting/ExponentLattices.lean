@@ -294,7 +294,7 @@ lemma exists_frobE_dvd_smul_sum_sub_sum (a : ℕ) :
       simpa only [avg, hw, smul_sum] using sum_comm
     have h_fix : toGp g.val • avg (thetaPhiInv a s) = avg (thetaPhiInv a s) := by
       simp only [h_avg, smul_sum, h_term]
-    simpa [avg, frobE_dvd_iff, sub_eq_zero] using h_fix
+    simpa [frobE_dvd_iff, sub_eq_zero] using h_fix
   intro m
   by_cases h_dvd : p ^ a ∣ m
   · -- `z ^ p ^ a = φ ^ a z` has image `θ z`, which all of `k.galMonoid` fixes
@@ -403,7 +403,7 @@ lemma Hom.wittMap_mem_kisinLoc {L' : JumpLattice O} {x : L.Ambient} (F : L.Hom L
   refine kisinLoc_induction (C := fun y : L.Ambient ↦ F.wittMap y ∈ L'.kisinLoc) hx
     (fun y hy ↦ kisinModule_le_kisinLoc (F.wittMap_mem_kisinModule hy)) fun a y _ h_smul ↦ ?_
   have h_unit : k.frobEUnit a ^ (1 : ℤ) • F.wittMap y ∈ L'.kisinLoc := by
-    simpa [smul_def'] using h_smul
+    simpa using h_smul
   exact frobEUnit_zpow_smul_mem_kisinLoc_iff.mp h_unit
 
 /-- The A_inf-span `L.kisinAinf` of the Kisin module is stable under the Galois group Γ' of the

@@ -133,7 +133,7 @@ lemma exists_pderiv_mul_eq_smul {κ : ℂ_[p]} (hκ : 1 < ‖κ‖) {G : MvPower
   -- `g' = g A + κ⁻¹ (∂g + g B)`, and `κ⁻¹` lies in the maximal ideal
   let κInv : valRingCp p := ⟨κ⁻¹, (norm_inv κ).trans_le (inv_le_one_of_one_le₀ hκ.le)⟩
   have h_residue : residue (valRingCp p) κInv = 0 := by
-    simp [residue_eq_zero_iff, mem_nonunits_iff, isUnit_integer_iff_norm_eq_one, κInv, hκ.ne']
+    simp [residue_eq_zero_iff, mem_nonunits_iff, κInv, hκ.ne']
   have h_cancel : C κ * seriesToCp (C κInv) = (1 : MvPowerSeries Y ℂ_[p]) := by
     simp [κInv, ← map_mul, norm_pos_iff.1 (one_pos.trans hκ)]
   refine ⟨g * A + C κInv * (pderiv y g + g * B), ?_, by simp [h_residue]⟩
@@ -259,7 +259,7 @@ lemma IsCouplingFamily.norm_coeff_powerDegree {pr : ℕ → Φ → Φ} {Φ₀ : 
       IsLowestTerm 1 (Z (g.map (residue (valRingCp p)))) (powerDegree p Φ₀ e j) lead := by
     rw [hg, map_prod]
     refine IsLowestTerm.prod fun τ hτ ↦ ?_
-    simpa [Z, mul_comm] using (he.isLowestTerm_pderiv_couplingSum (l := l) hτ).pow (j τ)
+    simpa [mul_comm] using (he.isLowestTerm_pderiv_couplingSum (l := l) hτ).pow (j τ)
   have h_coeff :
       coeff (powerDegree p Φ₀ e j) (Z ((g * U).map (residue (valRingCp p)))) = lead := by
     have hU_low : IsLowestTerm 1 (Z (U.map (residue (valRingCp p)))) 0 1 :=
@@ -291,7 +291,7 @@ lemma pderiv_prod_copySubst_couplingSubst {X R : Type} [Fintype X] [CommRing R] 
     pderiv (x, 1) (∏ c : Fin (n + 1), copySubst (couplingSubst δ c) F) =
       copySubst 1 L * ∏ c : Fin (n + 1), copySubst (couplingSubst δ c) F := by
   have h_first : couplingSubst δ 0 = 1 := by
-    simp [funext_iff, Fin.forall_fin_two, couplingSubst, hδ]
+    simp [funext_iff, couplingSubst, hδ]
   have h_rest : pderiv (x, 1) (∏ c : Fin n, copySubst (couplingSubst δ c.succ) F) = 0 :=
     prod_induction _ (pderiv (x, 1) · = 0)
       (fun G G' hG hG' ↦ by simp [Derivation.leibniz, hG, hG']) (by simp)
@@ -458,7 +458,7 @@ lemma isUnit_of_rescale_thetaProd_eq [PadicPlace p] {J X : Type} [Fintype J] [Fi
     (hW : (C.thetaProd μ m).rescale (fun _ : X ↦ ϖ) = seriesToCp W * expSubst (κ • seriesToCp Ξ)) :
     IsUnit W := by
   have h_const : (W.constantCoeff : ℂ_[p]) = 1 := by
-    simpa [constantCoeff_thetaProd, constantCoeff_subst_of_constantCoeff_eq_zero, hΞ] using
+    simpa [constantCoeff_thetaProd, hΞ] using
       (congrArg (coeff 0) hW).symm
   rw [isUnit_iff_constantCoeff, isUnit_integer_iff_norm_eq_one, h_const, norm_one]
 

@@ -795,7 +795,7 @@ lemma exists_isTameAtLevel_intAdeleMap :
   obtain ⟨x, hx⟩ : ∃ x : 𝓞 E', σ • x ≠ x :=
     not_forall.1 ((IsGaloisGroup.faithful (𝓞 E) (B := 𝓞 E')).eq_of_smul_eq_smul.mt hσ)
   have hC : ((span {σ • x - x}).absNorm : 𝓞 E') ≠ 0 := by
-    simpa [absNorm_eq_zero_iff, sub_eq_zero] using hx
+    simpa [sub_eq_zero] using hx
   refine ⟨(span {σ • x - x}).absNorm, mod_cast hC, fun m hm h_red ↦ ⟨hm, ?_, ?_, finrank_pos, ?_⟩⟩
   · -- The powers of `σ` exhaust the Galois group, so the sum is the trace of `e`, which is `1`.
     refine ⟨algebraMap (𝓞 E') (Ô E') e, 0, Subtype.ext ?_⟩

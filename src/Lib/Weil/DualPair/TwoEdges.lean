@@ -198,7 +198,7 @@ lemma arrowProduct_twistedPairWeil (g' : G E ε') (g'' : G E ε'') :
       tripleWeil a b (g, g', g'') (arrowProduct f f') := by
   -- `flipCoords_map_omega` moves the first action through the flip; `omega_boxProd` joins the two
   -- Weil actions.
-  simp [pairWeil, flipCoords_map_omega, arrowProduct, ← mul_smul, tripleWeil]
+  simp [pairWeil, flipCoords_map_omega, arrowProduct, tripleWeil]
   rw [omega_boxProd (g₁ := .onHom (g', g.neg)) (g₂ := .onHom (g', g''))]
   · -- The scalars on the two sides are the same product of character values.
     module
@@ -277,8 +277,8 @@ lemma arrowTensor_map_liftWeilFin (p : Gf E ι) (q : Gf E ι') (r : Gf E ι'') :
       tripleWeil a b ((1, p), (1, q), 1, r) (arrowTensor t) := by
   -- Both sides are linear in `t`; on pure tensors this is `arrowProduct_twistedPairWeil`.
   induction t with
-  | tmul u u' => simp [arrowProduct_twistedPairWeil, arrowTensor, tripleWeil]
-  | add u u' hu hu' => simp_all [arrowTensor]
+  | tmul u u' => simp [arrowProduct_twistedPairWeil, arrowTensor]
+  | add u u' hu hu' => simp_all
 
 /-- The theta functional of `tripleWeil a b (g, g', k) f` is unchanged when `g` is multiplied on the
 left by a rational point `γ` of `U(V)` and `g'` by a rational point `δ` of `U(V')`. -/

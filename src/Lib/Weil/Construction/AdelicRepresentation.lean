@@ -221,7 +221,7 @@ coordinates of sign −1, and Δ_f = `finMultiplier`. It is a factor of the left
 identity. -/
 lemma weilMultiplier_ne_zero : weilMultiplier g ≠ 0 := by
   intro h_zero
-  simpa [adelicAction_Δ, h_zero] using (adelicAction (s := s)).cocycle g g
+  simpa [h_zero] using (adelicAction (s := s)).cocycle g g
 
 end AdelicAction
 
@@ -843,7 +843,7 @@ lemma exists_isThetaFunctional_signedSpace :
           (heisenbergOp ((signedSpace E s).vecAtPoint γ) (heisenbergOp x IsVacuum.vacElem)) := by
     simp [t, v, adelicHeisenberg_beta_eq_prod (s := s), vacuumFn_eq_prod (n := n), signedSpace,
       ← map_inv, vecAtPoint, Rep.mul, prod_mul_distrib, mulVec_diagonal, Pi.smul_def, Pi.add_def,
-      Pi.sub_def, Function.comp_def, smul_eq_mul]
+      Pi.sub_def, smul_eq_mul]
   have h_all (x y : n → 𝔸 E) :
       HasSum (fun γ : n → E ↦ ∏ i, t i (x i) (y i) (γ i)) (a x * star (a y)) :=
     (h_inv.hasSum_modelInner h_inv h_mean (heisenbergOp y IsVacuum.vacElem)

@@ -315,7 +315,7 @@ private lemma frobE_pow_smul_apply_comb (F : Frame L) (μ : L.Functional) (m : �
     simp [latticeVec, frobPowToBdR, smul_def', ↓map_apply, val_frobE, phi_pow_smul, mul_sum,
       ↓RingHom.mapMatrix_apply, FrobGal.smul_def, sum_mul, mul_comm (μ _),
       ← IsScalarTower.algebraMap_apply, Fintype.linearCombination_apply, mulVec, dotProduct,
-      basisValues, vecMul, sub_eq_zero]
+      basisValues, vecMul]
     ring_nf)) h_cmp
 
 /-- The case `t = Pi.single i 1` of `frobE_pow_smul_apply_comb`: the value of a form on

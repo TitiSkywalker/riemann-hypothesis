@@ -145,7 +145,7 @@ private lemma exists_nsmul_eq_zero_abelianLift_artinMap_eq_of_apply_principalIde
     have h_units : idelesUnitOff T ≤ (θ ^ p).ker := fun b hb ↦ by
       have hθ_b : θ (b ^ p) = ψ (b ^ p) := hθ ⟨b ^ p, h_pow_mem b hb⟩
       simpa [hψ_pow] using hθ_b
-    simpa using sup_le h_rat h_units (h_sup.ge (mem_top a))
+    exact sup_le h_rat h_units (h_sup.ge (mem_top a))
   refine ⟨⟨μ, hμ_cont, μ.map_mul⟩, ?_, fun a ha ↦ ?_⟩
   · -- at `g`, `p • χ` takes the value `θ a ^ p = 1`, for an idele `a` whose Artin symbol is `g`
     refine Subtype.ext (funext fun g ↦ ?_)
@@ -451,8 +451,7 @@ lemma isStep_stepField [HasPrimitiveRoot5040 E] {p : ℕ} (hp : Nat.Prime p) (h�
   -- The degree is the order of the image of `symmetrise χ`, a nontrivial group inside the
   -- `p`-torsion of `ℚ/ℤ`, which is the image of `ZMod p`.
   have h_rank : Module.finrank E (stepField χ) = p := by
-    have hχ_apply (g : Gal(Ω/E)) : p • χ.val g = 0 := by
-      simpa using congrFun (congrArg Subtype.val hχ) g
+    have hχ_apply (g : Gal(Ω/E)) : p • χ.val g = 0 := congrFun (congrArg Subtype.val hχ) g
     have h_range : (toHom (symmetrise χ)).range ≤ (ofZMod p).toMultiplicative.range := by
       rintro _ ⟨g, rfl⟩
       exact exists_ofZMod (a := χ.val g + χ.val (conjGal g)) (by simp [hχ_apply])
@@ -578,7 +577,7 @@ lemma New.nonempty_splittingChar_of_cmTypeOver {E L : Type} [Field E] [CMType E]
     simp [Nm, prod_fiberwise]
   · -- the norm commutes with conjugation
     have h_star : Units.map Nm (star y) = star (Units.map Nm y) := by
-      ext <;> simp [Nm, adeleNorm_star]
+      ext <;> simp [Nm]
     exact (congrArg υ.val h_star).trans (υ_star _)
 
 /-- The different of a CM field `L` is invariant under complex conjugation: a finite place `u`
@@ -906,8 +905,7 @@ lemma New.GaloisRep.exists_isStepOfLocalChar {E : Type} [Field E] [EmbeddedNumbe
   obtain ⟨u₁, h_set_eq⟩ : ∃ u₁ : FinPlace (stepField ν),
       {u' : FinPlace (stepField ν) | u'.below E = w} = {u₁} :=
     Set.ncard_eq_one.mp h_count
-  have h_unique (u' : FinPlace (stepField ν)) : u'.below E = w ↔ u' = u₁ := by
-    simpa using Set.ext_iff.mp h_set_eq u'
+  have h_unique (u' : FinPlace (stepField ν)) : u'.below E = w ↔ u' = u₁ := Set.ext_iff.mp h_set_eq u'
   obtain rfl : u = u₁ := (h_unique u).mp hu_below
   have hu_split : u.IsSplit := fun hu_fix ↦ hw (by rw [← hu_below, ← below_star, hu_fix])
   -- the relative different is prime to the places fixed by conjugation, where `symmetrise ν` is

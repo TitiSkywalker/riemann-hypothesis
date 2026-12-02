@@ -318,7 +318,7 @@ theorem TestFunction.map_eq_zero_of_integral_eq_zero [MeasurableSpace Γ] [Borel
       = Λ (∑ q ∈ cosets, tensor e (ψ q)) := by
         simp only [map_sum]
         exact Finset.sum_congr rfl fun q _ ↦ h_left q.out _ _ fun g y ↦ by
-          simp [tensor_apply, translate_apply]
+          simp [tensor_apply]
     _ = 0 := h_zero _ fun g y hy ↦ by simp [tensor_apply, ← Finset.mul_sum, h_sum y hy]
 
 end Haar
@@ -456,7 +456,7 @@ lemma IsImage.add [IsTopologicalGroup G] [T2Space G]
     [T2Space Γ] (hH : IsClosed (H : Set Γ)) (hf : IsImage j ν X Ψ f)
     (hf' : IsImage j ν X Ψ' f') : IsImage j ν X (Ψ + Ψ') (f + f') := by
   intro g y hy
-  simp only [Submodule.coe_add, Pi.add_apply, hf g y hy, hf' g y hy, fibreIntegral]
+  simp only [Submodule.coe_add, Pi.add_apply, hf g y hy, hf' g y hy]
   exact (integral_add (integrable_mul_conj hH Ψ g y) (integrable_mul_conj hH Ψ' g y)).symm
 
 /-- Let `X` be a slice. The integral of `Ψ` over the `H`-orbit of `(g, g⁻¹ x g)` is the same for all

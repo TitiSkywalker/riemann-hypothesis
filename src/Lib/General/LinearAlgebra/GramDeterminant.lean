@@ -43,7 +43,7 @@ lemma exists_extend_basis_of_span_eq_top {n : ℕ} {S : Set V} {y : Fin n → V}
   choose z hz hzw using fun i ↦ (Set.mem_image _ _ _).mp (hw i)
   have z_indep : LinearIndependent ℂ (Y.mkQ ∘ z) := by rwa [← funext hzw] at w_indep
   refine ⟨_, z, hz, (linearIndependent_span hy).sumElim_of_quotient z z_indep, ?_⟩
-  have image_spans : span ℂ (Y.mkQ '' S) = ⊤ := by simp [span_image, hS, range_mkQ]
+  have image_spans : span ℂ (Y.mkQ '' S) = ⊤ := by simp [span_image, hS]
   rw [image_spans, finrank_top, ← Y.finrank_quotient_add_finrank, finrank_span_eq_card hy,
     Fintype.card_fin, add_comm]
 

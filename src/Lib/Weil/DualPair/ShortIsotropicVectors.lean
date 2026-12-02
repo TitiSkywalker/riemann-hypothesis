@@ -209,7 +209,7 @@ lemma map_schrodingerOp_eq_zero_of_invariant {P : Set (FinPlace E)} (hP : Set.Is
     simpa [← ext_iff, K, dotProduct, Fintype.sum_prod_type, mul_apply, vecToMatrix,
       Finset.mul_sum, mul_assoc, mul_comm, mul_left_comm] using h_supp y hy
   have h_col : (fun x : n' × n ↦ ((shiftMatrix s X Y *ᵥ Pi.single (i, j) 1) x).2) = K i j :=
-    funext fun x ↦ by simp [K, shiftMatrix, stdForm]
+    funext fun x ↦ by simp [K, stdForm]
   exact ⟨shiftMatrix s X Y *ᵥ Pi.single (i, j) 1, ⟨Pi.single (i, j) 1, rfl⟩, by rwa [h_col]⟩
 
 end Supports
@@ -420,7 +420,7 @@ lemma Space.exists_rho_nsmul_eq_self {E n : Type} [Field E] [CMType E] [WeilData
   have h_vec : (fun k : n ↦ (0, ((M • u) k).2)) =
       finVec ((M : 𝔸f E) • (α (E := E))⁻¹.val • fun k : n ↦ (u k).2) :=
     funext fun k ↦ by simp [finVec, mul_left_comm (α (E := E)).val]
-  have h_zero : finVec (0 : n → 𝔸f E) = 0 := funext fun k ↦ by simp [finVec]
+  have h_zero : finVec (0 : n → 𝔸f E) = 0 := funext fun k ↦ by simp
   rw [h_vec, h_near _ ⟨fun k ↦ (u k).2, hu, rfl⟩, h_zero, Rep.rho_zero_apply]
 
 /-- Let `f₀` lie in the finite part of `𝒮 V` and let `ι` be a finite index type. There is `C` as

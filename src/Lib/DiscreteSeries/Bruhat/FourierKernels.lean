@@ -324,7 +324,7 @@ lemma star_blockChart_dotProduct_mulVec [DecidableEq κ] {η η' : Type} [Fintyp
         star p'.1.1 ⬝ᵥ (J *ᵥ blockChart e p) ∘ e' ∘ inl ∘ inl) := by
   have h_row (i : ι ⊕ B') (x : κ → A) :
       (J *ᵥ x) (((e ∘ inl ∘ inr) ⊕ᵥ (e' ∘ inr)) i) = x (((e ∘ inl ∘ inr) ⊕ᵥ (e' ∘ inr)) i) := by
-    simp only [mulVec, dotProduct, h_orth i]
+    simp only [mulVec, h_orth i]
     exact congrFun (one_mulVec x) _
   have h_inner_entry (i : ι) : (J *ᵥ blockChart e p) (e' (inl (inr i))) = p.1.2 i := by
     have h_index : e' (inl (inr i)) = e (inl (inr i)) := congrFun h_inner i
@@ -391,7 +391,7 @@ lemma IsSolvedIn.exists_blockChart (h : IsSolvedIn blk ρ R M)
     ext p k
     obtain ⟨k | k, rfl⟩ := e₀.surjective k
     · simp [blockChart, e, join]
-    · simp [blockChart, e, join]
+    · simp [blockChart, e]
 
 /-- Let ρ be solved in a block with fibres of mass at most M on the box of R, that is, let it be the
 volume in the coordinates off the block times such measures in the block. For a function G of inner

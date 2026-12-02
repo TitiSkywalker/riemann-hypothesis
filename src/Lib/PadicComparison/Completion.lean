@@ -201,7 +201,7 @@ lemma IsDerivedComplete.cohomology (h_complete : ∀ A : C, IsDerivedComplete a 
         pushHom N P (moduleCoeff Φ) n (π j) x -
           pushHom N P (moduleCoeff Φ) n (π (j + 1) ≫ End.asHom (act a)) x := by
       rw [_root_.map_sub, AddMonoidHom.sub_apply]
-    simp only [shiftDiff, smul_eq_push, ← push_comp, π, δ]
+    simp only [shiftDiff, smul_eq_push, ← push_comp, π]
     exact h_sub.symm
   have push_δ : Bijective (push N δ n) := push_bijective_of_isIso δ_iso n
   have push_π : Bijective fun (x : H N P n) (j : ℕ) ↦ push N (π j) n x := pi_bijective n

@@ -392,7 +392,7 @@ inversion is continuous at its entry at the last frame vector `z`. -/
 lemma continuousAt_topEichler (h_inv : ContinuousAt inverse (e (𝔰.besselFrame 𝔰.top))) :
     ContinuousAt (topEichler hu_dual hu_last) e := by
   rw [isClosedEmbedding_unitary_coe.continuousAt_iff]
-  simp only [comp_def, coe_topEichler, topEichlerMatrix]
+  simp only [comp_def, coe_topEichler]
   exact continuousAt_const.add
     ((h_inv.comp_of_eq (continuousAt_apply _ e) rfl).smul (Continuous.continuousAt (by fun_prop)))
 
@@ -467,7 +467,7 @@ lemma IntegralPlace.psi_skew_eq_one_iff {u : Aˣ} (hu : star u.1 = u) {y : A} (h
       u⁻¹.1 * (P.skewUnit * y) ∈ O := by
   have hu' : star u⁻¹.1 = u⁻¹.1 := by simp [← Units.coe_star_inv, (Units.ext hu : star u = u)]
   set v : A := u⁻¹.1 * (P.skewUnit * y) with hv
-  have v_skew : star v = -v := by simp [hv, hu', hy, P.star_skewUnit, mul_comm, mul_left_comm]
+  have v_skew : star v = -v := by simp [hv, hu', hy, P.star_skewUnit, mul_comm]
   refine ⟨fun h ↦ (P.self_dual v).1 fun r hr ↦ ?_, fun hv_int b hb ↦ ?_⟩
   · -- Take `b = u⁻¹ δ (r + r̄)`; then `r v` is `e b y` plus a trace.
     let b : skewAdjoint A := skewPart (u⁻¹.1 * (r * P.skewUnit))
@@ -587,7 +587,7 @@ lemma IntegralPlace.tendsto_average_skew {g : skewAdjoint A → ℝ≥0∞} (hg 
       (comap Units.val (𝓝 0)) (𝓝 (g t)) := by
   have u_star (y : Aˣ) : star (y * star y).1 = (y * star y).1 := by simp [mul_comm]
   have u_inv_star (y : Aˣ) : star (y * star y)⁻¹.1 = (y * star y)⁻¹.1 := by
-    simp [← Units.coe_star_inv, mul_comm]
+    simp [mul_comm]
   -- The two sets have reciprocal measures, so the mean of a constant is that constant.
   have mean_const (y : Aˣ) (a : ℝ≥0∞) : P.skewMeasure {b | (y * star y).1 * b.1 ∈ O} *
       ∫⁻ _ in {b : skewAdjoint A | (y * star y)⁻¹.1 * b.1 ∈ O}, a ∂P.skewMeasure = a := by

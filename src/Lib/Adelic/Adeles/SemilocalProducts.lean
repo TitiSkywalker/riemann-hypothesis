@@ -71,7 +71,7 @@ lemma New.exists_principal_near_of_mem_differentIdeal {E : Type} [Field E] [CMTy
     have h_min : 1 ≤ (stdSpace E Unit).firstMinimum := one_le_firstMinimum fun _ _ ↦ rfl
     grw [← h_min, ← PiLp.norm_apply_le _ (w, ())] at h_near
     have h_w : ‖(z w - Φ w r) / Φ w d - Φ w (2 / d * a ())‖ ≤ (2 * Core.numInfPlaces E) ^ 2 := by
-      simpa [u, archCoords, vecAtPoint] using h_near
+      simpa [archCoords, vecAtPoint] using h_near
     simpa [div_mul_eq_mul_div, ← sub_div, hd, div_le_iff₀, sub_sub] using h_w
 
 end RationalNear

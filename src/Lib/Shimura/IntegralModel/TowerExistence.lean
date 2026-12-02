@@ -344,7 +344,7 @@ private lemma UniversalFamily.GraphClosure.exists_deck_towerPairs
           C.point a ≫ p = C.point (a.act ⟨↑κ⁻¹, mem_GUPlus_of_mem_levelGU κ⁻¹.2⟩) :=
   C.exists_lift _ _ fun a j ↦ by
     rw [← j.1.out_eq]
-    exact (C.point_comp_proj_towerPairs hM _ _).trans (by simp [towerPairs, act, mul_assoc])
+    exact (C.point_comp_proj_towerPairs hM _ _).trans (by simp [act, mul_assoc])
 
 open scoped Classical in
 /-- The deck maps `p κ` act freely on complex points: if `p κ` and `p κ'` agree at the point of `x`,

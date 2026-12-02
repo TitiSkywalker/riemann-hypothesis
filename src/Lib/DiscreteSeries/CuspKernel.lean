@@ -171,7 +171,7 @@ lemma norm_one_sub_left_translation_le {G : Type*} [Group G] [TopologicalSpace G
   calc ‖((1 - U) ⟨φ, hφ⟩).1 y‖
     _ = ‖T φ y - T φ (y * b y)‖ := by
       -- `φ (a * y) = φ (y * b y)`, as `φ` is invariant under `y * b y * y⁻¹ * a⁻¹`.
-      simp [hU, h_fix, ← h_inv _ h_rad (a * y), mul_assoc]
+      simp [hU, h_fix, ← h_inv _ h_rad (a * y)]
     _ ≤ 1 / 2 * ‖φ‖ := by grw [hT, hT, norm_integral_mul_translate_sub_le he φ y (b y), hb_dist y]
 
 /-- Let `T φ y = ∫ g, e g * φ (y * g)` and `χ = exp (i H θ)`, where `|H (y * g) - H y| ≤ ℓ g` and
@@ -232,7 +232,7 @@ lemma eq_zero_of_mem_fixed_invariant {G : Type*} [Group G] [TopologicalSpace G]
   -- Translation by `a` multiplies `χ` by `exp (i π / n)`, so `U` anticommutes with `S ^ n`.
   have hχ_shift (g : G) : χ (a * g) = exp (1 / n * Real.pi * I) * χ g := by
     have h_angle : H (a * g) * θ = H g * θ + 1 / n * Real.pi := by
-      simp [θ, hD_shift (a, z) ha, τ, field]
+      simp [hD_shift (a, z) ha, τ, field]
     simp only [χ, coe_ofNormedAddCommGroup, circleMap, h_angle]
     simp [exp_add, mul_comm, mul_add]
   have h_semi : SemiconjBy U S (exp (1 / n * Real.pi * I) • S) := by
@@ -358,7 +358,7 @@ theorem New.DiscreteSeries.exists_conj_mem_dilationGroup {n m : Type} [Fintype n
       sub_eq_zero, ↓conjTranspose_mul] using hB_adjoint
   -- `p * J * x⁻¹` kills whatever is `J`-orthogonal to `A`, and likewise after taking adjoints.
   have h_kill {l : Type} (v : Matrix n l ℂ) (hv : Aᴴ * (J * v) = 0) : p * (J * (X⁻¹ * v)) = 0 := by
-    simpa [h_ker, B, X, Matrix.mul_assoc, hJ_cancel] using hv
+    simpa [h_ker, B, Matrix.mul_assoc, hJ_cancel] using hv
   have h_kill_adjoint {l : Type} (w : Matrix n l ℂ) (hw : Aᴴ * (J * w) = 0) (z : Matrix n n ℂ) :
       wᴴ * (J * (X * (p * z))) = 0 := by
     have hpw_adjoint : (p * (Xᴴ * J * w))ᴴ * z = 0 := by simp [hX_adjoint, J.mul_assoc, h_kill w hw]
@@ -392,7 +392,7 @@ theorem New.DiscreteSeries.exists_conj_mem_dilationGroup {n m : Type} [Fintype n
     simp [y, q, X, Matrix.mul_assoc, Matrix.add_mul, Matrix.sub_mul, Matrix.mul_add, h_fix,
       h_kill A hA, add_smul]
   · -- Between vectors `J`-orthogonal to `A` the terms with `p` and with `q` both vanish.
-    suffices wᴴ * (J * (X * y * X⁻¹ * v)) = wᴴ * (J * v) by simpa [X] using this
+    suffices wᴴ * (J * (X * y * X⁻¹ * v)) = wᴴ * (J * v) by simpa using this
     simp [y, q, X, mul_assoc, add_mul, sub_mul, mul_add, mul_sub, h_kill v hv, h_kill_adjoint w hw]
 
 end Dilations

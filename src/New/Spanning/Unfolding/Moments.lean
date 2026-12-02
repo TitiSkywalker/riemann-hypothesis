@@ -198,7 +198,7 @@ lemma besselTranslate_one [HasPrimitiveRoot5040 E] : S.besselTranslate 1 = 1 := 
   ext φ ⟨c, i⟩
   have h_over : (1 : S.G E) ∈ S.termsOver c 1 c := (S.classUnipotent c).one_mem.2
   rw [besselTranslate_apply (one_mem _) h_over (M := 1) (by simp)]
-  simp [Matrix.one_apply, apply_ite]
+  simp [Matrix.one_apply]
 
 /-- Let `S` be admissible filling data for a unitary group `G` over the CM field `E`, which contains
 a primitive `5040`-th root of unity, and let `Ḡ = S.ResidueGL` be the product of the general linear
@@ -386,7 +386,7 @@ lemma HasAmplitudeBlocks.adjoint_comp_rep_mul_left [HasPrimitiveRoot5040 E]
     P.adjoint ∘ₗ ρ (t * s) ∘ₗ P = S.besselTranslate t ∘ₗ (P.adjoint ∘ₗ ρ s ∘ₗ P) := by
   -- The adjoint of `t⁻¹ P = P r_ψ(t⁻¹)` is `P* t = r_ψ(t) P*`.
   have h_adjoint : P.adjoint ∘ₗ ρ t = S.besselTranslate t ∘ₗ P.adjoint := by
-    simpa [LinearMap.adjoint_comp, adjoint_rep_of_unitary hρ, adjoint_besselTranslate] using
+    simpa [adjoint_rep_of_unitary hρ, adjoint_besselTranslate] using
       congrArg LinearMap.adjoint (hP.rep_comp_eq_comp_besselTranslate hρ (inv_mem ht))
   rw [map_mul, End.mul_eq_comp, ← LinearMap.comp_assoc, ← LinearMap.comp_assoc, h_adjoint]
   simp only [LinearMap.comp_assoc]
@@ -927,7 +927,7 @@ lemma sum_sq_norm_integral_extendedBesselChar_conjugate_le {T : Finset (FinPlace
   have hC_disj : Pairwise (Function.onFun Disjoint C) := by
     intro s t hst
     refine Set.disjoint_left.mpr fun z hs ht ↦ hst <| hσ <| ?_
-    simpa [← hF.reduction_eq_iff, eq_comm] using div_mem hs.out ht.out
+    simpa [← hF.reduction_eq_iff] using div_mem hs.out ht.out
   -- The integral of `|a|²` over these cosets is at most `massIntegral K = ∫ |a|²`; bound this by
   -- `IsLargeLatticeData.massIntegral_le_main_add_error` with `Q = 2`, and by
   -- `2⁻¹ ^ n ≤ groupMeasure(K)`.
@@ -1202,7 +1202,7 @@ theorem HasAmplitudeBlocks.hilbertSchmidtNorm_one_sub_piTensorElem_comp_sq_le [W
     (hg 0).isSymmetricProjection (ρ := ρ.comp (.mulSingle _ 0)) fun _ ↦ hρ _
   have h_prime (i : Fin 2) : hilbertSchmidtNorm ((1 - e i) ∘ₗ P) ^ 2 ≤ 2 * (S.b ^ 4)⁻¹ *
     S.sourceDim := by
-    simpa [e] using hP.hilbertSchmidtNorm_asAlgebraHom_comp_sq_le hρ i (hg i).one_sub (hg_small i)
+    simpa using hP.hilbertSchmidtNorm_asAlgebraHom_comp_sq_le hρ i (hg i).one_sub (hg_small i)
   rw [h_factor]
   calc hilbertSchmidtNorm ((1 - e 0 * e 1) ∘ₗ P) ^ 2
       ≤ hilbertSchmidtNorm ((1 - e 0) ∘ₗ P) ^ 2 + hilbertSchmidtNorm ((1 - e 1) ∘ₗ P) ^ 2 :=

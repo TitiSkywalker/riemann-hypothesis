@@ -125,8 +125,8 @@ theorem isIdempotentKernel_typeKernel [Nonempty n] {l : NumberField.InfinitePlac
     { continuous := by fun_prop
       integrable := .fintype_prod fun w ↦ (h_loc w).integrable
       apply_inv := by simp [typeKernel, ← (h_loc _).apply_inv]
-      apply_one_ne_zero := by simp [typeKernel, (h_loc _).apply_one_ne_zero, prod_eq_zero_iff]
-      convolution_eq := by simp [typeKernel, mul_assoc, ← prod_mul_distrib, ← prod_div_distrib,
+      apply_one_ne_zero := by simp [(h_loc _).apply_one_ne_zero, prod_eq_zero_iff]
+      convolution_eq := by simp [typeKernel, ← prod_mul_distrib, ← prod_div_distrib,
         ← integral_fintype_prod_volume_eq_prod, ← (h_loc _).convolution_eq] }
 
 -- Keeps definitional checks from unfolding the finite sums.
@@ -293,7 +293,7 @@ theorem realConv_realConv (hF : IsBoundedMeasurable F) (hα : Integrable α) {p 
       ∫ y, (∫ x, α x * p ((x * a)⁻¹ * y)) * F (g * y, k) :=
     integral_smul_integral_eq_integral_conv_smul (fun x : GInf E s ↦ x * a) hα hp
       (hF.comp h_meas) (by fun_prop)
-  simpa [realConv, mul_assoc, Prod.mul_def] using h_conv
+  simpa [realConv, mul_assoc] using h_conv
 
 /-- For a cusp kernel e (an integrable idempotent kernel on G_∞ with decay, `IsCuspKernel`) there is
 a continuous compactly supported α on G_∞ with α ∗ e = e, and so R(α)R(e)F = R(e)F for every bounded
@@ -570,8 +570,7 @@ theorem New.Space.exists_form_eq_tsum_of_fixesLeft (he : IsIdempotentKernel e)
     ∃ y : levelSpace (V.formRep e) K.toSubgroup,
       (y.val : G E s → ℂ) = fun g : G E s ↦ ∑' i : ι, realConv e (W i) g := by
   -- The series is the convolution with `e` of the bounded sum of the `W i`.
-  have h_bounded (g : G E s) : ‖∑' i : ι, W i g‖ ≤ M.toReal := by
-    simpa using toReal_mono hM (enorm_tsum_le_tsum_enorm.trans (h_le g))
+  have h_bounded (g : G E s) : ‖∑' i : ι, W i g‖ ≤ M.toReal := toReal_mono hM (enorm_tsum_le_tsum_enorm.trans (h_le g))
   -- Convolve term by term: the kernel is integrable and the sum of the norms is at most `M`.
   have h_termwise (g : G E s) :
       ∑' i : ι, realConv e (W i) g = realConv e (fun x : G E s ↦ ∑' i : ι, W i x) g := by

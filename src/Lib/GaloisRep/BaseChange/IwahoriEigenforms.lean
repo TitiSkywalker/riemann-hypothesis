@@ -99,7 +99,7 @@ lemma exists_coboundary_proIwahori (hv : ∀ x : F, v (σ x) = v x) (hσ : σ ^ 
     exact v.map_sum_le fun l _ ↦ (v.map_mul _ _).trans_le (mul_le_one' (hc_pow l) (hn_int l i j))
   -- Modulo the maximal ideal `M` is upper triangular, with diagonal entries `∑ σ ^ l c = 1`.
   have h_below (i j : Fin N) (hij : j < i) : v (M i j) < 1 := by
-    simp only [M, a, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
+    simp only [M, a, Matrix.sum_apply, Matrix.smul_apply]
     exact v.map_sum_lt one_ne_zero fun l _ ↦
       (v.map_mul _ _).trans_lt (mul_lt_of_le_one_of_lt (hc_pow l) (hn_below l i j hij))
   have h_diag (i : Fin N) : v (M i i - 1) < 1 := by
@@ -261,7 +261,7 @@ private lemma mem_iwahoriDoubleCoset_of_conj_map_eq_twistedNorm (hv : ∀ x : F,
     rw [← h_twist, ← ha]
     group
   have hσk (i j : Fin N) : σ (k i j) = k i j * (((t * d₀) j : F)⁻¹ * (t * d) j) := by
-    simpa [← map_inv, mul_assoc] using congrArg (fun g : GL (Fin N) F ↦ g i j) hk_map
+    simpa [← map_inv] using congrArg (fun g : GL (Fin N) F ↦ g i j) hk_map
   have hk_diag (i : Fin N) : k i i ≠ 0 :=
     v.ne_zero_iff.mp (by simp [v_diag_eq_one_of_mem_proIwahori hk i])
   let e (i : Fin N) : Fˣ := .mk0 (k i i) (hk_diag i)
@@ -475,7 +475,7 @@ lemma exists_local_norm_eq
   · -- `z ≡ 1` modulo `a`, and `a` reduces to `0` at `u`
     have h_red : reduceAt u a ∣ reduceAt u ((z : Ô E') - 1) := map_dvd (reduceAt u) hz_one
     rw [ha_red u, zero_dvd_iff, reduceAt_eq_zero] at h_red
-    simpa using h_red
+    exact h_red
   · -- read the norm equation `∏ (τ ^ i) z = 1 + a` at `u`
     simpa [iterate_adeleMap_apply hs, a] using congrArg (fun b : Ô E' ↦ evalAt u (b : 𝔸f E')) hz
 
@@ -562,7 +562,7 @@ private lemma cocyclesSplit_comap_proIwahori {τ : Gal(E'/E)} (hτ : τ ≠ 1) (
     rwa [Subgroup.mem_comap, h_retract]
   · -- `embedAtSplit hu t` is `1` off the places above `w`
     rw [← idem_compl, idem_smul_eq_iff_mem_trivialOn]
-    simpa [Gf.trivialOn, Gf.supportedOn, Subgroup.mem_iInf] using h_supp t
+    simpa [Gf.supportedOn, Subgroup.mem_iInf] using h_supp t
   · -- above `w`, being trivial means lying in the kernel of `ρ`, and `t⁻¹ * ρ δ * σ t = 1`
     rw [idem_smul_eq_iff_mem_trivialOn, ← h_ker, MonoidHom.mem_ker, map_mul, map_mul, map_inv,
       hρ_gal, h_retract, mul_assoc, ht_eq, inv_mul_cancel]

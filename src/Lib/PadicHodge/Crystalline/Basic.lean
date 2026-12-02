@@ -579,7 +579,7 @@ lemma isAdmissible_of_cyclotomicGp_zpow (c : ℤ)
   -- `ρ` is the twist by `χ ^ c` of the trivial representation, for which every `1 ⊗ x` is fixed.
   have h_trivial : IsAdmissible (1 : Representation R Γ T) F :=
     isAdmissible_of_one_tmul_mem_span fun x ↦ subset_span (by simp [fixedPeriods, tensorAction])
-  exact h_trivial.tate_twist c (by simpa using h_act)
+  exact h_trivial.tate_twist c (h_act)
 
 /-! ### Pull-back and the filter of elements near 1 -/
 

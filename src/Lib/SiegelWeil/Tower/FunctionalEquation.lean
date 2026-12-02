@@ -129,7 +129,7 @@ lemma gammaIntegral_pos (hk : ∀ w : InfinitePlace E, k ≤ m w) {x : ℝ} (hx 
     mul_pos (gammaWeight_pos a) (rpow_pos_of_pos ideleAbs_pos x)
   rw [gammaIntegral, integral_pos_iff_support_of_nonneg (fun a ↦ (h_pos a).le)
     (integrable_gammaWeight_mul_rpow hk hx), Function.support_eq_univ fun a ↦ (h_pos a).ne']
-  simp [pos_iff_ne_zero, NeZero.ne]
+  simp [NeZero.ne]
 
 /-- The archimedean zeta integral `gammaIntegral E m x` is analytic in the real variable `x > -k`,
 where `k ≤ m w` for every infinite place `w`. -/

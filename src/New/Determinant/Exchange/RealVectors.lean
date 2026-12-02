@@ -90,7 +90,7 @@ lemma exists_isSchwartzVector_realSlice_eq (D : X.Splitting W₁ b) [IsBaseAdapt
         symm_homSource_zeroTerm_eq_integral D V' _
       _ = ∫ x,
           (W₁.hom V').integrated v ((D.homSource V').slice x ((X.hom V').projReal f)) := by
-        simpa [hc, ν, term, integral_domSMul, star, -coe_units_inv] using congrArg (c • ·) h
+        simpa [hc, ν, integral_domSMul, star, -coe_units_inv] using congrArg (c • ·) h
       _ = (W₁.hom V').integrated v ((D.symm.homSource V').zeroTerm ((X.hom V').projReal f)) := by
         rw [symm_homSource_zeroTerm_eq_integral,
           ← (integrated _ v).integral_comp_comm (by fun_prop)]
@@ -111,7 +111,7 @@ lemma exists_isSchwartzVector_realSlice_eq (D : X.Splitting W₁ b) [IsBaseAdapt
   -- Here `projReal` is `integrated` at the vacuum, so `term_eq` applies to both sides.
   simp only [term_eq]
   -- Insert the slice of `Λ` and split the adelic variable into real and finite parts.
-  simpa [g, (adelicSum E 1).integral_eq_integral_prod, adelicSum, realCoord.eq_unfold, hslice]
+  simpa [(adelicSum E 1).integral_eq_integral_prod, adelicSum, realCoord.eq_unfold, hslice]
     using h
 
 /-- Taking the slice at `0` is onto on Schwartz vectors. Every Schwartz vector `v` (all moments
@@ -434,7 +434,7 @@ lemma exists_isSchwartzVector_exchangeSection (D : X.Splitting W₁ b) [IsBaseAd
     have w_eq (x : InfinitePlace E → Matrix (b ⊕ n) b ℂ) : w x = fun p ↦
         signMatrix (t' ⊕ᵥ s) * (S (z (x p)))ᴴ * signMatrix (t' ⊕ᵥ s) * x p :=
       funext fun p ↦ congrArg (· * x p) (U.coe_inv IsHermitianInvolution.mul_self _)
-    simp [τ, w_eq, comp_def, det_apply, -real_smul, Matrix.mul_assoc]
+    simp [τ, w_eq, det_apply, -real_smul, Matrix.mul_assoc]
     fun_prop
   -- On the support, `x = k y * w x` with `y = z ∘ x` and `w x` in the support of `σ`.
   have τ_cpt : HasCompactSupport (τ ∘ C) := by
@@ -449,7 +449,7 @@ lemma exists_isSchwartzVector_exchangeSection (D : X.Splitting W₁ b) [IsBaseAd
     refine contDiff_pi' fun p ↦ contDiff_pi' fun q ↦ ?_
     suffices ContDiff ℝ ∞ fun x ↦
         if p.1 = q.1 then if p.2.2 = q.2.2 then S (z (C x p.1)) p.2.1 q.2.1 else 0 else 0 by
-      simpa [pairHomInf, blockDiagonal_apply, pairHom, S, Matrix.one_apply]
+      simpa [pairHomInf, blockDiagonal_apply, pairHom, Matrix.one_apply]
     split_ifs <;> fun_prop
   obtain ⟨Φ, hΦ, hΦ_slice⟩ := exists_isSchwartzVector_slice_eq
     (isAdapted_homSource D (V'.sum W₁)).mixedModel

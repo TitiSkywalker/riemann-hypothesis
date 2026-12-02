@@ -121,7 +121,7 @@ lemma ratToFin_mem_besselU_iff {γ : S.G E} : S.ratToFin γ ∈ besselU ↔ γ �
   -- The conditions on the entries are reflected by the injective map `E → 𝔸f E`.
   have h_one (i j : 𝔰.BesselIndex) : (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex (𝔸f E)) i j =
       algebraMap E (𝔸f E) ((1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) i j) := by
-    simp [Matrix.one_apply, apply_ite]
+    simp [Matrix.one_apply]
   simp only [mem_besselU, h_entry, h_one, (algebraMap E (𝔸f E)).injective.eq_iff]
 
 /-- The inclusion `S.inclHFin` of the finite adelic points of the unitary group of `X₀` lands in
@@ -249,7 +249,7 @@ lemma simpleRootSum_adelicToInf (x : S.G (𝔸 E)) (v : InfinitePlace E) :
     have hN : (√S.N : ℂ) ≠ 0 := by simp [S.N_prime.ne_zero]
     simp [field, pow_succ']
   simp only [simpleRootSum, h_entry, ← sum_mul]
-  simp [fst_sum, Finset.sum_apply, coe_realM, field, mul_assoc]
+  simp [fst_sum, Finset.sum_apply, coe_realM, field]
 
 variable (S) in
 /-- Let `σ = New.simpleRootSum` be the sum of the entries just above the diagonal on the frame e₁,
@@ -431,7 +431,7 @@ lemma exists_mem_besselU_eq_eichlerMap {v : 𝔰.BesselIndex → A} [hJ : IsHerm
   -- `a ≤ b`, and `j b = 0`, or `c < a`, and that coordinate is `0`.
   have h_low (b c : Fin 𝔰.ϱ) (hcb : c ≤ b) : j b.castSucc = 0 ∨ v (inr (inr c)) = 0 := by
     refine (le_or_gt a b.castSucc).imp (hj _) fun hb ↦ ?_
-    simpa [← hm, splitGram, vecMul, dotProduct, Matrix.one_apply] using hm_low c.castSucc (by grind)
+    simpa [← hm, vecMul, dotProduct, Matrix.one_apply] using hm_low c.castSucc (by grind)
   have hxx : star x ⬝ᵥ T.splitGram *ᵥ x = 0 := by
     simp [hx, splitGram, mulVec, dotProduct]
   have hvx : star v ⬝ᵥ T.splitGram *ᵥ x = 0 := by
@@ -447,7 +447,7 @@ lemma exists_mem_besselU_eq_eichlerMap {v : 𝔰.BesselIndex → A} [hJ : IsHerm
         eichlerMap T.splitGram x v ς p q = (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A) p q by
       simpa [mem_besselU, hu] using h_below
     simp [eichlerMap, hx, vecMulVec, BesselIndex.level, splitGram, vecMul, dotProduct,
-      Matrix.one_apply, sub_eq_zero]
+      Matrix.one_apply]
     -- each product left contains `j b` and `v (e*_c)` with `c ≤ b`, so one factor is zero
     grind [star_zero]
   · have h_entry (b : Fin 𝔰.ϱ) : u.val (𝔰.besselFrame b.castSucc) (𝔰.besselFrame b.succ) =
@@ -623,7 +623,7 @@ lemma reduction_eq_one_iff (k : S.latticeStabilizer) :
       simp only [intGL.map_eq_one, forall_comm (α := (Σ i : Fin 2, S.chosenPlaces i) × Bool)]
     _ ↔ _ := forall₂_congr fun a b ↦ by
       rw [← inv_ideleM_smul_mem_iff]
-      by_cases hab : a = b <;> simp [k', toMatrix, hab, Units.smul_def]
+      by_cases hab : a = b <;> simp [k', toMatrix, Units.smul_def]
 
 /-- The image `S.principalLevel` of the kernel of the reduction at the chosen places equals
 `unitaryLevel`: the isometries of the Gram matrix `(S.latticeMiddle (𝔸f E)).splitGram` that are
@@ -752,7 +752,7 @@ lemma exists_besselU_approx {x : S.GFin} (hx : x ∈ besselU) (y : S.GFin) :
       fun_prop
     · rw [S.principalLevel_eq_unitaryLevel]
       exact (isOpen_intGL isOpen_Ô).preimage_val.and isOpen_Ô.matrix.preimage_of_continuous
-  have hxV : S.toLatticeBasis.symm x ∈ V := by simp [V, f, one_mem]
+  have hxV : S.toLatticeBasis.symm x ∈ V := by simp [V, f]
   have hx_bes : S.toLatticeBasis.symm x ∈ besselU :=
     toLatticeBasis_mem_besselU.1 (by simpa using hx)
   let φ : S.G E →* S.G (𝔸f E) :=
@@ -763,7 +763,7 @@ lemma exists_besselU_approx {x : S.GFin} (hx : x ∈ besselU) (y : S.GFin) :
     apply S.toLatticeBasis.symm.injective
     ext
     simp [φ, ratToFin, adelicToFin, ratToAdelic, U.map]
-  exact ⟨u, hu, by simpa [V, f, h_map] using hzV⟩
+  exact ⟨u, hu, by simpa [V, h_map] using hzV⟩
 
 /-- Let `u`, `v` lie in the unipotent group `besselU` inside the finite adelic unitary group
 `S.GFin`. Let `g` be a finite adelic point of U(X₀), the unitary group `U 1` of the identity form on

@@ -158,7 +158,7 @@ lemma rowSubst_prod_tableauPoly (z : ∀ τ : Φ, Matrix (n τ) (n τ) R)
     rowSubst z (∏ τ : Φ, tableauPoly R (Sigma.mk τ) (U τ)) =
       ∑ T : ColumnFilling n κ, (∏ τ : Φ, ∏ h : Fin (rankAt n τ), ∏ j : Fin (κ τ h),
         ((z τ).submatrix (U τ h j) (fillingRows T τ h j)).det) • fillingPoly R T := by
-  simp only [fillingPoly, tableauPoly, map_prod, rowSubst_minor_comp_sigmaMk, Fintype.prod_sum,
+  simp only [tableauPoly, map_prod, rowSubst_minor_comp_sigmaMk, Fintype.prod_sum,
     Finset.prod_smul]
   -- The rows of the column filling are `fillingRows T` by definition.
   rfl

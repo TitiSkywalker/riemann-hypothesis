@@ -287,7 +287,7 @@ lemma heckeFun_eq_sum_pullback {J : Subgroup G'} (hf : ∀ (g : G) (k : K), f (g
   have h_coset (a b : G') : (θ a : G ⧸ K) = θ b ↔ (a : G' ⧸ J) = b := by
     simp [QuotientGroup.eq, h_inj]
   have h_injOn : InjOn (fun q : G' ⧸ J ↦ (θ q.out : G ⧸ K)) (SetLike.coe s) := by
-    simp [InjOn, h_coset]
+    simp [h_coset]
   refine heckeFun_eq_sum hf hv h_injOn fun g hg ↦ ?_
   obtain ⟨x, hx⟩ := hθ g hg
   have h_out : (θ (x : G' ⧸ J).out : G ⧸ K) = g := by simp [← hx, h_coset]

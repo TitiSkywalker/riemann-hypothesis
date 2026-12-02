@@ -379,7 +379,7 @@ theorem HCParam.IsKHighest.casimirK_bound_of_highest (hx : l.IsKHighest ρ ν x)
   have h_scalar :
       e * (‖z‖ * ‖z‖) = (α * l.casimirKValue (wordWeight ν w) - β) * ∑ i, ‖J i z‖ * ‖J i z‖ := by
     simpa [T, hz.casimirK_eq_smul, sq, ← hD_form, sub_eq_zero, sub_mul, mul_assoc,
-      mul_left_comm α, eq_comm (a := e * _)] using congrArg re h_pair
+      eq_comm (a := e * _)] using congrArg re h_pair
   refine nonneg_of_mul_nonneg_left ?_ (by positivity : 0 < ‖z‖ * ‖z‖)
   rw [h_scalar]
   exact mul_nonneg (sub_nonneg.2 (h_bound w ⟨z, hzU, hz, hw_ne⟩ hw_len)) (by positivity)
@@ -418,7 +418,7 @@ theorem HCParam.IsKHighest.norm_apply_le_mul_norm (hx : l.IsKHighest ρ ν x)
     have h_form : IsKInvariantForm ε ρ ![1] := ⟨1, by simp⟩
     have h_neg (w : List (n × n)) (hw : w.length ≤ s) :
         -(card n * (N * (N + card n))) ≤ (-1 : ℝ) * l.casimirKValue (wordWeight ν w) := by
-      simpa [N] using (cast_le (R := ℝ)).2 (cK_le w hw)
+      simpa using (cast_le (R := ℝ)).2 (cK_le w hw)
     simpa using hx.casimirK_bound_of_highest hρ (-1) _ le_rfl
       (fun a b hab v hv ↦ E_mem_filtration hv hab) h_form hy fun w _ hw ↦ h_neg w hw
   -- ⟨y, Ω y⟩ = ∑ ε_a ε_b ‖E_ba y‖² (`inner_casimir`), and a noncompact pair has ε_a ε_b = −1.
@@ -538,7 +538,7 @@ theorem New.map_mem_orthogonal_filtration {n : Type} [Fintype n] [DecidableEq n]
   have h_unit (c d : n) : ρ.E c d a ∈ (ρ.filtration ε x k)ᗮ := (mem_orthogonal' _ _).2 fun u hu ↦ by
     rw [h.inner_E_left, inner_left_of_mem_orthogonal (E_mem_filtration_succ hu) ha, mul_zero]
   rw [ρ.apply_eq_sum X]
-  simp only [LinearMap.sum_apply, LinearMap.smul_apply]
+  simp only [LinearMap.sum_apply]
   exact sum_mem fun c _ ↦ sum_mem fun d _ ↦ smul_mem _ (X c d) (h_unit c d)
 
 /-- Let `l` have a large gap, the inner product be invariant with the lower bound for the Casimir
@@ -578,7 +578,7 @@ theorem New.sum_norm_sq_le_sum_re_inner_lie {n : Type} [Fintype n] [DecidableEq 
   let R : ℝ := ∑ p : n, ∑ q : n, ∑ c : n, ∑ d : n with ε c = ε d,
     ‖P (⁅ρ.E d c, ρ.E q p⁆ y)‖ ^ 2
   suffices h_NC : N ≤ C by
-    simpa [N, C, -map_sub, -map_add, ← map_bracket, h_component, ← mul_sum, lie_def] using h_NC
+    simpa [C, -map_sub, -map_add, ← map_bracket, h_component, ← mul_sum, lie_def] using h_NC
   -- On `M 1 ⊖ M 0`, `Ω_K` gains at least `4 n + 2`: `casimirKValue_lowestKType_add_le` gives this
   -- on highest vectors, and `casimirK_bound_of_highest` extends it to all vectors.
   have hU_stable : ∀ c d : n, ε c = ε d → M 1 ⊓ (M 0)ᗮ ∈ (ρ.E c d).invtSubmodule := by
@@ -589,7 +589,7 @@ theorem New.sum_norm_sq_le_sum_re_inner_lie {n : Type} [Fintype n] [DecidableEq 
         ∑ p : n, ∑ q : n, ∑ c : n, ∑ d : n with ε c = ε d, ‖P (ρ.E q p (ρ.E d c y))‖ ^ 2 := by
       simpa [sum_prod_type, ← ofReal_pow] using
         congrArg re ((P_adj.mul_E h).sum_inner_casimirK h y y)
-    simpa [N, sum_prod_type, h_form] using hx.casimirK_bound_of_highest h 1
+    simpa [sum_prod_type, h_form] using hx.casimirK_bound_of_highest h 1
       (l.casimirKValue l.lowestKType + 4 * card n + 2) inf_le_left hU_stable (P_adj.mul_E h)
       ⟨hy, ha⟩ fun w ⟨u, hu, hu_high, h_inner⟩ hw ↦ by
         simpa using Int.cast_mono (R := ℝ)

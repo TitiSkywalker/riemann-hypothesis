@@ -255,7 +255,7 @@ lemma witt_of_quasiReflection_mem (hz : ∃ z : R, IsUnit (z - star z)) {J : Mat
     have ⟨ha_s, hb_s⟩ : (∀ i ∈ s, a ⬝ᵥ J *ᵥ Y.col i = 0) ∧ ∀ i ∈ s, b ⬝ᵥ J *ᵥ Y.col i = 0 := by
       grind
     by_cases! ha_j : a ⬝ᵥ J *ᵥ Y.col j ≠ 0
-    · exact ⟨a, ha_s, ha_j, by grind⟩
+    · exact ⟨a, ha_s, ha_j, by aesop⟩
     by_cases! hb_j : b ⬝ᵥ J *ᵥ g *ᵥ X.col j ≠ 0
     · exact ⟨b, hb_s, by simp [hb], hb_j⟩
     exact ⟨a + b, by grind [add_dotProduct]⟩
@@ -376,7 +376,7 @@ lemma New.exists_unit_star_mul_self_eq {u : 𝔸f E} (hu_star : star u = u)
   -- The case of `1 × 1` matrices of `exists_orthonormal_frame_Ô`: some `c` has
   -- `star c * u * c = 1`, and then `u` is the norm of `c⁻¹ = star c * u`.
   let u' : Ô E := ⟨u, mem_Ô.2 fun w ↦ (hu_val w).le⟩
-  have hu'_star : star u' = u' := Subtype.ext (by simpa using hu_star)
+  have hu'_star : star u' = u' := Subtype.ext (hu_star)
   obtain ⟨g, -, -, hg⟩ := exists_orthonormal_frame_Ô
     ((isUnit_Ô.2 hu_val : IsUnit u').map (scalar Unit)) (by simp [hu'_star])
   let c : Ô E := g () ()
@@ -384,7 +384,7 @@ lemma New.exists_unit_star_mul_self_eq {u : 𝔸f E} (hu_star : star u = u)
   have h_norm : star (star c * u') * (star c * u') = u' := by
     rw [star_mul', star_star, hu'_star]
     linear_combination u' * hc
-  exact ⟨.mkOfMulEqOne (star c * u') c hc, by simpa using congrArg Subtype.val h_norm⟩
+  exact ⟨.mkOfMulEqOne (star c * u') c hc, congrArg Subtype.val h_norm⟩
 
 end OrthonormalAdelic
 

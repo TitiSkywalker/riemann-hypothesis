@@ -506,7 +506,7 @@ lemma formConst_mul_lintegral_le [Nonempty I]
         π ^ ((2 * 𝔰.ϱ + 1) * 𝔰.k) * L ^ (1000000000 * 𝔰.n ^ 4) by
     have t_pow : t ^ s = t ^ (10 ^ 8 * 𝔰.n ^ 4) * t ^ r := by rw [← pow_add, ← hr]
     rw [t_pow]
-    simpa (disch := finiteness) [V, ← toReal_le_toReal, toReal_ne_zero, ratio_ne_zero,
+    simpa (disch := finiteness) [← toReal_le_toReal, toReal_ne_zero, ratio_ne_zero,
       ratio_ne_top, formConst, scaledVolumeRatio, volU, field, mul_pow, ← pow_mul, abs_of_nonneg]
       using h_powers
   calc
@@ -708,8 +708,7 @@ lemma norm_floorForm_le [Nonempty I] (hF : IsCutBessel F rep ρ s b F₀ f) (hj 
     grw [h_local (hF.gauge hL) hp, t_eq]
     gcongr 1
     -- At the place ℂ, `kernelBound` is `π ^ 2` and the modulus of `y` is `‖y‖ ^ 2`.
-    simpa (disch := finiteness) [← ofReal_norm, ← toReal_le_toReal, div_pow, field,
-      PlaceData.blockRank, Nat.sub_sub] using h_real
+    simpa (disch := finiteness) [← ofReal_norm, ← toReal_le_toReal, div_pow, PlaceData.blockRank, Nat.sub_sub] using h_real
   rw [← ofReal_le_ofReal_iff bound_nonneg]
   calc
     _ = card I * (‖(hF.formConst : ℂ)‖ₑ * ‖hF.complexData.floorForm j p q F ω‖ₑ) := by

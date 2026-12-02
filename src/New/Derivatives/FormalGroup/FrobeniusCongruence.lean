@@ -313,7 +313,7 @@ lemma derivative_derivative_taylorVia_translatedX :
       2 * d⁄dX (taylorVia ι C.translatedY) +
         .C (ι C.a₁) * d⁄dX (taylorVia ι C.translatedX) := by
     conv_lhs => rw [derivative_taylorVia_translatedX]
-    simp [two_mul, Derivation.leibniz]
+    simp [two_mul]
   rw [h_deriv, derivative_taylorVia_translatedY, derivative_taylorVia_translatedX]
   ring
 

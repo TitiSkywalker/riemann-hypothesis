@@ -148,7 +148,7 @@ lemma ψf_quadric_eq_mul (hψ : P.ψ = S.charOnPlaces T) {κ : Type} [Fintype κ
   -- the values of the form at `x` and `w` differ only at `T`
   have h_diff : star x ⬝ᵥ x - β - (star w ⬝ᵥ w - β') = adeleOfLocal T
       (star y ⬝ᵥ y' + star (evalPlaces T ∘ w) ⬝ᵥ y - evalPlaces T β) := by
-    simp [x, y', β', dotProduct, Finset.sum_add_distrib, mul_add, add_mul, adeleOfLocal_star,
+    simp [x, y', dotProduct, Finset.sum_add_distrib, mul_add, add_mul, adeleOfLocal_star,
       adeleOfLocal_evalPlaces_mul, mul_comm _ (evalPlaces T _), mul_comm (w _)]
     ring
   have h_arg : (S.adelicFrequency T b + z).1 * (star x ⬝ᵥ x - β) =

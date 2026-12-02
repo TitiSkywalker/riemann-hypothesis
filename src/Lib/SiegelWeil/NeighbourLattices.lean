@@ -410,7 +410,7 @@ lemma exists_add_star_eq [WeilData E] {N : 𝔸f E} (hN : N ∈ Ô E) (h_star : 
   set I : 𝔸f E := algebraMap E (𝔸f E) i with hI
   have hI_mem : I ∈ Ô E := algebraMap_mem_Ô.2 i.prop
   have hI_sq : -I * I = 1 := by
-    simpa [hI] using congrArg (fun a : 𝓞 E ↦ -algebraMap E (𝔸f E) a) hi_sq
+    simpa using congrArg (fun a : 𝓞 E ↦ -algebraMap E (𝔸f E) a) hi_sq
   have hI_star : star I = -I := by
     simpa [hI] using congrArg (fun a : 𝓞 E ↦ algebraMap E (𝔸f E) a) hi_star
   refine ⟨stdLattice.traceOneAdele * N + I,
@@ -479,7 +479,7 @@ lemma IsNeighbourVector.exists_mapsNeighbour [WeilData E] (hx : IsNeighbourVecto
   · have h_eq : x - (c * (star x ⬝ᵥ x + x k)) • (x + y) =
         (t - star x ⬝ᵥ x) • c • x - (c * (star x ⬝ᵥ x) + (c • x) k) • y := by
       ext1 j
-      simp only [Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul]
+      simp only [Pi.sub_apply, Pi.smul_apply, Pi.add_apply]
       linear_combination -x j * hc_mul
     rw [hρ, h_dot, h_eq]
     exact sub_mem (stdLattice.smul_mem_stdLattice (sub_mem ht hx.norm_mem) hcx)

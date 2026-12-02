@@ -330,10 +330,10 @@ lemma columnFourier_tupleAction (hc : c.IsTurn ϑ w)
     obtain rfl | rfl | he : e = (c.lowExt, c.snd) ∨ e = (c.low, c.fst) ∨ e ∈ w := by simpa using he
     · -- On `Ṽ' → W₂` the equation holds entry by entry in the two blocks of columns.
       simp [tupleAction, oldTuple, h_ext, h_snd, ← Matrix.ext_iff, ← map_inv, Matrix.mul_apply,
-        reindex_equiv c.sndEquiv, reindex_equiv c.lowEquiv, toRows₂, one_apply]
+        reindex_equiv c.sndEquiv, reindex_equiv c.lowEquiv, one_apply]
     · -- On `V' → W₁` it is the block `y₁` that moves.
       simp [tupleAction, hc.oldTuple_low, h_low, h_fst, ← Matrix.ext_iff, ← map_inv,
-        Matrix.mul_apply, toRows₁]
+        Matrix.mul_apply]
     · simp [tupleAction, hc.oldTuple_apply_of_mem _ _ he, h_w e he]
   rw [← h_char, columnFourier, columnFourier,
     ← (mul_right_injective_of_invertible (c.sndGL g)⁻¹.val).bijective_of_finite.sum_comp, mul_sum]
@@ -371,7 +371,7 @@ lemma newRow_tupleAction (hc : c.IsTurn ϑ w) {g : NodeFamily ϑ} (hg : IsAdmiss
   -- Entry by entry, as `g` fixes the line at `Ṽ`.
   ext i j
   simp [newRow, tupleAction, hc.apply_highExt g hg, ← map_inv, Matrix.mul_apply,
-    reindex_equiv c.sndEquiv, reindex_equiv c.highEquiv, toRows₂, one_apply]
+    reindex_equiv c.sndEquiv, reindex_equiv c.highEquiv, one_apply]
 
 /-- Let the corner `c` be a turn (`hc`). An admissible family `g` acts on tuples by `tupleAction`.
 This moves the matrix `c.newMatrix S` read on the new edges on the left by `(g c.high)⁻¹`, the
@@ -382,8 +382,7 @@ lemma newMatrix_tupleAction (hc : c.IsTurn ϑ w) {g : NodeFamily ϑ} (hg : IsAdm
     c.newMatrix (tupleAction g S) = (g c.high)⁻¹.val * (c.newMatrix S * (c.sumGL g).val) := by
   -- Entry by entry, in the columns of `W₁` and in those of `W₂`.
   rw [← Matrix.mul_assoc]
-  ext i (j | j) <;> simp [newMatrix, tupleAction, hc.apply_highExt g hg, ← map_inv, toRows₁,
-    Matrix.mul_apply, reindex_equiv c.sndEquiv, reindex_equiv c.highEquiv]
+  ext i (j | j) <;> simp [newMatrix, tupleAction, hc.apply_highExt g hg, ← map_inv, Matrix.mul_apply, reindex_equiv c.sndEquiv, reindex_equiv c.highEquiv]
 
 /-- Let the corner `c` be a turn (`hc`), `Ψ'` a path datum on the old edges (`hΨ'`) and `v'` a
 matrix. Then the function `matchOf` of the column Fourier transform `c.columnFourier ψ Ψ' S v'` is
@@ -421,7 +420,7 @@ lemma turned_tupleAction (hc : c.IsTurn ϑ w) (hΨ' : IsPathDatum N (c.oldEdges 
   have h_fourier :
       c.columnFourier ψ Ψ' S (c.newRow S) = fun y ↦ a * H ((c.sumGL g)⁻¹.val * y) := by
     funext y
-    simpa [a, H] using (hc.columnFourier_tupleAction y (c.newRow S) hΨ' hg 1 S).symm
+    simpa [H] using (hc.columnFourier_tupleAction y (c.newRow S) hΨ' hg 1 S).symm
   have h_translate : AreMatched ⊤ ε (c.char ϑ)
       (fun x ↦ a * c.char ϑ (c.sumGL g).val.det * Φ (x * (c.sumGL g).val))
       (c.columnFourier ψ Ψ' S (c.newRow S)) := by
@@ -488,7 +487,7 @@ lemma hasLeftInv_of_turned_ne_zero {S : EdgeTuple ϑ} (hc : c.IsTurn ϑ w)
     obtain ⟨L, hL⟩ : HasLeftInv (c.newMatrix S).toCols₂ := h_cols₂ (h_fst (h_opp₂ h_vert))
     refine ⟨(fromCols L 0).submatrix c.sndEquiv.symm c.highEquiv.symm, ?_⟩
     simpa [newMatrix, ← Matrix.ext_iff, Matrix.mul_apply, reindex_equiv c.sndEquiv,
-      reindex_equiv c.highEquiv, toRows₁, one_apply] using hL
+      reindex_equiv c.highEquiv, one_apply] using hL
   · simpa [newMatrix] using h_cols₁ (h_snd (h_opp₁ h_vert))
 
 /-- Let the corner `c` be a turn (`hc`) and `Ψ'` a path datum (`IsPathDatum`) on the old edges,
@@ -637,7 +636,7 @@ lemma isRamifiedRatio_turnRatio {i j : ℕ} (hi : i < D.m) (hj : j < D.m) :
 
 lemma isRamifiedRatio_turnRatio_of_mem (s : ℕ × ℕ)
     (hs : s ∈ Finset.range D.m ×ˢ Finset.range D.m) : D.IsRamifiedRatio (D.turnRatio s.1 s.2) :=
-  isRamifiedRatio_turnRatio (by grind) (by grind)
+  isRamifiedRatio_turnRatio (by aesop) (by grind)
 
 /-- The two pairs of opposite corners of a square of the grid `z` have the same sum of ranks. -/
 lemma card_gridIndex_square (z : Bool) (a b : ℕ) :
@@ -685,7 +684,7 @@ lemma gridChar_mul_gridChar_eq_rankTwist (z : Bool) (ha : a < D.m) (hb : b < D.m
       card (D.GridIndex z a (b + 1) ⊕ D.GridIndex z (a + 1) b) / 2 := by
     cases z <;> simp_all [card_gridIndex] <;> grind
   rw [rankTwist, ← h_half]
-  cases z <;> simp only [squarePair, gridChar, liftChar, TameChar.pow, TameChar.one, Bool.cond_true,
+  cases z <;> simp only [squarePair, gridChar, liftChar, TameChar.pow, Bool.cond_true,
     Bool.cond_false, Bool.not_true, Bool.not_false, Bool.toNat_true, Bool.toNat_false, ite_true,
     ite_false, Bool.false_eq_true, pow_add] <;> ac_rfl
 
@@ -700,7 +699,7 @@ lemma card_gridIndex_square_le (z : Bool) (ha : a < D.m) (hb : b < D.m)
         2 * (negCount (Sum.elim (D.gridSigns z 0 a (b + 1)) (D.gridSigns z 0 (a + 1) b)) : ℤ) := by
   -- both ranks are at most `2 * D.n D.m ≤ 2 * D.halfGap`, and both weights are at least `D.halfGap`
   have h_n : D.n D.m ≤ D.halfGap := D.nat_le_of_hasLogBound
-  simp only [squarePair, Fintype.card_sum, Pi.add_apply, negCount_sumElim, Nat.cast_add]
+  simp only [squarePair, Fintype.card_sum, Pi.add_apply, Nat.cast_add]
   grw [card_gridIndex_le, card_gridIndex_le, h_n] <;> grind
 
 /-- Crossing the square `(a, b)` of the grid `z`, for `a, b < m`: there are a constant `κ`, a
@@ -733,10 +732,10 @@ lemma exists_squareLaw_grid_hasAbsUpToNormPower (z : Bool) (ha : a < D.m) (hb : 
   -- `‖c ϑ‖ ^ 2` a constant times `lValueProd` of this character has the absolute value
   -- `turnRatio` up to a constant and a power of the norm.
   let pair : D.CriticalPair := squarePair ha hb
-  let n : D.LiftIndex := ⟨(if z then a else b) + 1, by grind⟩
+  let n : D.LiftIndex := ⟨(if z then a else b) + 1, by aesop⟩
   have h_signs : negCount (Sum.elim (D.gridSigns z 0 a (b + 1)) (D.gridSigns z 0 (a + 1) b)) =
       negCount (D.gridSigns z 0 (a + 1) (b + 1)) + negCount (D.gridSigns z 0 a b) := by
-    simp [negCount_gridSigns, add_comm]
+    simp [negCount_gridSigns]
   have h_rank : card (D.GridIndex z (a + 1) (b + 1)) = card (D.GridIndex z a b) + 2 * D.t := by
     cases z <;> simp [card_gridIndex] <;> grind
   have h_ratio : (fun ϑ : D.MFoldTwist ↦ D.lRatioProd pair.character pair.z (ϑ.pow n)) =
@@ -929,7 +928,7 @@ lemma sum_formMap_eq_of_squareLaw {z : Bool} {ϑ : D.MFoldTwist} {w : Finset (Gr
     simpa [card_congr of.symm] using h_turn.sum_eq_of_squareLaw h_match
       (fun i : D.GridForm z a (b + 1) × (D.GridForm z (a + 1) b →ₗ[ℂ] ℂ) ↦ h_law i.1 i.2) h_dep
   -- The blocks of the matrices of the square are, by definition, the matrices on its sides.
-  simp only [GridPath.formMap_append, GridPath.formMap, LinearMap.comp_apply]
+  simp only [GridPath.formMap_append, GridPath.formMap]
   exact h_square
 
 /-- Fix the data `D`, with `m = D.m`, let `a < b < m` and let `z` say which of the two halves of a

@@ -420,13 +420,12 @@ lemma homSlice_radicalElement (c : Matrix n₀ p (𝔸 E)) (z : Matrix p p (𝔸
       stdAddChar E (toAdele (2⁻¹ : E) * (z * X).trace) := by
     rw [← stdAddChar_inv_two_mul_add_star, eq_comm, ← stdAddChar_inv_two_mul_add_star]
     congr 1
-    simp [y, radicalElement, Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul, Matrix.mul_sub,
+    simp [y, radicalElement, Matrix.mul_assoc, Matrix.add_mul, Matrix.mul_sub,
       Matrix.sub_mul, hX, ← trace_conjTranspose, trace_mul_comm cᴴ, (stdForm E _).trace_mul_comm,
       z.trace_mul_comm]
     grind
   rw [h_sourceTerm_eq, homSlice_rho, h_char]
-  simp [y, radicalElement, Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul, Matrix.mul_sub,
-    Matrix.sub_mul, ← hX]
+  simp [y, radicalElement, Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul, Matrix.sub_mul, ← hX]
 
 end Splitting
 

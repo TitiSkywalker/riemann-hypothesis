@@ -64,7 +64,7 @@ lemma exists_unitary_mulVec_eq [DecidableEq κ]
   obtain ⟨u, hu⟩ : ∃ u : U (1 : Matrix κ κ ℂ),
       (u : Matrix κ κ ℂ) * replicateCol Unit ω = replicateCol Unit v :=
     witt ⟨I, by simp⟩ conjTranspose_one isUnit_one (.of_ne_zero hω) (.of_ne_zero hv)
-      (by simpa [← ext_iff, mul_apply, dotProduct] using h_norm)
+      (by simpa [← ext_iff, dotProduct] using h_norm)
   exact ⟨u, by rwa [← replicateCol_mulVec, replicateCol_inj] at hu⟩
 
 /-- For nonempty `κ` with `k` elements, the set `|ω|² < a` in `ℂ ^ κ` is the ball of radius `√a`, of

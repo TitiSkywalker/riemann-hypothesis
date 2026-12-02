@@ -242,7 +242,7 @@ theorem commute_E_sum_E_mul_mul_E (f : ℤˣ → ℤˣ → ℂ) {D : End ℂ M} 
 
 theorem commute_E_casimirK (hab : ε a = ε b) : Commute (ρ.E a b) (ρ.casimirK ε) := by
   -- Take `D = 1` and the coefficients that keep the pairs of equal signs.
-  simpa [casimir, sum_filter, one_apply] using
+  simpa [casimir, sum_filter] using
     ρ.commute_E_sum_E_mul_mul_E (fun s t ↦ if s = t then (1 : ℂ) else 0) hab (Commute.one_right _)
 
 /-- The Casimir operator of gl_n is unchanged by twisting the module with an invertible matrix. -/
@@ -321,7 +321,7 @@ theorem casimirK_generatedModule (hx : ρ.casimirK 1 x = c • x) (y : ↥(ρ.fi
     (ρ.generatedModule x).casimirK 1 y = c • y := by
   ext1
   rw [SetLike.val_smul, ← casimirK_eq_smul_of_mem_filtration y.2 hx]
-  simp only [casimir, LinearMap.sum_apply, End.mul_apply, Submodule.coe_sum]
+  simp only [casimir, LinearMap.sum_apply, Submodule.coe_sum]
   -- A restricted operator is the operator itself on the underlying vector.
   rfl
 
@@ -396,7 +396,7 @@ theorem HCParam.IsKHighest.casimirK_eq_smul {x : M} [hg : l.HasGap g] (hx : l.Is
   have h_raising : σ.casimir (fun a b : n ↦ ε a = ε b ∧ l a < l b) x = 0 := by
     simp only [casimir, LinearMap.sum_apply, Module.End.mul_apply]
     refine sum_eq_zero fun a _ ↦ sum_eq_zero fun b hb ↦ ?_
-    rw [h_primitive b a (by grind) (by grind), map_zero]
+    rw [h_primitive b a (by aesop) (by aesop), map_zero]
   rw [GlModule.casimirK, σ.casimir_eq_diag_add_twoRho_add hg.injective _ ⟨fun _ _ ↦ Eq.symm⟩]
   simp [h_raising, h_weight, casimirKValue, mul_add, add_smul, mul_comm, smul_smul,
     sum_add_distrib, sum_smul]
@@ -434,7 +434,7 @@ theorem HCParam.IsKHighest.sum_card_sq_add_mul_nonneg {x : H} (h_unitary : IsUni
   have h_remainder_nonpos : re ⟪x, remainder x⟫_ℂ ≤ 0 := by
     rw [h_unitary.inner_casimir, ofReal_re]
     refine sum_nonpos fun a _ ↦ sum_nonpos fun b hb ↦ ?_
-    have h_sign : ε a = -ε b := Int.units_ne_iff_eq_neg.1 (by grind)
+    have h_sign : ε a = -ε b := Int.units_ne_iff_eq_neg.1 (by aesop)
     simp [h_sign]
   have h_value_le : l.casimirValue ≤ ∑ a : n, (c a : ℝ) := by
     have h_lower : l.casimirValue * ‖x‖ ^ 2 ≤
@@ -450,7 +450,7 @@ theorem HCParam.IsKHighest.sum_card_sq_add_mul_nonneg {x : H} (h_unitary : IsUni
       linear_combination (l.lowestKType a + ν a) * two_mul_lowestKType hg a
     have h_twoRho_sq : twoRho l ⊤ a ^ 2 ≤ Fintype.card n ^ 2 := by
       grw [(sq_abs _).ge, abs_twoRho_le]
-    nlinarith [sq_nonneg (l a - 2 * l.lowestKType a), sq_nonneg (Fintype.card n : ℤ)]
+    linarith [sq_nonneg (l a - 2 * l.lowestKType a), sq_nonneg (Fintype.card n : ℤ)]
   rify at h_entry_le ⊢
   calc (0 : ℝ) ≤ ∑ a : n, (c a : ℝ) - l.casimirValue := sub_nonneg.2 h_value_le
     _ ≤ ∑ a : n, ((Fintype.card n : ℝ) ^ 2 + ν a * (ν a + l a)) := by

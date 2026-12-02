@@ -316,13 +316,12 @@ lemma isPrimitiveMatrix_frameMatrix (Q : IntegralFrame F r' r Unit) :
     Q.dualL i j ∈ O := by
     simpa [IsIntMatrix, forall_and] using dual_int
   refine ⟨?_, (frameMatrix σ' σ Q.dualKᵀ Q.dualLᵀ Q.dualIᵀ)ᵀ, ?_, ?_⟩
-  · simp [frameMatrix, ite_mem, IsIntMatrix, reindex_equiv σ, reindex_equiv σ', forall_and,
-      basis_blocks, Matrix.one_apply]
+  · simp [frameMatrix, ite_mem, IsIntMatrix, reindex_equiv σ, reindex_equiv σ', basis_blocks, Matrix.one_apply]
   · simp [frameMatrix, ite_mem, IsIntMatrix, reindex_equiv σ, reindex_equiv σ', forall_and,
       dual_blocks, Matrix.one_apply]
   · -- Entry by entry, this follows from the nine block equations in `h_dual`.
     simp [← ext_iff, forall_and, Matrix.mul_apply, Matrix.one_apply] at h_dual
-    simp [← ext_iff, frameMatrix, eq_comm, reindex_equiv σ, forall_and, h_dual,
+    simp [← ext_iff, frameMatrix, eq_comm, reindex_equiv σ, h_dual,
       Matrix.mul_apply, Matrix.one_apply]
 
 /-- If `G` is primitive (integral with an integral left inverse) and `P`, `R` are integral matrices
@@ -372,7 +371,7 @@ lemma mul_stdColDatum_triangularForm (ε : ℂ) (β : Bool) (c : F) (p : Matrix 
   have h_int : IsIntMatrix O (triangularForm σ β c p y z) ↔
       IsIntMatrix O M ∧ c ∈ O ∧ ∀ i, z i ∈ O := by
     cases β <;> simp [triangularForm, M, IsIntMatrix, reindex_equiv σ, Unique.forall_iff,
-      vecToMatrix] <;> grind
+      vecToMatrix] <;> aesop
   have h_det : (triangularForm σ β c p y z).det = c * z (.inr 0) * M.det := by
     cases β <;> simp [triangularForm, M, det_fromBlocks_zero₂₁] <;> ring
   have h_prod : (∏ i, if z i ∈ O then f i (z i) else 0) =
@@ -420,11 +419,11 @@ lemma stdRowDatum_frameAt_lineTermSplitting (X : V'.Splitting V Unit) [IsBaseAda
   refine congrArg (stdColDatum χ 1) ?_
   simp +zetaDelta [↓frameAt_lineTermSplitting, frameMatrix, triangularForm, stdForm,
     adaptedFrame, mulVec, dotProduct, iCoord, sum_prod_type, vecToMatrix, matrixToVec, mul_assoc,
-    Matrix.mul_apply, Matrix.mul_assoc, Finset.sum_add_distrib, submatrix_id_mul,
+    Matrix.mul_assoc, Finset.sum_add_distrib, submatrix_id_mul,
     fromCols_mul_fromBlocks, fromBlocks_mul_fromRows, fromCols_mul_fromRows, Matrix.add_mul]
   -- It remains to rearrange the products and sums in each entry.
   cases β <;> congr with ⟨⟩ <;>
-    simp [Finset.mul_sum, diagonal, mul_add, mul_assoc, Matrix.mul_apply, Finset.sum_add_distrib]
+    simp [Finset.mul_sum, diagonal, mul_add, mul_assoc, Matrix.mul_apply]
   all_goals grind
 
 open scoped Classical in
@@ -617,7 +616,7 @@ lemma exists_linear_centreCoeff (h𝒟 : IsEquivariantLift 𝔠 X M 𝒟) [Finty
     { toFun Ψ := H.centreCoeff T (𝒟 Ψ) x
       map_add' Ψ Φ := by
         simpa using H.centreCoeff_add (h𝒟.isAutFunction Ψ.2) (h𝒟.isAutFunction Φ.2) T x
-      map_smul' := by simp [centreCoeff, ← quotMean_const_mul, mul_left_comm] }
+      map_smul' := by simp [centreCoeff, mul_left_comm] }
   obtain ⟨L, hL₀ : L ∘ₗ M.subtype = L₀⟩ := L₀.exists_extend
   have hL Φ (hΦ : Φ ∈ M) : L Φ = H.centreCoeff T (𝒟 Φ) x := LinearMap.congr_fun hL₀ ⟨Φ, hΦ⟩
   refine ⟨L, fun Ψ hΨ ↦ ⟨hL Ψ hΨ, fun z ↦ ?_⟩⟩

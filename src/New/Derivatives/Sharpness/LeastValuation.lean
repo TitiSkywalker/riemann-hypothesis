@@ -126,9 +126,9 @@ lemma pderiv_copySubst (a : K → R) (F : MvPowerSeries X R) (x : X) (k : K) :
   classical
   have h_form (y : X) : pderiv (x, k) (∑ k' : K, a k' • MvPowerSeries.X (y, k')) =
       if y = x then a k • (1 : MvPowerSeries (X × K) R) else 0 := by
-    simp [pderiv_X, Pi.single_apply, Prod.ext_iff, ite_and]
+    simp [pderiv_X, Pi.single_apply, ite_and]
   -- `-map_sum`: the derivative of each linear form is rewritten as a whole by `h_form`
-  simp [copySubst_apply, pderiv_subst (hasSubst_sum_smul_X a), h_form, -map_sum]
+  simp [copySubst_apply, pderiv_subst (hasSubst_sum_smul_X a), h_form]
 
 /-- The substitution of copies commutes with a change of coefficients along a ring map. -/
 lemma map_copySubst {S : Type} [CommRing S] (f : R →+* S) (a : K → R) (F : MvPowerSeries X R) :
@@ -143,7 +143,7 @@ lemma killCompl_copySubst (a : K → R) (F : MvPowerSeries X R) (k : K) :
       (∑ k' : K, a k' • MvPowerSeries.X (x, k')) = a k • MvPowerSeries.X (R := R) x := by
     rw [map_sum, sum_eq_single_of_mem k (mem_univ k), map_smul]
     · exact congrArg (a k • ·) (killCompl_X x)
-    exact fun k' _ hk' ↦ by simp [killCompl_X_eq_zero, Prod.ext_iff, hk'.symm]
+    exact fun k' _ hk' ↦ by simp [killCompl_X_eq_zero, hk'.symm]
   ext d
   -- Both coefficients are sums over the monomials of `F`; compare them term by term.
   rw [coeff_killCompl, copySubst_apply, coeff_subst (hasSubst_sum_smul_X a), rescale_eq_subst,
@@ -273,7 +273,7 @@ lemma isLowestTerm_thetaProd (C : CMLattice d) (μ : J → X → ℂ_[p]) (m : J
   intro β hβ
   obtain rfl : β = 0 := by
     simpa [← Finsupp.degree_eq_weight_one, Finsupp.degree_eq_zero_iff] using hβ
-  simpa using constantCoeff_thetaProd
+  exact constantCoeff_thetaProd
 
 /-- If `val_n(ν) ≤ r` and `r ≤ r'`, then `val_n(ν) ≤ r'`, where `val_n(ν)` is the least valuation
 of a coefficient of degree `ν` in a product `∏ (H_c Θ)(z_c)` over `n` copies of the variables. -/
@@ -412,7 +412,7 @@ lemma prod_rescale_theta_mem [PrimeSevenModEight d] (C : CMLattice d) {n : ℕ} 
         ← rescale_subst (show PowerSeries.constantCoeff (-g) = 0 by simp [hg])]
     _ = expSubst (∑ c, -g.rescale (η (δ c))) := (expSubst_sum fun c ↦ by simpa using hg).symm
     _ = expSubst (∑ c, (η (δ c) ^ 2 • g - g.rescale (η (δ c)))) := by
-      simp [sum_sub_distrib, ← sum_smul, h_sum]
+      simp [← sum_smul, h_sum]
     _ = ∏ c, expSubst (η (δ c) ^ 2 • g - g.rescale (η (δ c))) := expSubst_sum fun c ↦ by simp [hg]
   simp only [← hη, h_prod]
   exact prod_mem fun c _ ↦ C.expSubst_sub_rescale_mem (h_pair (δ c))

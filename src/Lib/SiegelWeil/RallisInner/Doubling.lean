@@ -287,7 +287,7 @@ lemma mul_eq_zero_of_zeroTerm_ne_zero {p : Type} [Fintype p] [DecidableEq p] {a 
   · -- All signs agree: the columns of `K * c` are isotropic in an anisotropic space.
     have h_form : (K * c)ᴴ * (S.J * (K * c)) = 0 := calc
       _ = cᴴ * (D.kᴴ * (S.sum S.neg).J * D.k) * c := by
-        simp [hk, hc, Matrix.add_mul, Matrix.mul_add, Matrix.mul_assoc, fromBlocks_mul_fromRows,
+        simp [hk, hc, Matrix.add_mul, Matrix.mul_assoc, fromBlocks_mul_fromRows,
           conjTranspose_fromRows_eq_fromCols_conjTranspose, fromCols_mul_fromRows]
       _ = 0 := by rw [D.gram_kk, Matrix.mul_zero, Matrix.zero_mul]
     exact ext_col fun j ↦ S.eq_zero_of_isotropic_of_definite hs _ (congrFun₂ h_form j j)
@@ -642,7 +642,7 @@ lemma exists_integral_isotropic_frame (h_rank : 2 * card n ≤ card m) :
     refine Matrix.ext fun (j k : n) ↦ ?_
     have h_entry : ((of col)ᵀᴴ * (of col)ᵀ) j k = if j = k then 1 + star ε * ε else 0 := by
       by_cases h_eq : j = k <;> simp [col, Matrix.mul_apply, apply_ite star, Pi.single_apply,
-        mul_add, add_mul, Finset.sum_add_distrib, h_eq, eq_comm (a := k)]
+        mul_add, Finset.sum_add_distrib, h_eq, eq_comm (a := k)]
     exact h_entry.trans (by simp [ε, star_normNegOne_mul_self])
   · simp [col, funext_iff, eq_comm, Pi.single_apply]
 

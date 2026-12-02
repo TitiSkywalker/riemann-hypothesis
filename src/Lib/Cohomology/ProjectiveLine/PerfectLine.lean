@@ -175,7 +175,7 @@ lemma oneSub_comp_gluing :
   -- inclusions of the rings of the two discs in the ring of the torus.
   refine freeAb.hom_ext ?_
   rintro _ ⟨⟨_ | _⟩, t⟩
-  · simp [pointOrTorusTwist, evalZero_comp, discTwist_comp_evalZero]
+  · simp [evalZero_comp, discTwist_comp_evalZero]
   · -- On a point of the torus both sides are the same four terms, grouped in two ways.
     simp [pointOrTorusTwist, discTwist, charTwist_comp_discToTorus_assoc, sub_sub_sub_comm]
 
@@ -249,7 +249,7 @@ lemma hasFlatBaseChange_freeAb_tiltPointsSum (B : ULift.{1} Bool → CommAlg OFl
     (.piMap fun _ ↦ hasFlatBaseChange_of_iso_reprBy homTiltIso.symm ..)
   induction x with
   | tmul m y => simp [e, mapₗ, map_push, funext_iff]
-  | add x y hx hy => simp_all [e, mapₗ, funext_iff]
+  | add x y hx hy => simp_all [e, funext_iff]
 
 /-- The projection of a pair `(y₀, y₁)` of elements of `O^♭[ℚ≥0]` to `y₀` (for `false`) or to
 `y₁` (for `true`). -/
@@ -388,7 +388,7 @@ lemma isCohomEquiv_tensorCoeff_gluing (c : PadicTest)
       apply freeAb.hom_ext
       rintro _ ⟨⟨_ | _⟩⟩
       all_goals
-        simp [sectionOfMaps, glueLinear, h_GU, L, -Functor.comp_obj]
+        simp [sectionOfMaps, glueLinear, L, -Functor.comp_obj]
         -- The two sides differ only in how the maps are coerced to functions.
         rfl
     refine ((h_sections _ h_perf_discs (fun b ↦ pairProj b.down) bijective_id).of_comp_iff _).1 ?_
@@ -506,7 +506,7 @@ lemma subsingleton_H_cokernel_gluing {F : AbFunctor PadicTest}
     all_goals
       change _ = _ ⊗ₜ _
       simp [u, v, ψ, sigma.ι, tmul_sub, ← Category.assoc, ← ofHom_comp,
-        MonoidalCategoryStruct.whiskerLeft, freeAb.prod, tensorInl]
+        MonoidalCategoryStruct.whiskerLeft, freeAb.prod]
       -- `freeAb.prod` sends the generator of a pair `(a, b)` to `a ⊗ b`, by definition.
       rfl
   refine (bijective_iff_of_comm_sq (fun x ↦ ?_) (hv_bijective _) (hv_bijective _)).2

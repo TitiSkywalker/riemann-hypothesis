@@ -275,7 +275,7 @@ lemma dataInner_traceChar {𝔪 : Modulus E} (t : Matrix n n' 𝔪.ResidueRing)
   · rw [modDatum, modDatum, rho_integrated_realCoord, dataInner_integrated, h_char,
       𝔪.schrodingerOp_char_eq_translate_projOn, rho_swap, map_smul]
     -- ↓ rewrites operators on integrated vectors before their arguments are simplified.
-    simp [y, zf, finVec, ↓← rho_integrated, vacuumFn]
+    simp [y, zf, finVec, ↓← rho_integrated]
   by_cases hz : ∀ i, finCoord z i ∈ Ô E
   · -- The phase of `ϱ zf` past `ϱ y` is the lift of `traceChar t` at `α⁻¹ z_f`.
     have h_beta : ((adelicHeisenberg E (homSigns s s')).β zf y : ℂ) ^ 2 =
@@ -285,7 +285,7 @@ lemma dataInner_traceChar {𝔪 : Modulus E} (t : Matrix n n' 𝔪.ResidueRing)
         mulVec_diagonal, ← Circle.coe_pow, ← map_nsmul_eq_pow, two_mul, ← map_add, ← add_mul]
     rw [h_char, 𝔪.liftFn_apply, dite_eq_left fun i ↦ mul_mem (idem_mem_Ô _) (hz i), h_beta,
       mul_left_comm]
-    simp [zf, finCoord, stdLattice.selfDualAddChar_apply, dotProduct, ← map_mul, ← map_sum, mul_sum,
+    simp [zf, stdLattice.selfDualAddChar_apply, dotProduct, ← map_mul, ← map_sum, mul_sum,
       mul_assoc,
       mul_left_comm, mul_comm (tLift _).1]
   · -- Otherwise `z_f` lies outside the support of the vacuum.
@@ -385,7 +385,7 @@ lemma tsum_inv_norm_realCoord_pow_le {ι : Type} [Fintype ι] [DecidableEq ι] {
   have h_sep : Pairwise fun y z : L ↦ m ≤ ‖f y - f z‖ := fun ⟨_, hy, _⟩ ⟨_, hz, _⟩ hyz ↦
     le_norm_realCoord_sub V hc_ne hm_pos hm hy hz (Subtype.coe_ne_coe.2 hyz)
   have h_dim : Module.finrank ℝ (EuclideanSpace ℂ (InfinitePlace E × ι)) + 2 ≤ 2 * q := by
-    simpa [finrank_real_of_complex, ← mul_add_one, le_of_lt] using hq
+    simpa [finrank_real_of_complex, ← mul_add_one] using hq
   exact ⟨h_far, tsum_inv_pow_le_of_separated hm_pos h_sep h_far h_dim⟩
 
 open scoped Classical in
@@ -433,10 +433,10 @@ lemma sum_dataInner_traceChar_div_card {𝔪 : Modulus E} (p : G E (homSigns s s
   simp only [h_term, ← sum_mul]
   by_cases hx : ∀ (i : n') (k : n), α⁻¹.val * (x (i, k)).2 ∈ Ô E
   · -- The sum of the characters `traceChar t` at a matrix vanishes unless the matrix is `0`.
-    simp [finCoord, sum_addChar_trace_mul, isPrimitive_primAddChar, ← ext_iff, div_eq_inv_mul,
+    simp [sum_addChar_trace_mul, isPrimitive_primAddChar, ← ext_iff, div_eq_inv_mul,
       liftFn_apply, traceChar, vecToMatrix, vacuumFn, finVec, hx, h_red, mul_mem, idem_mem_Ô]
   · -- Off the integral vectors the vacuum vanishes.
-    simp [finCoord, vacuumFn, finVec, hx]
+    simp [vacuumFn, finVec, hx]
 
 /-- Let the characters `a`, `b` of the unitary adeles of `E` (`AutChar`) have weights `γ`, `γ'` at
 the infinite places and tame parts `ψ`, `ψ'` at the finite ones, and let `Ψ` be the average of the
@@ -569,7 +569,7 @@ theorem exists_norm_modKernel_sub_fockInner_le [Nonempty n] [Nonempty n']
           (len y)⁻¹ ^ (2 * q) := by
     calc _ ≤ ‖fockInner v (realHeisenbergOp (realCoord (x y)) (realWeil σ v))‖ := by
           rw [term_eq]
-          split_ifs <;> simp [w, σ, χ, realPairWeil, prod_mul_distrib, norm_coe]
+          split_ifs <;> simp [w, σ, realPairWeil, prod_mul_distrib, norm_coe]
       _ ≤ _ := norm_fockInner_realHeisenbergOp_le σ hv hQ le_rfl (hm_pos.trans_le (h_far y))
   have h_zero : term 0 = fockInner v w := by
     simp [term_eq, x, χ, finCoord, ← ZeroMemClass.zero_def, realCoord.eq_unfold, ← Pi.zero_def]

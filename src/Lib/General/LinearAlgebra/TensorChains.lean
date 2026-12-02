@@ -205,10 +205,10 @@ lemma pure_sum {Y : ℕ → Type*} [∀ j : ℕ, Fintype (Y j)] (g : ∀ j : ℕ
     -- A tuple of length `n + 1` is a last index `a` and a tuple `z` of length `n`.
     let e : Y n × (∀ i : Fin n, Y i) ≃ ∀ i : Fin (n + 1), Y i := Fin.snocEquiv fun i ↦ Y i
     have h_last (a : Y n) (z : ∀ i : Fin n, Y i) : F (e (a, z)) n = g n a := by
-      simpa [e, Fin.snocEquiv] using hF (e (a, z)) (Fin.last n)
+      simpa [e] using hF (e (a, z)) (Fin.last n)
     have h_init (a : Y n) :
         pure (fun j : ℕ ↦ ∑ a' : Y j, g j a') n = ∑ z : (∀ i : Fin n, Y i), pure (F (e (a, z))) n :=
-      ih _ fun z i ↦ by simpa [e, Fin.snocEquiv] using hF (e (a, z)) i.castSucc
+      ih _ fun z i ↦ by simpa [e] using hF (e (a, z)) i.castSucc
     rw [← e.sum_comp, Fintype.sum_prod_type, pure_succ, sum_tmul]
     refine sum_congr rfl fun a _ ↦ ?_
     rw [h_init a, tmul_sum]

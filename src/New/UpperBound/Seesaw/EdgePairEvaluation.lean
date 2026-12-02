@@ -885,7 +885,7 @@ lemma _root_.New.Seesaw.GradeZeroPart.zeroTerm_hom_omega (Z : GradeZeroPart V V'
       grind
   · -- The weight of `Y'` is negative at `j = s' / 2` indices.
     obtain ⟨j, rfl⟩ := hs'
-    simp (disch := omega) [C, det_blockDiagonal _, ↓reindex_equiv Y'.indexEquiv, ↓prod_sum_type,
+    simp (disch := omega) [C, ↓reindex_equiv Y'.indexEquiv, ↓prod_sum_type,
       ↓Fin.prod_univ_add, prod_ite, ite_eq_right, ← two_mul, apply_ite Matrix.det,
       det_ratCoordMatrix, ← Equiv.coe_prodComm, -inv_pow, det_inclX]
   · -- On the rows of weight `≤ 0` the embedding of the zero part intertwines, by `h_comm`.
@@ -929,7 +929,7 @@ lemma zeroTerm_splitting_tripleWeil (D : DoubleLiftData X'' q Y Y' Y'') (a b : A
   have h_planes : ∀ f, (P.homTarget (stdSpace E X')).zeroTerm (ω _ (.onHom (g', r')) f) =
       ((WeilData.upsilonU1.1 g'.det).1 : ℂ) ^ card q •
         ω _ (.onHom (g', r)) ((P.homTarget (stdSpace E X')).zeroTerm f) := by
-    simpa [pairWeil, inv_smul_eq_iff₀, r'] using P.homTarget_zeroTerm_pairWeil (stdSpace E X')
+    simpa [pairWeil, inv_smul_eq_iff₀] using P.homTarget_zeroTerm_pairWeil (stdSpace E X')
       1 1 r' r 1 (by simp [ActsOnFrame, h_k]) (by simp [h_i]) g'
   have h_det : (G.sum ((Y.inclX g).neg, Y''.inclX k)).det = (Y.inclX g).det * (Y''.inclX k).det :=
     Subtype.ext (by simp)

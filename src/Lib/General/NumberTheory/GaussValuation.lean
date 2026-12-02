@@ -443,7 +443,7 @@ lemma ellVal_sub_one_of_isPrimitiveRoot {h : ℕ} {ζ : intQpBar ℓ}
   have h_norm : ‖(ζ.1 - 1) ^ Nat.totient (ℓ ^ (h + 1))‖ = ‖(ℓ : PadicAlgCl ℓ)‖ := by
     rw [norm_pow, Period.norm_zeta_sub_one_pow (IsPrimitiveRoot.coe_submonoidClass_iff.2 hζ)]
   refine ENNReal.eq_inv_of_mul_eq_one_left ?_
-  simpa [ellVal_pow, ellVal_ell, mul_comm] using ellVal_congr_norm h_norm
+  simpa [ellVal_ell, mul_comm] using ellVal_congr_norm h_norm
 
 /-- If `ζ` has order `ℓ ^ (h + 1)`, `j ≠ 0` and the exponent `t = padicValNat ℓ j` of `ℓ` in `j`
 is at most `h`, then `v(ζ ^ j - 1) = ℓ ^ t / φ(ℓ ^ (h + 1))`; here `v = ellVal` and `φ` is

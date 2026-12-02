@@ -254,7 +254,7 @@ theorem integral_unipotentRadical_eq_zero (he : IsCuspKernel B e)
     have h_lattice (γ : W.Γ.subgroupOf N) (v : N) :
         F (g * (((γ • v : N) : G E s) * (x, 1))) = F (g * ((v : G E s) * (x, 1))) := by
       obtain ⟨⟨γ, hγN⟩, hγΓ⟩ := γ
-      simpa [Subgroup.smul_def, mul_assoc] using h_inv γ ⟨hγΓ, hγN⟩ ((v : G E s) * (x, 1))
+      simpa [mul_assoc] using h_inv γ ⟨hγΓ, hγN⟩ ((v : G E s) * (x, 1))
     calc Ψ (r * x) = ∫ v : N, F (g * (((v * u : N) : G E s) * (x, 1))) ∂ν := by
           simp only [hΨ, u, Subgroup.coe_mul, h_assoc]
       _ = Ψ x := (identDistrib_orbitMeasure_mul_right u

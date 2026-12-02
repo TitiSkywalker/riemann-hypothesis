@@ -104,8 +104,7 @@ lemma star_matrixToVec_dotProduct_matrixToVec [Semiring R] [StarRing R] [Fintype
     (x y : Matrix m' m R) :
     star (matrixToVec x) ⬝ᵥ matrixToVec y = trace (xᴴ * y) := by
   -- both sides are `∑ j, ∑ i, star (x i j) * y i j`
-  simp only [dotProduct, trace, diag_apply, mul_apply, conjTranspose_apply, Pi.star_apply,
-    matrixToVec]
+  simp only [dotProduct, trace, diag_apply, mul_apply, conjTranspose_apply, Pi.star_apply]
   exact Fintype.sum_prod_type_right _
 
 private lemma matrixToVec_eq_vec_transpose (M : Matrix m' m R) : matrixToVec M = vec Mᵀ := rfl
@@ -258,7 +257,7 @@ lemma dataInner_pairWeil (f f' : 𝒮 (S.hom T)) :
     dataInner (S.hom T) (pairWeil S T a b p f) (pairWeil S T a b p f') =
       dataInner (S.hom T) f f' := by
   -- `ω` preserves `dataInner`, and the factor `pairChar a b p` lies on the unit circle
-  simp [field, RCLike.mul_conj, Circle.norm_coe]
+  simp [field, RCLike.mul_conj]
 
 /-- Let `S` and `T` be spaces over the CM field `E` (with Weil data) and `a`, `b` characters of its
 norm-one adeles. Rational points `g` of `U(S)` and `h` of `U(T)` act by substitution: the value of
@@ -519,7 +518,7 @@ lemma realPairWeil_polyVector {x : GInf E s} {y : GInf E s'}
   congrm (∏ w, ?_) • polyVector _ (aeval (fun c ↦ ?_) P)
   · -- The determinants of `x w` and `y w` are products of their two principal minors.
     rw [hΔ]
-    simp [det_eq_prod_principalMinor, hx, hy, mul_zpow, zpow_sub₀, U.principalMinor_sign_ne_zero]
+    simp [det_eq_prod_principalMinor, hx, hy, mul_zpow, zpow_sub₀]
     ring
   · -- Only the variables at the place of `c` occur; there the entries are those of `y ⊗ₖ x⁻¹ᵀ`
     -- and of its inverse.

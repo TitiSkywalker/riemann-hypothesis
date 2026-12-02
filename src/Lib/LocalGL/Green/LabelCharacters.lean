@@ -248,7 +248,7 @@ lemma rankInner_labelChar (hc : IsLabel r c) (c' : k[X]) (hc' : IsLabel r c') :
   rcases em' (P ∣ c') with h_not_dvd | h_dvd
   · rw [skew_greenTau_labelChar_eq_zero T hc' hP_irred hP_label h_not_dvd,
       ite_eq_right fun h_eq ↦ h_not_dvd ⟨c, h_eq.symm⟩]
-    simp [rankInner, finMean]
+    simp [rankInner]
   · obtain ⟨c'', rfl⟩ := h_dvd
     obtain ⟨h_monic, h_squarefree, h_deg, h_coeff⟩ := hc'
     have hc''_monic : c''.Monic := hP_monic.of_mul_monic_left h_monic
@@ -410,7 +410,7 @@ lemma hyperplaneSum_mul_labelIdem {c : Polynomial k} {χ : MulChar k ℂ}
   let N : Submonoid (GL n k) :=
     { carrier := {g : GL n k | ∃ u : n → k, g.val = 1 + vecMulVec u l}
       mul_mem' := by
-        simp_all [mul_add, mul_vecMulVec, add_assoc, ← add_vecMulVec, add_mulVec]
+        simp_all [mul_add, mul_vecMulVec, add_assoc, ← add_vecMulVec]
         tauto
       one_mem' := by simp }
   -- A finite submonoid of a group is a group: `N` inherits left cancellation from `GL n k`.
@@ -643,10 +643,9 @@ lemma evalGL_labelChar_mul_det [Algebra k K]
     refine fun hm ↦ greenCuspidal_simClassOf_eq_mul _ _ fun z ↦ ?_
     by_cases hz : z = 0
     · -- At `z = 0` both sides vanish.
-      simp_all [w, θ, ← range_val, MulChar.map_zero, mul_comm, prod_pow_eq_pow_sum]
+      simp_all [w, θ, ← range_val, MulChar.map_zero, prod_pow_eq_pow_sum]
     · simp_all [w, θ, thetaChar_mul, root_pow_card_pow_pred_eq_one hP_irred hP_coeff hy,
-        ← range_val, thetaChar_eq_apply_norm_pow T one_lt_card _ _ rfl (pow_one _), mul_comm,
-        prod_pow_eq_pow_sum, root_pow_card_pow_eq_self_iff (irreducible_X_sub_C a.val)]
+        ← range_val, thetaChar_eq_apply_norm_pow T one_lt_card _ _ rfl (pow_one _), prod_pow_eq_pow_sum, root_pow_card_pow_eq_self_iff (irreducible_X_sub_C a.val)]
   have h_scaleRoots_eq : labelChar T (c.scaleRoots a) = fun x ↦ labelChar T c x * w x := by
     refine hc.induction_irreducible_mul K ?_ fun P _ c y hP_monic hP_irred hP_coeff hy ih ↦
       Hall.ext fun _ f ↦ ?_

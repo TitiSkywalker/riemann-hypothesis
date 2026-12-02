@@ -341,7 +341,7 @@ lemma exists_row_reduction (g : GL n F) (s : Finset n) :
     have h_det_unit : IsUnit (updateCol 1 a col).det := by simp [col, ← cramer_apply]
     let e : GL n F := .mk'' (updateCol 1 a col) h_det_unit
     have he_tri : e ∈ unitriangular id F := by
-      simp [e, col, updateCol_apply, Matrix.one_apply]
+      simp [e, updateCol_apply, Matrix.one_apply]
       grind
     have he_mul (r l : n) :
         (e * m) r l = if r < a then m r l - m r j / m a j * m a l else m r l := by
@@ -792,7 +792,7 @@ lemma exists_inv_mul_mul_map_eq_diagGL_mul [CompactSpace 𝒪[F]]
     have h_cont :
         Continuous fun k : proIwahori ↦ (MulAut.conj (diagGL t) ^ j) (twistedConj t g σ k) := by
       -- `simp` writes the conjugation by `diagGL t ^ j` as a product, which `fun_prop` handles
-      simp [← map_zpow, mul_assoc]
+      simp [← map_zpow]
       fun_prop
     have h_closed : IsClosed (twistedConj t g σ ⁻¹' conjProIwahori t j) :=
       (proIwahori.isClosed_of_isOpen isOpen_proIwahori).preimage h_cont

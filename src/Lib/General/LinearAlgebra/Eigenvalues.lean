@@ -514,7 +514,7 @@ lemma exists_eigenvector_of_trace_mul_eq [FiniteDimensional ℂ V] [FiniteDimens
       map_smul' := fun _ _ ↦ rfl }
   let τ : S →ₗ[ℂ] ℂ := trace ℂ U ∘ₗ ρ
   have one_mem : (1 : End ℂ V × End ℂ V') ∈ S :=
-    ⟨fun _ ↦ .one_left _, fun _ ↦ .one_left _, fun t ht _ ↦ by simpa using hQ_trace t ht⟩
+    ⟨fun _ ↦ .one_left _, fun _ ↦ .one_left _, fun t ht _ ↦ hQ_trace t ht⟩
   have h_one : τ ⟨1, one_mem⟩ = trace ℂ U ((A b).restrict h_stable) := rfl
   have hτ : τ.ker ≠ ⊤ := fun h_top ↦
     h_trace_ne (h_one.symm.trans (LinearMap.congr_fun (ker_eq_top.1 h_top) ⟨1, one_mem⟩))

@@ -519,8 +519,7 @@ lemma untilt_ofAdd_smul (n : ℕ) (g : Gp p) (t : OFlat) :
   show (tiltMap (toRingHom (Gp p) OC g) t ^ p ^ n).untilt = _
   rw [map_pow, untilt_tiltMap, toRingHom_apply]
 
-lemma untilt_frobGal_smul : (m • t).untilt = (m.2 • t.untilt) ^ p ^ m.1.toAdd := by
-  simpa using untilt_ofAdd_smul m.1.toAdd m.2 t
+lemma untilt_frobGal_smul : (m • t).untilt = (m.2 • t.untilt) ^ p ^ m.1.toAdd := untilt_ofAdd_smul m.1.toAdd m.2 t
 
 @[simp]
 lemma theta_smul : theta (g • a) = g • theta a := by
@@ -632,7 +631,7 @@ lemma theta_iterate_frobEnd_mu (j : ℕ) : theta (frobEnd^[j] mu) = 0 := by
   simp [iterate_frobEnd_mu]
 
 /-- `θ μ = 0`, since `μ = [ε] - 1` and `ε^♯ = 1`. -/
-lemma theta_mu : theta mu = 0 := by simpa using theta_iterate_frobEnd_mu 0
+lemma theta_mu : theta mu = 0 := theta_iterate_frobEnd_mu 0
 
 /-- `θ (φ ^ j ξ) = p` for all `j ≥ 1`. -/
 lemma theta_iterate_frobEnd_xi (j : ℕ) : theta (frobEnd^[j + 1] xi) = p := by
@@ -717,8 +716,7 @@ lemma toWittResidue_smul_of_isFrob {n : ℕ} (h_isFrob : IsFrob (intQpBar p) (p 
     | ih y =>
       obtain ⟨-, h_cong⟩ := h_isFrob
       intro h_le
-      have h_y_le : (intQpBar p).valuation y ≤ 1 := by
-        simpa using (Selmer.valuation_intQpBar_le_iff y 1).mpr (by simpa using h_le)
+      have h_y_le : (intQpBar p).valuation y ≤ 1 := (Selmer.valuation_intQpBar_le_iff y 1).mpr (by simpa using h_le)
       have h_norm : ‖g⁻¹ • y - y ^ p ^ n‖ < 1 := by simpa using h_cong y h_y_le
       -- the embedding of `ℚ̄_p` in `ℂ_p` commutes with `g⁻¹`, powers and differences
       simpa [↓smul_coe_Cp, coe_eq, ← map_pow, ← map_sub] using h_norm
@@ -847,7 +845,7 @@ private lemma pow_pow_dvd_constantCoeff_mu_of_eq_mul (n : ℕ) (a : Ainf)
     -- `θ (φ ^ (j + 1) ξ) = p ≠ 0`, so `θ (φ ^ (j + 1) b) = 0`
     have hb (j : ℕ) : theta (frobEnd^[j] (frobEnd b)) = 0 := by
       have h_prod : theta (frobEnd^[j + 1] xi) * theta (frobEnd^[j + 1] b) = 0 := by
-        simpa [← RingHom.coe_pow] using ha (j + 1)
+        simpa using ha (j + 1)
       rw [theta_iterate_frobEnd_xi, mul_eq_zero] at h_prod
       exact h_prod.resolve_left (NeZero.ne (p : OC))
     -- `μ = ξ * τ` gives `τ₀ = b₀ * c`; raise this to the power `p`, using `φ τ = μ`

@@ -122,7 +122,7 @@ lemma exists_isTableauBasis {ι : Type} [Fintype ι] {M : ℕ} {k : ℕ → ℕ}
     rw [h_tableau]
     simpa [← Set.range_comp, h_prod] using
       hI.nabla_le_span R (minorProduct_mem_nabla cols_T)
-  · simpa [fill, J, Fintype.prod_sigma, ← diagramWeight_eq_columnWeight, diagramWeight_apply] using
+  · simpa [J, Fintype.prod_sigma, ← diagramWeight_eq_columnWeight, diagramWeight_apply] using
       hI.character ()
 
 /-- Over a finite alphabet `ι`, consider the set of fillings chosen by `Classical.epsilon` (heights
@@ -201,7 +201,7 @@ lemma linearIndependent_nablaBasis [DecidableEq Φ] : LinearIndependent R (nabla
         (tableauPoly R id (i τ).val : P) •
           nablaBasis P (fun σ : {σ : Φ // σ ≠ τ} ↦ n σ) (fun σ ↦ κ σ) (fun σ ↦ i σ) := by
     have h_ne (σ : {σ : Φ // σ ≠ τ}) : (σ : Φ) ≠ τ := σ.prop
-    simp [P, split, nablaBasis, prod_eq_mul_prod_subtype_ne _ τ, h_ne, tableauPoly, minor, ← C_mul',
+    simp [split, nablaBasis, prod_eq_mul_prod_subtype_ne _ τ, h_ne, tableauPoly, minor, ← C_mul',
       RingHom.map_det, Matrix.map, AlgHom.map_det]
   have h_one :
       LinearIndependent R fun T : BasisTableau (n τ) (rankAt n τ) (κ τ) ↦ tableauPoly R id T.val :=
@@ -436,7 +436,7 @@ lemma schur_diagonal_eq_prod :
   -- Each minor of `b_i` is multiplied by the product of the `x` over its rows, and the
   -- determinant factor is trivial.
   refine schur_eq_of_expansion fun i ↦ ?_
-  simp [diagonal, nablaBasis, rowSubst, ← prod_mul_distrib, tableauPoly, minor, detPow, ← C_mul',
+  simp [diagonal, nablaBasis, rowSubst, ← prod_mul_distrib, tableauPoly, minor, ← C_mul',
     ← det_mul_column, AlgHom.map_det, Matrix.map]
 
 /-- Weyl's character formula over ℂ, for polynomial weights and with the Vandermonde denominator
@@ -474,7 +474,7 @@ lemma weyl_character {a : Φ → ℕ} (e : ∀ τ : Φ, Fin (a τ) ≃ n τ) (x 
 lemma schur_one (hg : ∀ τ : Φ, g τ = 1) : schur κ g = 1 := by
   -- With `g = 1` the substitution is the identity and there is no determinant factor.
   refine schur_eq_of_expansion fun i ↦ ?_
-  simp [hg, rowSubst, Matrix.one_apply, detPow, minor]
+  simp [hg, rowSubst, Matrix.one_apply, detPow]
 
 /-- The Schur matrix of a tuple of diagonal matrices diag(x_τ) is diagonal, with i-th entry ∏_τ
 ∏_a x_τ(a)^{w}, where w is the number of entries equal to a in the filling i_τ. -/
@@ -701,7 +701,7 @@ lemma tableau_col_injective [DecidableEq Φ] (i : WeylIndexFamily n κ) (τ : Φ
   have h_minor : minor (m := Σ τ : Φ, n τ) ℤ (Sigma.mk τ ∘ (i τ).val h j) = 0 :=
     det_zero_of_row_eq h_ne (by ext b; simp [h_eq])
   apply (linearIndependent_nablaBasis (R := ℤ)).ne_zero i
-  simp only [nablaBasis, tableauPoly]
+  simp only [nablaBasis]
   exact prod_eq_zero (mem_univ τ) (prod_eq_zero (mem_univ h) (prod_eq_zero (mem_univ j) h_minor))
 
 omit [Fintype Φ] in
@@ -1008,7 +1008,7 @@ lemma New.continuous_schur {Φ : Type} {n : Φ → Type} {κ : Φ → ℕ → �
   -- Schur matrix of the generic matrices `GL.genericMatrixAt R n`, evaluated at the entries of `g`.
   have h_eval (g : ∀ τ : Φ, Matrix (n τ) (n τ) R) :
       (schur κ (GL.genericMatrixAt R n)).map (GL.evalMatrix g) = schur κ g := by
-    simp [← schur_map .refl]
+    simp
   refine .congr (continuous_matrix fun i j ↦ ?_) h_eval
   simp only [Matrix.map_apply, MvPolynomial.eval_eq]
   fun_prop

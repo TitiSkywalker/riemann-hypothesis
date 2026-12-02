@@ -328,7 +328,7 @@ lemma alternatingMap_eq_sum_minors [Fintype I] [LinearOrder I]
   have h_coord (S : Set.powersetCard I k) : B.repr v S = (X.submatrix (enumSubset S) id).det := by
     rw [exteriorPower.basis_repr_apply, exteriorPower.ιMultiDual_apply_ιMulti,
       ← det_transpose (X.submatrix _ _)]
-    simp [submatrix, transpose]
+    simp [transpose]
   have h_value (S : Set.powersetCard I k) : φ (B S) = f fun a ↦ Pi.single (enumSubset S a) 1 := by
     simp [φ, B, exteriorPower.ιMulti_family, Function.comp_def]
   calc f (fun a ↦ X.col a) = φ v := (exteriorPower.alternatingMapLinearEquiv_apply_ιMulti f _).symm

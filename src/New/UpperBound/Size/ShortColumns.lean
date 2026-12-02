@@ -980,8 +980,7 @@ field `D.E`, let `x` and `b` be the scales of `D` and `a = x b`, so that
 conjugates of the values have squared norm at most `B`. -/
 lemma span_isShort_eq_top {P : Parameters} (D : Data P) :
     span ℂ {φ : D.SourceForm | IsShort (D.errorUnit.exp / 4 ^ D.f) φ.val} = ⊤ := by
-  have h_boxes : boxes D.columnCount (Fintype.card (D.X 0)) ≤ D.f * D.a := by
-    simpa using sum_le_card_nsmul univ _ D.a fun τ _ ↦ D.sum_height_mul_columnCount_le τ
+  have h_boxes : boxes D.columnCount (Fintype.card (D.X 0)) ≤ D.f * D.a := sum_le_card_nsmul univ _ D.a fun τ _ ↦ D.sum_height_mul_columnCount_le τ
   -- The base in `h_bound` is `shortBasisConst` for the rank `D.k` of `X_0` and the natural number
   -- `D.q₁ * P.d`, which lies in the different of `E`; `D.errorUnit` bounds its logarithm.
   have h_const : (shortBasisConst D.E (D.X 0) (D.q₁ * P.d) : ℝ) =

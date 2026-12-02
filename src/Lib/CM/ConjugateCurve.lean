@@ -230,7 +230,7 @@ lemma exists_conjugate_section (ha₁ : C'.a₁ = σ C.a₁) (z : ℂ) :
     refine ⟨C.differentiable_monomialSection j, C'.monomialSection j, C'.monomialSection_mem j,
       taylorAtZero_monomialSection σ ha₁ j, ?_⟩
     simp [monomialSection, hθ, hσ, hG, pow_add, mul_pow, pow_mul', field]
-  | zero => exact ⟨by fun_prop, 0, by simp, by simp [Pi.zero_def, taylorVia]⟩
+  | zero => exact ⟨by fun_prop, 0, by simp, by simp [Pi.zero_def]⟩
   | add f₁ f₂ _ _ ih₁ ih₂ =>
     obtain ⟨hf₁_diff, g₁, hg₁, hg₁_ser, hg₁_val⟩ := ih₁
     obtain ⟨hf₂_diff, g₂, hg₂, hg₂_ser, hg₂_val⟩ := ih₂
@@ -295,7 +295,7 @@ lemma exists_conj_isogeny_sections {C' D' : CMLattice d'} {N : ℕ} (hC : C'.a�
     ring
   refine ⟨A, hA, B, by simpa [monomialDeg] using hB, ?_, ?_, fun h_zero ↦ ?_, ?_, fun z ↦ ?_⟩
   · -- The value at 0 is the constant coefficient.
-    simpa [thetaQuotient, monomialSection] using congrArg constantCoeff hA_ser
+    simpa [monomialSection] using congrArg constantCoeff hA_ser
   · simpa [thetaQuotient, monomialSection] using congrArg constantCoeff hB_ser
   · -- Here `0 = μ ^ (2 * N) * σ (D.σ (a * C.t) ^ 2)`, and `D.σ` vanishes only at periods.
     simpa [h_zero, hμ, monomialSection] using hA_t
@@ -358,7 +358,7 @@ lemma exists_galConjugate_of_g₂_g₃ (L : PeriodPair) (hg₂ : L.g₂ = σ C.g
       L.weierstrassP t = σ (C.weierstrassP C.t) ∧ L.derivWeierstrassP t = 0 :=
     L.exists_weierstrassP_eq_of_cubic _ 0 (by grind [g₃_eq, map_ofNat])
   -- For `d = 0` no complex multiplication is asked, so this is already a datum `D : CMLattice 0`.
-  have h_g₂ : L.g₂ = 12 * L.weierstrassP t ^ 2 - 4 := by simp [hg₂, g₂_eq, ht_wp, map_ofNat]
+  have h_g₂ : L.g₂ = 12 * L.weierstrassP t ^ 2 - 4 := by simp [hg₂, g₂_eq, ht_wp]
   have h_two : t + t ∈ L.lattice := by simpa [← derivWeierstrassP_eq_zero_iff, ht] using ht_wp'
   have h_sq : σ C.a₁ ^ 2 = 12 * L.weierstrassP t := by simp [← map_pow, a₁_sq, ht_wp, map_ofNat]
   let D : CMLattice 0 :=
@@ -389,7 +389,7 @@ The proof takes the lattice with the invariants `σ g₂`, `σ g₃`. -/
 lemma exists_galConjugate : ∃ C' : CMLattice d, C'.a₁ = σ C.a₁ := by
   obtain ⟨L, hg₂, hg₃⟩ : ∃ L : PeriodPair, L.g₂ = σ C.g₂ ∧ L.g₃ = σ C.g₃ :=
     exists_lattice_of_g₂_g₃
-      (by simpa [map_ofNat] using σ.injective.ne (weierstrass_disc_ne_zero C.periodPair))
+      (by simpa using σ.injective.ne (weierstrass_disc_ne_zero C.periodPair))
   obtain ⟨C', -, h_a₁⟩ := C.exists_galConjugate_of_g₂_g₃ σ L hg₂ hg₃
   exact ⟨C', h_a₁⟩
 
@@ -501,7 +501,7 @@ lemma thetaQuotient_eq_one (hD : D.a₁ = σ C.a₁) : thetaQuotient C σ D = 1 
     exact pow_right_injective₀ (by positivity) hω_norm.ne' h_moduli
   -- This is absurd: `ω = (1 + i√d) / 2` has a nonzero imaginary part.
   have h_real : ω = star ω := mul_left_cancel₀ hω_ne (by rw [← h_pow, sq])
-  simp [ω, quadGen, Complex.ext_iff, NeZero.ne, eq_neg_iff_add_eq_zero] at h_real
+  simp [ω, quadGen, NeZero.ne, eq_neg_iff_add_eq_zero] at h_real
 
 /-- If `D.a₁ = σ C.a₁` for an automorphism `σ` of `ℂ` over `K`, the Taylor series at 0 of every
 monomial section of `D` is the `σ`-conjugate of that of `C`. -/

@@ -183,7 +183,7 @@ lemma val_reduction_of_eq_smul_one {z : S.latticeStabilizer} {ζ : Ô E}
     (S.reduction z i w).val = New.reduceAt (w : FinPlace E) ζ • 1 := by
   ext a b
   change New.reduceAt (w : FinPlace E) ⟨((z : S.GFin) : GL 𝔰.BesselIndex (𝔸f E)).val a b, _⟩ = _
-  by_cases hab : a = b <;> simp [hz, hab, ← ZeroMemClass.zero_def]
+  by_cases hab : a = b <;> simp [hz, hab]
 
 /-- The classes `c`, `c'` are double cosets of the unitary group of the middle space `X₀`, with
 representatives `h_c`, `h_c'`; a rational `γ` lies over the block `(c, s, c')` (`termsOver`) if
@@ -354,7 +354,7 @@ lemma normOnePairOccursFrom_zero_of_mem_besselS {γ : S.G E} (hγ : γ ∈ besse
     mem_besselS_iff_frameImage.1 hγ i a hi
   let x (b : Fin (𝔰.ϱ + 1)) : E := F (𝔰.besselFrame b) a
   have hx (b : Fin (𝔰.ϱ + 1)) (hb : a ≤ b) : x b = if b = a then 1 else 0 := by
-    simpa [x, Matrix.one_apply, besselFrame_injective.eq_iff] using
+    simpa [Matrix.one_apply, besselFrame_injective.eq_iff] using
       h_col (𝔰.besselFrame b) (by rwa [level_besselFrame])
   -- It has no part in `X₀` or along the dual vectors.
   have h_off (i : 𝔰.BesselIndex) (hi : 𝔰.ϱ ≤ BesselIndex.level i) (h_ne : i ≠ 𝔰.z) :
@@ -478,7 +478,7 @@ lemma amplitudeSum_besselS_inv [HasPrimitiveRoot5040 E] [S.IsAdmissible] (c d : 
   · have h_empty : IsEmpty ↥(((S.ratMiddle E).besselS : Set (S.G E)) ∩ S.termsOver c s d) :=
       ⟨fun γ ↦ h ⟨γ, γ.2⟩⟩
     have h_empty_inv : IsEmpty ↥(((S.ratMiddle E).besselS : Set (S.G E)) ∩ S.termsOver d s⁻¹ c) :=
-      ⟨fun ⟨γ, hγ, hγ_over⟩ ↦ h ⟨γ⁻¹, inv_mem hγ, by simpa using termsOver.inv hγ_over⟩⟩
+      ⟨fun ⟨γ, hγ, hγ_over⟩ ↦ h ⟨γ⁻¹, inv_mem hγ, termsOver.inv hγ_over⟩⟩
     simp [amplitudeSum, tsum_empty]
 
 /-- Let `E` contain a primitive `5040`-th root of unity and let the filling `S` be admissible

@@ -163,7 +163,7 @@ lemma New.RealPlace.sectionCoeff_castSucc_castSucc {𝔰 : Shape} (Z : 𝔰.Fram
 for the section `γ_Z`, vanishes outside the last column. -/
 lemma New.RealPlace.sectionCoeff_last_castSucc {𝔰 : Shape} (Z : 𝔰.FrameMatrix) (a : Fin 𝔰.ϱ) :
     sectionCoeff Zᴴ Z (.last 𝔰.ϱ) a.castSucc = 0 := by
-  simp [diagLast, eq_comm, mul_apply, diagonal, one_apply, sectionCoeff]
+  simp [diagLast, eq_comm, mul_apply, diagonal, sectionCoeff]
 
 /-- Let `Z` lie in the open cell `𝔰.openCell`: `Z` is invertible and the last diagonal entry of
 `Z⁻¹` has absolute value less than 1. Let `γ_Z = gramSection Z`, an element of the unitary group
@@ -253,7 +253,7 @@ lemma New.norm_le_of_besselLength_gramSection_mul_le {𝔰 : Shape} {M R : ℝ} 
       simp [Z', ← Filling.frameDisc_frameGram_inv_mul_mul_of_mem_besselU hw (one_mem _),
         realFrameGram_gramSection hZ_mem, gramDiscReal]
     have h_entry (a b : Fin (𝔰.ϱ + 1)) : ‖Z' a b‖ ≤ M ^ 2 := by
-      have hz_eq : (w * gramSection Z)⁻¹ * y = z := by simp [y, mul_assoc]
+      have hz_eq : (w * gramSection Z)⁻¹ * y = z := by simp [y]
       grw [norm_realFrameGram_le_mul _ y, hz_eq, hy_frame, hz_frame, sq]
     exact (isBoundedInCell_of_inv_le_gramDiscReal (h_disc.trans_eq h_disc_eq.symm) hnM h_entry
       ((pow_le_pow_right₀ hM (by lia)).trans h_pow_le)).norm_inv_le
@@ -476,7 +476,7 @@ lemma New.scale_mul_le_pow {M M₀ P : ℝ} {n : ℕ} (hM : 1 ≤ M) (hM₀ : M�
     P ^ (2000 * n ^ 2) * (M₀ ^ 5 * (M * (P ^ 20 * P ^ 20)) ^ (2 * n ^ 2)) ≤
       M ^ (10 ^ 5 * n ^ 4) := by
   have h_le_pow_four : n ≤ n ^ 4 := Nat.le_self_pow four_ne_zero n
-  have h_sq_le_pow_four : n ^ 2 ≤ n ^ 4 := by nlinarith [Nat.le_self_pow two_ne_zero (n ^ 2)]
+  have h_sq_le_pow_four : n ^ 2 ≤ n ^ 4 := by linarith [Nat.le_self_pow two_ne_zero (n ^ 2)]
   subst hM₀ hP
   calc _ = M ^ (93600 * n ^ 4 + 2 * n ^ 2 + 45 * n) := by ring
     _ ≤ M ^ (10 ^ 5 * n ^ 4) := pow_le_pow_right₀ hM (by lia)

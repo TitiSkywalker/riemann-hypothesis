@@ -382,7 +382,7 @@ lemma schrodingerAct_schrodingerAct (y y' : n → 𝔸f E) (f : (n → 𝔸f E) 
       rw [← star_mul, idem_mul_self]
     rw [ht, idem_conjClosure_eq_add_star hS]
     simp only [star_smul, star_add, star_neg, star_star, star_mul, star_half, smul_dotProduct,
-      dotProduct_smul, add_dotProduct, dotProduct_add, add_smul, smul_add, smul_eq_mul]
+      dotProduct_smul, add_dotProduct, dotProduct_add, add_smul, smul_eq_mul]
     linear_combination
       -(half * (star y' ⬝ᵥ y)) * idem_mul_self S - (half * (star y' ⬝ᵥ y)) * h_idem_star -
         (2 * half * (star y' ⬝ᵥ y)) * idem_mul_star hS +
@@ -414,7 +414,7 @@ lemma semichar_smul_schrodingerAct (y : n → 𝔸f E) (Ψ : (n → 𝔸f E) →
     -- is self-adjoint.
     rw [ht, idem_conjClosure_eq_add_star hS]
     simp only [star_smul, star_add, star_star, star_mul, star_pow, star_half, smul_dotProduct,
-      dotProduct_smul, add_dotProduct, dotProduct_add, add_smul, smul_add, smul_eq_mul]
+      dotProduct_smul, add_dotProduct, dotProduct_add, add_smul, smul_eq_mul]
     linear_combination
       (traceOneAdele * idem S * (star y ⬝ᵥ y) + idem S * (star y ⬝ᵥ x)) * two_mul_half (E := E) -
         (half * idem S * (star y ⬝ᵥ y)) * traceOneAdele_add_star (E := E) -

@@ -298,7 +298,7 @@ lemma hasCrysComparison_of_witt (b : FullSubcategory IsPerfectTorsionFree)
     isCompleteTorsionFree_completion (isSMulRegular_tensor_witt h.regular ⟨h_perf, h_reg⟩)⟩
   let toAm : tilt ⋙ reprBy b.obj ⟶ crysThickening ⋙ reprBy A :=
     tilt.whiskerLeft (pointMap (Y := periodAlg .. ⋙ reprBy _) ⟨𝟙 _⟩) ≫
-      .mk fun _ ↦ by exact ↾fun f ↦ ⟨⟨f.down⟩⟩
+      .mk fun _ ↦ ↾fun f ↦ ⟨⟨f.down⟩⟩
   refine Iff.mpr (Comparison.isBijective_congr (v := toAm)
     (p := pointMap ⟨k ≫ algBaseChangeAdj.homEquiv _ _ ((algCompletion.of ..).app _) ≫
       toPdReduction.app A⟩)
@@ -519,7 +519,7 @@ lemma CrysPeriodAlgebra.p_mul_teichmuller_sub_one_dvd {p : ℕ} [ThePrime p] [h 
   have h_pow_num : ι x ^ a.num = ι (teichmuller p (epsPowNNRat (.ofAdd a))) := by
     simp [x, ι, ← map_pow, ← ofAdd_nsmul, ← cast_def, ← division_def]
   have h_pow_den : ι x ^ a.den - 1 = ι mu := by
-    simp [x, ι, ← epsPow_one, ← map_pow, ← ofAdd_nsmul, mu]
+    simp [x, ι, ← map_pow, ← ofAdd_nsmul, mu]
   rwa [h_pow_num, h_pow_den] at h_dvd_pow
 
 /-- The split of c ∈ ℚ≥0 into its fractional part c − ⌊c⌋, in [0, 1), and its integral part ⌊c⌋. -/
@@ -653,7 +653,7 @@ private lemma koszulExact_lineEnvelope {p : ℕ} [ThePrime p] [h : CrysPeriodAlg
   · -- `hγv`: `γ v = (μ + 1) • v`, as `[ε] = μ + 1`
     have h_one : γ' (v (.ofAdd 1)) = algebraMap Amax E (e (.ofAdd 1)) * v (.ofAdd 1) :=
       DFunLike.congr_fun hγ_v _
-    simpa [e, ← epsPow_one, mu, Algebra.smul_def] using h_one
+    simpa [e, mu, Algebra.smul_def] using h_one
   · -- `hγu`: `γ (v ^ a) = (η + 1) • v ^ a` with `η = [ε ^ a] - 1`
     have h_a : γ' (v (.ofAdd (a : ℚ≥0))) =
         algebraMap Amax E (e (.ofAdd (a : ℚ≥0))) * v (.ofAdd (a : ℚ≥0)) :=
@@ -971,7 +971,7 @@ lemma HasFlatBaseChange.pdReduction_reprBy (G : CommAlg (S ⧸ pdIdeal S)) :
       have h_commutes : φ (algebraMap (S ⧸ pdIdeal S) G (pdQuotientMk S s)) =
           algebraMap S (B ⧸ pdIdeal B) s :=
         (e.val 0).val.1.down.hom.commutes _
-      simp [k, π, h_commutes]
+      simp [π, h_commutes]
     | add a b ha hb => simp [ha, hb]
     | mul_X a v ha => simp [k, π, ha, h_lift]
   have hk (f : MvPolynomial (Fin (m + 1) × G) S) (hf : π f = 0) : k f ∈ pdIdeal B := by

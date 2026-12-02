@@ -203,7 +203,7 @@ lemma exists_local_gauss_sum {χ : MulChar F ℂ} (hχ : TameLocalChar χ) {ψ :
         _ = ∫ _ : F in (O : Subring F), hχ.resChar⁻¹ u * Γ :=
           setIntegral_congr_fun isCompact_O.measurableSet fun x hx ↦ h_sum ⟨x, hx⟩
         _ = hχ.resChar⁻¹ u * Γ := by simp [volume_O, Measure.real]
-    simpa [f, u, hη ⟨_, ht⟩, MulChar.inv_apply_eq_inv', field] using h_avg
+    simpa [u, hη ⟨_, ht⟩, MulChar.inv_apply_eq_inv', field] using h_avg
   · -- translating by `ϖ * s` multiplies the integral by `ψ (ϖ * t * s)`, which is not always `1`
     have h_zero : ∫ x in (O : Subring F), f x = 0 := by
       by_contra h_ne
@@ -265,14 +265,14 @@ lemma IntegralFrame.blockRelations (A : IntegralFrame F m n p) : A.BlockRelation
       isIntMatrix_dualK := fun i j ↦ hQ_int (.inl i) j
       isIntMatrix_I := fun i j ↦ hP_int i (.inr (.inl j))
       dualK_mul_K := ext fun i j ↦ by simpa [Matrix.one_apply] using h_entry (.inl i) (.inl j)
-      dualI_mul_K := ext fun i j ↦ by simpa using h_entry (.inr (.inl i)) (.inl j)
-      dualL_mul_K := ext fun i j ↦ by simpa using h_entry (.inr (.inr i)) (.inl j)
-      dualK_mul_I := ext fun i j ↦ by simpa using h_entry (.inl i) (.inr (.inl j))
+      dualI_mul_K := ext fun i j ↦ h_entry (.inr (.inl i)) (.inl j)
+      dualL_mul_K := ext fun i j ↦ h_entry (.inr (.inr i)) (.inl j)
+      dualK_mul_I := ext fun i j ↦ h_entry (.inl i) (.inr (.inl j))
       dualI_mul_I := ext fun i j ↦ by
            simpa [Matrix.one_apply] using h_entry (.inr (.inl i)) (.inr (.inl j))
-      dualL_mul_I := ext fun i j ↦ by simpa using h_entry (.inr (.inr i)) (.inr (.inl j))
-      dualK_mul_L := ext fun i j ↦ by simpa using h_entry (.inl i) (.inr (.inr j))
-      dualI_mul_L := ext fun i j ↦ by simpa using h_entry (.inr (.inl i)) (.inr (.inr j))
+      dualL_mul_I := ext fun i j ↦ h_entry (.inr (.inr i)) (.inr (.inl j))
+      dualK_mul_L := ext fun i j ↦ h_entry (.inl i) (.inr (.inr j))
+      dualI_mul_L := ext fun i j ↦ h_entry (.inr (.inl i)) (.inr (.inr j))
       dualL_mul_L := ext fun i j ↦ by
            simpa [Matrix.one_apply] using h_entry (.inr (.inr i)) (.inr (.inr j)) }
 

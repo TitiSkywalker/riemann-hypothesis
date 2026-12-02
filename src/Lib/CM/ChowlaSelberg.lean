@@ -566,10 +566,10 @@ lemma CMLattice.riemannZeta₁_mul_entireL_eq_sum {E : ClassGroup (𝓞 (QuadFie
     (s - 1) * Nat.card (𝓞 (QuadField d))ˣ * Ideal.absNorm I ^ (-(s : ℂ))
   have h_euler : HasSum f
       ((s - 1) * Nat.card (𝓞 (QuadField d))ˣ * eulerProd (K := QuadField d) 1 s) := by
-    simpa [f, ← Pi.one_def] using (hasSum_eulerProd (K := QuadField d) 1 (by simp) hs).mul_left
+    simpa [← Pi.one_def] using (hasSum_eulerProd (K := QuadField d) 1 (by simp) hs).mul_left
       ((s - 1) * Nat.card (𝓞 (QuadField d))ˣ : ℂ)
   have h_terms : HasSum f ↑(∑ c, F c) :=
-    (hasSum_ofReal.mpr h_ideals).congr_fun fun I ↦ by simp [f, ofReal_cpow, field]
+    (hasSum_ofReal.mpr h_ideals).congr_fun fun I ↦ by simp [ofReal_cpow, field]
   have hs_ne : (s : ℂ) - 1 ≠ 0 := sub_ne_zero.mpr (mod_cast hs.ne')
   rw [h_terms.unique h_euler]
   simp [eulerProd_one_eq_zeta_mul hs, riemannZeta_eq_inv_sub_mul, field, hs.ne']
@@ -674,7 +674,7 @@ lemma CMLattice.prod_area_mul_norm_disc_galConjugate (σ : Gal(ℂ/QuadField d))
   have h_root : ‖σ u‖ ^ (12 * classNumber (QuadField d)) = ∏ 𝒞 : ClassGroup (𝓞 (QuadField d)),
       ‖σ (μ 𝒞)‖ ^ 12 * ‖((D 𝒞).galConjugate σ).a₁ ^ 4 - 64‖ := by
     rw [← norm_pow, ← map_pow, hu]
-    simp [galConjugate_a₁, map_ofNat]
+    simp [galConjugate_a₁]
   have h_sixth {r : ℝ} (hr : 0 ≤ r) : (r ^ (6⁻¹ : ℝ)) ^ 6 = r :=
     mod_cast rpow_inv_natCast_pow hr (by norm_num : 6 ≠ 0)
   refine (pow_left_inj₀ (prod_nonneg fun 𝒞 _ ↦ mul_nonneg (area_pos _).le (by positivity))
@@ -711,7 +711,7 @@ lemma CMLattice.chowla_selberg (C : CMLattice d) :
   refine ⟨u, fun p _ _ ↦ ?_, fun σ ↦ ?_⟩
   · -- `∏ μ 𝒞` is a unit, and so are the discriminants (`norm_disc_eq_one`)
     rw [← pow_left_inj₀ (norm_nonneg _) zero_le_one h_pos.ne', ← norm_pow, ← map_pow, hu]
-    simp [prod_mul_distrib, prod_pow, map_ofNat, norm_disc_eq_one,
+    simp [prod_pow, map_ofNat, norm_disc_eq_one,
       prod_norm_eq_one (A := fun _ ↦ C) hD h_prod]
   -- the conjugates `E 𝒞` of the `D 𝒞` lie one in each class
   let E (𝒞 : ClassGroup (𝓞 (QuadField d))) : CMLattice d := (D 𝒞).galConjugate σ

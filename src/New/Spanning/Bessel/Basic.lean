@@ -271,7 +271,7 @@ theorem realFrameGram_mul_of_mem_besselFixer {s : 𝔰.G₁} (hs : s ∈ besselF
   constructor <;> ext a b
   · have h_frame : frameVector s = frameVector (1 : 𝔰.G₁) := by
       simpa using frameVector_mul_of_mem_besselFixer (y := 1) hs
-    simp [realFrameGram_eq_inner (s * γ) s, realFrameGram_eq_inner γ 1, h_frame, mul_assoc]
+    simp [realFrameGram_eq_inner (s * γ) s, realFrameGram_eq_inner γ 1, h_frame]
   · rw [realFrameGram_eq_inner (γ * s) 1, realFrameGram_eq_inner γ 1, _root_.mul_inv_rev, mul_assoc,
       frameVector_mul_of_mem_besselFixer (inv_mem hs)]
 

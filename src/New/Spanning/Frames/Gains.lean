@@ -392,7 +392,7 @@ theorem Gauge.formMajorant_sq_le_of_hasDeepVector (hk : F.IsCut W) (hj : j ≤ �
   have h_near {ρ : T.G} (hρ : ρ ∈ floorGroup j) {r : ℕ → Aˣ} {z : T.G}
       (hz : W (τ * ((weylElem j r)⁻¹ * z)) ≠ 0) : F.IsNear j ((weylElem j r)⁻¹ * (ρ * z)) := by
     refine .of_floorGroup_mul (hk.isNear_of_ne_zero ?_) (div_mem hτ hρ)
-    simpa [weylElem_mul_left_comm hρ, div_eq_mul_inv, mul_assoc] using hz
+    simpa [weylElem_mul_left_comm hρ, div_eq_mul_inv] using hz
   have h_deep_orbit (ρ : T.G) (hρ : ρ ∈ floorGroup j)
       (h_pair : frameCorrelation W 1 (ρ * y) (ρ * (y * x)) ≠ 0) :
       ∃ a : Fin 𝔰.ϱ, j ≤ a ∧ σ⁻¹ ≤ F.depth a (ρ * y) x := by
@@ -759,7 +759,7 @@ lemma Gauge.lintegral_indicator_le_of_section (hx : x ∈ F.positions)
         isNear_mul_iff (mem_partialUnitriangularGroup_of_mem_floorGroup hσ)]
     have h_value : r (σ * g) * φ (σ * g) ^ 2 = r g * φ g ^ 2 := by
       simp [r, weylElem_mul_left_comm, hφ σ hσ, hσ, invDepthWeight_mul_left,
-        floorGroup_anti i.le_succ hσ, mem_partialUnitriangularGroup_of_mem_floorGroup]
+        floorGroup_anti i.le_succ hσ]
     by_cases h : F.IsNear (i + 1) (w * g)
     · simp [hu, w, r, h, h_near.2 h, h_value]
     · simp [hu, w, h, mt h_near.1 h]

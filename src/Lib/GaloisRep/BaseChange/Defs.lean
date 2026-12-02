@@ -52,7 +52,7 @@ def twistedNorm (τ : M → M) (p : ℕ) (δ : M) : M := ((List.range p).map fun
 
 lemma twistedNorm_succ (τ : M → M) (p : ℕ) (δ : M) :
     twistedNorm τ (p + 1) δ = twistedNorm τ p δ * τ^[p] δ := by
-  simp [twistedNorm, List.range_add]
+  simp [List.range_add]
 
 /-- The ring endomorphism `σ` acts tamely at level `m`: (a) `σ m = m`; (b) some `e` has trace
 `∑ i < p, (σ ^ i) e` congruent to `1` modulo `m`; (c) `σ ^ p = 1`; (d) `0 < p`; (e) for `0 < i < p`,

@@ -84,7 +84,7 @@ lemma New.Rows.transvection_gram {n : Type} [Fintype n] [DecidableEq n] {s : n �
         ((2 * t.re : ℝ) : ℂ) • (signMatrix s * vecMulVec v (star v) * signMatrix s) := by
   -- expand the product; the term quadratic in `t` has the factor `v^* J v = 0`
   simp [hv, t.re_eq_add_conj, vecMulVec_mul, sub_mul, star_vecMul, mul_sub,
-    mul_vecMulVec, vecMulVec_mulVec, ← dotProduct_mulVec, mul_div]
+    mul_vecMulVec, vecMulVec_mulVec, ← dotProduct_mulVec]
   module
 
 /-- Completing squares. Let `o` be injective, `v` isotropic for `J = diag s`, put
@@ -145,7 +145,7 @@ lemma New.Rows.exists_unitary_mul_triangular_of_pos {n : Type} [Fintype n] [Deci
             div_mul_eq_mul_div]
         calc star (c i i) * (s i * (c i i - τ * (v i * β i)))
             = (s i : ℂ) * (r i * p (o i) * r i * (p (o i) - τ * x i) : ℝ) := by
-              simp [c, β, hx]
+              simp [c, hx]
               ring
           _ = signMatrix s i i := by simp [diag, signMatrix]
       · simp [c_block (hil.lt_of_ne (o_inj.ne hne) : o i < o l), signMatrix, hne]
@@ -337,7 +337,7 @@ lemma New.Rows.exists_unitary_mul_triangular_upperHalfPlane {n : Type} [Fintype 
       1 - (a * (z - .I)) • vecMulVec v (star v) * signMatrix s = h * b ∧
       ‖diagChar u b‖ ≤ Real.exp (2 * B * η) / √(1 + z.im * η) := by
   have h_re : 1 + z.im * η - η = 1 - (a * (z - .I)).re * ∑ i : n, ‖v i‖ ^ 2 := by
-    simp [ha, hη_eq, mul_sub]
+    simp [ha, hη_eq]
     ring
   exact exists_unitary_mul_triangular ho hu hB hB₂ hv h_re
     (lt_add_of_pos_right 1 (mul_pos z.im_pos hη)) hη hη'
@@ -519,8 +519,7 @@ lemma New.Rows.ofMatrix_transvection_mem_Gamma {E n : Type} [Field E] [CMType E]
       (1 - p • vecMulVec y (star y) * V.J).map toAdele := by
     ext1 i j
     simp [m_eq, Space.vecAtPoint, star_mulVec, -coe_units_inv, vecMulVec_mul, mul_sub,
-      mul_vecMulVec, sub_mul, ← Space.map_J, vecMul_apply_eq_sum, one_apply, vecMulVec_apply,
-      apply_ite toAdele]
+      mul_vecMulVec, sub_mul, ← Space.map_J, vecMul_apply_eq_sum, one_apply, vecMulVec_apply]
   exact fun i j ↦ ⟨_, (Matrix.ext_iff.2 h_conj i j).symm⟩
 
 /-- Let `m = 1 - p Y Y^* S`, with `S = stdForm E s`, preserve `S`. If the finite components of `Y`
@@ -536,7 +535,7 @@ lemma New.Rows.ofMatrix_transvection_snd_mem_principalLevel {E n : Type} [Field 
       (1 : Matrix n n (𝔸f E)) i j - algebraMap (𝓞 E) (𝔸f E) p * ((Y i).2 * star (Y j).2) := by
     simp [m_eq, stdForm, one_apply, apply_ite snd, vecMulVec_mul, ← adeleMatrix_snd,
       vecMulVec_apply,
-      vecMul_diagonal, ← coe_algebraMap_Ô]
+      vecMul_diagonal]
     rfl
   refine ⟨mem_stdLevel.2 fun i j ↦ ?_, fun i j ↦
     ⟨-((Y i).2 * star (Y j).2), neg_mem (h_int i j), ?_⟩⟩

@@ -60,10 +60,10 @@ lemma New.exists_auerbach {K U A L ι : Type*} [Field K] [AddCommGroup U] [Modul
     exact (continuous_matrix fun j k ↦ (hℓ_cont (b j)).comp (continuous_apply k)).matrix_det
   obtain ⟨S, hS⟩ : ∃ S : ι → A, ∀ S' : ι → A, ‖φ (D S')‖ ≤ ‖φ (D S)‖ :=
     h_cont.norm.exists_forall_ge' S₀ (by simp [Filter.cocompact_eq_bot])
-  have h_pos : 0 < ‖φ (D S)‖ := lt_of_lt_of_le (by simpa [D] using hS₀) (hS S₀)
+  have h_pos : 0 < ‖φ (D S)‖ := lt_of_lt_of_le (by simpa using hS₀) (hS S₀)
   obtain ⟨h_indep, h_top⟩ :
       LinearIndependent K (ℓ ∘ S) ∧ Submodule.span K (Set.range (ℓ ∘ S)) = ⊤ :=
-    b.dualBasis.is_basis_iff_det.2 (by simpa [D] using h_pos)
+    b.dualBasis.is_basis_iff_det.2 (by simpa using h_pos)
   let z : Basis ι K U := (Basis.mk h_indep h_top.ge).dualBasis.map (evalEquiv K U).symm
   refine ⟨S, z, fun k ↦ by ext; simp [z], fun a k ↦ ?_⟩
   have cramer : D S * ℓ a (z k) = D (Function.update S k a) := by
@@ -142,7 +142,7 @@ lemma sqrt_weylNormSq_le_of_dual {v : WeylIndex n κ → ℂ} {C : ℝ}
     have h_sq : ‖star (σ ∘ v) ⬝ᵥ weylGramOver *ᵥ (σ ∘ w)‖ ^ 2 ≤
         weylNormSq (σ ∘ w) * weylNormSq (σ ∘ v) :=
       posDef_cauchy_schwarz weylGramOver_posDef (σ ∘ v) (σ ∘ w)
-    simpa [weylNormSq_nonneg, hN] using Real.abs_le_sqrt h_sq
+    simpa [weylNormSq_nonneg] using Real.abs_le_sqrt h_sq
   -- At `w = v` the value is `N ^ 2 / N = N`.
   refine le_of_eq_of_le ?_ (h_dual c h_norm)
   simp [hc, ← coe_weylNormSq, abs_of_nonneg (weylNormSq_nonneg _), hN]

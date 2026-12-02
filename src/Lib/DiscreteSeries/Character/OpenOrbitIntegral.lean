@@ -141,7 +141,7 @@ lemma norm_principalMinor_mul_gain_le (h : ℕ) (u : GL n ℂ) (l f : n → ℤ)
       ‖principalMinor (twoPowDiagConj u fun _ ↦ f c) p‖ / ‖(twoPowDiagConj 1 g).det‖ = 1 :=
     calc _ = ∏ k : n, (if t ≤ l k then (2 : ℝ) ^ f k else 1) * (if q k then 2 ^ f c else 1) *
           (if p k then 2 ^ f c else 1) / 2 ^ g k := by
-          simp [g, principalMinor_eq_det, ← diagonal_one, ← smul_eq_mul_diagonal, hu,
+          simp [principalMinor_eq_det, ← diagonal_one, ← smul_eq_mul_diagonal, hu,
             ← diagonal_smul, div_eq_inv_mul, ← mul_assoc, ← prod_inv_distrib, ← prod_mul_distrib,
             sub_ite, apply_ite norm]
       _ = 1 := prod_eq_one (by grind [zpow_ne_zero, Pi.inf_apply])
@@ -374,7 +374,7 @@ lemma diagChar_div_diagChar_eq_twoRho (hl : l.Injective) {b : Matrix n n ℂ}
     diagChar (-l.compactForm.lowestKType) b / diagChar (-paramAddRho l) b =
       diagChar (twoRho l ⊤) b := by
   simp only [diagChar, ← prod_div_distrib, ← zpow_sub₀ (hb.diag_ne_zero hl _)]
-  simp [HCParam.lowestKType, twoRho, paramAddRho]
+  simp [HCParam.lowestKType, twoRho]
 
 /-- The orbital integral is the part of Weyl's character over the open orbit. For `l = 2λ` of gap
 `h` there is `σ` of modulus one such that, at every point `x` of the torus with `J x` accretive
@@ -597,7 +597,7 @@ lemma coeff_eq_zero_of_low_level (hg : l.HasGap h) {P Q : ℂ[n → ℤ]}
           ∑ γ ∈ R.coeff.support,
             R.coeff γ * weightMinors γ (signMatrix ε) * 2⁻¹ ^ ((s • o + e) ⬝ᵥ γ) := by
         -- the powers of `2⁻¹ ^ s` add up
-        simp [S, mul_sum, smul_dotProduct, -nsmul_eq_mul, Int.nsmul_eq_mul, zpow_sub₀,
+        simp [S, mul_sum, -nsmul_eq_mul, Int.nsmul_eq_mul, zpow_sub₀,
           _root_.zpow_mul, zpow_add₀]
         grind
       have eq_mul : S e P 0 (2⁻¹ ^ s) = S e Q L (2⁻¹ ^ s) / 2⁻¹ ^ (s * L) *
@@ -606,7 +606,7 @@ lemma coeff_eq_zero_of_low_level (hg : l.HasGap h) {P Q : ℂ[n → ℤ]}
         simp [field, _root_.zpow_mul, zpow_sub₀]
       push_cast
       grw [one_div, eq_mul, norm_mul, hs]
-      simp [L, field]
+      simp [field]
     -- `o ⬝ᵥ β` is the least level in `P`, and by `hQ` the levels in `Q` exceed `o ⬝ᵥ β - L`: both
     -- sums are polynomials in `t`, so the inequality passes to `t = 0`, where that of `Q` vanishes
     have closed : IsClosed {t : ℝ | ‖S e P 0 t‖ ≤ ‖S e Q L t‖ * c} := by

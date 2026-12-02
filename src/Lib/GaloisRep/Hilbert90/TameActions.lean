@@ -203,7 +203,7 @@ lemma IsProfiniteRing.of_addEquiv_pi (hR : IsProfiniteRing R) (coords : B ≃+ (
     refine ⟨L, fun M hM ↦ ?_, fun L' hL' ↦ ?_⟩
     · -- each coordinate converges, and `n` is finite
       filter_upwards [eventually_all.mpr fun k ↦ (hL k (L k)).mpr rfl M hM] with N hN
-      exact pi_dvd_iff.mpr fun k ↦ by simpa using hN k
+      exact pi_dvd_iff.mpr fun k ↦ hN k
     · funext k
       refine ((hL k (L' k)).mp fun M hM ↦ ?_).symm
       exact (hL' M hM).mono fun N hN ↦ by simpa using pi_dvd_iff.mp hN k
@@ -249,7 +249,7 @@ lemma IsTameAtLevel.of_semiconj (h_tame : IsTameAtLevel σ p m) (f : R →+* B) 
   exact h_tame.mem_of_forall_sub_mem hi (P.comap f) h_comap
 
 lemma span_natCast_le_comap (σ : R →+* R) (N : ℕ) : span {(N : R)} ≤ (span {(N : R)}).comap σ := by
-  simp [span_le]
+  simp
 
 /-- The ring endomorphism of `R ⧸ (N)` induced by `σ`, for a natural number `N`. -/
 def quotientNatMap (σ : R →+* R) (N : ℕ) : R ⧸ span {(N : R)} →+* R ⧸ span {(N : R)} :=
@@ -270,7 +270,7 @@ lemma IsProfiniteRing.exists_algHom_semiconj (hR : IsProfiniteRing R) (σ : R �
   let I (N : ℕ) : Ideal R := span {(N : R)}
   replace hR (x : ℕ → R) :
       ∃! L : R, ∀ M : ℕ, M ≠ 0 → ∀ᶠ N : ℕ in hyperfilter ℕ, mk (I M) (x N) = mk (I M) L := by
-    simpa [I, ← eq_zero_iff_dvd, sub_eq_zero] using hR x
+    simpa [← eq_zero_iff_dvd, sub_eq_zero] using hR x
   choose Λ hΛ_lim hΛ_uniq using fun x : ∀ N : ℕ, R ⧸ I N ! ↦ hR fun N ↦ (x N).out
   have hΛ_op {F : R → R → R} (G : ∀ M : ℕ, R ⧸ I M → R ⧸ I M → R ⧸ I M)
       (hG : ∀ {M : ℕ}, Semiconj₂ (mk (I M)) F (G M)) (x y : ∀ N : ℕ, R ⧸ I N !) :
@@ -468,8 +468,7 @@ lemma IsTameAtLevel.exists_fixed_eq_one_add_smul (h_tame : IsTameAtLevel σ p m)
   obtain ⟨e, w, he⟩ := h_tame.exists_dvd_sum_sub_one
   -- `τ` maps `1 + m • v` to `1 + m • (Y + τ v)`, so `τ^[i] 1 = 1 + m • Z i`
   have h_step (v : Matrix n n R) : τ (1 + m • v) = 1 + m • (Y + τ v) := by
-    simp [hτ, hY, Matrix.map_add, Matrix.map_smul, h_tame.apply_eq_self, mul_add, add_mul,
-      smul_add, add_assoc]
+    simp [hτ, hY, Matrix.map_add, Matrix.map_smul, h_tame.apply_eq_self, mul_add, smul_add, add_assoc]
   let Z (i : ℕ) : Matrix n n R := (fun v : Matrix n n R ↦ Y + τ v)^[i] 0
   have hZ (i : ℕ) : τ^[i] 1 = 1 + m • Z i := by
     induction i with

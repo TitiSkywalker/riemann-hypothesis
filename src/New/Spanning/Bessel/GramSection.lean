@@ -442,7 +442,7 @@ lemma IsBoundedInCell.gramDiscReal_div_two_le {Z : 𝔰.FrameMatrix} {T : ℝ} {
   calc gramDiscReal Z / 2 ≤ (9 / 8 * ‖Y.det‖) ^ 2 * oneSubNormSqInvCorner Z / 2 := by
         grw [gramDiscReal_eq_norm_det_sq_mul (RealPlace.mem_openCell.1 hZ.mem_openCell).1, h_det]
     _ ≤ ‖Y.det‖ ^ 2 * (7 / 8 * oneSubNormSqInvCorner Z) := by
-        nlinarith [mul_nonneg (sq_nonneg ‖Y.det‖) hνZ_pos.le]
+        linarith [mul_nonneg (sq_nonneg ‖Y.det‖) hνZ_pos.le]
     _ ≤ gramDiscReal Y := by grw [hν_ratio, gramDiscReal_eq_norm_det_sq_mul hY_unit.ne_zero]
 
 end Perturbation
@@ -476,8 +476,7 @@ open IsHermitianInvolution
 theorem sectionMatrix_mul_frameCols {Z : 𝔰.FrameMatrix} :
     sectionMatrix Z Zᴴ * 𝔰.frameCols = sectionFrame Z Zᴴ := by
   simp [sectionMatrix, inclMatrix, Matrix.sub_mul, diagLast, Matrix.mul_assoc, Matrix.add_mul,
-    ← ext_iff, Matrix.one_apply, Matrix.mul_apply, sum_univ_castSucc, diagonal_apply, Fin.ne_of_gt,
-    forall_fin_succ']
+    ← ext_iff, Matrix.one_apply, Matrix.mul_apply, sum_univ_castSucc, diagonal_apply, forall_fin_succ']
 
 /-- For index maps `u`, `v`, multiplying `M` by the matrices of basis vectors `(inclMatrix ℂ u)ᴴ`
 on the left and `inclMatrix ℂ v` on the right selects the rows `u` and the columns `v` of `M`. -/
@@ -566,7 +565,7 @@ theorem sectionMatrix_isometry {Z : 𝔰.FrameMatrix} (hZ : Z ∈ 𝔰.openCell)
     -- Entry by entry these are polynomial identities in the entries of `Z⁻¹`, given `hν_sq`.
     simp [ι, x, y, J, C, Δ, ← ext_iff, sectionCoeff, map_ofNat, ← ofReal_pow, hν_pos.le,
       hν_pos.ne', ← conjTranspose_nonsing_inv, field, diagLast,
-      Matrix.mul_sub, Matrix.mul_assoc, Matrix.sub_mul, fromBlocks_conjTranspose, inclMatrix,
+      Matrix.mul_assoc, Matrix.sub_mul, fromBlocks_conjTranspose, inclMatrix,
       splitGram, middleGram, Matrix.mul_apply, Matrix.one_apply, sum_univ_castSucc,
       diagonal_apply, forall_fin_succ', Fin.ne_of_gt]
     grind

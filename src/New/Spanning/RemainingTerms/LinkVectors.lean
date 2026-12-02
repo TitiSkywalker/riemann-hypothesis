@@ -94,10 +94,10 @@ lemma frameImage_conjTranspose_mulVec_eq_zero_iff (γ : S.G E) (y : 𝔰.BesselI
     rw [hx, mulVec_mulVec, U.form_mul_inv_eq γ]
     rfl
   have h_dual (a : Fin 𝔰.ϱ) : (S.ratGram *ᵥ x) (𝔰.besselFrame a.castSucc) = x (eStar a) := by
-    simp [Shape.besselFrame]
+    simp
   have h_z : (S.ratGram *ᵥ x) (𝔰.besselFrame (Fin.last 𝔰.ϱ)) = -(S.N * x 𝔰.z) := by
     rw [splitGram_mulVec]
-    simp [Shape.besselFrame, Shape.middleGram, mulVec, dotProduct]
+    simp [Shape.middleGram, mulVec, dotProduct]
   rw [h_move, funext_iff, Fin.forall_fin_succ']
   simp only [Function.comp_apply, h_dual, h_z]
   simp [S.N_prime.ne_zero]
@@ -180,7 +180,7 @@ lemma gram_linkVectors (γ : S.G E) :
   have h_first : ((linkVectors γ)ᴴ * S.positiveGram) *ᵥ Pi.single (inr ()) 1 =
       ![(S.N : E), S.N * star (w (inr ()))] := by
     ext i
-    fin_cases i <;> simp [linkVectors, positiveGram, Matrix.mul_apply, diagonal, hw, mul_comm]
+    fin_cases i <;> simp [linkVectors, positiveGram, Matrix.mul_apply, hw, mul_comm]
   have h_second : ((linkVectors γ)ᴴ * S.positiveGram) *ᵥ w = ![S.N * w (inr ()), S.N] := by
     simp [linkVectors_mulVec, hw]
   ext i k

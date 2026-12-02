@@ -413,7 +413,7 @@ lemma swapTransvection_mem_rootSL {T : FrobeniusCycle N W R} (D : T.RootAt k) (r
   · have h_swap : Equiv.swap D.fst D.snd i = j ↔ i = j := by grind
     simp [swap, one_apply, h_swap]
   · have h_off : ¬(D.fst = i ∧ D.snd = j) := by grind
-    simp [transvection, one_apply, Matrix.single, h_off]
+    simp [transvection, Matrix.single, h_off]
   · obtain rfl | h_ne := eq_or_ne i j
     · simp [show i ≠ D.fst by tauto]
     · simp [h_ne]
@@ -651,16 +651,16 @@ lemma shiftCoeff_aeval_swapTransvection_X [NeZero N]
     simp [monomial_eq, card, ZMod.natCast_self]
     ring
   · -- `z = X_i`
-    simp [monomial_eq]
+    simp
   · -- `z = Y_s` with `s ≠ i`, the same computation for both signs
     rcases D.sign_varY_eq_one_or_neg_one s with h_sign | h_sign
     all_goals
       simp [monomial_eq, card, frobPower, pow_add, ZMod.natCast_self, hs, h_sign]
       ring
   · -- `z = X_s` with `s ≠ i`
-    simp [monomial_eq, hs]
+    simp [monomial_eq]
   · -- `z` lies off the root
-    simp [monomial_eq, hz.swapVar_eq, hz.sign_eq_zero, hz.poleOrder_eq_zero, hz.crossSign_eq_zero]
+    simp [hz.swapVar_eq, hz.sign_eq_zero, hz.poleOrder_eq_zero, hz.crossSign_eq_zero]
 
 /-- In each letter `s`, `X_s = D.varX s` and `Y_s = D.varY s` are the variables with the two indices
 of the root, and `D.swapVar` swaps them and fixes the others. Let the weights `c` rise from `X_s` to

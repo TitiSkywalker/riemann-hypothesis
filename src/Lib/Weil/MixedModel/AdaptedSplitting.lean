@@ -204,11 +204,10 @@ lemma isAdapted_homSource [h : IsBaseAdapted A] :
     rw [frameAt_homSource]
     ext ⟨i, j⟩ ((⟨a, b⟩ | ⟨a, b⟩) | ⟨a, b⟩) : 1
     · -- The `l` block `1 ⊗ₖ A.kCoordᵀ`: both sides are `δ i a * star (A.lAdelic j b)` times a sign.
-      simp [F, e, ε, kCoord, stdForm, Matrix.one_apply, ← Pi.one_def, Prod.mk_one_one, mul_comm]
+      simp [F, e, ε, kCoord, stdForm, Matrix.one_apply, ← Pi.one_def, Prod.mk_one_one]
     · -- The `k` block `stdForm E t ⊗ₖ A.lCoordᵀ`: both sides are `δ i a * star (A.kAdelic j b)`
       -- times signs.
-      simp +contextual [F, e, ε, lCoord, stdForm, Matrix.one_apply, diagonal_apply, mul_comm,
-        mul_left_comm]
+      simp +contextual [F, e, ε, lCoord, stdForm, Matrix.one_apply, diagonal_apply, mul_comm]
     · -- The `ι` block `1 ⊗ₖ A.iCoordᵀ`: both sides are `δ i a * star (A.iAdelic j b)` times signs.
       simp [F, e, ε, iCoord, stdForm, Matrix.one_apply, mul_comm, mul_left_comm]
   show IsOrthoIntegral ((A.homSource T).frameAt 1 (adaptedHomBasis p T))
@@ -252,7 +251,7 @@ lemma isIntMatrix_kAdelic_and_lCoord [hD : IsBaseAdapted D] :
       (((D.lAdelic.fromCols D.kAdelic).fromCols D.iAdelic) i j).2 ∈ Ô E :=
     hD.isOrthoIntegral.right
   -- The columns of `D.kAdelic` are among those of the adapted frame.
-  have h_k (i : m) (j : p) : (D.kAdelic i j).2 ∈ Ô E := by simpa using h_int i (.inl (.inr j))
+  have h_k (i : m) (j : p) : (D.kAdelic i j).2 ∈ Ô E := h_int i (.inl (.inr j))
   -- `D.lCoord` is `D.kAdelicᴴ` times the diagonal matrix of signs; `star` keeps integrality.
   exact ⟨fun i j ↦ by simpa [O] using h_k i j,
     fun i j ↦ by simpa [O, lCoord, stdForm] using star_mem_Ô (h_k j i)⟩
@@ -299,7 +298,7 @@ lemma exists_isBaseAdapted_comp_removePlanes [hD : IsBaseAdapted D] (e : n₁ �
       (hyperbolicSum n₁ (hyperbolicSum q V)).J := by
     -- It is the Gram matrix of `(l, k, i)`, with rows and columns reordered by `ε`.
     rw [← Matrix.submatrix_conjTranspose_mul_mul, D.gram_eq_hyperbolicSum]
-    simp [← ext_iff, ε, sum, hyperbolicSum, Matrix.one_apply]
+    simp [← ext_iff, ε, hyperbolicSum, Matrix.one_apply]
   have h_card : card m = card ((q ⊕ q) ⊕ n) + 2 * card n₁ := by
     simp +arith [D.card_eq, ← card_congr e]
   let A₁ : V'.Splitting (hyperbolicSum q V) n₁ := splittingOfGram (M.submatrix id ε) h_gram h_card
@@ -311,12 +310,11 @@ lemma exists_isBaseAdapted_comp_removePlanes [hD : IsBaseAdapted D] (e : n₁ �
     (isOrthoIntegral_hyperbolicSpace.left.block_diag .one)
   have h_frame : (A₁.lAdelic.fromCols A₁.kAdelic).fromCols A₁.iAdelic =
       ((D.lAdelic.fromCols D.kAdelic).fromCols D.iAdelic).submatrix id ε * C := by
-    simp [← ext_iff, Matrix.mul_apply, ε, A₁, M, C, sum, splittingOfGram, toCols₁, toCols₂, lAdelic,
+    simp [← ext_iff, Matrix.mul_apply, ε, A₁, M, C, sum, splittingOfGram, toCols₁, lAdelic,
       hyperbolicSum, kAdelic, iAdelic, ratMap, Matrix.one_apply]
   refine ⟨A₁, ⟨hD.isOrthoIntegral.of_eq_submatrix_mul ε h_C h_frame⟩, ?_⟩
   -- The composite has the frame `k` of `D`, reindexed by `e`, and the embedding `i` of `D`.
-  simp [← ext_iff, Matrix.mul_apply, ε, A₁, M, removePlanes, splittingOfGram, toCols₁, toCols₂,
-    Splitting.comp, Matrix.one_apply]
+  simp [← ext_iff, Matrix.mul_apply, ε, A₁, M, removePlanes, splittingOfGram, toCols₁, Splitting.comp, Matrix.one_apply]
 
 /-- If `D` (a splitting of `V'` over `V`) and `A` (a splitting of `V` over `W`) are adapted, so
 is their composite `D.comp A`, a splitting of `V'` over `W`. -/

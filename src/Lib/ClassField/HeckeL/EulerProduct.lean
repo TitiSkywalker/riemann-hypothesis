@@ -138,7 +138,7 @@ lemma summable_absNorm_rpow (hs : 1 < s) :
       (mod_cast dedekindZeta_residue_ne_zero K)).and (Ioc_mem_nhdsGT hs)).exists
   -- A divergent series has sum `0` by convention, so the series converges at `t`, hence at `s`.
   have h_s : LSeriesSummable (fun n ↦ Nat.card {I : Ideal (𝓞 K) // absNorm I = n}) s := by
-    refine LSeriesSummable.of_re_le_re (s := (t : ℂ)) (by simpa using ht_le) ?_
+    refine LSeriesSummable.of_re_le_re (s := (t : ℂ)) (ht_le) ?_
     by_contra h_not
     exact right_ne_zero_of_mul ht_ne (LSeries.eq_zero_of_not_LSeriesSummable _ _ h_not)
   -- Group the ideals by their norm: each group is finite and gives one term of that series.

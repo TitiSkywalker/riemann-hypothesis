@@ -188,7 +188,7 @@ lemma ThetaTori.PeriodMap.multiplier_eq_of_pullback {A : Over (Spec (CommRingCat
   have hG_zero : G 0 ≠ 0 := by simpa using hG_ne 0
   obtain ⟨-, hG_shift⟩ : Differentiable ℂ G ∧ ∀ l ∈ u.lattice, ∀ z : W,
       G (z + l) = (χ' * χ⁻¹) l * Complex.exp ((B' + -B') l z + (B' + -B') l l / 2) * G z := hG
-  simpa [hG_const, hG_zero, hM.isAppellHumbert.ne_zero hl, field, eq_comm] using hG_shift l hl 0
+  simpa [hG_const, hM.isAppellHumbert.ne_zero hl, field, eq_comm] using hG_shift l hl 0
 
 /-- Let `A` be an abelian scheme over `ℂ`, smooth of relative dimension `d`, embedded in projective
 space by `N` whose class satisfies the parallelogram law. Let the homomorphism `e : V → A(ℂ)` have
@@ -507,7 +507,7 @@ lemma multiplier_eq_canonicalMultiplier (l : V) (hl : l ∈ m.uniformisation.lat
   have h_mult : m.χ l * m.χ l * m.χ (F D.β l) = m.χ (F (D.β + 1) l) := h_mult_on_L l hl
   have h_add : m.χ (F (D.β + 1) l) = m.χ l * m.χ (F D.β l) * canonicalMultiplier Y.automorphyForm
     (F D.β) l := by
-    simpa [F, add_comm l, canonicalMultiplier] using
+    simpa [add_comm l, canonicalMultiplier] using
       m.hasThetaCoords.isAppellHumbert.semicharacter l hl _ (hF D.β l hl)
   have h_ne : m.χ l * m.χ (F D.β l) ≠ 0 :=
     mul_ne_zero (m.hasThetaCoords.isAppellHumbert.ne_zero hl)
@@ -728,8 +728,7 @@ lemma exists_isIsogenyOfMatrix (z : GL D.Index E) (hz : ratConj z ℓ = ℓ')
   -- Both multipliers are canonical, `χ l = exp (π i e(β l, l))` with `e` the Riemann form and
   -- `β = D.β`, so `h_riem` compares them.
   have h_char : ∀ l ∈ m.uniformisation.lattice, (m'.χ ∘ F) l = (m.χ ^ μ) l := by
-    simp_all [multiplier_eq_canonicalMultiplier, canonicalMultiplier, mul_left_comm, hQ.forall, F,
-      ← Complex.exp_nat_mul, ← mulVec_smul, ext_iff₂, riemannForm_pullForm, PeriodMap.intAction]
+    simp_all [multiplier_eq_canonicalMultiplier, canonicalMultiplier, mul_left_comm, hQ.forall, ← Complex.exp_nat_mul, ← mulVec_smul, ext_iff₂, riemannForm_pullForm, PeriodMap.intAction]
   -- Pull the theta coordinates of `x'` back along `F`.
   have h_pull :
       HasThetaCoords m.uniformisation.lattice (fun v : V ↦ atGeneric m'.uniformisation.expMap (F v))

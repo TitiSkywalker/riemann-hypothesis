@@ -164,7 +164,7 @@ lemma integral_cauchyKernel_circleMap {g : ℂ → ℂ} {c w : ℂ} {r : ℝ} (h
   have h_integrand (θ : ℝ) :
       deriv (circleMap c r) θ • (circleMap c r θ - w)⁻¹ • g (circleMap c r θ) = 2 * π * Complex.I *
         ((circleMap c r θ - w)⁻¹ * ((circleMap c r θ - c) * g (circleMap c r θ) / π / 2)) := by
-    simp only [deriv_circleMap, circleMap_sub_center, smul_eq_mul]
+    simp only [deriv_circleMap, circleMap_sub_center]
     field
   simp_rw [circleIntegral_def_Icc, h_integrand, integral_const_mul] at h_cauchy
   exact mul_left_cancel₀ Complex.two_pi_I_ne_zero h_cauchy

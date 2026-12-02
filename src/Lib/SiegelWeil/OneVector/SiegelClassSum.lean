@@ -199,7 +199,7 @@ lemma New.SiegelWeil.siegel_weil_one_vector {E κ : Type} [Field E] [CMType E] [
       Set.range (lagrangian ∘ shearSplitting) :=
     support_subset_iff'.2 fun L hL ↦ ite_eq_left (eq_lagrangian_of_notMem_range_shear hL)
   have h_zero : (lagrangian D).zeroTerm (stdSpace E κ) f = mixedValue (stdSpace E κ) D 0 f := by
-    simp [zeroTerm_lagrangian_eq_theta, homSlice, mixedValue]
+    simp [zeroTerm_lagrangian_eq_theta, mixedValue]
   -- Split off the line of `k`.
   rw [(hSW f).2, h_terms.tsum_eq_add_tsum_ite (lagrangian D), h_zero, ← h_inj.tsum_eq h_support]
   simp only [Function.comp_apply, h_ne, ite_false]
@@ -416,8 +416,7 @@ lemma New.SiegelWeil.siegel_weil_fourierCoeff {E κ : Type} [Field E] [CMType E]
         Ψ x * stdAddChar E ((2⁻¹ : E) * (realAdele z * (star x ⬝ᵥ x - α))) := by
     rw [← hf]
     simp [twist, homSlice_radicalElement, mul_sub, mixedValue, Circle.smul_def, trace,
-      map_sub_eq_div,
-      div_eq_inv_mul]
+      map_sub_eq_div]
     ring
   -- The zero term of `twist z` along the line of `β` is `P (β + z)`, as `stdAddChar(βα/2) = 1`.
   have h_term (β : R) (z : (InfinitePlace E → ℝ) × selfAdjoint (𝔸f E)) :
@@ -425,7 +424,7 @@ lemma New.SiegelWeil.siegel_weil_fourierCoeff {E κ : Type} [Field E] [CMType E]
     have h_shift : realAdele (s β +ᵥ z) = toAdele (β : E) + realAdele z := realAdele_add β z
     rw [hP, zeroTerm_shearSplitting (h_twist z), h_shift]
     congr with x
-    simp [mul_sub, ← map_mul, ← mul_assoc, div_eq_inv_mul, add_mul, mul_add, map_sub_eq_div,
+    simp [mul_sub, ← map_mul, div_eq_inv_mul, add_mul, mul_add, map_sub_eq_div,
       map_add_eq_mul]
     ring
   have h_twist_int : IntegrableOn twist (Ω ×ˢ selfAdjointCodifferent E 1) μ := by
@@ -531,7 +530,7 @@ lemma New.SiegelWeil.exists_mixedValue_eq_gaussian_mul {E κ : Type} [Field E] [
   suffices h_norm : (‖vacuumFn (t • (matrixToVec x + fun i ↦ (0, -z i.1)))‖ : ℂ) ^ 2 *
         ((stdSpace E Empty).hom (stdSpace E κ)).vacElem 0 =
       γ (xᵀ ()) * cosetIndicator Set.univ u z fun i ↦ (x i ()).2 by
-    simpa [h_source, D, V, h_vac, mixedValue, smul_mulVec, hc, mul_assoc] using h_norm
+    simpa [h_source, V, h_vac, mixedValue, smul_mulVec, hc, mul_assoc] using h_norm
   -- The vacuum is the indicator of `Ô` at the finite places and a Gaussian at infinity.
   simp [ht, vacElem_apply_eq_prod_lineTheta, γ, vacuumFn, mem_integralBox, matrixToVec,
     apply_ite norm,
@@ -559,7 +558,7 @@ lemma New.integral_fourierChar_mul_inv_pow {k : ℕ} (hk : 1 ≤ k) {x : ℝ} (h
           rw [fourier_eq', ← integral_div, ← integral_indicator measurableSet_Ioi]
           congr with t
           rcases lt_or_ge 0 t with ht | ht
-          · simp [p, ht, ht.le, Complex.exp_add, add_mul, Complex.exp_neg]
+          · simp [p, ht, ht.le, Complex.exp_add, add_mul]
             ring_nf
           · simp [p, ht, Nat.one_le_iff_ne_zero.mp hk]
   -- The density is integrable because its integral `g 0 = 1` is not zero.
@@ -575,7 +574,7 @@ lemma New.integral_fourierChar_mul_inv_pow {k : ℕ} (hk : 1 ≤ k) {x : ℝ} (h
     (by fun_prop) (.of_forall h_norm)
   have h_inv : 𝓕⁻ g x = p x := by
     rw [hg, p_int.fourierInv_fourier_eq (by rwa [← hg]) (by fun_prop)]
-  simpa [fourierInv_eq, hx, g, p, Circle.smul_def] using h_inv
+  simpa [fourierInv_eq, hx, p, Circle.smul_def] using h_inv
 
 /-- For `n ≥ 2` and `a ≥ 0`, the integral over real `t` of `𝐞 (a t)` times the `n`-th power of the
 Gaussian integral `∫_ℂ exp (-(1 + 2πit) |w|²) dw` is `πⁿ aⁿ⁻¹ e^(-a) / (n-1)!`, by Laplace's
@@ -876,7 +875,7 @@ lemma New.abs_log_mass_ratio_sub_le (E : Type) [Field E] [CMType E] [WeilData E]
         (π ^ (j + 1) / j.factorial) ^ Core.numInfPlaces E *
         (x * volÔ E ^ Fintype.card (Fin j ⊕ Unit))‖ := by
       rw [← siegel]
-    simp (disch := positivity) [volÔ_eq, abs_of_pos, log_mul, log_div, log_sqrt] at h_log ⊢
+    simp (disch := positivity) [volÔ_eq, log_mul, log_div, log_sqrt] at h_log ⊢
     linarith
   -- Finally `|log ‖x‖| ≤ 3 / 2 * ‖x - 1‖`, as `‖x - 1‖ ≤ 1 / 2`.
   have half : ‖x - 1‖ ≤ 1 / 2 := near.trans (by simp [field, pow_succ, one_le_pow₀])

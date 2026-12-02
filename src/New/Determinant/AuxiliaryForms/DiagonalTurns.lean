@@ -192,7 +192,7 @@ lemma edges_downPath (q : Bool → GridPath 0 D.m j (j + 1)) : (downPath q).edge
 edges of the corner, from the nodes that it keeps to `Y^(j+1)_(j+1)` and `Ỹ^(j+1)_(j+1)`. -/
 lemma edges_rightPath (q : Bool → GridPath 0 D.m j (j + 1)) : (rightPath q).edges =
     (D.diagonalCorner j).newEdges ((q false).edges false ∪ (q true).edges true) := by
-  simp [TwoGridPath.edges, GridPath.edges, insert_comm]
+  simp [TwoGridPath.edges, GridPath.edges]
 
 /-- The integral `I^S(Ψ; z, p)` over the group of `S = Y^(j+1)_j`, on the path through `(j, j)`. The
 halves `q b` are monotone paths from `(0, m)` to `(j, j + 1)`, and `formMap` carries a form along

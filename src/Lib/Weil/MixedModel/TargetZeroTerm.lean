@@ -77,7 +77,7 @@ lemma frameAt_homTarget :
   have h_inv : (adaptedTargetBasis W)⁻¹.val = 1 ⊗ₖ W.dualFrame.valᵀ := rfl
   have h_dual : W.x.valᵀ * W.dualFrame.valᵀᴴ = stdForm E s := by
     have h_pair : W.dualFrame.valᴴ * W.x.val = stdForm E s := by
-      simp [dualFrame, Matrix.mul_assoc]
+      simp [dualFrame]
     rw [conjTranspose_transpose_eq_transpose_conjTranspose, ← transpose_mul, h_pair, stdForm,
       diagonal_transpose]
   rw [Splitting.frameAt, h_l, homTarget_kAdelic, homTarget_iAdelic, h_basis, h_inv,
@@ -121,7 +121,7 @@ lemma homSlice_integrated_of_real [IsBaseAdapted A] {x : Matrix r' Unit (𝔸 E)
       (W.hom V').integrated (realSlice A V' x v)
         ((A.homSource V').zeroTerm ((W'.hom V').projReal f)) := by
   have h_real : realCoord (matrixToVec (scaleIdele E • x)) = fun p ↦ (matrixToVec x p.2).1 p.1 := by
-    simp [funext_iff, realCoord, Units.smul_def, matrixToVec, scaleIdele_fst_apply_ne_zero]
+    simp [funext_iff, realCoord, Units.smul_def, scaleIdele_fst_apply_ne_zero]
   have h_fin : (fun i ↦ ((0, (matrixToVec (scaleIdele E • x) i).2) : 𝔸 E)) = 0 := by
     simp [funext_iff, Units.smul_def, matrixToVec, hx, Prod.mk_zero_zero]
   rw [homSlice_eq_adapted_slice, slice_integrated (isAdapted_homSource A V'), h_real,
@@ -314,7 +314,7 @@ lemma exists_realTargetZeroTerm_realPairWeil [IsBaseAdapted X] (hn : 2 ∣ card 
     have h_div : (divStar m.det : 𝔸 E).1 w = u w ^ (2 : ℤ) := by
       have h_inv : a⁻¹.val w = (a.val w)⁻¹ := eq_inv_of_mul_eq_one_left (congrFun a.inv_mul w)
       have h_quotient : (divStar m.det : 𝔸 E).1 w = a.val w / starRingEnd ℂ (a.val w) := by
-        simp [coe_divStar, m, div_eq_mul_inv, ← map_inv]
+        simp [coe_divStar, m, div_eq_mul_inv]
       rw [h_quotient, zpow_two, div_mul_div_comm, ← sq (‖a.val w‖ : ℂ), ← Complex.mul_conj',
         mul_div_mul_left _ _ (piUnits_val_apply_ne_zero a w)]
     calc (g w : Matrix r' r' ℂ).det = (G.det ((g, 1) : G E t') : 𝔸 E).1 w := by rw [det_fst]

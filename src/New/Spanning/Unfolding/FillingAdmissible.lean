@@ -91,7 +91,7 @@ lemma filling_fits :
     -- Compare the entries: equal indices give the scalars, by `h_unit`. Otherwise both are 0, as
     -- the string indices `a`, `ϱ`, `2 ϱ - b` for `a, b < ϱ` are different.
     simp [u, h_unit, ← ext_iff, besselIndexEquiv, gradedLatticeBasis, diagonal_apply, smul_def,
-      fromBlocks_smul, Matrix.one_apply, Fin.ext_iff, Fin.val_rev]
+      Matrix.one_apply, Fin.ext_iff, Fin.val_rev]
     and_intros <;> grind
   rw [h_lat] at hγ
   exact

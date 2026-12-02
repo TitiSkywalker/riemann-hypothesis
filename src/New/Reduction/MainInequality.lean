@@ -137,7 +137,7 @@ theorem star_inequality {P : Parameters} (D : Data P) :
     mul_le_mul_of_nonneg_right hn_le (add_nonneg D.mainAmount_nonneg h_loss_pos.le)
   let err : ℝ := 4 * loss + 2 * indexPerDim
   have h_both : n * (D.m * D.totalRemainder) ≤ D.targetDim * err := by
-    simp only [logNormSq, err] at h_long ⊢
+    simp only [err] at h_long ⊢
     linarith [h_long, h_main]
   -- Divide by `n ≥ targetDim / 2 > 0`.
   have h_half : (D.targetDim : ℝ) ≤ n * 2 := by

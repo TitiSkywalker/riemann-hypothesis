@@ -198,11 +198,11 @@ lemma thetaShift_zero : B.thetaShift 0 f = f := by
 
 @[simp]
 lemma thetaShift_mul : (B + B').thetaShift u (f * g) = B.thetaShift u f * B'.thetaShift u g := by
-  simp [funext_iff, thetaShift_apply, add_div, add_right_comm, exp_add, exp_neg, fieldEq]
+  simp [funext_iff, thetaShift_apply, add_div, exp_add, exp_neg, fieldEq]
 
 @[simp]
 lemma thetaShift_pow : (n • B).thetaShift u (f ^ n) = B.thetaShift u f ^ n := by
-  simp [funext_iff, thetaShift_apply, exp_add, exp_neg, mul_pow, ← exp_nsmul, mul_div]
+  simp [funext_iff, thetaShift_apply, exp_add, mul_pow, ← exp_nsmul, mul_div]
 
 /-- If Re B(u, u) > 0 for every u ≠ 0, the Riemann form of B is positive. -/
 lemma isPosRiemann_of_re_pos (h_re_pos : ∀ u ≠ (0 : V), 0 < (B u u).re) : IsPosRiemann B := by
@@ -553,7 +553,7 @@ lemma exists_factor_of_automorphy (hf_ne : ∀ z : V, f z ≠ 0)
     have h_two : f m * exp (B l m) * f l / f 0 = f l * exp (B m l) * f m / f 0 := by
       rw [← factor l hl m, ← factor m hm l, add_comm]
     have exp_eq : exp (B l m) = exp (B m l) := by
-      simpa [mul_comm, mul_left_comm, field, hf_ne] using h_two
+      simpa [mul_left_comm, field, hf_ne] using h_two
     simpa [norm_exp] using congrArg (‖·‖) exp_eq
   refine ⟨B, factor, fun u v ↦ ?_⟩
   -- Both sides are real-bilinear in `(u, v)`, and `L` spans `V` over `ℝ`.
@@ -675,7 +675,7 @@ lemma IsAppellHumbert.apply_smul_of_nonpos (u : V) (h_nonpos : B.riemannForm u (
   have re_le (s : ℂ) : (B (s • u) (s • u)).re ≤ (s * s * B u u).re := by
     obtain ⟨x, y⟩ := s
     have h_im : (B u u).re ≤ (B (I • u) u).im := by
-      simpa [mul_smul, hB.re_symm, riemannForm, fieldLe] using h_nonpos
+      simpa [mul_smul, riemannForm, fieldLe] using h_nonpos
     have h_expand :
         ((⟨x, y⟩ : ℂ) * ⟨x, y⟩ * B u u).re - (B ((⟨x, y⟩ : ℂ) • u) ((⟨x, y⟩ : ℂ) • u)).re =
           y ^ 2 * ((B (I • u) u).im - (B u u).re) := by
@@ -693,7 +693,7 @@ lemma IsAppellHumbert.apply_smul_of_nonpos (u : V) (h_nonpos : B.riemannForm u (
       _ ≤ C := hC ⟨s • u, rfl⟩
   have g_const : g t = g 0 := g_diff.apply_eq_apply_of_bounded
     (isBounded_iff_forall_norm_le.mpr ⟨C, Set.forall_mem_range.mpr g_le⟩) t 0
-  simpa [g, field, exp_neg] using g_const
+  simpa [field, exp_neg] using g_const
 
 /-- If a theta function f (hypothesis `hf`) for Appell–Humbert data (B, χ) (instance `hB`) has no
 zero on V, then the Riemann form of B vanishes identically, χ is 1 on L, and

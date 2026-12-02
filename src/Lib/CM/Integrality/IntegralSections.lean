@@ -59,7 +59,7 @@ lemma norm_coeff_le_one_of_norm_eval_le_one {p : ℕ} [Fact p.Prime] {x : ℕ �
   have h_mem : P ∈ S := by
     rw [Lagrange.eq_interpolate (s := Finset.range (P.natDegree + 1)) h_inj.injOn
       (P.degree_le_natDegree.trans_lt (mod_cast by simp))]
-    simp only [Lagrange.interpolate_apply, Lagrange.basis, Lagrange.basisDivisor]
+    simp only [Lagrange.interpolate_apply, Lagrange.basis]
     refine sum_mem fun i _ ↦ mul_mem (hC (hP i)) (prod_mem fun j hj ↦ ?_)
     refine mul_mem (hC ?_) (sub_mem hX (hC (hx j)))
     rw [norm_inv, h_sub i j (Finset.ne_of_mem_erase hj).symm, inv_one]

@@ -136,7 +136,7 @@ lemma G.onHom_scalarFin (ν ν' : unitary (𝔸f E)) :
       (1, scalarFin (n' × n) (ν' / ν)) := by
   apply ext_adeleMatrix
   -- both sides are the scalar matrix `(1, ν' / ν) • 1`
-  have h_inv : ((1, scalarFin n ν) : G E s)⁻¹ = (1, scalarFin n ν⁻¹) := by simp [← map_inv]
+  have h_inv : ((1, scalarFin n ν) : G E s)⁻¹ = (1, scalarFin n ν⁻¹) := by simp
   rw [adeleMatrix_onHom, h_inv, adeleMatrix_scalarFin, adeleMatrix_scalarFin, adeleMatrix_scalarFin]
   simp [smul_kronecker, kronecker_smul, smul_smul, div_eq_mul_inv, mul_comm]
 

@@ -725,7 +725,7 @@ lemma submoduleIndex_pairLattice_dvd_torsionIndex (h_over : γ ∈ S.termsOver c
         ((frameImage k)ᴴ * (S.latticeMiddle (𝔸f E)).splitGram) *ᵥ
           (isotropicFramePair (S.translateByClassReps c c' γ')).col (.inl a) := by
       funext b
-      simp [k, frameGram, splitGram, mulVec_eq_sum, Finset.sum_apply, ite_apply, mul_apply,
+      simp [frameGram, splitGram, mulVec_eq_sum, Finset.sum_apply, ite_apply, mul_apply,
         fromBlocks_conjTranspose, conjTranspose_fromCols_eq_fromRows_conjTranspose,
         Matrix.one_apply]
     rw [Submodule.mem_comap, LinearMap.smul_apply, LinearMap.restrictScalars_apply, mulVecLin_apply,

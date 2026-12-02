@@ -88,8 +88,8 @@ lemma New.exists_norm_eq_sq_add_sq {E : Type} [Field E] [NumberField E] [IsCMFie
   -- As `E = F(I)` with `I² = -1`, the norm of `x = a + b I` is `a² + b²`, with `a = T x` and
   -- `-b = T (x * I)`.
   obtain ⟨I, hI, hI_star⟩ := HasPrimitiveRoot5040.exists_mul_self_eq_neg_one (E := E)
-  have hI_sq : (I : E) * I = -1 := by simpa using congrArg (algebraMap (𝓞 E) E) hI
-  have hI_conj : star (I : E) = -I := by simpa using congrArg (algebraMap (𝓞 E) E) hI_star
+  have hI_sq : (I : E) * I = -1 := congrArg (algebraMap (𝓞 E) E) hI
+  have hI_conj : star (I : E) = -I := congrArg (algebraMap (𝓞 E) E) hI_star
   let T (y : E) : maximalRealSubfield E := trace (maximalRealSubfield E) E (y / 2)
   have hT (y : E) : (T y : E) = (y + star y) / 2 := by
     simp [T, trace_maximalRealSubfield_eq_add_star, add_div]
@@ -211,7 +211,7 @@ lemma Core.exists_norm_eq_norm_one_add_mul (σ : Matrix Unit Unit (𝔸 E)) :
     obtain ⟨e, d, p, q, he, hd, hp, hq⟩ : ∃ e d p q : 𝔸f E, e * e = e ∧
         d = x * (1 - x) - e * (x * (1 - x) - (1 + x)) ∧ x * (1 - x) = d * p ∧ 1 + x = d * q := by
       obtain ⟨e, he, ⟨p, -, hp⟩, -, q, -, hq⟩ := by
-        simpa [-IsIdempotentElem.mul_one_sub_self] using isValuationPair_Ô (x * (1 - x)) (1 + x)
+        simpa using isValuationPair_Ô (x * (1 - x)) (1 + x)
       exact ⟨e, _, p, q, he, rfl, hp, hq⟩
     -- As `(2 - x) (1 + x) - x (1 - x) = 2` is a unit, so is `d`, with inverse `z`.
     obtain ⟨t, ht⟩ : ∃ t : 𝔸f E, t * 2 = 1 :=
@@ -259,8 +259,8 @@ lemma Core.exists_form_pos_and_unit {K : Matrix n n E} (z : Matrix n Unit (𝔸 
     simpa [U, ← Matrix.map_mul, Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul] using
       h_mem.1 w (mem_univ w)
   · -- It is `0` at `w` and at its conjugate as well.
-    have hw_conj : star w ∈ S.conjClosure := by simpa [conjClosure, or_comm] using hw
-    simpa [U, hw, hw_conj, idem_apply, -compl_union, -mem_union, ← Matrix.map_mul,
+    have hw_conj : star w ∈ S.conjClosure := by simpa [or_comm] using hw
+    simpa [U, hw, hw_conj, -compl_union, -mem_union, ← Matrix.map_mul,
       Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul] using mem_iInter₂.1 h_mem.2 w hw
 
 /-- Hasse principle for representing `1`: let `E` satisfy `New.HasPrimitiveRoot5040` and let `K` be
@@ -278,7 +278,7 @@ lemma Core.exists_form_eq_one [HasPrimitiveRoot5040 E]
   have hu : (N u : E) ≠ 0 := fun h_zero ↦ by
     simpa [show (uᴴ * (K * u)) () () = 0 from h_zero] using hu_pos Classical.ofNonempty
   let S : Set (FinPlace E) := {w | w.valuation E (N u : E) ≠ 1}
-  have hS : S.Finite := by simpa [S] using finite_setOf_valued_val_ne_one
+  have hS : S.Finite := by simpa using finite_setOf_valued_val_ne_one
                              (principalIdele (.mk0 _ hu))
   obtain ⟨v, -, hv_unit⟩ := exists_form_pos_and_unit z hz hS
   -- Each real embedding of `E⁺` is the restriction of some `Φ w`.
@@ -307,10 +307,10 @@ lemma Core.exists_form_eq_one [HasPrimitiveRoot5040 E]
     simp [form, N, Matrix.add_mul, Matrix.mul_add]
     ring
   have hB : form u v + form v u = 2 * B := by
-    simp [form, B, N, Matrix.add_mul, Matrix.mul_add]
+    simp [B, N, Matrix.add_mul, Matrix.mul_add]
     ring
-  have hI_sq : (i : E) * i = -1 := by simpa using congrArg (algebraMap (𝓞 E) E) hi_sq
-  have hI_star : star (i : E) = -i := by simpa using congrArg (algebraMap (𝓞 E) E) hi_star
+  have hI_sq : (i : E) * i = -1 := congrArg (algebraMap (𝓞 E) E) hi_sq
+  have hI_star : star (i : E) = -i := congrArg (algebraMap (𝓞 E) E) hi_star
   have h_real (x : maximalRealSubfield E) : star (x : E) = x :=
     mem_maximalRealSubfield_iff_star_eq.1 x.2
   have h_re_coe : (p * p + q * q + (N v * N u - B ^ 2) * (r * r + s * s) : E) = N u :=
@@ -442,10 +442,10 @@ lemma Space.landherr (V W : Space E n s) : ∃ a : GL n E, a.valᴴ * V.J * a = 
     have h_adelic : X.valᴴ * Y.J.map toAdele * X.val = (signedSpace E s).J.map toAdele :=
       gram_mul_of_gram_eq Y.gram_point (gram_inv_of_gram_eq (signedSpace E s).gram_point)
     obtain ⟨A, hA⟩ : ∃ A : Matrix n n E, Aᴴ * Y.J * A = (signedSpace E s).J := by
-      simpa [signedSpace, sum_single_eq_diagonal] using Core.exists_rat_frame_of_adelic (s := s)
+      simpa [sum_single_eq_diagonal] using Core.exists_rat_frame_of_adelic (s := s)
         Finset.univ Y.isHermitian_J (h_adelic.trans (by simp [signedSpace, sum_single_eq_diagonal]))
     exact ⟨(isUnit_of_mul_isUnit_right (x := Aᴴ * Y.J)
-      (by simp [hA, signedSpace, Pi.isUnit_iff])).unit, hA⟩
+      (by simp [hA, Pi.isUnit_iff])).unit, hA⟩
   obtain ⟨a, ha⟩ := h_diag V
   obtain ⟨b, hb⟩ := h_diag W
   exact ⟨a * b⁻¹, gram_mul_of_gram_eq ha (gram_inv_of_gram_eq hb)⟩
@@ -466,8 +466,8 @@ lemma Space.exists_x_eq_and_ratEmbed_conj_eq (V W : Space E n s) :
   -- `a * W.x` is a second frame of `V.J`, so `V.x⁻¹ * a * W.x` preserves the standard form.
   have h_unitary : V.x⁻¹ * (a.map toAdele * W.x) ∈ U (stdForm E s) :=
     gram_mul_of_gram_eq (gram_inv_of_gram_eq V.gram_point)
-      (gram_mul_of_gram_eq (by simp [← ha, Matrix.mul_assoc]) W.gram_point)
-  refine ⟨a, G.toUnitary.symm ⟨_, h_unitary⟩, ha, by simp [mul_assoc], fun γ ↦ ?_⟩
+      (gram_mul_of_gram_eq (by simp [← ha]) W.gram_point)
+  refine ⟨a, G.toUnitary.symm ⟨_, h_unitary⟩, ha, by simp, fun γ ↦ ?_⟩
   simp [ratEmbed, toRatCoords, U.map, MulEquiv.symm_apply_eq, mul_assoc, Subtype.ext_iff]
 
 end New
@@ -589,7 +589,7 @@ lemma U.hasse_principle_coboundary [IsCMField E']
     (gram_inv_of_gram_eq h_finite)⟩
   obtain ⟨l, hl : l.1ᴴ * J.1 * l.1 = (stdSpace E n).J⟩ := V.landherr (stdSpace E n)
   refine ⟨⟨g * l.map (algebraMap E E'), gram_mul_of_gram_eq hJ_mat ?_⟩, eq_inv_mul_of_mul_eq ?_⟩
-  · simp [← map_conjTranspose_mul_mul, map_star_CM, hl, stdSpace]
+  · simp [← map_conjTranspose_mul_mul, map_star_CM, hl]
   · -- `σ` fixes `l`, so `s σ(g l) = s σ(g) l = g l`.
     ext
     simp only [RingHom.coe_coe] at hg

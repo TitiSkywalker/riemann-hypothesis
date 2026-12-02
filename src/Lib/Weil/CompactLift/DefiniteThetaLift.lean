@@ -162,7 +162,7 @@ lemma New.exists_smul_schurCoeffPoly_eq_jointHarmonic {E : Type} [Field E] [CMTy
       (ν := HCParam.lowestKType (ε := 1) (l' w)) (o := decreasingPosition (l w))
       (hl w).1 (hl' w).1 (by simp [decreasingPosition]) _ (h_cols w) (by simp)
       (by simp [hl'.lowestKType_eq, diagramWeight_apply, vacuumWeight])
-    simpa [M, staircaseBlock] using (h_match w).unique
+    simpa [staircaseBlock] using (h_match w).unique
       (isJointHarmonic_jointHarmonicAt (h_match w)).isJointHighest.isPreJointHarmonic
       h_highest.isPreJointHarmonic
   choose u hu using h_stair
@@ -230,7 +230,7 @@ lemma New.exists_lift_ofAlgForm_eq_smul {E : Type} [Field E] [CMType E]
     d • gramForm (highestVector κ l') ∘ₗ conjWeylRep κ ea y⁻¹
   have Θ_coef (x : GInf E 1) (g : Gf E n) :
       Θ (x, g) = (L ∘ₗ k.jetMap (k.ω (g, z) f)) (conjWeylRep κ ec x (highestVector κ l)) := by
-    simp [Θ, Φ, L, d, ← hβ, hk, thetaKernel, gramForm_apply, star_highestVector, dotProduct_mulVec,
+    simp [Θ, Φ, L, ← hβ, hk, thetaKernel, gramForm_apply, star_highestVector, dotProduct_mulVec,
       ← theta_pairWeil_schurCoeffPoly hκ c ha hb x g y z
         (highestVector κ l' ᵥ* weylGramOver) (highestVector κ l) f, field]
   -- `L` commutes with the mean, which is the value of the algebraic lift at `z`.

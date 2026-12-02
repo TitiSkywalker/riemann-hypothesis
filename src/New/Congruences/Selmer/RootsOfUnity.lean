@@ -229,7 +229,7 @@ lemma sum_min_ellVal_sub_le {α : intQpBar ℓ} (hα : IsUnit (1 + α)) (h : ℕ
       Nat.choose_one_right, Nat.cast_pow]
   have h_val : ellVal (f.coeff 1).1 = h := by
     rw [h_coeff, ellVal_val_mul, ellVal_eq_zero_iff_isUnit.2 (hα.pow _), zero_add]
-    simp [ellVal_pow, ellVal_ell]
+    simp [ellVal_pow]
   have hf_ne : f ≠ 0 := fun h_zero ↦ ENNReal.natCast_ne_top h
     (h_val.symm.trans (ellVal_eq_top_iff.2 (by simp [h_zero])))
   have h_roots :

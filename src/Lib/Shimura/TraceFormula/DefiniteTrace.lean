@@ -230,8 +230,7 @@ private lemma New.Variety.exists_isCompact_gram_mkAdelicGL_mem (E n : Type) [Fie
   -- Choose `a` making `J` unitary. The Gram matrix is then unitary at infinity and a unit scalar
   -- at the finite places.
   have h_unitary (w : NumberField.InfinitePlace E) :
-      ∃ a : GL n ℂ, star a.val * J.val.map (Φ w) * a.val ∈ unitary (Matrix n n ℂ) := by
-    simpa using exists_star_mul_mul_mem_unitary (.map (Φ w) J) h_frame.isHermitian_map
+      ∃ a : GL n ℂ, star a.val * J.val.map (Φ w) * a.val ∈ unitary (Matrix n n ℂ) := exists_star_mul_mul_mem_unitary (.map (Φ w) J) h_frame.isHermitian_map
   choose a ha using h_unitary
   obtain ⟨ν, hν⟩ : ∃ ν : (Ô ℚ)ˣ,
       x.valᴴ * J.val.map (algebraMap E (𝔸f E)) * x.val = finAdeleIncl ℚ E ν • 1 := h_frame

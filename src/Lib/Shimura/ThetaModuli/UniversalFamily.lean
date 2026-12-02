@@ -68,7 +68,7 @@ lemma isUnit_star_sub_and_card_of_isGoodOver {E : Type} [Field E] [CMBase E] {D 
   -- As `#T ∉ w`, the factor `β̄ - β` is in `m`; adding `β - b` puts `β̄ - b` in `w`, against
   -- coprimality.
   have h_diff : algebraMap (𝓞 E) R (star D.β - D.β) ∈ m :=
-    (hm.isPrime.mem_or_mem h_mem).resolve_right (by simpa using hT)
+    (hm.isPrime.mem_or_mem h_mem).resolve_right (hT)
   have h_conj : star D.β - b ∈ m.comap (algebraMap (𝓞 E) R) := by
     simpa using add_mem h_diff hβ
   exact notMem_of_isCoprime_of_mem h_coprime hβ h_conj
@@ -394,7 +394,7 @@ lemma holomorphicAt_uniformisation {X : ThetaFamily D C.scheme.left C.toIntegers
     (X.embeds.mul C.isProjEmbedding_pi_coordBundle)
     (fun _ ↦ (hu ..).mul ((hq _).comp analyticAt_fst))
     (((hq_lifts.and hu_ne).prod_inl_nhds _).mono fun w ⟨h_base, h_unit⟩ ↦ .mul ?_ ?_)
-    fun _ ↦ by simp [complexPoint]
+    fun _ ↦ by simp
   · -- the bundle of a fibre is `X.lineBundle` pulled back along the map of the fibre to the total
     -- space
     simpa [hθ, lineBundle, IsHomogeneousCoords.pull_iff] using

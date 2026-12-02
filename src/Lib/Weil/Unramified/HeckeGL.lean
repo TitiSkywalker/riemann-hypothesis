@@ -149,7 +149,7 @@ lemma pow_pow_mem_localCongruence {q : ℕ} (hq : (q : NumberField.RingOfInteger
       rw [mul_geom_sum, ← Units.val_pow_eq_pow_val, ← pow_mul, ← pow_succ]
     have h_exp : exp (-((k + 1).succ : ℤ)) = exp (-(k.succ : ℤ)) * exp (-1) := by
       rw [← exp_add]
-      grind
+      tauto
     rw [h_factor, h_exp]
     refine v_matrix_mul_le (mem_localCongruence.mp ih).right (fun a b ↦ ?_) a b
     -- Indeed `∑ l < q, x ^ l = ∑ l < q, (x ^ l - 1) + q • 1`, with `x ^ l ≡ 1 mod 𝔭` and `q ∈ 𝔭`.
@@ -366,7 +366,7 @@ lemma exists_mem_basicDoubleCoset_residueKer_eq :
   obtain ⟨s, hs⟩ := exists_card_eq_finrank U
   let d : GL n (LocField w) := diagGL fun i : n ↦ if i ∈ s then uniformizer w else 1
   have hd_mem : d ∈ basicDoubleCoset n w (finrank (ResField w) U) := by
-    simpa [d, hs] using diagGL_ite_mem_basicDoubleCoset (v_uniformizer w) s
+    simpa [hs] using diagGL_ite_mem_basicDoubleCoset (v_uniformizer w) s
   have hd_finrank : finrank (ResField w) (residueKer d.val) = finrank (ResField w) U :=
     (finrank_residueKer_diagGL (v_uniformizer w) s).trans hs
   obtain ⟨k, hk_mem, hk_ker, -⟩ :=
@@ -436,7 +436,7 @@ instance : Fintype (Submodule (ResField w) (n → ResField w)) := .ofFinite _
 
 lemma transposeGL_mem_basicDoubleCoset :
     transposeGL g ∈ basicDoubleCoset n w j ↔ g ∈ basicDoubleCoset n w j := by
-  simp only [basicDoubleCoset, Set.mem_ofPred_eq]
+  simp only [basicDoubleCoset]
   -- Transposing permutes the entries of `g` and of `g⁻¹` and keeps the determinant.
   refine and_congr forall_comm (and_congr forall_comm ?_)
   simp
@@ -595,7 +595,7 @@ lemma heckeGL_zero {x : W} (hx : x ∈ levelSpace (A := A) π (localIntGL n w)) 
     transposeGL (basicCosetRep (⊥ : Submodule (ResField w) (n → ResField w))) with hγ
   obtain ⟨h_int, -, h_det⟩ : γ ∈ basicDoubleCoset n w 0 := by
     simpa using transposeGL_mem_basicDoubleCoset.mpr (basicCosetRep_mem_basicDoubleCoset ⊥)
-  have h_Kw : γ ∈ localIntGL n w := mem_intGL_iff_det.mpr ⟨h_int, by simpa using h_det⟩
+  have h_Kw : γ ∈ localIntGL n w := mem_intGL_iff_det.mpr ⟨h_int, h_det⟩
   simp [heckeGL_eq_sum hx, filter_eq', ← hγ, mem_levelSpace.mp hx ⟨_, h_Kw⟩]
 
 end New

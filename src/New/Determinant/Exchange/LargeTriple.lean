@@ -169,7 +169,7 @@ lemma hasIntegrableTerms_localDatum_of_eq_stdDatum (hπ : ReadsAt A π) (β γ :
   have h_inv : M * M⁻¹ = 1 := mul_nonsing_inv M (.of_mul_eq_one_right d h_det)
   -- the frame at the point enters `M`, so the right inverse is a triangular matrix times `N M⁻¹`
   simp only [M, ← coordMatrix_mul_fromBlocks_eq_fromCols W₁ D c z q g, Matrix.map_mul] at h_inv
-  exact ⟨_, by simpa [← Matrix.mul_assoc, fromBlocks_map] using congrArg transpose h_inv⟩
+  exact ⟨_, by simpa [← Matrix.mul_assoc] using congrArg transpose h_inv⟩
 
 open scoped Classical in
 omit [Nontrivial (LocProd P)] in
@@ -498,7 +498,7 @@ lemma exists_blockSumOne_mul_mem_stdLevel {Y : GL b (𝔸 E)} {k : GL b (𝔸f E
   let Z : Matrix (b ⊕ n) b (𝔸f E) := fun j i ↦ (u⁻¹ * U.blockSumOne w).val.val j (Sum.inl i)
   let Z₀ : Matrix (b ⊕ n) b (𝔸f E) := fromRows 1 0
   have hZ_int : IsIntMatrix (Ô E) Z := by
-    simpa [Z, w, Yk, G.sum, U.sum, blockGL, IsIntMatrix, ← fromCols_fromRows_eq_fromBlocks,
+    simpa [Z, w, Yk, G.sum, U.sum, blockGL, ← fromCols_fromRows_eq_fromBlocks,
       Matrix.mul_assoc, fromRows_map, fromCols_mul_fromRows] using h_int.mul hk.isIntMatrix
   have hZ_orth : Zᴴ * (1 : Matrix (b ⊕ n) (b ⊕ n) (𝔸f E)) * Z = 1 :=
     (congrArg toBlocks₁₁ (u⁻¹ * U.blockSumOne w).prop).trans (by simp [← fromBlocks_one])
@@ -939,7 +939,7 @@ lemma exists_integral_thetaTerm_eq_of_periods {σ' : b ⊕ b ⊕ n ≃ m} {v : P
     simp [thetaOnRealData, rankTwist, pairWeil, sq, mul_assoc]
   rw [abs_inf, det_inf, ← cut_star, h_twist]
   simp [HeckeChar.finPart, rankTwist, AutChar.spaceChar, AutChar.baseChange_toUnits, det_y, κ₀, hN,
-    B, G.adeleMatrix, Matrix.mul_assoc]
+    B, G.adeleMatrix]
   field (disch := simp)
 
 /-- Let `D` split `X` as `W₁` plus a hyperbolic space, let `𝔠` be a tame character, let `v` be a

@@ -515,7 +515,7 @@ theorem liftUnitriangular_mem_besselU (x : UpperEntries 𝔰.n) : liftUnitriangu
     -- each remaining condition is about a position with contradictory levels
     simp [mem_partialUnitriangularGroup, BesselIndex.level, inclMatrix, unitriangularMatrix,
       Matrix.mul_assoc,
-      Matrix.add_mul, Matrix.mul_apply, Matrix.one_apply]
+      Matrix.mul_apply, Matrix.one_apply]
     lia
   refine mem_besselU.2 fun i j h_level ↦ ?_
   rcases i with a | k | a
@@ -531,7 +531,7 @@ theorem liftUnitriangular_mem_besselU (x : UpperEntries 𝔰.n) : liftUnitriangu
     exact mem_partialUnitriangularGroup.1 h_mem _ _ h_level (.inl ⟨b.isLt, b.isLt⟩)
   case inr.inl.inr.inl =>
     rcases k with k | ⟨⟩ <;> rcases l with l | ⟨⟩ <;>
-      simp [inclMatrix, Matrix.add_mul, Matrix.mul_assoc, Matrix.mul_apply, Matrix.one_apply]
+      simp [inclMatrix, Matrix.mul_assoc, Matrix.mul_apply, Matrix.one_apply]
   all_goals
     simp [BesselIndex.level] at h_level -- the position is above the block diagonal
     lia
@@ -561,7 +561,7 @@ theorem exists_mul_unipotentOf_dualCols_eq {s : 𝔰.G₁} {B : Matrix 𝔰.Bess
       2⁻¹ * ∑ k : 𝔰.κ, star (C (𝔰.indexX₀ k) a) * C (𝔰.indexX₀ k) b = C (Sum.inl a) b := by
     linear_combination (-2⁻¹ : ℂ) * h_block a b
   -- Duality fixes the rows at `e*_a` and `z`; `h_top` is the remaining block, at the `e_a`.
-  simp_all [q, -map_sub, inclMatrix, J₁_eq, Matrix.mul_sub, Matrix.mul_add, Matrix.sub_mul,
+  simp_all [q, -map_sub, inclMatrix, J₁_eq, Matrix.mul_sub, Matrix.sub_mul,
     Matrix.add_mul, Matrix.mul_assoc, ← ext_iff, Matrix.mul_apply, Matrix.one_apply,
     forall_fin_succ', Fin.ne_of_gt, sub_eq_zero]
 
@@ -594,7 +594,7 @@ lemma embedH_eq_one_of_mem_besselU0 {h : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ)}
   have h_block (a b : 𝔰.κ) : h.val.val a b = (1 : Matrix _ _ ℂ) a b := by
     simpa [val_toBesselH_apply_coe, Matrix.one_apply] using
       mem_besselU.1 (mem_besselU0_iff.1 h_mem).1 (𝔰.indexX₀ a) (𝔰.indexX₀ b) le_rfl
-  simp [embedH, show h = 1 from Subtype.ext (Units.ext (Matrix.ext h_block))]
+  simp [show h = 1 from Subtype.ext (Units.ext (Matrix.ext h_block))]
 
 /-- The group 𝖴⁰ = `besselU0` of block unitriangular elements of `G₁` that fix the frame consists
 exactly of the explicit isometries `unipotentOf q`. -/

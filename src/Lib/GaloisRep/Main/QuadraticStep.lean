@@ -160,7 +160,7 @@ lemma exists_norm_uniformiser (E : Type*) [Field E] [NumberField E] [IsCMField E
   obtain ⟨P, hP⟩ := FinPlace.exists_natCast_mem E q
   obtain ⟨⟨hCP, hnP⟩, h_different⟩ :
       (↑C ∉ P.asIdeal ∧ ↑n ∉ P.asIdeal) ∧ ↑(absNorm (differentIdeal ℤ (𝓞 E))) ∉ P.asIdeal := by
-    simpa [hq.dvd_mul, ← P.natCast_mem_iff_dvd hP, hn, C, NeZero.ne] using
+    simpa [hq.dvd_mul, ← P.natCast_mem_iff_dvd hP, hn, NeZero.ne] using
       fun h ↦ eq_zero_of_dvd_of_lt h hq_large
   refine ⟨C * q, (1 + 2 * b * ω) * (s + t * i), P, hD, ?_, hnP, ?_⟩
   · -- The norm is multiplicative: `1 + 2 * b * ω` has norm `C` and `s + t * i` has norm `q`.
@@ -204,7 +204,7 @@ lemma exists_qzChar_of_sq_eq {E : Type} [Field E] [EmbeddedNumberField E] {b : �
   let χ : QZChar Gal(Ω/E) :=
     ⟨fun g ↦ if g b = b then 0 else .mk 2⁻¹,
       ((isLocallyConstant_smul b).comp fun c ↦ if c = b then 0 else QZ.mk 2⁻¹).continuous,
-      fun g h ↦ by simpa using h_cocycle g h⟩
+      fun g h ↦ h_cocycle g h⟩
   refine ⟨χ, ?_, fun g ↦ rfl⟩
   ext
   simp [χ, ite_add_ite, h_half_add, two_smul]
@@ -394,7 +394,7 @@ lemma exists_mul_mem_ker_symmetrise_inf_ker {E : Type} [Field E] [EmbeddedNumber
   have h_mem (g' : Gal(Ω/E)) :
       g' ∈ ker (symmetrise χ) ⊓ ker χ ↔ χ.val g' = 0 ∧ χ.val (conjGal g') = 0 := by
     change χ.val g' + χ.val (conjGal g') = 0 ∧ χ.val g' = 0 ↔ _
-    grind
+    aesop
   obtain ⟨a, c, hac⟩ : ∃ a c : Fin 2,
       g * ((σ : Gal(Ω/E)) ^ (a : ℕ) * conjGal (σ : Gal(Ω/E)) ^ (c : ℕ)) ∈
         ker (symmetrise χ) ⊓ ker χ := by
@@ -471,7 +471,7 @@ lemma exists_isQuadraticStep (E : Type) [Field E] [EmbeddedNumberField E] [IsCMF
   -- conditions over `n`; ramification of `√-D` at a place `P` prime to `n` gives the generation by
   -- inertia.
   obtain ⟨i, hi_sq, -⟩ := HasPrimitiveRoot5040.exists_mul_self_eq_neg_one (E := E)
-  have hi : i ≠ 0 := by grind
+  have hi : i ≠ 0 := by aesop
   -- With `k` the norm of `4`, no `w ^ k` contains `4`: its norm is at least `2 ^ k > k`.
   let k : ℕ := (span {(4 : 𝓞 E)}).absNorm
   have hk (w : FinPlace E) : 4 ∉ w.asIdeal ^ k := four_notMem_pow_absNorm_span_four w

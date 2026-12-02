@@ -168,8 +168,7 @@ lemma exists_eq_conjTranspose_mul_diagonal_mul [DecidableEq ι] (hA : A.IsAccret
   set H : Matrix ι ι ℂ := star (B : Matrix ι ι ℂ)⁻¹ * imaginaryPart A * (B : Matrix ι ι ℂ)⁻¹
   have hH : H.IsHermitian := ((imaginaryPart A).prop.conjugate' B⁻¹).isHermitian
   set U : Matrix ι ι ℂ := ↑hH.eigenvectorUnitary
-  have h_spectral : U * diagonal (ofReal ∘ hH.eigenvalues) * star U = H := by
-    simpa using hH.spectral_theorem.symm
+  have h_spectral : U * diagonal (ofReal ∘ hH.eigenvalues) * star U = H := hH.spectral_theorem.symm
   let d : ι → ℂ := fun i ↦ I * hH.eigenvalues i + 2⁻¹
   have hd : diagonal d = I • diagonal (ofReal ∘ hH.eigenvalues) + (2⁻¹ : ℂ) • 1 := by
     simp [smul_one_eq_diagonal, ← diagonal_smul, d]

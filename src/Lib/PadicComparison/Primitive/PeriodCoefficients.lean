@@ -237,7 +237,7 @@ lemma exists_comp_eq_tau_smul_id {p : ℕ} [ThePrime p] (S : Type*) [CommRing S]
     simp [← tmul_smul, h_comm]
   · -- `u (v 1) = u (1 ⊗ τ) = τ`.
     ext
-    simp [Algebra.algebraMap_eq_smul_one]
+    simp
 
 /-- The completed step of `CoeffCompBijective.periodAlg_of_almostCoeff`. Let `ψ`, `ψ'` be functors
 to `O♭`-algebras with perfect values on which `pFlat` is regular, compared by `β` along `φ`, and let

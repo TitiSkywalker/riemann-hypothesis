@@ -520,7 +520,7 @@ lemma localInner_liftFn (Ψ' : (n → 𝔪.ResidueRing) → ℂ) :
     simp only [𝔪.liftFn_reduction_add F z]
     exact setIntegral_add_left_eq_self_of_mem (𝔪.liftFn F) h_mem
   have h_integrable (y : n → 𝔪.ResidueRing) : Integrable (𝔪.liftFn fun z ↦ F (y + z)) μ := by
-    simpa [IntegrableOn, μ] using
+    simpa [IntegrableOn] using
       (isSchwartzBruhat_liftFn 𝔪 _).integrableOn_mul (continuous_const (y := 1))
   have h_avg : boxIndicator n 𝔪.places.conjClosure 0 * ∑ y : n → 𝔪.ResidueRing, F y =
       Fintype.card (n → 𝔪.ResidueRing) • ∫ x, 𝔪.liftFn F x ∂μ :=

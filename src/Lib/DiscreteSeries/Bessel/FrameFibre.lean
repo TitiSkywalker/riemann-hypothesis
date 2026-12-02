@@ -140,7 +140,7 @@ theorem _root_.New.LeGramFibre.mconv_embedH_le (e : n ⊕ 𝔰.κ ≃ 𝔰.Besse
       c⁻¹ * (volU (card 𝔰.BesselIndex) / 2 ^ card 𝔰.BesselIndex) := by
     rw [show 𝔰.r = card 𝔰.BesselIndex by simp,
       show card 𝔰.BesselIndex = 2 * 𝔰.ϱ + 1 + 𝔰.k by simp +arith]
-    simp [c, pow_add, field]
+    simp [pow_add, field]
   calc m ∗ₘ volume.map embedH
       = ENNReal.ofReal c⁻¹ • (m ∗ₘ (ENNReal.ofReal c • volume.map embedH)) := by
         simp [mconv_smul_right, smul_smul, ← ENNReal.ofReal_mul (inv_pos.2 hc).le, hc.ne']
@@ -224,7 +224,7 @@ theorem lintegral_eq_unipotent_coords {K : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ)
         lintegral_eq_skewOfReal_add_hermOfReal (by fun_prop), card_fin]
     _ = _ := by
       simp (disch := first | fun_prop | simp) only [unipotentOf_mul_dualCols_add, volume_eq_prod,
-        lintegral_prod, F, add_assoc, lintegral_const_mul']
+        lintegral_prod, add_assoc, lintegral_const_mul']
       rw [lintegral_lintegral_swap (by fun_prop)]
 
 /-! ### Frames -/
@@ -242,7 +242,7 @@ theorem leFibreMeasure_dualCols :
         fun g : 𝔰.G₁ ↦ g.val.val * 𝔰.dualCols) := by
   -- Fix the products with the frame, then the Gram matrix.
   have h_dual : 𝔰.J₁ * 𝔰.frameCols * (𝔰.frameColsᴴ * 𝔰.J₁ * 𝔰.dualCols) = 𝔰.dualCols := by
-    simp [← ext_iff, J₁_eq, inclMatrix, mul_apply, one_apply, Fin.sum_univ_castSucc]
+    simp [← ext_iff, inclMatrix, mul_apply, one_apply, Fin.sum_univ_castSucc]
   let μ : Measure (Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ) ℂ) :=
     volume.map fun p : Matrix (Fin 𝔰.ϱ ⊕ 𝔰.κ) (Fin 𝔰.ϱ) ℂ ↦ 𝔰.dualCols + 𝔰.freeCols * p
   have h_linear : LeFibreMeasure volume volume (𝔰.frameColsᴴ * 𝔰.J₁ * ·)

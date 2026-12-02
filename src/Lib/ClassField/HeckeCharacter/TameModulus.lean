@@ -141,7 +141,7 @@ lemma atPlaces_eq_one_of_mem_trivialOn (hk : k ∈ Gf.trivialOn n P) : atPlaces 
   have h_entry : ∀ w ∈ P, ∀ i j : n, (k.val.val i j) w = if i = j then 1 else 0 := by
     simpa [GeneralLinearGroup.ext_iff, atPlace, Matrix.one_apply] using hk
   ext i j w
-  simp [atPlaces, evalPlaces, Matrix.one_apply, ite_apply, h_entry w.val w.property i j]
+  simp [atPlaces, Matrix.one_apply, ite_apply, h_entry w.val w.property i j]
 
 /-- The local character `localChar P ξ k` at the determinant of the components of `g` at `P` is
 `ξ t * |t| ^ (k / 2)`, for the idele `t = detOn P g.val` that is `det g` at `P` and `1`
@@ -164,7 +164,7 @@ lemma localChar_det (ξ : HeckeChar E) (k : ℤ) (g : Gf E n) :
       -- `locFullIdele`.
       exact .inl rfl
     _ = ξ.val (∏ w, t w) * √(ideleAbs (∏ w, t w)) ^ k := by
-      simp [t, h_coe, Real.sqrt_prod, ideleAbs_locFullIdele, prod_zpow, prod_mul_distrib]
+      simp [t, h_coe, Real.sqrt_prod, prod_zpow, prod_mul_distrib]
     _ = _ := by rw [detOn_eq_prod, ← P.prod_coe_sort]
 
 /-- Every invertible matrix over the product of the completions at the ramified places

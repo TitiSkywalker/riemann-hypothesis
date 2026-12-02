@@ -133,7 +133,7 @@ lemma isCoprime_denominator_numerator : IsCoprime (f (denominator t)) (f (numera
   refine IsCoprime.map ⟨1 - numerator t, 1, ?_⟩ f.hom
   ext j
   by_cases h_mem : ↑t ∈ j.valuationSubring
-  · simp [numerator, denominator, h_mem]
+  · simp [denominator, h_mem]
   · simp [numerator, denominator, h_mem, mul_inv_cancel₀
     (ne_zero_of_notMem_valuationSubring t j h_mem)]
 

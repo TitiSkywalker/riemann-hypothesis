@@ -240,7 +240,7 @@ lemma exists_levelGU_invTransposeGL_le [IsCMField E] {H : Subgroup (Gf E n)} (hH
       rintro ⟨g, ⟨hg_int, hg_not⟩, hg_one⟩
       have hg_B (w : FinPlace E) (hw : w ∈ B) : g.atPlace w = 1 := congrFun hg_one ⟨w, hw⟩
       refine hg_not (hS ⟨hg_int, ?_⟩)
-      suffices hg_S : ∀ w ∈ S, g.atPlace w = 1 by simpa [trivialOn] using hg_S
+      suffices hg_S : ∀ w ∈ S, g.atPlace w = 1 by simpa using hg_S
       intro w hw
       rcases hB w hw with hw_B | hw_star
       · exact hg_B w hw_B

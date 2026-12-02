@@ -352,7 +352,7 @@ lemma heckeAction_pow_apply {A δ₀ : D.heckeAlgebra Q.place} {n₀ : EllAdicIn
     simp only [Algebra.smul_def]
     ring
   have kill : (heckeAction (v * s * (δ₀ - algebraMap _ _ n₀))).1 y = 0 := by
-    simp [map_mul, hy, Algebra.algebraMap_eq_smul_one]
+    simp [map_mul, hy]
   rw [split, map_add, map_smul, AddMemClass.coe_add, LinearMap.add_apply, kill, add_zero]
   rfl
 
@@ -600,7 +600,7 @@ lemma exists_heckeAlgebra_ribetElement (hN : IsGalRepTwist N a) {ι : Type}
       exact ⟨.C val, by simp [ψ, val, funext_iff]⟩
     · -- The images of the two kinds of generators of `tiedIdeal`.
       exact ⟨_, subset_span ⟨g, .inl rfl⟩,
-        by simp [ψ, traceElement, map_pow, Algebra.smul_def, funext_iff]⟩
+        by simp [ψ, traceElement, Algebra.smul_def, funext_iff]⟩
     · exact ⟨_, subset_span ⟨g, .inr ⟨j, rfl⟩⟩,
         by simp [ψ, traceElement, funext_iff]⟩
   obtain ⟨_, ⟨h_mem, h_zero, ⟨_, f, rfl⟩, hf_mem, h_low, rfl⟩, h_top⟩ :=
@@ -696,7 +696,7 @@ lemma exists_diagOp_mem_ellIntegralForms (hQ : ∀ j : J, D.IsOffLevel ![] (Q.pl
     Subtype.ext (y_supp s hs)
   -- Every `δ i` vanishes on `𝓧`, so `δ₀` acts on `y` as `n₀`.
   have h_lift : (heckeAction δ₀).1 y = n₀ • y := by
-    simpa [sub_eq_zero, Algebra.algebraMap_eq_smul_one] using kill_y (δ₀ - algebraMap _ _ n₀)
+    simpa [sub_eq_zero] using kill_y (δ₀ - algebraMap _ _ n₀)
       fun x hx ↦ by simp [hδ₀_apply, h_zero _ x hx, n₀, map_prod]
   have h_proj : (heckeAction (A * δ₀)).1 l = n₀ • (heckeAction A).1 y :=
     calc _ = (heckeAction (A * δ₀)).1 y := Subtype.ext (y_eq _ fun x hx ↦ by simp [hδ₀_apply, hx])

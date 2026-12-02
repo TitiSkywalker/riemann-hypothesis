@@ -533,7 +533,7 @@ lemma isAffinelyCovered_cech {X : CommAlg A ⥤ Type 1} (hX : IsSeparatedFunctor
   have hJ : ∀ (i j : Fin (m + 1)) (B' : CommAlg A) (φ : (∐ fun _ ↦ T) ⟶ B'),
       X.map (η ≫ Sigma.ι (fun _ ↦ T) i ≫ φ) y = X.map (η ≫ Sigma.ι (fun _ ↦ T) j ≫ φ) y ↔
         J i j ≤ RingHom.ker φ.hom := by
-    simpa [e, ← X.map_comp_apply, -Functor.map_comp] using hJ_raw
+    simpa [← X.map_comp_apply, -Functor.map_comp] using hJ_raw
   -- so the universal tuple over the quotient by all `J i j` lies in the fibre power
   let π : (∐ fun _ : Fin (m + 1) ↦ T) ⟶ of A ((↑(∐ fun _ ↦ T) : Type) ⧸ iSup (uncurry J)) :=
     ofHom (mkₐ A (iSup J.uncurry))

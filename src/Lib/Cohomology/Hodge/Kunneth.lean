@@ -358,6 +358,6 @@ lemma kunneth {k : Type} [Field k] [CharZero k] {X : CommAlg k ⥤ Type 1} {d n 
       simp [lerayHirsch_single, comp_of, H.map, x', y']
       rfl
     · -- A product of degree `b + a ≠ n` has no part in degree `n`.
-      simp [θ, lerayHirsch_single, comp_of, DirectSum.of_eq_of_ne, hn]
+      simp [lerayHirsch_single, comp_of, DirectSum.of_eq_of_ne, hn]
 
 end New.Variety

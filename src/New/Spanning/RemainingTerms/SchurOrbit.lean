@@ -368,7 +368,7 @@ lemma HasCellRank.exists_isLatticeTranslate (h_rank : S.HasCellRank j γ) {p₀ 
   have h_inv : ξ * ξ' = 1 := by
     ext a b
     have ha : a.val < j.val := a.2.trans_le (min_le_right _ _)
-    simpa [hξ, ξ', paddedLeading, mul_apply, ha, Matrix.one_apply, Fin.ext_iff] using
+    simpa [hξ, ξ', paddedLeading, mul_apply, ha, Matrix.one_apply] using
       congrFun₂ h_rank.paddedLeading_mul_inv (initialIsotropicIndex j a).castSucc
         (initialIsotropicIndex j b).castSucc
   have h_eq : S.frameProducts p = S.frameProducts p₀ := hZ.trans hZ₀.symm
@@ -448,8 +448,7 @@ lemma tsum_orbit_le_of_isLatticeTranslate (h_over : γ ∈ S.termsOver c s c')
     have hQ_inv : Q * S.classCoordX₀ c = (a⁻¹).1 :=
       (Units.inv_eq_of_mul_eq_one_left (by rw [Matrix.mul_assoc, hQa])).symm
     simp [D, frameMiddle_translateByClassReps_sub (hZ hp), ← Matrix.mul_assoc Q, hQ_inv,
-      Matrix.mul_assoc,
-      ← Matrix.mul_assoc a.1]
+      Matrix.mul_assoc]
   have h_rows_le : latticeBelow ≤ colLattice (Ô E)
     ((isotropicRows Z).submatrix (initialIsotropicIndex j) _root_.id)ᴴ :=
     colLattice_le fun ⟨b, hb⟩ ↦ col_mem_colLattice (⟨b, lt_min b.2 hb⟩ : Fin (min 𝔰.ϱ j))
@@ -561,7 +560,7 @@ lemma HasCellRank.exists_majorant_lintegral_le_kernelBound (h_rank : S.HasCellRa
     fun_prop
   · -- The change of variables brings in the Jacobian that `kernelBound` carries.
     have h_det : (S.shiftScaling j v)ᴴ.det ≠ 0 := by
-      simp [shiftScaling, basisScale, prod_eq_zero_iff, Nat.Prime.ne_zero]
+      simp [shiftScaling, prod_eq_zero_iff, Nat.Prime.ne_zero]
     have h_card : card 𝔰.κ = 𝔰.k := by simp
     refine (lintegral_comp_mul_add h_det 0 h_meas).trans_le ?_
     grw [h_int, det_conjTranspose, norm_star, h_card, kernelBound, ofReal_mul (by positivity)]

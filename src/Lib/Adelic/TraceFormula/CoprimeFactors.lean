@@ -203,7 +203,7 @@ lemma columnSpace_coordProjector_map (T : Finset n) (σ : Equiv.Perm n) :
       (permGL (R := k) σ).1 * coordProjector T := by
     ext i j
     obtain rfl | hij := eq_or_ne (σ.symm i) j <;>
-      simp [coordProjector, permMatrixHom, PEquiv.toMatrix_apply, Equiv.Perm.inv_def, *]
+      simp [coordProjector, PEquiv.toMatrix_apply, Equiv.Perm.inv_def, *]
   exact columnSpace_eq_smul (permGL σ) (permGL σ) h_comm
 
 end ColumnSpace
@@ -364,7 +364,7 @@ lemma exists_finset_card_eq_natDegree (hA : ¬IsUnit A) (hB : ¬IsUnit B) (hy : 
   have h_sum : A.natDegree + B.natDegree = (Finset.univ : Finset n).card := by
     rw [← natDegree_mul hA_ne hB_ne, ← hy, charpoly_natDegree_eq_dim, Finset.card_univ]
   obtain ⟨T, -, hT⟩ := Finset.exists_subset_card_eq (Nat.le.intro h_sum)
-  exact ⟨T, by grind, by grind, hT⟩
+  exact ⟨T, by aesop, by grind, hT⟩
 
 end Projector
 

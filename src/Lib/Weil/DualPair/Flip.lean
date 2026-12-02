@@ -448,7 +448,7 @@ private lemma Modulus.flipCoords_map_vacTranslate {c : (Ô E)ˣ}
   have h_vec : idem 𝔪.places • -(↑𝔪.generator⁻¹ : 𝔸f E) • Subtype.val ∘ matrixToVec v =
       (flipCoords (s := s) hc_neg (neg_neg t).symm).finEquiv
         (star (idem 𝔪.places • (↑𝔪.generator⁻¹ : 𝔸f E) • Subtype.val ∘ y)) := by
-    simp [y, flipCoords, starCoordEquiv, funext_iff, matrixToVec]
+    simp [y, flipCoords, starCoordEquiv, funext_iff]
     grind
   rw [vacTranslate, h_vec, ← apply_finVec, map_rho, map_vacElem, ← projOn_vacElem (S := 𝔪.places),
     ← 𝔪.schrodingerOp_char_eq_translate_projOn, projOn_vacElem]

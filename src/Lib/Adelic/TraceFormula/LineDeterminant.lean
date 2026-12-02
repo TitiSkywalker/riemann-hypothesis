@@ -191,7 +191,7 @@ lemma det_one_add_smul_of_isIdempotentElem {e : End ℂ B} (he : IsIdempotentEle
     simpa only [h_range x hx] using Submodule.smul_mem _ (1 + c) hx
   have h_restrict : (1 + c • e).restrict h_stable = (1 + c) • 1 := by
     ext x
-    simpa using h_range x x.2
+    exact h_range x x.2
   have h_quotient : (range e).mapQ (range e) (1 + c • e) h_stable = 1 := by
     ext x
     simp
@@ -256,11 +256,11 @@ lemma restrict (h : LineRelation d c A Tp Tm e) {H : Submodule ℂ B} (hA : ∀ 
   c_pos := h.c_pos
   idem := by
     ext x
-    simpa using LinearMap.congr_fun h.idem.eq x
+    exact LinearMap.congr_fun h.idem.eq x
   adjoint x y := by simpa only [Submodule.coe_inner, restrict_apply] using h.adjoint x y
   mul_eq := by
     ext x
-    simpa using LinearMap.congr_fun h.mul_eq x
+    exact LinearMap.congr_fun h.mul_eq x
   commute_plus := restrict_commute h.commute_plus hA h_plus
   commute_minus := restrict_commute h.commute_minus hA h_minus
 

@@ -65,7 +65,7 @@ open MvPolynomial
   rw [h_monomial, X_pow_eq_monomial, map_smul, LinearMap.smul_apply, jet_monomial,
     jet_monomial] at h_chain
   rw [eq_div_iff (Finset.prod_ne_zero_iff.2 fun x _ ↦ mod_cast factorial_ne_zero (D x)), mul_comm]
-  simpa [prod_fintype, PowerSeries.coeff] using h_chain
+  simpa [prod_fintype] using h_chain
 
 /-- Scaling all variables of `g(∑ c_x z_x)` by `a` is scaling the variable of `g` by `a`. -/
 @[simp] lemma rescale_subst_linearSeries {a : ℂ_[p]} (c : X → ℂ_[p]) (g : PowerSeries ℂ_[p]) :
@@ -188,7 +188,7 @@ lemma norm_conj_pow_sub_partner_le {P : Parameters} {s p : ℕ} [Fact p.Prime] [
   let a : valRingCp p := ⟨ιₚ (conj (Φ τ y)), hy.norm_conj_le_one _⟩
   let b : valRingCp p := ⟨ιₚ (Φ (P.partner s p e τ) y), hy.norm_le_one (ιₚ.comp _)⟩
   have h_int : piPrimeInt P.d ∣ (N * a) ^ p ^ e - N * b := by
-    simpa [piPrimeInt_dvd_iff, a, b, ← hα, coe_star_ringOfIntegers, map_star_complex] using
+    simpa [piPrimeInt_dvd_iff, b, ← hα, coe_star_ringOfIntegers, map_star_complex] using
       norm_pow_sub_conj_partner_le he τ (star α)
   have h_fermat : piPrimeInt P.d ∣ (N : valRingCp p) ^ p ^ e - N := by
     have h_mod : (p : ℤ) ∣ (N : ℤ) ^ p ^ e - N :=

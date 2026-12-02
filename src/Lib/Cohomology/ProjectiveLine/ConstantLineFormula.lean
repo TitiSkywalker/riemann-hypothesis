@@ -492,7 +492,7 @@ lemma hasLineFormula_locallyConstant {ℓ : ℕ} (A : Type) [CommRing A] [Invert
   have h_mem : π ∈ span {pFlat} • (⊤ : Submodule OFlat _) :=
     (LinearMap.ker_tensorProductMk _).le h_zero
   obtain ⟨a, ha_mem, ha_eq⟩ : ∃ a ∈ IsLocalRing.maximalIdeal OFlat, pFlat * a = pFlat := by
-    simpa [π, Submodule.mem_smul_top_iff, mem_span_singleton_mul] using h_mem
+    simpa [Submodule.mem_smul_top_iff, mem_span_singleton_mul] using h_mem
   obtain rfl : a = 1 := mul_left_cancel₀ pFlat_ne_zero (ha_eq.trans (mul_one pFlat).symm)
   exact (IsLocalRing.mem_maximalIdeal 1).mp ha_mem isUnit_one
 

@@ -362,8 +362,7 @@ translates ρ(x)v⁺ under the compact group (`USign 1` at each place, acting in
 lemma eq_zero_of_forall_map_translate_highestVector_eq_zero [DecidableEq n]
     (hl : ∀ w : Φ, (l w).Injective) (e : Φ → ℤ) (f : (WeylIndex n κ → ℂ) →ₗ[ℂ] ℂ)
     (hf : ∀ x : Φ → USign 1, f (conjWeylRep κ e (s := 1) x (highestVector κ l)) = 0) :
-    f = 0 := by
-  exact LinearMap.ext fun u ↦ apply_eq_zero_of_mul_gramForm_highestVector hl e f u (by simp [hf])
+    f = 0 := LinearMap.ext fun u ↦ apply_eq_zero_of_mul_gramForm_highestVector hl e f u (by simp [hf])
 
 /-- Let each `l w` be injective, and let v⁺ = `New.highestVector κ l`. The translates ρ(x)v⁺ under
 the compact group (`USign 1` at each place, acting in weight (κ, e) by ρ = `New.conjWeylRep`) span
@@ -547,7 +546,7 @@ lemma IsHCParam.prod_formalDegree (h : IsHCParam κ e l) :
       ∫ x : Φ → USign (1 : n → ℤˣ), ∏ w : Φ, (‖(l w).dsCoeff (x w).val‖ : ℂ) ^ 2 := by
     simp [formalDegree, ← integral_fintype_prod_eq_prod, ← integral_complex_ofReal, volume_pi]
   refine inv_injective (ofReal_injective ?_)
-  simpa [← prod_inv_distrib] using h_split.trans h_mean
+  simpa using h_split.trans h_mean
 
 end New
 

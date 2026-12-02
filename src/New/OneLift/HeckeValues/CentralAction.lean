@@ -257,7 +257,7 @@ lemma LValueData.isOrthogonalToFalseLifts_sum_normalizedCentralOp_inv
   have h_zero : inner ℂ (∑ c, Y.normalizedCentralOp (s c) y) Ξ = 0 :=
     hΞ w hw hS _ ⟨sum_mem fun c _ ↦ h_mem (s c),
       Y.sum_normalizedCentralOp_mem_ker_normalizedDescent h_aut hs hy_orth⟩
-  simpa [inner_sum, inner_normalizedCentralOp, ← sum_inner] using h_zero
+  simpa [inner_sum, inner_normalizedCentralOp] using h_zero
 
 open scoped Classical in
 /-- Let `Y` be data for a theta lift from `U(1)` to the definite `U(n)` over the CM field `D.E`,

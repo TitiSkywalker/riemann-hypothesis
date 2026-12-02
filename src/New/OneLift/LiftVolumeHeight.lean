@@ -463,7 +463,7 @@ lemma card_prod_mul_card_tightFrameIndex_mul_sq_le (j : D.LiftIndex) :
     refine le_of_sq_le_sq ?_ (exp_pos _).le
     rwa [← exp_nat_mul, Nat.cast_two, mul_div_cancel₀ _ two_ne_zero]
   have h_card : N ≤ exp (A / 2) := (le_mul_of_one_le_right (Nat.cast_nonneg _) h_aut).trans h_root
-  have h_pow_x_le : 6 * D.x ^ 999 ≤ A / 2 := by simpa [hA] using D.le_of_hasLogBound
+  have h_pow_x_le : 6 * D.x ^ 999 ≤ A / 2 := by simpa using D.le_of_hasLogBound
   calc
     _ = N * (N * D.chosenGroupOrder) ^ 2 * (Nat.card (ColumnFilling (fun _ ↦ D.SecondFactorIndex)
         (untwistedDescentPair j).colsMinus) * hookNumberMinus j ^ 2) ^ 2 := by

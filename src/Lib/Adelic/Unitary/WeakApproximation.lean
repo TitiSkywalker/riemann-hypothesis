@@ -262,7 +262,7 @@ lemma eventually_tendsto_cayleyMap (g : G E s) (e : 𝔸 E) {K : Type*} [NormedF
   have hJ : J.det ≠ 0 := ((isUnit_iff_isUnit_det _).1 (V.isUnit_J.map φ.mapMatrix)).ne_zero
   have h_det : (1 + φ c • γ.map f).det ≠ 0 := by
     have h_eq : 1 + φ c • γ.map f = -φ c • (algebraMap K _ (-(φ c)⁻¹) - γ.map f) := by
-      simp [algebraMap_eq_smul_one, smul_sub, smul_smul, hc_ne]
+      simp [algebraMap_eq_smul_one, smul_sub, hc_ne]
     rw [h_eq, det_smul]
     simpa [hc_ne, isUnit_iff_isUnit_det] using spectrum.notMem_iff.1 hc
   let C : Matrix n n K := cayleyTransform (φ c • γ.map f)
@@ -279,7 +279,7 @@ lemma eventually_tendsto_cayleyMap (g : G E s) (e : 𝔸 E) {K : Type*} [NormedF
       cayleyTransform_map, map_ofNat]
   have gram : φ (star c.1) • γᴴ.map f * J * φ c • γ.map f = J := by
     have h_gram : γᴴ.map f * J * γ.map f = J := by
-      simpa [J, φ, γ, coe_comp] using congrArg (map · f) (V.toRatCoords g).prop
+      simpa [J, φ, coe_comp] using congrArg (map · f) (V.toRatCoords g).prop
     simp [smul_smul, mul_comm (φ c), h_norm, h_gram]
   obtain ⟨h_det_star, skew⟩ := cayleyTransform_mul_eq_neg gram hJ h_det
   have u_value : u (γ.map f) (γᴴ.map f) = C := by
@@ -400,7 +400,7 @@ lemma weak_approximation {S : Set (FinPlace E)} (hS : S.Finite) :
   refine mem_closure_of_tendsto (h_tendsto.mul_const _) (.of_forall fun p ↦ ?_)
   set x : G E s := V.cayleyMap c p.1
   let h : Gf E n := (x⁻¹ * (π x * ((π g)⁻¹ * g))).2
-  have h_triv : h ∈ trivialOn n S := by simp +contextual [h, π, atPlace_componentOn, trivialOn]
+  have h_triv : h ∈ trivialOn n S := by simp +contextual [h, π, atPlace_componentOn]
   have h_eq : x * (1, h) = π x * ((π g)⁻¹ * g) := Prod.ext (by simp [π]) (by simp [h])
   -- `cayleyMap` is by definition in the range `V.Γ` of `V.ratEmbed`.
   exact ⟨(⟨x, _, rfl⟩, ⟨h, h_triv⟩), h_eq⟩

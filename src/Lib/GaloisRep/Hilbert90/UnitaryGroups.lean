@@ -161,7 +161,7 @@ private lemma sq_eq_one_of_forall_mk_eq {Q w : O[X]} {m : O} {k : ℕ} (hk : k �
       linear_combination mk Q X * hρw
     ext a
     · simp [hρ, ← mk_C, starRingEnd_apply]
-    · simpa [sq, ← mk_X] using h_ρρX
+    · simpa [sq] using h_ρρX
 
 /-- Descent in the `θ`-fixed part of the profinite ring `O[X]/Q`, for `τ` tame at level `0` fixing
 `c` (with `c - star c` a unit), `m` fixed by `τ` and `star`, and `k ≤ 1`. Here `θ` applies `τ` to
@@ -391,7 +391,7 @@ lemma unitary_hilbert90_at_level (hO : IsProfiniteRing O) {m c : O}
   obtain ⟨g, V, hg, hg_fix, hg_frame⟩ :=
     exists_fixed_orthonormal_frame hO h_tame_zero hc hc_unit hτ hkk_unit (by simp) h_fix
   have h_lev : k.valᴴ * k.val - 1 = m • (W + Wᴴ * k.val) := by
-    simp [hk, hm_star, mul_add, add_mul, smul_add, smul_smul, add_comm, add_left_comm, add_assoc,
+    simp [hk, hm_star, mul_add, add_mul, smul_add, smul_smul, add_left_comm, add_assoc,
       sub_eq_iff_eq_add']
   refine ⟨of isUnit_one (k.val * g) (by simpa [conjTranspose_mul, Matrix.mul_assoc] using hg_frame),
     W + k.val * V * (W + Wᴴ * k.val), ?_, ?_⟩
@@ -499,7 +499,7 @@ lemma hilbert90_finite_idele [NumberField K]
       obtain ⟨c, hc_dvd, hc⟩ := hx
       exact ⟨c, dvd_smul_of_dvd r hc_dvd, hc⟩
   have one_mem : (1 : 𝔸f L) ∈ Submodule.span L (Function.fixedPoints τ) := by
-    simpa [smul_smul, Ideal.mem_bot.not.mp hr] using h_span (r⁻¹ • 1)
+    simpa [Ideal.mem_bot.not.mp hr] using h_span (r⁻¹ • 1)
   obtain ⟨c, hc_dvd, hc⟩ := divisible 1 one_mem
   exact ⟨c, isUnit_of_dvd_one hc_dvd, hc⟩
 

@@ -61,5 +61,5 @@ lemma New.zeta_zeros_on_line : RiemannZetaZerosOnLine := by
   have h_le (z : ℂ) (hz1 : z ≠ 1) (hz : riemannZeta z = 0) : z.re ≤ 1 / 2 :=
     le_of_not_gt fun hlt ↦ h 1 1 z hlt (.inr hz1) (by simpa using hz)
   have h_upper : s.re ≤ 1 / 2 := h_le s hs1 h_zero
-  have h_lower : 1 - s.re ≤ 1 / 2 := by simpa using h_le (1 - s) (by simpa using hs0) h_zero'
+  have h_lower : 1 - s.re ≤ 1 / 2 := h_le (1 - s) (by simpa using hs0) h_zero'
   linarith

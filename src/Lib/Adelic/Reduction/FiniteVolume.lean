@@ -190,7 +190,7 @@ lemma exists_isCompact_profileBases :
     exact inv_anti₀ (mul_pos (by simp) (by positivity)) hvol
   · have h_pow : ((2 ^ (2 * numInfPlaces E) : ℕ) : ℝ) ^ ∑ i, x i ≤ C :=
       hvol.trans' (by simpa [field] using hy)
-    exact (Int.zpow_le_iff_le_log (by simp [one_lt_pow₀]) (by positivity)).1 h_pow
+    exact (Int.zpow_le_iff_le_log (by simp) (by positivity)).1 h_pow
 
 end New.Core
 
@@ -252,7 +252,7 @@ lemma star_frame_mul_gram_eq_star_dyadicDiag_inv_mul (J Y : GL n E) (y : GL n (�
     star (y⁻¹ * Y.map toAdele * (dyadicDiag x)⁻¹) * (star y * J.map toAdele * y) =
       star (dyadicDiag x : GL n (𝔸 E))⁻¹ * ((formDual J Y)⁻¹.map toAdele * y) := by
   ext1
-  simp [formDual, mul_assoc, star_eq_conjTranspose, conjTranspose_nonsing_inv]
+  simp [formDual, mul_assoc, star_eq_conjTranspose]
 
 /-- The conjugate transpose of `(dyadicDiag x)⁻¹` times the projection off `s` is diagonal, with
 entry `0` at the indices in `s` and, at the other indices `j`, the idele that is `2 ^ (-x j)` at
@@ -331,7 +331,7 @@ lemma exists_isBoundedDualBasis {K : Set (GL n (𝔸 E))} (hK : IsCompact K) :
       ← map_zpow, ← map_inv, field] using h_long
   have h_frame : A ∈ C := ⟨(B, B.val * A), ⟨hB_mem, hΔ⟩, B.inv_mul_cancel_left A⟩
   have h_gram : Aᴴ * (star y * J.map toAdele * y).val * A = (Zᴴ * J.val * Z).map toAdele := by
-    simp [A, mul_assoc, star_eq_conjTranspose, ← Matrix.map_mul, conjTranspose_nonsing_inv]
+    simp [A, mul_assoc, star_eq_conjTranspose, conjTranspose_nonsing_inv]
   -- `dyadicDiag x` is `1` at the finite places.
   have h_finite : finitePartGL B = finitePartGL ((formDual J Y)⁻¹.map toAdele * y) := by
     simp [hB_eq, Units.ext_iff, dyadicDiag, twoAtInfinity, star_eq_conjTranspose, ← map_zpow,
@@ -491,7 +491,7 @@ lemma Core.two_pow_sq_le_encard_profileBases {M : Set (GL n (𝔸 E))} {x : n �
   let Z : GL n E := .mk'' (1 + (of u.curry)ᵀ) (by simp [h_det])
   -- The conjugate of `Z` by the diagonal matrix of `x` has its entries in the unit box.
   have h_conj : dyadicDiag x * Z.map toAdele * (dyadicDiag x)⁻¹ ∈ unitBoxGL E n := by
-    refine ⟨fun i j ↦ ?_, by simp [Z, field]⟩
+    refine ⟨fun i j ↦ ?_, by simp [field]⟩
     have h_box : (D⁻¹.val *ᵥ toAdele ∘ u) (j, i) ∈ Metric.closedBall 0 1 ×ˢ Ô E :=
       prod_mono_left Metric.ball_subset_closedBall (hu (j, i))
     -- The `(i, j)` entry is `1` if `i = j`, is `0` if `x j ≤ x i`, else is the entry of `h_box`.

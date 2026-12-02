@@ -209,7 +209,7 @@ lemma New.Period.eq_zero_of_smul_eq_cyclotomicGp_zpow_smul {p : ℕ} [ThePrime p
     have h_inv_fixed (g : Gp p) (hg : g ∈ cyclotomicGp.ker) : g • y⁻¹ = y⁻¹ := by
       simp [hy g, MonoidHom.mem_ker.mp hg]
     have h_at_inv : 1 ≤ C * ‖1 - y * y⁻¹‖ := by
-      simpa using h_ax (1 - y • ContinuousMap.id ℂ_[p]) (by simpa using key) y⁻¹ h_inv_fixed
+      simpa using h_ax (1 - y • ContinuousMap.id ℂ_[p]) (key) y⁻¹ h_inv_fixed
     simp [mul_inv_cancel₀ hy₀, zero_lt_one.not_ge] at h_at_inv
   intro w hw
   -- A positive power of an element with character `p + 1` fixes `w`, since the stabilizer of `w`
@@ -229,7 +229,7 @@ lemma New.Period.eq_zero_of_smul_eq_cyclotomicGp_zpow_smul {p : ℕ} [ThePrime p
     have h_pow : ((p + 1) ^ N) ^ n.natAbs = 1 :=
       Nat.cast_injective (R := ℤ_[p]) (by simpa [hγ] using Units.ext_iff.mp h_unit)
     -- `(p + 1) ^ N` with `N ≥ 1` has no nonzero power equal to `1`
-    simp [pow_eq_one_iff, hn, NeZero.ne, Nat.ne_of_gt hN] at h_pow
+    simp [hn, NeZero.ne, Nat.ne_of_gt hN] at h_pow
   -- For `z = y * w / (a - 1)` with `a = cyclotomicGp γ ^ n` one has `γ • z - z = y * w`.
   let z : ℂ_[p] := ((((cyclotomicGp γ ^ n : ℤ_[p]ˣ) : ℤ_[p]) : ℚ_[p]) - 1)⁻¹ • y * w
   have hz : ∀ g ∈ cyclotomicGp.ker, g • z = z := by
@@ -373,8 +373,7 @@ lemma New.Period.le_of_hodgeTate_stable {p : ℕ} [ThePrime p] {ι : Type*} [Fin
         (Pi.basisFun ℂ_[p] ι).repr (fun l ↦ (cyclotomicGp g ^ u l).val • g • w l) j = 0 := by
       simp +contextual [w]
     have h_coord : v k * ((cyclotomicGp g ^ u i).val • g • w i) =
-        ((cyclotomicGp g ^ u k).val • g • w k) * v i := by
-      simpa using congrFun (h_prop _ hg h_supp k) i
+        ((cyclotomicGp g ^ u k).val • g • w k) * v i := congrFun (h_prop _ hg h_supp k) i
     rw [← mul_right_inj' hk, h_coord]
     simp [w, hk]
   -- By Tate's theorem the coordinates with `u i ≠ u k` vanish; the others are fixed, so
@@ -422,7 +421,7 @@ lemma forall_smul_eq_iff_mem_localFieldOf {x : ℂ_[p]} :
     -- by Ax's theorem `x` is algebraic
     have h_near : ∀ᶠ g : Gp p in Filter.map toGp (nearOne Γ), g • x = x := by simp [hx]
     obtain ⟨a, rfl⟩ := exists_algebraic_of_fixed_near_one (nhds_one_le_map_nearOne Γ h_near)
-    exact ⟨a, by simpa [smul_coe_Cp] using hx, rfl⟩
+    exact ⟨a, by simpa using hx, rfl⟩
   · rintro ⟨a, ha, rfl⟩
     simpa [smul_coe_Cp] using ha
 

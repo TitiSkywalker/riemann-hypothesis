@@ -138,7 +138,7 @@ lemma mulVec_mem_lattice_mul :
 is integral, that is, lies in `stdLevel E ι`. -/
 lemma lattice_le_iff : V.lattice x' ≤ V.lattice x ↔ x⁻¹ * x' ∈ stdLevel E ι := by
   have h_frame : (V.xFin * x.val)⁻¹ = (x⁻¹ * x').val * (V.xFin * x'.val)⁻¹ := by
-    simp [Gf.coe_mul, Gf.coe_inv, mul_assoc]
+    simp [Gf.coe_mul, Gf.coe_inv]
   refine ⟨fun h ↦ mem_stdLevel.2 fun i j ↦ ?_, fun h y hy ↦ ?_⟩
   · -- The column `j` of the frame of `x'` lies in the lattice of `x`.
     have h_column : (V.xFin * x'.val).val *ᵥ Pi.single j 1 ∈ V.lattice x :=
@@ -162,7 +162,7 @@ lemma conj_mem_stdLevel_iff :
   rw [← lattice_le_iff (V := V)]
   refine ⟨fun h y hy ↦ h (mulVec_mem_lattice_mul.2 hy), fun h z hz ↦ ?_⟩
   obtain ⟨y, rfl⟩ : ∃ y, V.ratCoordMatrixFin g *ᵥ y = z :=
-    ⟨V.ratCoordMatrixFin g⁻¹ *ᵥ z, by simp [ratCoordMatrixFin, Gf.coe_inv, mul_assoc]⟩
+    ⟨V.ratCoordMatrixFin g⁻¹ *ᵥ z, by simp [ratCoordMatrixFin, mul_assoc]⟩
   exact h y (mulVec_mem_lattice_mul.1 hz)
 
 /-- The matrix of a finite point `g` in rational coordinates preserves the Gram matrix of `V`. -/
@@ -243,7 +243,7 @@ lemma stringProj_stringProj (y : ι → 𝔸f E) : Y.stringProj (Y.stringProj y)
   stringProj_eq_self_iff.2 (stringProj_apply_inl y)
 
 lemma mem_latticeMinus : y ∈ Y.latticeMinus x ↔ y ∈ V.lattice x ∧ Y.stringProj y = y := by
-  simp only [latticeMinus, Submodule.mem_inf, Submodule.restrictScalars_mem, LinearMap.mem_range]
+  simp only [latticeMinus, Submodule.mem_inf, Submodule.restrictScalars_mem]
   refine and_congr_right fun _ ↦ ⟨?_, fun h ↦ ⟨y, h⟩⟩
   rintro ⟨z, rfl⟩
   exact stringProj_stringProj z
@@ -271,7 +271,7 @@ lemma formFin_stringProj (y z : ι → 𝔸f E) :
     V.formFin (Y.stringProj y) z = V.formFin y (Y.stringProj z) := by
   -- The Gram matrix has no entries between `X` and the string.
   simp [Space.formFin, Y.gram_eq, gradedGram, dotProduct, mulVec, ← Y.indexEquiv.sum_comp,
-    stringProj_apply_inl, stringProj_apply_inr, Finset.mul_sum]
+    stringProj_apply_inl, stringProj_apply_inr]
 
 /-- A vector `z` of `X^⊥` lies in the intersection `Λ'⁻` of the lattice of `x` with `X^⊥` if and
 only if its products with the projection `Λ'⁺` of this lattice to `X^⊥` are integral. -/
@@ -305,7 +305,7 @@ lemma exists_isPrimitiveMatrix_basis :
   let S : Matrix ι (Fin s) (𝔸f E) := inclMatrix (𝔸f E) fun b ↦ Y.indexEquiv (.inr b)
   have h_left : Sᵀ * S = 1 := by
     ext1 a b
-    simp [S, inclMatrix, mul_apply, one_apply, eq_comm]
+    simp [S, inclMatrix, mul_apply, one_apply]
   have h_proj (y : ι → 𝔸f E) : Y.stringProj y = S *ᵥ Sᵀ *ᵥ y := by
     ext1 i
     obtain ⟨a | a, rfl⟩ := Y.indexEquiv.surjective i <;>

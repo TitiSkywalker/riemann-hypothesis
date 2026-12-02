@@ -123,7 +123,7 @@ lemma IsStep.isNormRoot_of_one_side {μ : (𝔸f E)ˣ →* ℂˣ} (hμ : IsStep 
       -- other places `1 * 1 = 1`
       rw [h_norm]
       by_cases hu : u.below E ∈ T
-      · simp [← U.inv_val_eq_conjTranspose, Matrix.map_sub, ev_idem, mem_B, hu, hT _ hu, cutGL,
+      · simp [Matrix.map_sub, ev_idem, mem_B, hu, hT _ hu, cutGL,
           star_idem, Matrix.map_add, map_smul', below_star]
       · by_cases hu' : star (u.below E) ∈ T <;>
           simp [← U.inv_val_eq_conjTranspose, Matrix.map_sub, ev_idem, mem_B, hu, hu', cutGL,
@@ -136,7 +136,7 @@ lemma IsStep.isNormRoot_of_one_side {μ : (𝔸f E)ˣ →* ℂˣ} (hμ : IsStep 
       congrArg (Matrix.map · (evalAt u)) ha
     show (a : Matrix n n (𝔸f E')).map (evalAt u) =
       aeval ((γ : Matrix n n (𝔸f E')).map (evalAt u)) (z.map (evalAt u))
-    simpa [hB, mem_B, ev_idem, hz, hT, hu, h_adj, placesAbove, star_idem, map_smul', below_star,
+    simpa [mem_B, ev_idem, hz, hT, hu, h_adj, placesAbove, star_idem, map_smul', below_star,
       map_aeval_matrix] using ha_u
 
 /-- Let `π` be a representation of the unitary group over `E'`, let `u` be a split place of `E'`
@@ -270,7 +270,7 @@ lemma exists_places_above_one_side {S : Set (FinPlace E)} (h_split : ∀ w ∈ S
     exact hV_inj_pair hu hv h_pair_eq
   refine ⟨V, hV, hV_inj, ?_, subset_antisymm ?_ ?_⟩
   · rintro _ ⟨u, hu, rfl⟩ ⟨v, hv, hvu⟩
-    have h_pair_eq : belowPair E u = belowPair E v := by simp [belowPair, hvu, Sym2.eq_swap]
+    have h_pair_eq : belowPair E u = belowPair E v := by simp [belowPair, hvu]
     obtain rfl : u = v := hV_inj_pair hu hv h_pair_eq
     exact h_split _ (hV hu) hvu.symm
   · rintro w (hw | hw)

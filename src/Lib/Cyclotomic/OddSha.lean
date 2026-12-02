@@ -455,7 +455,7 @@ lemma New.exists_character_components {N : ℕ} [NeZero N] {E : Type} [Field E] 
   have hz (ψ : DirichletCharacter O N) : z ψ ∈ component l e ψ n := by
     refine ⟨sum_mem fun _ _ ↦ .comp (h_loc.comp_continuous ?_) fun y ↦ _ • y (),
       fun g k ↦ ?_, ?_⟩
-    · simp only [hι.continuous_iff, comp_def, hb, conj_apply, mul_assoc]
+    · simp only [hι.continuous_iff, comp_def, hb, conj_apply]
       fun_prop
     -- The cocycle rule: `T ψ u k` depends only on the coset of `u` modulo `cycloGalGroup N`, and
     -- right multiplication by `g` permutes the cosets.
@@ -465,7 +465,7 @@ lemma New.exists_character_components {N : ℕ} [NeZero N] {E : Type} [Field E] 
         -- With `T` unfolded; `h_add` relates `x (b (ι u * v) k)` to `x (b v k)`.
         show (cyclotomicPowDirichlet l e ψ (ι u * v)).val • x (b (ι u * v) k) () =
           (cyclotomicPowDirichlet l e ψ v).val • x (b v k) ()
-        simp_all [cyclotomicPowDirichlet, h_add v k u⁻¹ (u⁻¹ * b (ι u * v) k), mul_assoc, tateTwist,
+        simp_all [cyclotomicPowDirichlet, h_add v k u⁻¹ (u⁻¹ * b (ι u * v) k), tateTwist,
           cyclotomicInv, smul_smul, mul_pow, mul_comm, mul_left_comm]
       -- Right multiplication by `g` permutes the cosets of the `σ t`.
       have h_shift : ∑ t, T ψ (σ t * g) k = ∑ t, T ψ (σ t) k := by
@@ -618,7 +618,7 @@ lemma New.OddPart.length_shaOdd_le_of_sq_lt {N : ℕ} [NeZero N] {E : Type} [Fie
     simp only [Fintype.card_prod, ZMod.card_units_eq_totient, Fintype.card_fin]
     grw [card_eq_nat_card, card_eq_totient_of_hasEnoughRootsOfUnity, h_tot_le, h_val,
       add_one_le_of_lt h_pow]
-    nlinarith
+    linarith
   · -- The odd components of `z` vanish, so `z` is killed by `4 * φ N`, which is prime to `l`.
     obtain ⟨hz_comp, h_kill_of_odd⟩ := h_split z hz
     have h_van' (u : (ZMod N)ˣ) (ψ : DirichletCharacter O N) (i : Fin (X.factorization l + 1)) :

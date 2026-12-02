@@ -368,7 +368,7 @@ lemma pow_le_norm_aeval {K L : Type*} [Field K] [IsAlgClosed K] [NormedField L] 
   have h_norm_aeval : ‖aeval x f‖ = ‖algebraMap K L f.leadingCoeff‖ *
       (f.roots.map fun w : K ↦ ‖x - algebraMap K L w‖).prod := by
     nth_rw 1 [(splits f).eq_prod_roots]
-    simp [← normHom_apply, map_multiset_prod]
+    simp [map_multiset_prod]
   have h_prod : r ^ f.roots.card ≤ (f.roots.map fun w : K ↦ ‖x - algebraMap K L w‖).prod := by
     simpa using prod_map_le_prod_map₀ (fun _ ↦ r) _ (fun _ _ ↦ hr_nonneg) h_roots_far
   grw [h_norm_aeval, ← card_roots_eq_natDegree, h_prod]

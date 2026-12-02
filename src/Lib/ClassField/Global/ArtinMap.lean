@@ -296,7 +296,7 @@ lemma artinMap_map_adeleNorm {Γ' : Type} [Group Γ'] [TopologicalSpace Γ'] [Mu
         ((hw.isNormCompatible φ.toMonoidHom j hφ hj).localArtin_localNorm hs.symm)
     -- So both homomorphisms take the value `χ (φ s)`.
     refine (congrArg (abelianLift χ) h_norm).trans ?_
-    simp [hw.artinAt_eq_of_localArtin_eq hs.symm, abelianLift_mk, QZChar.comap]
+    simp [hw.artinAt_eq_of_localArtin_eq hs.symm, QZChar.comap]
   have hy_mem : y ∈ H := mem_of_locIdele_mem H_closed fun w ↦ loc_mem w (ideleAt w y)
   calc abelianLift χ (artinMap Γ (y.map (adeleNorm K L)))
       = abelianLift (comap φ χ) (artinMap Γ' y) := hy_mem

@@ -220,7 +220,7 @@ lemma HasNoSmallRelations.inv_scalar_on_blocks {c : N → Fin n} (he : HasNoSmal
     -- If `α` missed the variable `X (c a)`, only `p₀` would contribute to the coefficient of `α`.
     have h_coeff : ((p.aeval y) a a).coeff α = 0 := by simp [hp_root]
     rw [hp_split] at h_coeff
-    simpa [y, algebraMap, comp_def, mul_assoc, coeff_X_mul', hα_zero] using h_coeff
+    simpa [y, algebraMap, mul_assoc, coeff_X_mul', hα_zero] using h_coeff
   -- Now `n ≤ ∑ i, α i ≤ p.natDegree < m ≤ n + 1`, so each variable occurs once.
   have h_card : n ≤ ∑ i, α i := by simpa using sum_mono hα_pos
   have hα_one : ⇑α = 1 := by

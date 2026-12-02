@@ -206,7 +206,7 @@ private lemma map_colVector_eq_sum
   · -- Column `m` of `p ∈ blockParahoric (min m)` has a unit entry in a row `r ≥ m`: take `r`
     -- with `p⁻¹ m r` and `p r m` units; `r < m` is excluded as `p⁻¹ ∈ blockParahoric (min m)`.
     have not_column : ¬∃ p, residueCol m p = c := fun ⟨p, hp⟩ ↦ by
-      simp [← hp, residueCol, reduceParahoric, Subgroup.inclusion] at h_vanish
+      simp [← hp, residueCol, reduceParahoric] at h_vanish
       grind [exists_v_entry_eq_one_of_mem_intGL (mem_blockParahoric.mp p.property).left m,
         mem_blockParahoric.mp (inv_mem p.property)]
     grind [colVector_eq_zero_of_not_exists, sum_eq_zero]
@@ -222,7 +222,7 @@ private lemma map_colVector_eq_sum
   have column : residue _ ∘ c = residueCol m
       (⟨u, by grind⟩ * ⟨_, permGL_swap_mem_blockParahoric_min hj_ge⟩) := by
     simp [funext_iff, residueCol, reduceParahoric, hu_val, PEquiv.mul_toMatrix_toPEquiv]
-  rw [column, colVector_residueCol hx, sum_eq_single j (by grind) (by grind)]
+  rw [column, colVector_residueCol hx, sum_eq_single j (by grind) (by aesop)]
   simpa using hφ u hu_mem (ρ (permGL (swap m j)) x)
 
 /-- `blockParahoric (min m)` permutes the vectors `colVector m x c` through its action on the
@@ -307,7 +307,7 @@ lemma exists_compactMean_and_swap_eq_sum [IsSmoothRep ρ.ρ]
     have h_row (r : Fin N) (hr : r ≠ m) : reduceParahoric m s i r = 0 := by
       simp [s, reduceParahoric, hr.symm]
     have swap_Y : ρ (permGL (swap m i)) (Y {m}) = Y {i} := by
-      simpa [Y, s] using apply_sum_colVector hx s {m} i (by simpa using h_row)
+      simpa [Y] using apply_sum_colVector hx s {m} i (by simpa using h_row)
     have indices : ({j | m ≤ j ∧ {i} ⊆ Iic j} : Finset (Fin N)) = Ici i := by grind
     rw [swap_Y, φ_Y, indices, ← sum_Ioi_add_eq_sum_Ici, mul_sum]
     -- For `j > i` the set `{j, i}` has two elements, which gives one more factor `1 - q⁻¹`.
@@ -501,7 +501,7 @@ lemma New.IsExponent.apply_swap_diagGL_mulSingle {F : Type*} [Field F] [Valued F
   have h_val_le (a b : Fin N) (h_lt : σ b < σ a) : v (t (σ b)).val ≤ v (t (σ a)).val ∨
       update (min (m : ℕ)) m N a ≤ update (min (m : ℕ)) m N b ∧
         v (t (σ b)).val ≤ v (t (σ a)).val * exp 1 := by
-    simp +decide [t, σ, apply_ite, ite_apply, hϖ, mulSingle_apply, update_apply]
+    simp +decide [t, σ, apply_ite, ite_apply, hϖ, mulSingle_apply]
     grind
   have h_prod : permGL σ * diagGL (mulSingle m ϖ⁻¹) = diagGL t * permGL σ := by
     simp [t, σ, diagGL_mul_permGL, mulSingle_comp_equiv]
@@ -532,7 +532,7 @@ lemma New.IsExponent.eq_zero_of_apply_permGL_swap_eq_zero {F : Type*} [Field F] 
   | succ j ih =>
     by_contra h_ne
     have hmj : m ≤ j :=
-      le_of_not_gt fun h_lt ↦ h_ne (by simpa [← Perm.one_def] using h_swap m (by grind))
+      le_of_not_gt fun h_lt ↦ h_ne (by simpa [← Perm.one_def] using h_swap m (by tauto))
     -- Put `a i = (q - 1) q ^ i l_i x`. There are an average over `P` on which `l` is
     -- `∑_{i ≥ m} a i`, and a vector `z` fixed by the `p ∈ P` with row `m` in `𝔭` off the diagonal,
     -- with `l_i z = a i + (1 - 1 / q) ∑_{i' > i} a i'` for `i ≥ m`.
@@ -554,7 +554,7 @@ lemma New.IsExponent.eq_zero_of_apply_permGL_swap_eq_zero {F : Type*} [Field F] 
     -- Conjugation by `b⁻¹` carries the group fixing `x` into the group fixing `z`.
     have hx' (p : GL (Fin N) F) (hp : p ∈ blockParahoric (min m))
         (hp_col : ∀ r ≠ m, v (p r m) < 1) : ρ p x' = x' := by
-      simpa [x', b, hx p hp hp_col, Representation.inv_apply_eq_iff] using
+      simpa [x', hx p hp hp_col, Representation.inv_apply_eq_iff] using
         hz ⟨b⁻¹ * p * b, New.conj_diagGL_mulSingle_mem_blockParahoric hϖ hp hp_col⟩
     -- For `i ≥ j` the terms beyond `i` vanish; the two parts of `l_i x'` cancel if `i = j` and are
     -- both zero if `i > j`.
@@ -565,7 +565,7 @@ lemma New.IsExponent.eq_zero_of_apply_permGL_swap_eq_zero {F : Type*} [Field F] 
       have hz_i : l (ρ (permGL (Equiv.swap m i)) z) = a i := by
         rw [hz_sum i (hmj.trans hi), h_beyond, mul_zero, zero_add]
       obtain rfl | h_lt : j = i ∨ j < i := j.eq_or_lt_of_le hi
-      · simp [x', h_shift, hz_i, a, field]
+      · simp [x', h_shift, hz_i, field]
       · simp [x', h_shift, hz_i, a, h_swap i h_lt]
     have hx'_zero :
         (θ j ϖ).val * l (ρ (permGL (Equiv.swap m m)) (ρ b z)) = q ^ N * ((1 - q⁻¹) * l x) := by

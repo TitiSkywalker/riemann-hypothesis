@@ -145,7 +145,7 @@ lemma isEquiv [NumberField K] (h : IsPlaceOver A v) :
   have h_le : v.valuationSubringAtPrime K ≤ A.comap (algebraMap K Ω) := by
     -- A denominator `s ∉ v` has its inverse in `A`, so the fraction `a / s` lies in `A`.
     rintro _ ⟨a, s, hs, rfl⟩
-    have hs_inv : (algebraMap K Ω s)⁻¹ ∈ A := by simp_all [Ideal.primeCompl]
+    have hs_inv : (algebraMap K Ω s)⁻¹ ∈ A := by simp_all
     simp_all [mul_mem, algebraMap_ringOfIntegers_mem]
   -- If the pullback were all of `K`, no nonzero integer would be a nonunit of `A`, so `v = 0`.
   have h_ne : A.comap (algebraMap K Ω) ≠ ⊤ := fun h_top ↦ by
@@ -310,8 +310,7 @@ lemma finite_ramified {U : Subgroup Γ} (hU : U.IsOpen) :
   have h_small : A.valuation (σ • (x : Ω) - (x : Ω) ^ 1) < 1 :=
     h_ine x (A.valuation_le_one ⟨_, algebraMap_ringOfIntegers_mem A x⟩)
   have h_mem : g • x - (1 : Γ) • x ∈ centrePrime Ω A := by
-    simpa [mem_centrePrime, hσ, valuationVia, ← RingOfIntegers.coe_eq_algebraMap,
-      New.smul_algebraMap_eq_algebraMap_smul] using h_small
+    simpa [mem_centrePrime, hσ, valuationVia, New.smul_algebraMap_eq_algebraMap_smul] using h_small
   -- So `v`, the prime of `𝓞 K` under the centre of `A`, contains `I`.
   have hI_le : I ≤ v.asIdeal := by
     rw [hA.centrePrime_liesOver.over]
@@ -361,7 +360,7 @@ lemma IsPlaceOver.exists_smul (hA' : IsPlaceOver A' v) : ∃ g : Γ, g • A = A
         algebraMap (𝓞 F) (𝓞 Ω) y ∈ centrePrime Ω A' := by rw [hg]
     have h_coe : ((algebraMap (𝓞 F) (𝓞 Ω) y : 𝓞 Ω) : Ω) = ((y : F) : Ω) := rfl
     simpa [mem_centrePrime, ← hw_A' _, mem_pointwise_smul_iff_inv_smul_mem,
-      ← smul_apply_smul_lt_one_iff g (A := A), algebraMap.smul', valuationVia,
+      ← smul_apply_smul_lt_one_iff g (A := A), valuationVia,
       ← RingOfIntegers.coe_eq_algebraMap, h_coe] using h_centre
   -- Both valuations restrict on `F` to one equivalent to that of `w`; compare `x` with `1`.
   simpa using hw_gA.isEquiv.trans hw_A'.isEquiv.symm ⟨x, fun σ ↦ σ.property⟩ 1
@@ -471,7 +470,7 @@ lemma exists_placeOfEmb_extension :
   -- The norm of the completion and `‖σ ·‖` order the elements of `E` alike.
   have h_place_equiv : (place (algebraMap E (LocField (placeOfEmb σ)))).IsEquiv (place σ) := by
     intro x y
-    simpa [Valued.toNormedField.norm_le_iff, v_algebraMap_eq_valuation, ← coe_le_coe]
+    simpa [v_algebraMap_eq_valuation, ← coe_le_coe]
       using (isEquiv_placeOfEmb σ).symm x y
   -- Equivalent absolute values are powers of each other.
   obtain ⟨c, hc_pos, h_pow⟩ : ∃ c : ℝ, 0 < c ∧

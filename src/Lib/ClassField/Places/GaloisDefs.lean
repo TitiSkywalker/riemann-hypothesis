@@ -475,8 +475,7 @@ abbrev QZChar : Submodule ℤ (G → QZ) := Z1 (Representation.trivial ℤ G QZ)
 
 /-- A continuous character `χ : G → ℚ/ℤ` turns products into sums. -/
 lemma QZChar.apply_mul (χ : QZChar G) (g h : G) :
-    (χ : G → QZ) (g * h) = (χ : G → QZ) g + (χ : G → QZ) h := by
-  simpa using χ.prop.right g h
+    (χ : G → QZ) (g * h) = (χ : G → QZ) g + (χ : G → QZ) h := χ.prop.right g h
 
 /-- For a continuous character `χ : G → ℚ/ℤ` and an invariant `w` of `ρ`, the function
 `(g, h) ↦ carry (χ g) (χ h) • w` on `G × G` is a continuous 2-cocycle of `ρ`. -/

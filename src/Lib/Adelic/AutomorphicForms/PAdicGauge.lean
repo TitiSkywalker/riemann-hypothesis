@@ -99,7 +99,7 @@ lemma exists_mul_mem_integralAbove (V : Space E n 1 := stdSpace E n) :
   -- The finite component of the product of `γ` and `(1, h)` is `V.embFin γ * h`.
   replace h_int : V.embFin γ * h * g ∈ stdLevel E n := by simpa [embFin] using h_int
   replace h_conj : d * (V.embFin γ * h * g) * d⁻¹ ∈ stdLevel E n := by simpa [embFin] using h_conj
-  have h_triv : ∀ w : FinPlace E, ↑p ∈ w.1 → h.atPlace w = 1 := by simpa [Gf.trivialOn] using hh
+  have h_triv : ∀ w : FinPlace E, ↑p ∈ w.1 → h.atPlace w = 1 := by simpa using hh
   refine ⟨γ, mem_localLevel.2 fun w hw ↦ ?_, mem_localLevel.2 fun w hw ↦ ?_⟩
   · simpa [h_triv w hw] using mem_stdLevel_iff.1 h_int w
   · simpa [h_triv w hw] using mem_stdLevel_iff.1 h_conj w
@@ -122,7 +122,7 @@ lemma weylGauge_embFin (γ : U (stdSpace E n).J) :
           GeneralLinearGroup.map (weightEmbedding ιₚ τ) γ.val =
         GeneralLinearGroup.map (adeleExtension (weightEmbedding ιₚ τ)) g⁻¹.val := by
     rw [← h_rat, ← map_mul]
-    simp [mul_assoc]
+    simp
   simp only [weylGauge, map_weightRep, mulVec_mulVec, ← map_mul, Pi.mul_def, h_cancel]
 
 /-- The gauge of a vector is unchanged when the point is multiplied on the right by an element
@@ -138,7 +138,7 @@ lemma weylGauge_mul_of_mem_integralAbove (hk : k ∈ integralAbove n p) :
           GeneralLinearGroup.map (adeleExtension (weightEmbedding ιₚ τ)) a.val) i j‖ ≤ 1 :=
       weylRep_entry_mem _ (fun _ ↦ adeleExtension_mem_intGL _ ha) i j
     simpa [weylGauge, ← Pi.mul_def] using norm_mulVec_le_of_nonneg zero_le_one h_entry (_ *ᵥ _)
-  exact le_antisymm (by simpa using h_le (inv_mem hk) g) (by simpa using h_le hk (g * k))
+  exact le_antisymm (h_le (inv_mem hk) g) (by simpa using h_le hk (g * k))
 
 /-- The gauge is homogeneous for the absolute value of scalars under `ι`. -/
 lemma weylGauge_smul (c : ℂ) : weylGauge κ e g (c • ξ) = ‖ιₚ c‖ * weylGauge κ e g ξ := by
@@ -639,7 +639,7 @@ lemma map_inner_self_eq {χ' : H →* ℂ} {e' : InfinitePlace E → ℤ}
   -- the factors `a g` and `star (a' g)` cancel.
   have h_star (g : Gf E n) (i : WeylIndex n κ) :
       σ (conj (φ g i)) = conj c' * conj (a' g) * conj (ψ g (f i)) := by
-    simpa [f] using congrArg star (hφ_star g i)
+    simpa using congrArg star (hφ_star g i)
   have h_gram (g : Gf E n) :
       σ (gramForm (φ g) (φ g)) = star c' * c * gramForm (ψ g) (ψ g) := by
     simp only [gramForm_apply, dotProduct, mulVec, mul_sum, reindex_equiv f, map_sum, map_mul,
@@ -715,7 +715,7 @@ lemma _root_.New.gramForm_mem_embValRing {g : Gf E n} {u v : WeylIndex n κ → 
     weylRep κ e (fun τ ↦ transposeGL (a τ)) *ᵥ j.ιₚ.comp conj ∘ u
   let y : WeylIndex n κ → ℂ_[l] := weylRep κ e a⁻¹ *ᵥ j.ιₚ ∘ v
   have hx : ‖x‖ ≤ 1 := by simpa only [weylGauge, map_inv_weightEmbedding_comp_conj] using hu
-  have hy : ‖y‖ ≤ 1 := by simpa [weylGauge, a, y, Pi.inv_def] using hv
+  have hy : ‖y‖ ≤ 1 := by simpa [weylGauge, y, Pi.inv_def] using hv
   -- The two matrices cancel in the pairing, because they are adjoint for `G`.
   have h_pairing : x ⬝ᵥ G *ᵥ y = j.ιₚ (gramForm u v) :=
     calc x ⬝ᵥ G *ᵥ y

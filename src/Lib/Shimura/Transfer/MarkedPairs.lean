@@ -72,7 +72,7 @@ lemma finsum_countTerm_eq_sum {ε : Prop} (w : E[X] → n → ℂ)
   have h_term (c : orbitRel.Quotient (GL n E) (MarkedTriple (levelGU n 𝔑) n)) :
       countTerm ε f w c = countTerm ε f 1 c * w c.out.2.1.val.charpoly c.out.2.2 := by
     rcases h_out : c.out with ⟨q, z, μ⟩
-    simp [countTerm, h_out, ite_mul]
+    simp [countTerm, h_out]
   rw [funext h_term, finsum_eq_sum_of_support_subset]
   -- The remaining goal: the support of the weighted term lies in that of `countTerm ε f 1`.
   simp
@@ -140,7 +140,7 @@ lemma exists_eq_markedReflection_iff_of_ratConj_eq (hy_sep : y.val.charpoly.Sepa
     simpa [hy_diag, ← smul_mul', mul_sub, sub_mul, smul_left_cancel_iff] using h_fix
   have h_diag (a b : n) : a = b ∨ u a = 0 ∨ w b = 0 := by
     have h_entry : ρ a * (u a * w b) = u a * w b * ρ b := by
-      simpa [diagonal_mul, mul_diagonal, vecMulVec_apply] using congrFun₂ h_comm a b
+      simpa [mul_diagonal, vecMulVec_apply] using congrFun₂ h_comm a b
     have h_prod : (ρ a - ρ b) * (u a * w b) = 0 := by linear_combination h_entry
     simpa [sub_eq_zero] using h_prod
   -- Some term `w i * u i` of `w ⬝ᵥ u = 2` is not zero; by `h_diag`, `u` and `w` vanish off `i`.
@@ -220,7 +220,7 @@ lemma countTerm_mk {ε : Prop} {μ : n} {w : E[X] → n → ℂ} :
   obtain ⟨⟨k, hk_level⟩, hk_out⟩ := QuotientGroup.mk_out_eq_mul (levelGU n 𝔑) (toFinGL z * x)
   have h_charpoly : (z * y * z⁻¹).val.charpoly = y.val.charpoly := by simp
   have h_aut : invAutInFrame (z * y * z⁻¹) (toFinGL z * x * k) = k⁻¹ * invAutInFrame y x * k := by
-    simp [invAutInFrame, mul_assoc]
+    simp [mul_assoc]
   -- Conjugation by `k` does not change the value of `f`.
   rw [← heckeAlgebra.heckeCosetFn_conj hk_level, countTerm, ← hz]
   -- Neither the signature condition nor the characteristic polynomial sees `z` and `k`.

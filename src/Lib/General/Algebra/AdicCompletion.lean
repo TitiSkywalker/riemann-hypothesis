@@ -757,7 +757,7 @@ lemma mem_range_of_approx [s : Fact (shiftDiff N π).Surjective]
       _ = f (n (y^[j] x)) := congrArg f (congrFun hu j)
       _ = g (y^[j] x) - π' • g (y^[j + 1] x) := by
         simp [Function.iterate_succ_apply', hstep (y^[j] x)]
-  exact ⟨u 0, by simpa using congrFun (i.out key) 0⟩
+  exact ⟨u 0, congrFun (i.out key) 0⟩
 
 /-- An element that is not divisible by every power of `π` is `π ^ n * c` for some `n` and some
 `c` not divisible by `π`. -/

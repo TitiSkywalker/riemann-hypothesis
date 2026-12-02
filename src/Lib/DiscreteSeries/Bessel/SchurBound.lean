@@ -67,8 +67,7 @@ lemma trace_besselCharMatrix_mul (u : T.G) :
   -- `simpleRootSum u`. The second picks entries of `J u`, where `J = T.splitGram`, and
   -- `J u = (u⁻¹)ᴴ J` turns them into conjugates of the entries of `u⁻¹` that make up
   -- `simpleRootSum u⁻¹`.
-  have h_unitary : T.splitGram * u.val.val = u⁻¹.val.valᴴ * T.splitGram := by
-    simpa using U.form_mul_inv_eq u⁻¹
+  have h_unitary : T.splitGram * u.val.val = u⁻¹.val.valᴴ * T.splitGram := U.form_mul_inv_eq u⁻¹
   have h_trace : (besselCharMatrix T * u.val.val).trace = ∑ a : Fin 𝔰.ϱ,
       (u.val.val (.inl a) (𝔰.besselFrame a.succ) +
         (T.splitGram * u.val.val) (𝔰.besselFrame a.succ) (eStar a)) := by
@@ -275,7 +274,7 @@ theorem IsBoundedMeasurable.integral_inner_translate (hν : orbitMeasure ρ volu
       simp [Subgroup.smul_def, mul_assoc, hF_left _ u.2,
         mul_left_comm (c (u : G)), Complex.mul_conj', hc]
     have h_meas : StronglyMeasurable fun y : G ↦ ⟪F y, F (y * (s⁻¹ * t))⟫_ℂ := by fun_prop
-    simpa [k, hν, mul_assoc] using (identDistrib_orbitMeasure_mul_right (ν := ρ) (μ := volume)
+    simpa [k, hν] using (identDistrib_orbitMeasure_mul_right (ν := ρ) (μ := volume)
       s h_inv h_meas.measurable).integral_eq
   have k_inv (g : G) : k g⁻¹ = starRingEnd ℂ (k g) := by
     rw [← mul_one g⁻¹, ← shift, ← integral_conj]

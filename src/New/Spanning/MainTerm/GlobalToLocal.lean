@@ -89,7 +89,7 @@ lemma translateByClassReps_inv_mul_mul (c c' : S.Classes) (u γ u' : S.G E) :
 its translate `h_c⁻¹ σ h_c'` by class representatives. -/
 lemma translateByClassReps_mem_floorGroup {σ : S.G E} (hσ : σ ∈ floorGroup 𝔰.ϱ) (c c' : S.Classes) :
     S.translateByClassReps c c' σ ∈ floorGroup 𝔰.ϱ := by
-  simp [mem_floorGroup, Sum.forall, apply_eq_one_apply_of_mem_floorGroup hσ,
+  simp [mem_floorGroup, apply_eq_one_apply_of_mem_floorGroup hσ,
     coe_translateByClassReps, classBasis, toBesselH,
     besselLatticeBasis, mul_apply, Matrix.one_apply]
 
@@ -683,7 +683,7 @@ lemma hasSum_besselOrbitalIntegral_cosetAmplitude [WeilData E]
         Subtype.ext_iff, exists_and_left, exists_and_right]
       simp
     obtain ⟨⟨v, hv, v_unique⟩, v', hv', v'_unique⟩ :=
-      h_rep _ (inv_mem u.2) _ (inv_mem u'.2) (by simpa [f] using h_over)
+      h_rep _ (inv_mem u.2) _ (inv_mem u'.2) (by simpa using h_over)
     rw [tsum_eq_single (v, v'), indicator_of_mem ((h_iff (v, v')).2 ⟨hv, hv'⟩), Pi.one_apply]
     refine fun z hz ↦ indicator_of_notMem (fun h_mem ↦ hz ?_) _
     exact Prod.ext (v_unique _ ((h_iff z).1 h_mem).1) (v'_unique _ ((h_iff z).1 h_mem).2)
@@ -769,9 +769,9 @@ lemma IsFillingData.exists_injective_mem_besselU_and_isIntegralOff [hF : S.IsFil
     have h_int : S.IsIntegralOff T ((pos (r w))⁻¹ * pos u) := mul_mem (inv_mem (r_off w)) h_off
     rw [h_unip, hF.mem_principalLevel_iff, and_iff_right h_int, map_mul, map_inv]
     refine ⟨fun h ↦ PlaceData.unipotentCosets_eq_of_inv_mul_mem ?_, ?_⟩
-    · simpa [mul_assoc] using mul_mem (mul_mem (r_level w) h) hw₀
+    · simpa using mul_mem (mul_mem (r_level w) h) hw₀
     · rintro rfl
-      simpa [mul_assoc] using inv_mem (mul_mem hw₀ (r_level w₀))
+      simpa using inv_mem (mul_mem hw₀ (r_level w₀))
   refine ⟨⟨(r w₀)⁻¹ * u, (h_coset w₀).2 rfl⟩, ⟨w₀, by simp⟩, ?_⟩
   rintro ⟨v, hv⟩ ⟨w, hw⟩
   obtain rfl : v = (r w)⁻¹ * u := by simp [hw]

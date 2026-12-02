@@ -595,7 +595,7 @@ lemma sum_mul_colsMinus_le :
 lemma hookNumberMinus_le : (hookNumberMinus j : ℝ) ≤ exp (D.x ^ 999) := by
   set L : ℕ := card D.Φ * (D.t * (D.t * D.gap)) with hL
   have h_hook : hookNumberMinus j ≤ ((L : ℤ) ^ L) ^ 3 := hookNumber_le (sum_mul_colsMinus_le j)
-  have h_size : (3 : ℝ) * (L * L) ≤ D.x ^ 999 := by simpa [hL] using D.le_of_hasLogBound
+  have h_size : (3 : ℝ) * (L * L) ≤ D.x ^ 999 := by simpa using D.le_of_hasLogBound
   calc (hookNumberMinus j : ℝ) ≤ ((L : ℝ) ^ L) ^ 3 := mod_cast h_hook
     _ ≤ exp (3 * (L * L)) := by
         refine le_exp_of_log_le ?_
@@ -613,7 +613,7 @@ lemma card_columnFilling_colsMinus_le :
       (untwistedDescentPair j).colsMinus) ≤ (D.t + 1) ^ L :=
     GL.card_columnFilling_le (by omega)
       (fun _ ↦ (card_secondFactorIndex_le D).trans D.t.le_succ) (sum_mul_colsMinus_le j)
-  have h_size : (L : ℝ) * (D.t + 1 : ℕ) ≤ D.x ^ 999 := by simpa [hL] using D.le_of_hasLogBound
+  have h_size : (L : ℝ) * (D.t + 1 : ℕ) ≤ D.x ^ 999 := by simpa using D.le_of_hasLogBound
   grw [h_card]
   refine le_exp_of_log_le ?_
   grw [← h_size, Nat.cast_pow, log_pow,
@@ -656,7 +656,7 @@ lemma M_pow_denominatorExponent_sq_mul_le_exp :
   set e : ℕ := card D.Φ * (3 * D.m * (D.natB + D.offWeight + D.gap + D.m * D.gap)) + L with he
   have h_exponent : (splittingV j 1).denominatorExponent ≤ e := by
     grw [DividedSplitting.denominatorExponent, h_det, colsMinus_le]
-    simp only [sum_const, Finset.card_range, card_univ, smul_eq_mul]
+    simp only [sum_const, card_univ, smul_eq_mul]
     grw [card_secondFactorIndex_le D]
     simp [he, hL, mul_add, ← Nat.succ_mul]
   have h_ring : Nat.card (D.untwistedModulus 2).ResidueRing ≤
@@ -678,7 +678,7 @@ lemma M_pow_denominatorExponent_sq_mul_le_exp :
     nth_grw 1 [← h_flat]
     grw [← h_second]
     -- What is left counts the matrices, the two sets of classes and the selections of rows.
-    simp [↓Nat.card_prod, ↓card_eq_nat_card (α := _ × _), Matrix, mul_assoc]
+    simp [↓Nat.card_prod, ↓card_eq_nat_card (α := _ × _), Matrix]
   -- The logarithms of the bounds on the number of matrices and of selections of rows.
   set a : ℝ := card D.CarrierIndex * (card (FirstFactorIndex j) *
     ((2 * Core.numInfPlaces (P.E D.towerExp) : ℕ) * (2 * log D.M))) with ha
@@ -922,7 +922,7 @@ lemma thetaKernelPairing_adjoint_glue_eq_zero {w : FinPlace D.E} {hw : star w �
   calc star (thetaKernelPairing j (fun c ↦ (glue j ϑ).adjoint Ξ (i, c)) g)
       = ∑ c, inner ℂ (θ c) ((glue j ϑ).adjoint Ξ (i, c)) := by
         -- The kernel is linear in its polynomial; expand both sides in the basis of weight `μ⁻`.
-        simp [θ, thetaKernelPairing, kernelVector, inner, letterPoly, toPoly,
+        simp [θ, thetaKernelPairing, inner, letterPoly, toPoly,
           linearCombination_apply, ← modKernelBilin_apply, Matrix.mulVec, dotProduct]
         rfl
     _ = ∑ i', ∑ c, inner ℂ (η (i', c)) ((glue j ϑ).adjoint Ξ (i', c)) := by

@@ -349,7 +349,7 @@ lemma New.Orbital.sq_norm_mul_norm_prod_sub_le [Nonempty n] (u : USign ε) (t : 
     induction s using cons_induction with
     | empty => simp
     | cons i s hi ih => simp [ih, hi, show φ (t ·) = g.val.val from rfl, pow_succ', norm_smul,
-        norm_mul_le_of_le, norm_sub_le_of_le, U.one_le_norm, Circle.norm_coe]
+        norm_mul_le_of_le, norm_sub_le_of_le, U.one_le_norm]
   calc
     _ ≤ ‖principalMinor (φ (∏ i with ε i ≠ 1, ((t · : n → ℂ) - (t i).val • 1))) (ε · = 1)‖ := by
       -- The matrix is u⁻¹ T u with T diagonal and zero on the signs -, so the minor factors. The
@@ -413,7 +413,7 @@ lemma New.Orbital.integrable_mul_dsCoeff_conj [Nonempty n] (hg : l.HasLargeGap (
     _ ≤ ((2 * ‖g.val.val‖) ^ #(oppositePairs ε) / (‖u.val.val‖ / 2) ^ 2) ^ N *
         (2 / ‖g.val.val‖) ^ (#(oppositePairs ε) * N) := by
       grw [minor, DiscreteSeries.norm_dsCoeff_le_pow hg gap]
-    _ = _ := by simp [norm_u, div_pow, field, mul_pow, ← pow_mul, mul_comm]
+    _ = _ := by simp [norm_u, div_pow, field, mul_pow, ← pow_mul]
 
 /-- If all coefficients of a vector against an orthonormal family are integers, only finitely many
 are not zero: they tend to zero by Bessel's inequality. -/
@@ -763,7 +763,7 @@ lemma New.Orbital.inner_virtualChar_formalDegree_smul_integral (hl : l.Injective
   have inner_ψ (β : n → ℤ) (g : USign ε) : ⟪L (virtualChar ε s ν β), L (ψ g)⟫_ℂ =
       s β * ∫ k, l.dsCoeff (g⁻¹ * k * g :) *
         starRingEnd ℂ ((toHCParam ε (ν β)).kTypeChar k) ∂haarK ε := by
-    simp [L, virtualChar, hψ, inner_smul_left, inner_toLp, ← integral_const_mul]
+    simp [L, virtualChar, hψ, inner_smul_left, inner_toLp]
   -- move the inner product under the integral, then integrate Brauer's rule term by term
   have swap : ⟪L (virtualChar ε s ν γ), L (∫ g, d * ψ g)⟫_ℂ =
       ∫ g, ⟪L (virtualChar ε s ν γ), L (d * ψ g)⟫_ℂ :=

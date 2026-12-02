@@ -154,7 +154,7 @@ lemma prod_pairingBoundSq_eq :
   rw [pairingBoundConst, termDiscNorm, ← prod_pow, ← prod_div_distrib]
   refine prod_congr rfl fun v _ ↦ ?_
   rw [pairingBoundSq, gramDiscReal_realFrameGram_ratToInf]
-  simp only [div_eq_mul_inv, mul_inv, mul_pow, pow_add, inv_pow]
+  simp only [div_eq_mul_inv, mul_inv, mul_pow, pow_add]
   ring
 
 /-- Let the data be admissible, with size parameter `b = S.b`, let `n = ϱ + 1` be the number of
@@ -257,7 +257,7 @@ lemma pairingBoundConst_le_mul [S.IsAdmissible] :
   refine (prod_le_prod₀ (fun v _ ↦ by
     have h_deg : 0 < (S.besselSystem v).deg := (S.besselSystem v).deg_pos
     positivity) fun v _ ↦ h_place v).trans ?_
-  simp only [prod_mul_distrib, prod_div_distrib, prod_const, prod_pow, card_univ, ← pow_mul]
+  simp only [prod_mul_distrib, prod_div_distrib, prod_const, prod_pow, ← pow_mul]
   rw [← Nat.cast_prod, ← Fintype.card_pi]
   exact mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_left (pow_le_tailScale h_exponent) (by positivity))

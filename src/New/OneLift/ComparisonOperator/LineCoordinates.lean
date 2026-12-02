@@ -131,7 +131,7 @@ lemma New.eval_weylKernel_single_eq_det {N : Type} [Fintype N] [DecidableEq N] (
       (of fun a b : Fin h ↦ ∑ u : N, y (⟨τ, u⟩, a) * x (⟨τ, u⟩, b)).det := by
   -- Of the leading minors in `highestPoly`, only the one of size `h` at `τ` has nonzero exponent.
   simp [weylKernel, highestPoly, tableauPoly, minor, det_apply, rowSubst,
-    Fin.val_eq_val _ ⟨h, h_lt⟩, Pi.single_apply, ite_apply, apply_ite]
+    Fin.val_eq_val _ ⟨h, h_lt⟩, Pi.single_apply, ite_apply]
 
 open Matrix in
 /-- Let a function `F` of `h` columns be the sum, over the `h`-subsets `S` of `N`, of the minor on
@@ -474,7 +474,7 @@ lemma hasWeightNormSqLeIf_stackedDet (j : D.LiftIndex) (i : D.RowChoice)
         (inFirstCols (stackedDet τ (constantRows j i Y τ l) (posEquiv j)))) =
       (((fromRows 0 (of fun u (c : Fin h) ↦ x (⟨τ, u⟩, c))).fromCols Z).submatrix id
         ((posEquiv j).trans colSplit)).det := by
-    simp [stackedDet, AlgHom.map_det, RingHom.map_det, ↓ constantRows, ↓ inclMatrix]
+    simp [stackedDet, AlgHom.map_det, RingHom.map_det, ↓ constantRows]
     -- The two matrices differ by the unipotent factor (1 0; T 1), where T holds the cleared
     -- variables: it adds multiples of the upper rows.
     let T : Matrix (FirstFactorIndex j) (Fin (2 * D.m)) ℂ :=
@@ -484,8 +484,7 @@ lemma hasWeightNormSqLeIf_stackedDet (j : D.LiftIndex) (i : D.RowChoice)
     -- Compare entries, by the kind of the factor and of the row.
     cases l <;> cases a
     all_goals
-      simp [T, Z, Matrix.one_apply, ↓ Matrix.mul_apply, ↓ constantRows, ↓ inclMatrix,
-        fromCols_map] at h_height ⊢
+      simp [T, Z, Matrix.one_apply, ↓ Matrix.mul_apply, ↓ constantRows, ↓ inclMatrix] at h_height ⊢
       simp +contextual [colSplit, firstCols, inFirstCols, h_height, Fin.cast]
     · -- an upper row vanishes in the first `h` columns
       lia
@@ -505,7 +504,7 @@ lemma hasWeightNormSqLeIf_stackedDet (j : D.LiftIndex) (i : D.RowChoice)
   rintro ⟨hY_small, hz_small⟩
   have hZ : ∀ a b, ‖Z a b‖ ≤ D.M ^ 4 := by
     -- Each entry is `0`, `1`, an entry of `Y` or a value of `z`.
-    cases l <;> simp [Z, colSplit, firstCols, apply_ite, hY_small, hz_small, NeZero.one_le,
+    cases l <;> simp [Z, colSplit, apply_ite, hY_small, hz_small, NeZero.one_le,
       one_le_pow₀, ↓ constantRows, ↓ inclMatrix, Matrix.one_apply, ↓ ite_apply]
   exact h_norm.trans (prod_sum_norm_sq_le_M_pow j h_rest hZ)
 
@@ -542,7 +541,7 @@ lemma hasWeightNormSqLeIf_stackedDetProd (j : D.LiftIndex) (i : D.RowChoice)
       sum_add_distrib, Pi.single_apply]
     grind [descentPair, reducedHalfGap, targetParameter_eq]
   rw [h_weight] at h_factors
-  simpa [stackedDetProd, map_prod, mul_sum, ← prod_pow_eq_pow_sum, pow_mul] using h_factors
+  simpa [stackedDetProd, map_prod, ← prod_pow_eq_pow_sum, pow_mul] using h_factors
 
 /-- Take the product of the determinants of the constant rows `constantRows j i Y`, some of them
 rows of the matrix `Y` chosen by `i`, stacked over rows of variables. Its coordinates in the first

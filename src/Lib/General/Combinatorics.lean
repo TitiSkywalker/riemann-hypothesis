@@ -342,7 +342,7 @@ lemma algebraicIndependent_embedding_two_mul {E : Type*} [Field E] [NumberField 
   let y (p : ι × I) : ℂ := b.repr (fun σ ↦ v (p.1, σ) / 2) p.2
   have h_coord (p : ι × (E →+* ℂ)) : MvPolynomial.aeval y (coord p) = v p := by
     have h_repr : ∑ k : I, y (p.1, k) * b k p.2 = v p / 2 := by
-      simpa [y] using congrFun (b.sum_repr fun σ ↦ v (p.1, σ) / 2) p.2
+      simpa using congrFun (b.sum_repr fun σ ↦ v (p.1, σ) / 2) p.2
     simp [coord, two_mul, h_repr]
   simpa [aeval_bind₁, h_coord] using congrArg (MvPolynomial.aeval y) h_zero
 
@@ -367,7 +367,7 @@ lemma map_prod_rootCoeffEval_eq_zero [Fintype ι] {A : Type*} {q : S → MvPolyn
   -- Vieta's formula at `X = 1` for the multiset `b • x j σ`.
   have vieta (j : J) (σ : S) (b : K) :
       ((x j σ).map fun t ↦ 1 - b • t).prod = ∑ k : Fin a.succ, b ^ k.1 • e σ k j := by
-    simpa [e, eval_multiset_prod, sum_range, eval_finsetSum, hx, ← pow_smul_esymm] using
+    simpa [eval_multiset_prod, sum_range, eval_finsetSum, hx, ← pow_smul_esymm] using
       congrArg (Polynomial.eval 1) ((x j σ).map fun t ↦ b • t).prod_X_sub_X_eq_sum_esymm
   -- Expand the product in `hL`.
   have expand (α : A) :
@@ -396,7 +396,7 @@ lemma map_prod_rootCoeffEval_eq_zero [Fintype ι] {A : Type*} {q : S → MvPolyn
   -- `∏ (X - t)`, which are the `e σ k`; pad with `e σ 0 = 1`.
   have eval_mem (σ : S) : (fun j ↦ rootCoeffEval (x j σ) (q σ)) ∈ ∏ _ : ι, M σ := by
     have one_le_M : 1 ≤ M σ :=
-      one_le.2 (subset_span ⟨0, _root_.funext fun j ↦ by simp [e, Multiset.esymm]⟩)
+      one_le.2 (subset_span ⟨0, _root_.funext fun j ↦ by simp [e]⟩)
     have eval_eq : (fun j ↦ rootCoeffEval (x j σ) (q σ)) =
         ∑ d ∈ (q σ).support, (q σ).coeff d • ∏ k : Fin a, e σ k.castSucc.rev ^ d k := by
       ext j

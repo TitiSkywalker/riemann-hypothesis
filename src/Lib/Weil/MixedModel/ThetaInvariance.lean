@@ -472,7 +472,7 @@ lemma slice_omega_radicalElement_zero {z : Matrix p p (𝔸 E)} (hz : zᴴ = z) 
       rw [omega_rho, h_point, slice, ContinuousLinearMap.comp_apply]
     _ = (adelicHeisenberg E 1).β x (toAdele (j⁻¹ : E) • z *ᵥ x) • D.slice x f := by
       rw [h_fix, ← slice_zero, D.isMixedLaw_slice]
-      simp [y, mulVec_add, mulVec_mulVec, mulVec_smul]
+      simp [y, mulVec_add, mulVec_mulVec]
     _ = _ := by
       simp [adelicHeisenberg, star_mulVec, hz, ← dotProduct_mulVec, star_j, ← mul_assoc, ← map_mul,
         h_coeff]

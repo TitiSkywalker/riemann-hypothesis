@@ -282,7 +282,7 @@ lemma carrierChar_hasWeight :
     D.chiZero_hasWeight.mul (hasWeight_upsilonU1_zpow upsilonExp)
   -- the weights agree because `κ_j = κ_0 + j Δ`
   have liftWeight_eq (σ : D.Φ) : (D.liftWeight j σ : ℤ) = D.liftWeight 0 σ + j * D.gap := by grind
-  simpa only [liftWeight_eq, upsilonExp, Pi.add_def, one_mul, ← sub_sub, neg_add_eq_sub,
+  simpa only [liftWeight_eq, Pi.add_def, one_mul, ← sub_sub, neg_add_eq_sub,
     sub_right_comm] using h_mul
 
 /-- The character ν″ = μ_j⁰ϑ·υ^{j + ⌊(t+k−1)/2⌋} of [U(1)], with μ_j⁰ϑ = `New.Data.liftChar` the
@@ -532,7 +532,7 @@ lemma conjHolomorphicWeight_of_eq_neg_one {c : D.RowIndex} (hc : D.signsW j c = 
     conjHolomorphicWeight j τ c =
       D.liftWeight j τ - firstFactorCharExp j + card (FirstFactorIndex j) + kernelWeight j τ c := by
   rw [conjHolomorphicWeight_eq_add_kernelWeight, Pi.add_apply, staircaseWeight_of_eq_neg_one hc]
-  simp [sub_eq_add_neg, add_comm]
+  simp [sub_eq_add_neg]
 
 /-- At a basis vector `c` of `W_j` of sign `−1` in `D.signsW j`, consider the sum of
 `(untwistedDescentPair j).colsMinus τ x`, the number of columns of height `x` of `μ⁻`. The sum runs
@@ -734,7 +734,7 @@ lemma New.toPoly_coeff_nablaBasis {Φ : Type} [Fintype Φ] [DecidableEq Φ] {n :
   have pairing : fockPairing ℂ (toPoly n κ ξ) (nablaBasis ℂ n κ i) =
       hookNumber κ (rankAt n) * ξ i := fockPairing_toPoly_nablaBasis ξ i
   rw [hξ, fockPairing_monomial, ← map_nablaBasis (algebraMap ℤ ℂ), coeff_map] at pairing
-  simpa [field, Finsupp.prod, prod_eq_zero_iff, factorial_ne_zero, mul_comm] using pairing
+  simpa [field, prod_eq_zero_iff, factorial_ne_zero, mul_comm] using pairing
 
 /-- Let `R` be a field of characteristic zero and `g τ` square matrices over `R`, one for each
 `τ`. Suppose the substitution `y ↦ gᵀ y` of the rows of variables (`rowSubst`) fixes the monomial
@@ -754,7 +754,7 @@ lemma New.schur_mulVec_coeff_nablaBasis {Φ : Type} [Fintype Φ] [DecidableEq Φ
       (fockPairing_rowSubst (fun τ : Φ ↦ (g τ)ᵀ) (monomial δ 1) _).symm
   -- expand the substitution by the Schur matrix and cancel the factorials
   rw [fockPairing_monomial, fockPairing_monomial, ← sum_schur_smul_nablaBasis (by simp)] at pairing
-  simpa [coeff_sum, mulVec, dotProduct, factorial_ne_zero] using pairing
+  simpa [mulVec, dotProduct, factorial_ne_zero] using pairing
 
 /-- Let `X` be lift data from `U(1)` to a definite unitary group with index set `n`. They give a
 natural number `X.rowLength τ` for each infinite place `τ`, and the weight of the lift at `τ` is the

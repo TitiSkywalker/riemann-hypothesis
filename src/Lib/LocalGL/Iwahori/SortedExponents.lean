@@ -887,7 +887,7 @@ lemma New.exists_sorted_of_detChar {F : Type*} [Field F] [Valued F ℤᵐ⁰] [C
   have hτ (t : Fin N → Fˣ) (ht : diagGL t ∈ intGL (Fin N) 𝒪[F]) : ρ (diagGL t) y = τ t • y :=
     h_upper _ ht (by simp +contextual [ne_of_gt])
   have hτ_single (i : Fin N) (ε : Fˣ) : τ (mulSingle i ε) = χ (b (e.symm i)) (R ε) := by
-    have h_R_one : R 1 = 1 := by simpa using hR_apply 1
+    have h_R_one : R 1 = 1 := hR_apply 1
     simp [τ, mulSingle_apply, apply_ite, h_R_one]
   -- As the `χ a` are distinct, `τ` separates the blocks.
   have h_sep (i j : Fin N) (hij : ∀ ε : Fˣ, v ε.val = 1 → τ (mulSingle i ε) = τ (mulSingle j ε)) :

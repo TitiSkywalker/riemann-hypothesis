@@ -301,7 +301,7 @@ theorem integral_conj_pairTheta_mul_algFormCoeff_eq_zero (hO_fits : O.FitsParams
     have h_mat : (diag (h₁, h₂)).adeleMatrix.submatrix ε ε = fromBlocks h₁.adeleMatrix 0 0
       h₂.adeleMatrix := by
       simp [diag, blockEmb]
-    simp only [← inv_mul_cancel b, ϑ, pairTheta, Φ]
+    simp only [← inv_mul_cancel b, ϑ, pairTheta]
     rw [pairWeil_boxProd_target (by simp) _ _ _ _ h_mat, theta_boxProd_target (by simp) _ (by simp)]
   simp only [y₂, h_factor, mul_assoc, integral_const_mul, mul_eq_zero, hc'', false_or] at h_period
   rw [← star_eq_zero, ← starRingEnd_apply, ← integral_conj, ← h_period]
@@ -464,7 +464,7 @@ lemma coeff_labelIdem_X_sub_one {k : Type} [Field k] [Finite k] (g : GL Unit k) 
     simpa [h_char, Hall.evalGL, Hall.rankPart, detChar, -Matrix.det_unique,
       Matrix.det_eq_sign_charpoly_coeff] using MulChar.one_apply (R' := ℂ) s.det_ne_zero.isUnit
   simp only [labelIdem, ite_eq_left h_label, h_value]
-  simp [groupAlgElem]
+  simp
 
 /-- Let `k` be a finite field, `χ ≠ 1` a character of `kˣ` and `l ≠ 0` a row of length one. The
 hyperplane sum `∑ χ(det s)⁻¹ s` over the invertible `s = 1 + u l`, an element of the group algebra
@@ -553,7 +553,7 @@ lemma algFormRep_conj_block_apply_eq_self (Ξ : O.FormV) (ε : N ⊕ l ≃ n) {x
     simpa [c, ← hA_row, transpose_nonsing_inv, Matrix.mul_right_inj_of_invertible, -elim_inr,
       Matrix.mul_assoc] using! h_fix_rows
   -- By `smul_chosenGLRep_eq_apply_of_triangular`, `c` then acts on `Ξ` as the block `1`.
-  simpa [c, mul_assoc, ← Pi.one_def] using (O.smul_chosenGLRep_eq_apply_of_triangular Ξ c 1
+  simpa [c, ← Pi.one_def] using (O.smul_chosenGLRep_eq_apply_of_triangular Ξ c 1
     (fun i ↦ by simpa using h_col i) (fun i ↦ by simpa using h_row i)).symm
 
 open scoped Classical in

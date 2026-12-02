@@ -341,9 +341,9 @@ lemma sum_heckePolyCoeff_smul_pairWeil
     h_dat, smul_schrodingerOp, ← _root_.sum_apply, ← map_sum]
   constructor
   · congr with x
-    simpa [loc, transpose_map, forall_comm (α := n)] using h_binom (loc x)ᵀ (a.frobValue n w)
+    simpa [transpose_map, forall_comm (α := n)] using h_binom (loc x)ᵀ (a.frobValue n w)
   · congr with x
-    simpa [loc] using h_binom (loc x) (b.frobValue m w)
+    simpa using h_binom (loc x) (b.frobValue m w)
 
 /-- The local identity behind the transfer, in the group of T. Let w be split of norm q, let the
 base changes of a and b be unramified at w, and let f be a vacuum at w. Write
@@ -594,7 +594,7 @@ lemma lift_swap_heckePolyOp (hk : card m = card n + k) (hw : w.IsSplit)
   have h_vacuum : heckePolyOp (ρ.linHom 1) hw.star X (Θ.liftBilin f) =
       qPochhammer w.q k (a.frobValue n (star w) * X) •
         heckePolyOp (Representation.linHom 1 (finRightRep E s)) hw X' (Θ.liftBilin f) := by
-    simpa [X'] using h_transfer X
+    simpa using h_transfer X
   -- Evaluation at `y` commutes with the action of the group of `S` on the values.
   have h_eval : heckePolyOp (Representation.linHom 1 (finRightRep E s)) hw X' (Θ.liftBilin f) y =
       heckePolyOp (finRightRep E s) hw X' (Θ.liftBilin f y) :=

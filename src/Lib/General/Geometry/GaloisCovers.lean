@@ -444,7 +444,7 @@ lemma etale_of_simply_transitive {A : Type*} {B : Type} {G : Type*} [CommRing A]
     exists_forall_sub_mem_ideal h_coprime _
   obtain ⟨r, y, x, rfl⟩ := exists_sum_tmul_eq u
   have h_delta (g : G) : ∑ i, (σ g).unop (y i) * x i = if g = 1 then 1 else 0 := by
-    simpa [𝔞, sub_eq_zero, single_apply, apply_ite] using hu g
+    simpa [𝔞, sub_eq_zero, single_apply] using hu g
   have h_dual (z : B) : ∑ i, t (z * y i) • x i = z :=
     calc ∑ i, t (z * y i) • x i
       _ = ∑ g : G, (σ g).unop z * ∑ i, (σ g).unop (y i) * x i := by

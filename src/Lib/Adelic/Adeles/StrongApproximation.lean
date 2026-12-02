@@ -743,7 +743,7 @@ lemma New.isCompact_selfAdjointCodifferent {M : 𝔸f E} (hM : IsUnit M) :
     fun z hz ↦ ?_
   -- By duality (`forall_ψf_mul_eq_one_iff`) every element of the different makes `M z` integral.
   have h_dual (u : 𝔸f E) (hu : u ∈ Ô E) : ψf E (u * (M * z)) = 1 := by rw [mul_comm, hz u hu]
-  simpa [d, mul_assoc] using forall_ψf_mul_eq_one_iff.1 h_dual _ (absNorm_mem _)
+  simpa [mul_assoc] using forall_ψf_mul_eq_one_iff.1 h_dual _ (absNorm_mem _)
 
 /-- The Haar measure on the self-adjoint finite adeles that gives `New.selfAdjointCodifferent E 1`
 mass one. -/

@@ -172,8 +172,7 @@ theorem HCParam.HasLargeGap.exists_bump_conv_dsKernel (hg : l.HasLargeGap A) :
     exists_smear_dsCoeffSmooth_eq hg l.dsGenerator
   refine ⟨α, fun g ↦ ?_⟩
   -- evaluate at `g⁻¹`; `dsCoeff` at an inverse is the conjugate (`dsCoeff_inv`)
-  have h_eval : ∫ y : USign ε, α.val.val y⁻¹ * l.dsCoeff ↑(g⁻¹ * y) = l.dsCoeff ↑g⁻¹ := by
-    simpa using congrFun hα g⁻¹
+  have h_eval : ∫ y : USign ε, α.val.val y⁻¹ * l.dsCoeff ↑(g⁻¹ * y) = l.dsCoeff ↑g⁻¹ := congrFun hα g⁻¹
   simpa [↓← dsCoeff_inv, mul_left_comm, dsKernel, integral_const_mul, ne_of_gt] using h_eval
 
 /-- Integration by parts. Let `λ = l / 2` have gap `500 n³ + A`, and let `π` be as in
@@ -302,7 +301,7 @@ theorem integratedRep_eq_zero_of_notMem_rootCone (hg : l.HasLargeGap A)
   have h_vec (w : X) :
       ∫ k : maxCompactU ε, conj (weightMinors ν k) * B (π k.val⁻¹ w) (ι v) ∂haarK ε =
         T * B w (ι v) := by
-    simpa [T, hu.form_apply_eq_form_inv_apply] using
+    simpa [hu.form_apply_eq_form_inv_apply] using
       hv.integral_conj_weightMinors_mul hu hd hν (B w)
   have h_psi (g : USign ε) :
       ∫ k : maxCompactU ε, conj (weightMinors ν k) * l.dsCoeff ↑(y * k * g) ∂haarK ε = 0 :=
@@ -322,8 +321,7 @@ theorem integratedRep_eq_zero_of_notMem_rootCone (hg : l.HasLargeGap A)
           (∫ k : maxCompactU ε, conj (weightMinors ν k) *
             B w (π ((y * k)⁻¹ * g)⁻¹ (ι v)) ∂haarK ε) =
         ∫ g : USign ε, (∫ k : maxCompactU ε, conj (weightMinors ν k) *
-            l.dsCoeff ↑(y * k * g) ∂haarK ε) * B w (π g⁻¹ (ι v)) := by
-      simpa using on_vec.symm.trans on_psi
+            l.dsCoeff ↑(y * k * g) ∂haarK ε) * B w (π g⁻¹ (ι v)) := on_vec.symm.trans on_psi
     have h_average (g : USign ε) :
         ∫ k : maxCompactU ε, conj (weightMinors ν k) *
           B w (π ((y * k)⁻¹ * g)⁻¹ (ι v)) ∂haarK ε = T * B (π y⁻¹ (π g w)) (ι v) := by
@@ -422,7 +420,7 @@ theorem re_integratedRep_dsKernel_pos (hg : l.HasLargeGap A) (hu : IsUnitaryRep 
     rw [← integral_mul_left_eq_self _ (κ * u, u), integral_prod_symm _
       (integrable_of_compactSpace (by fun_prop (disch := simp [GeneralLinearGroup.det_ne_zero])))]
     simp only [h_subst, integral_const_mul, h_left, mul_left_comm _ (ofReal Λ.kTypeNormSq), h_right]
-    simp [c, field]
+    simp [field]
   -- Each factor on the right of `h_inner` is positive, `u⁻¹ z u` being positive definite.
   have h_inner_pos (u : maxCompactU ε) : 0 < ∫ k, Ψ k u ∂μ := by
     simp [h_inner, h_pos, conj_pos, -map_mul, maxCompactU.coe_inv, weightMinors_pos]
@@ -540,13 +538,13 @@ theorem coeff_eq_dsCoeff_of_isKHighest (hg : l.HasLargeGap A) (hu : IsUnitaryRep
     have gen_highest := isKHighest_dsGenerator hg
     have gen_mk (Y : Matrix n n ℂ) (y : σ.filtration 1 x 0) :
         σ.generatedModule x Y y = ⟨σ Y y.val, (σ.generatedModule x Y y).prop⟩ := rfl
-    simp_all [d, x, jι, smul_smul, mul_comm, IsKHighest, WithLp.ext_iff]
+    simp_all [d, x, smul_smul, mul_comm, IsKHighest, WithLp.ext_iff]
   -- A highest vector is orthogonal to lowered vectors, and `norm_dsGenerator` handles `d 1` itself.
   have perp_zero : d (-inner ℂ x x) ∈ (P.filtration ε (d 1) 0)ᗮ :=
     (highest 1).filtration_le_of_word_mem (innerSLFlip ℂ _).ker
       (by simp +contextual [P_unitary.inner_E_left, (highest _).2, -neg_smul,
         Module.End.mem_invtSubmodule_iff_forall_mem_of_mem])
-      (by simp [d, hg.norm_dsGenerator, word, ← norm_coe])
+      (by simp [d, hg.norm_dsGenerator, word])
   -- Orthogonality to the step `0` of the filtration spreads to all steps.
   have perp (s : ℕ) : d (-inner ℂ x x) ∈ (P.filtration ε (d 1) s)ᗮ :=
     mem_orthogonal_filtration_of_casimirK 0 P_unitary (highest 1) _ (highest _).casimirK_eq_smul

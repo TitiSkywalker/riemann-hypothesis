@@ -120,7 +120,7 @@ theorem ThetaLargeVanishes.of_add_plane {k : ℕ} {W : Space E n s} {W' : Space 
       isPreconnected_Ioi h_two_mem ?_
     filter_upwards [Ici_mem_nhds one_lt_two] with x hx
     -- For `β = true`, `cond β x (1 - x)` is `x` and the integral of `coneIntegrand` is `cone`.
-    simp only [R, I]
+    simp only [R]
     rw [hΛ_eq x hx, ← h_cone x (one_pos.trans_le hx) 𝔠 y g]
     exact h_tate_eq true x hx
   -- At `e + 1` it is the constant term of a function that vanishes.
@@ -133,7 +133,7 @@ theorem ThetaLargeVanishes.of_add_plane {k : ℕ} {W : Space E n s} {W' : Space 
     (h_product (mem_Ioi.2 (mod_cast h_lower))).symm.trans h_tate_zero
   have hε_ne : ε true ≠ 0 := norm_pos_iff.1 ((ha_pos true).trans_eq (hε_norm true).symm)
   have hP_pos : 0 < P (e + 1 : ℤ) := mul_pos (Real.rpow_pos_of_pos ideleAbs_pos _)
-    (Finset.prod_pos fun w _ ↦ Real.rpow_pos_of_pos (by simp [FinPlace.q_bounds]) _)
+    (Finset.prod_pos fun w _ ↦ Real.rpow_pos_of_pos (by simp) _)
   show I = 0
   simpa only [R, mul_eq_zero, Complex.ofReal_eq_zero, hε_ne, hP_pos.ne', hΛ_ne _ h_lower,
     (hB_pos _).ne', false_or] using h_R_zero

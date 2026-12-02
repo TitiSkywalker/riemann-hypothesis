@@ -538,8 +538,7 @@ lemma Period.exists_div_rootOfUnity (m : ℕ) {l : ℤ_[ℓ]} (hl : l ≠ 0) :
       ∀ z : ℤ_[ℓ], ℓ ^ n • E z = 0 := by
   let u : ℤ_[ℓ] →+ DiscreteUnits (PadicAlgCl ℓ) := (zmodPowToUnits m).comp (mkQ _).toAddMonoidHom
   -- `E` exists because the target is divisible and multiplication by `l` is injective.
-  obtain ⟨E, hE⟩ : ∃ E : ℤ_[ℓ] →+ DiscreteUnits (PadicAlgCl ℓ), ∀ z : ℤ_[ℓ], E (l * z) = u z := by
-    simpa using QZ.exists_extend (l • AddMonoidHom.id ℤ_[ℓ]) u (by simp [le, hl])
+  obtain ⟨E, hE⟩ : ∃ E : ℤ_[ℓ] →+ DiscreteUnits (PadicAlgCl ℓ), ∀ z : ℤ_[ℓ], E (l * z) = u z := QZ.exists_extend (l • AddMonoidHom.id ℤ_[ℓ]) u (by simp [le, hl])
   -- `l` is `ℓ ^ i` up to a unit, so `ℓ ^ (i + m)` kills the values of `E`.
   obtain ⟨i, v, hv⟩ : ∃ i : ℕ, Associated l ((ℓ : ℤ_[ℓ]) ^ i) :=
     associated_pow_irreducible hl irreducible_p

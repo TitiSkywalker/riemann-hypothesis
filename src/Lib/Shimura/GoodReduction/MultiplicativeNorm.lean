@@ -168,7 +168,7 @@ private lemma averagedPullback_mem_thetaSpace (hd : star c = d) {t : V → ℂ}
     rw [h.normShift_comp_inverse_eq hd l t, t_fixed _ (h.map_mem c l hl)]
   rw [mem_thetaSpace_iff_normalizedShift]
   constructor
-  · simp [averagedPullback, normalizedShift, canonicalMultiplier, funLeft]
+  · simp [averagedPullback, normalizedShift, funLeft]
     fun_prop
   · refine (action_isInvertible (F := F) d).surjective.forall.mpr fun x hx ↦ ?_
     simpa [averagedPullback, funLeft] using
@@ -280,7 +280,7 @@ lemma exists_sum_normShift_eq_smul (hd : star c = d)
     have term (z : h.MulKernel (star c)) :
         h.normShift (F (star c) z.out) (K (F (star c) x) ∘ F c ∘ (F (star c)).inverse)
           (F (star c) x) = G (x + z.out) := by
-      simp [G, K, normalizedShift, h.poincareSeries_add, h.adjoint, mul_assoc, thetaShift_apply]
+      simp [G, K, normalizedShift, h.poincareSeries_add, mul_assoc, thetaShift_apply]
     simpa [term] using congrFun (identity _ (kern_mem (F (star c) x))) (F (star c) x)
   -- the mean of the diagonal does not change under pull-back along `d`
   have diag_pullback : quotMean L.toAddSubgroup (fun x ↦ K (F (star c) x) (F (star c) x)) =
@@ -291,7 +291,7 @@ lemma exists_sum_normShift_eq_smul (hd : star c = d)
   have diag_mean : quotMean L.toAddSubgroup (fun x ↦ K x x) = 1 := by
     simpa [canonicalMultiplier] using kern_mean
   have G_periodic : IsContPeriodic L.toAddSubgroup G := by
-    simpa [G, K] using h.isContPeriodic_poincareSeries c 0
+    simpa [K] using h.isContPeriodic_poincareSeries c 0
   calc (Nat.card (h.MulKernel (star c)) : ℂ) * quotMean L.toAddSubgroup G
     _ = ∑ _ : h.MulKernel (star c), quotMean L.toAddSubgroup G := by simp
     _ = ∑ z : h.MulKernel (star c), quotMean L.toAddSubgroup fun x ↦ G (x + z.out) :=
@@ -474,7 +474,7 @@ lemma mul_normShift_eq_mul_normShift_sub_sum (hd : star c = d) {μ : ℂ}
           h.normShift (F c q) (h.normShift (F c z.out) f) 0 := by
   have plain : ∑ z : h.MulKernel d, h.normShift (F c q) (h.normShift (F c z.out) f) 0 =
       μ * h.normShift (F d q) f 0 := by
-    simpa [h.normShift_comp_inverse_eq hd, mem_thetaSpace_iff_normalizedShift.mp hf]
+    simpa [h.normShift_comp_inverse_eq hd]
       using congrArg (fun s : V → ℂ ↦ h.normShift (F d q) s 0) (identity f hf)
   have moved : ∑ z : h.MulKernel d, B.riemannPhase (F c g) (F c z.out) *
       h.normShift (F c q) (h.normShift (F c z.out) f) 0 =
@@ -531,7 +531,7 @@ lemma hasShiftBound_one_of_ker {A : LatticeForm L} {w : torsionPoints L} (hd : s
     let ζ (z : h.MulKernel d) : ℂ := B.riemannPhase (F c g) (F c z.out)
     have root (z : h.MulKernel d) : ζ z ^ p ^ n = 1 := by
       subst hd
-      simpa [ζ, g, action_comm c, ← exp_nsmul, mul_left_comm] using
+      simpa [ζ, g, ← exp_nsmul, mul_left_comm] using
         h.riemannPhase_eq_one (h.riemannForm_integral _ (h.map_mem γ _ hpw)) (killed z)
     -- compare the identity translated by `d q` with the one translated by `d g` and then `d q`
     let E : ℂ := ∑ z, (ζ z - 1) * h.normShift (F c q) (h.normShift (F c z.out) f) 0
@@ -628,13 +628,13 @@ lemma hasShiftBound_of_torsionAction
     have h_ample : IsAmpleType B χ :=
       ⟨h_ah, h.isAmpleType.isPosRiemann, 2 * Nat.card (h.MulKernel c), by simp, h_order⟩
     refine .of_mem_thetaSpace h_ample ⟨?_, fun l hl z ↦ ?_⟩
-    · simp [s, normalizedShift, canonicalMultiplier]
+    · simp [s, normalizedShift]
       fun_prop
     -- translation by `l ∈ L` multiplies `s ξ` by `ξ (c⁻¹ l)`
     let y : h.divLattice c := ⟨(F c).inverse l, by simpa [divLattice]⟩
     have h_eigen_z : h.normShift (F c y) (s ξ) z = ξ y * s ξ z :=
       congrFun (h.normShift_sum_eq_char_smul c h_fixed ξ y rfl) z
-    simpa [y, χ, normalizedShift, ← neg_add_rev, exp_neg, field, mul_right_comm _ (ξ _), hl,
+    simpa [y, normalizedShift, ← neg_add_rev, exp_neg, field, mul_right_comm _ (ξ _), hl,
       canonicalMultiplier, thetaShift_apply] using h_eigen_z
   -- The size of `s ξ` at `c y` is at most a maximum of the `φ (y + k)`, `k` in the kernel of `c`;
   -- these translations do not raise the norm of `φ · φ (· + w)`.

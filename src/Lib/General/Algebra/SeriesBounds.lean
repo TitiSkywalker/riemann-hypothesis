@@ -166,7 +166,7 @@ lemma expSubst_logOf {f : ℂ_[p]⟦X⟧} (hf : constantCoeff f = 1) : expSubst 
       smul_eq_mul, ← mul_derivative_logOf hf]
     ring
   have h_expSubst : expSubst (logOf f) * expSubst (-logOf f) = 1 := by
-    simp [← expSubst_add _ h_log h_neg, expSubst.eq_1 0, subst_zero_eq_C_constantCoeff]
+    simp [← expSubst_add _ h_log h_neg, subst_zero_eq_C_constantCoeff]
   exact left_inv_eq_right_inv h_expSubst h_mul
 
 section Bounds
@@ -290,7 +290,7 @@ lemma norm_pow_le_norm_factorial_succ {c : ℂ_[p]} (hc : ‖c‖ ≤ p ^ (-(1 /
     _ ≤ (p : ℝ) ^ (-(padicValNat p (j + 1).factorial : ℝ)) :=
       Real.rpow_le_rpow_of_exponent_le hp.le (neg_le_neg h_real)
     _ = ‖((j + 1).factorial : ℂ_[p])‖ := by
-      simp [norm_natCast_eq_inv_pow_padicValNat (j + 1).factorial_ne_zero, Real.rpow_neg]
+      simp [norm_natCast_eq_inv_pow_padicValNat (j + 1).factorial_ne_zero]
 
 /-- If `v(c) ≥ 1 / (p - 1)`, that is, `‖c‖ ≤ p ^ (-1 / (p - 1))`, then `c ^ j / (j + 1)` is
 integral. -/

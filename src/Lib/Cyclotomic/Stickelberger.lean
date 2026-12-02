@@ -116,7 +116,7 @@ lemma exists_galUnitsRep_gaussSum_eq {ψ : AddChar (ZMod p) (𝓞 Ω)}
     rw [gaussSum_mulShift_eq]
   simpa [K, c, DiscreteUnits.ext_iff, smul_eq_pow_cyclotomicCharMod (N := p),
     smul_eq_pow_cyclotomicCharMod (N := r), hg, gaussSum, sum_eq_add_sum_units, smul_sum,
-    NeZero.ne, ← RingHom.map_pow, ← pow_apply_coe, ← map_nsmul_eq_pow, natCast_self]
+    ← RingHom.map_pow, ← pow_apply_coe, ← map_nsmul_eq_pow, natCast_self]
     using h_shift (cyclotomicCharMod Ω r σ * t)
 
 /-- Let `B` be a place of `Ω` above the prime `p`. An algebraic integer `x` with `x ^ p = 1` is
@@ -231,11 +231,11 @@ lemma isOfFinAddOrder_distribution (hB : B.valuation p < 1) {c M : ℕ} [NeZero 
       have h_ord_conj : ordRat ℚ B (galUnitsRep σ Q) =
           ↑(∑ b : ZMod r, floorDiff c (a • x + ofZMod r (a * b)) - floorDiff c (r • a • x)) := by
         simp [hQ, h_gal _ _ σ a ha, h_ord, hx, smul_comm (r * _), smul_comm r, ← map_nsmul,
-          natCast_self, smul_add]
+          natCast_self]
       refine ((over_p A hA).ordRat_nonneg_iff Q).mp (ge_of_eq ?_)
       rw [← (over_p A hA).ordRat_smul σ, hσ, h_ord_conj, sum_floorDiff hc _ ha_unit, sub_self,
         Int.cast_zero]
-  · simp [hQ, toMul_sub, toMul_sum, h_abs, hx, smul_comm, ← map_nsmul, natCast_self]
+  · simp [hQ, toMul_sum, h_abs, hx, smul_comm, ← map_nsmul, natCast_self]
 
 /-- The properties of a family `J : ℚ/ℤ → Ωˣ` (written additively) of Jacobi-type quotients of
 Gauss sums over `𝔽_p`, on the points `x` with `M • x = 0`. Here `B` is a place of `Ω` (above `p`

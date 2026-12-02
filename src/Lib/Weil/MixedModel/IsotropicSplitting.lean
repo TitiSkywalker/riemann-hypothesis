@@ -428,7 +428,7 @@ lemma lCoord_mul_kAdelic : D.lCoord * D.kAdelic = 0 := by
   simpa [lCoord, kAdelic, D.gram_kk] using V.gram_at_point_eq_map D.k D.k
 
 lemma lCoord_mul_lAdelic : D.lCoord * D.lAdelic = 1 := by
-  simpa [lCoord, kAdelic, lAdelic, D.gram_kl] using V.gram_at_point_eq_map D.k D.l
+  simpa [lCoord, kAdelic, lAdelic] using V.gram_at_point_eq_map D.k D.l
 
 lemma lCoord_mul_iAdelic : D.lCoord * D.iAdelic = 0 := by
   rw [lCoord, kAdelic, iAdelic, ratMap, ← Matrix.mul_assoc, V.gram_at_point_eq_map, D.gram_ki]
@@ -568,7 +568,7 @@ lemma sum_frame_mul_coord_eq_one :
   have h_coord_frame : (D.kCoord.fromRows D.iCoord).fromRows D.lCoord *
       (D.kAdelic.fromCols D.iAdelic).fromCols D.lAdelic = 1 := by
     rw [fromRows_mul_fromCols, fromRows_mul_fromCols, fromRows_mul, mul_fromCols]
-    simp [coord_mul_frame]
+    simp
   rwa [mul_eq_one_comm_of_card_eq _ _ _ h_card, fromCols_mul_fromRows,
     fromCols_mul_fromRows] at h_coord_frame
 
@@ -694,14 +694,14 @@ lemma continuous_radicalElement :
 
 /-- The unipotent element `radicalElement c b` fixes the adelic frame `k`. -/
 lemma actsOnFrame_radicalElement : D.ActsOnFrame (D.radicalElement c b) 1 := by
-  simp [Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul, Matrix.sub_mul]
+  simp [Matrix.mul_assoc, Matrix.add_mul, Matrix.sub_mul]
 
 /-- The unipotent element `radicalElement c b` sends the embedded copy `ι` of `V₀` to `ι + k cᴴ ε₀`,
 where `ε₀` is the standard form of `V₀`. -/
 lemma radicalElement_mul_iAdelic :
     (D.radicalElement c b).adeleMatrix * D.iAdelic =
       D.iAdelic + D.kAdelic * (cᴴ * stdForm E s₀) := by
-  simp [Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul, Matrix.sub_mul]
+  simp [Matrix.mul_assoc, Matrix.add_mul, Matrix.sub_mul]
 
 /-- The Heisenberg group law of the unipotent elements: the parameters `c` add, and the parameters
 `b` add with the extra term `j cᴴ ε₀ c'`, where `ε₀` is the standard form of `V₀` and `j` the purely
@@ -753,7 +753,7 @@ lemma exists_levi_mul_radicalElement_eq :
 /-- For two unipotent elements, the first with `c = 0`, the product adds the parameters `b`. -/
 lemma radicalElement_zero_mul (b' : Matrix p p (𝔸 E)) :
     D.radicalElement 0 b * D.radicalElement c b' = D.radicalElement c (b + b') := by
-  simp [Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul]
+  simp [Matrix.mul_assoc, Matrix.mul_add]
 
 omit [WeilData E] in
 /-- Two adelic `n × n` matrices are equal when they agree on each of the three adelic frames `k`,
@@ -804,9 +804,9 @@ lemma exists_eq_radicalElement_mul_levi (hk : D.ActsOnFrame g a) :
   · -- Compare both sides on the frames `k`, `i` and `l`.
     refine D.eq_of_mul_kAdelic_of_mul_iAdelic_of_mul_lAdelic ?_ ?_ ?_
     · -- On `k` both act by `a`.
-      simp [hk, Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul, Matrix.sub_mul]
+      simp [hk, Matrix.mul_assoc, Matrix.add_mul, Matrix.sub_mul]
     · -- On `i`: by `h_form_i`, the `k`-part of the right side is `X i`, as on the left.
-      simp [hg, g₀, h_form_i, Matrix.mul_assoc, Matrix.add_mul, Matrix.mul_add, Matrix.sub_mul,
+      simp [hg, g₀, h_form_i, Matrix.mul_assoc, Matrix.add_mul, Matrix.sub_mul,
         Matrix.mul_sub]
       abel
     · -- On `l`: `h_form_l` removes `Xᴴ`, which enters the right side through `bᴴ`.

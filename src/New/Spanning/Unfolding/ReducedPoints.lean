@@ -86,7 +86,7 @@ lemma eichler_apply_eq_zero_of_level_le {m : Type} [Fintype m] {p : m → Fin �
       (x * (uᴴ * S.ratGram) - (u + x * (τ • (uᴴ * S.ratGram * u) - s)) * (xᴴ * S.ratGram)) i j =
         0 := by
   simp [← hx, splitGram, BesselIndex.level, inclMatrix, Matrix.mul_assoc, Matrix.mul_sub,
-    Matrix.add_mul, Matrix.sub_mul, Matrix.one_apply, Matrix.mul_apply, sub_eq_zero]
+    Matrix.add_mul, Matrix.one_apply, Matrix.mul_apply, sub_eq_zero]
   grind [Finset.sum_eq_zero, star_zero]
 
 /-- Eichler maps have level `M = S.M`. Let `J = S.ratGram` be the Gram matrix. Let the columns of
@@ -195,7 +195,7 @@ lemma exists_mem_classUnipotent_eq_one_add_smul [HasPrimitiveRoot5040 E] (c : S.
   -- the columns of `γ - 1` at the frame vanish, as `u` and `x` are orthogonal to the frame
   change γ.val.val i (𝔰.besselFrame a) =
     (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) i (𝔰.besselFrame a)
-  simp [γ, A, hu_frame, hx_frame, Matrix.mul_assoc, Matrix.mul_sub, Matrix.add_mul, Matrix.sub_mul,
+  simp [γ, A, hu_frame, hx_frame, Matrix.mul_assoc, Matrix.add_mul, Matrix.sub_mul,
     Matrix.one_apply, Matrix.mul_apply]
 
 /-- An element of `𝖴_c(M) = S.classUnipotent c` with given rows at the `e_b`; here `M = S.M` is the
@@ -297,7 +297,7 @@ lemma exists_integral_form_besselFrame (c : S.Classes) (b : Fin (𝔰.ϱ + 1)) :
       apply_ite (algebraMap E (𝔸f E))]
   refine ⟨l, fun j hj ↦ ?_, ?_⟩
   · have h_ne (i : 𝔰.κ) : j ≠ 𝔰.indexX₀ i := fun h ↦ hj ⟨i, h.symm⟩
-    simp [l, inclMatrix, mulVec, dotProduct, h_ne, Pi.single_apply]
+    simp [l, inclMatrix, mulVec, h_ne, Pi.single_apply]
   · rw [h_map]
     exact hw
 
@@ -569,8 +569,7 @@ theorem IsResidueDomain.exists_mul_mem_reducedPoints_iff_rightCoset [HasPrimitiv
       map_one' := by simp [frameMatrix, submatrix_one, besselFrame_injective]
       map_mul' u u' := by rw [Subgroup.coe_mul, frameMatrix_mul u'.property.left, Matrix.map_mul] }
   let θ : S.classUnipotent c →* G := frameHom.toHomUnits.codRestrict G fun u a b hba ↦ by
-    simp [frameHom, frameMatrix_unitriangular u.property.left a b hba, Matrix.one_apply,
-      apply_ite φ]
+    simp [frameHom, frameMatrix_unitriangular u.property.left a b hba, Matrix.one_apply]
   have hθ (u : S.classUnipotent c) : (θ u).val.val = (frameMatrix u.val).map φ := rfl
   -- The kernel of `θ` is the fixer of the frame.
   have h_ker (u : S.classUnipotent c) : θ u = 1 ↔ u.val ∈ S.classUnipotent₀ c := by

@@ -140,7 +140,7 @@ not divide the first factor, then `2 ^ (e + 1)` divides the second. -/
 lemma two_pow_dvd_right_of_dvd_mul {e s q o : ℕ} (hs : 2 * e < s) (h_dvd : 2 ^ s ∣ q * o)
     (hq : ¬2 ^ (e + 1) ∣ q) : 2 ^ (e + 1) ∣ o := by
   -- Compare `2`-adic valuations: that of `q` is at most `e`, that of `q * o` at least `s`.
-  simp only [padicValNat_dvd_iff, mul_eq_zero, not_or, not_le] at h_dvd hq ⊢
+  simp only [padicValNat_dvd_iff, mul_eq_zero, not_or] at h_dvd hq ⊢
   grind [padicValNat.mul]
 
 /-- Let `p` be an exceptional prime: inert in `K = ℚ(√-d)`, not congruent to `±1` modulo the number
@@ -236,7 +236,7 @@ lemma exists_isFullMark (hp_lt : p < D.x₁) (h_exceptional : D.IsExceptional p)
   · exact
       { star_notMem := by grind [star_star]
         isExceptional := h_exceptional
-        induced_by_aPlace := by grind
+        induced_by_aPlace := by aesop
         isSmallNonsplit := ⟨hp_lt, by simp [h_exceptional.chiK_eq_neg_one]⟩ }
   -- As `o₀` is odd, `-p ^ o₀ * τ` is an a-place that induces the conjugate prime.
   have h_aPlace : D.placeOfInt (-p ^ D.o₀ p) * τ ∈ D.aPlaces :=
@@ -356,7 +356,7 @@ lemma IsMarked.notMem_bPlaces (h : D.IsMarked Λ) (σ : D.Φ)
   -- Modulo `q₀` an a-place has class `1` and a b-place has class `-1`, so `(-p) ^ i ≡ -1`.
   set c : (ZMod P.q₀)ˣ := P.placeClass (P.q₀.dvd_mul_right _) (D.placeOfInt (-p))
   have h_neg : -c ^ i = 1 := by
-    simpa [aPlaces, placeClass_of_mem_bPlaces, h_bPlace, c] using h_aPlace
+    simpa [aPlaces, placeClass_of_mem_bPlaces, h_bPlace] using h_aPlace
   -- Raising this to the odd order `o₀` of `-p` gives `1 ≡ -1` modulo `q₀`.
   have h_order : c ^ D.o₀ p = 1 := by rw [o₀, pow_orderOf_eq_one]
   have h_eq : (1 : (ZMod P.q₀)ˣ) = -1 :=

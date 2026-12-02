@@ -71,7 +71,7 @@ lemma localGL_mem_localIntGL_iff {v : FinPlace E} {x : GL n E} :
       algebraMap E (LocField v) y ∈ (LocInt v).toSubring ↔ y ∈ (valuationRingAt v).toSubring := by
     change Valued.v (algebraMap E (LocField v) y) ≤ 1 ↔ v.valuation E y ≤ 1
     rw [v_algebraMap_eq_valuation]
-  simp only [mem_intGL, ← map_inv, ← h_entry]
+  simp only [mem_intGL, ← h_entry]
   rfl
 
 /-- The component at `v` of the finite adelic point of a rational point `γ` of the unitary group is

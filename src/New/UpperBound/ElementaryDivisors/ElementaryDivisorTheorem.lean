@@ -87,7 +87,7 @@ lemma exists_elementary_divisors_mod_summand {O E : Type*} [CommRing O] [IsDomai
     have h_sum : (U.val * diagonal t * (P.val * Q)) *ᵥ η =
         ∑ j : K, ((P.val * Q) *ᵥ η) j • t j • U.val.col j := by
       rw [← mulVec_mulVec, mulVec_eq_sum]
-      simp [funext_iff, mul_left_comm]
+      simp [funext_iff]
     rw [mulVecLin_apply, h_right, add_mulVec, h_sum, ← mulVec_mulVec]
     exact add_mem_sup ⟨_, rfl⟩ (Submodule.sum_mem _ fun j _ ↦ smul_mem _ _ (subset_span ⟨j, rfl⟩))
   · rw [span_le]
@@ -594,7 +594,7 @@ lemma mul_defectThreshold_le_mul_degree (h_large : T.IsLargeDegree k n r θ) :
       _ ≤ u ^ 4 := by gcongr
   calc (8 * N * k * defectThreshold k (T.congruencePrecision k) * T.P ^ (2 * r) : ℝ)
       = 24 * N * k ^ 2 * T.congruencePrecision k * T.P ^ (2 * r) := by
-        simp only [defectThreshold, Nat.cast_mul, Nat.cast_ofNat]
+        simp only [defectThreshold, Nat.cast_mul]
         ring
     _ ≤ 24 * N * k ^ 2 * (15 / 2 * (k * u)) * T.P ^ (2 * r) := by gcongr
     _ = 180 * N * k ^ 3 * u * T.P ^ (2 * r) := by ring

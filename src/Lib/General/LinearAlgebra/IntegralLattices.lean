@@ -247,7 +247,7 @@ lemma New.exists_eq_mul_diagonal_mul_of_pivot_dvd {A n : Type*} [CommRing A] {R 
   · simp [e, Unique.eq_default j, default_val, hw]
   · suffices M i j = w i p * M p p * w p j + ∑ s : {i : n // i ≠ p}, k i s * d s * l s j by
       -- `↓`: the product with a diagonal matrix is simplified before `mul_apply` expands it
-      simpa [e, ↓mul_diagonal, mul_apply, default_val]
+      simpa [e, ↓mul_diagonal, mul_apply]
     rw [← block_entry, ← hw p j]
     ring
 
@@ -348,8 +348,7 @@ lemma IsHeckeFunction.heckeFun_adjoint (hf : IsHeckeFunction (intGL n O.toSubrin
   set K : Subgroup (GL n F) := intGL n O.toSubring
   have transpose_term_eq (g : GL n F) :
       f (invTransposeGL g)⁻¹ = f g ∧ B v (π' (invTransposeGL g) v') = B (π g v) v' := by
-    obtain ⟨k, hk, hg⟩ : ∃ k ∈ K, invTransposeGL g = invTransposeGL k * g⁻¹ * k := by
-      simpa using exists_invTransposeGL_inv_eq (isValuationPair_valuationSubring O) g⁻¹
+    obtain ⟨k, hk, hg⟩ : ∃ k ∈ K, invTransposeGL g = invTransposeGL k * g⁻¹ * k := exists_invTransposeGL_inv_eq (isValuationPair_valuationSubring O) g⁻¹
     have hk' : invTransposeGL k ∈ K := (invTransposeGL_mem_intGL k).2 hk
     -- Move `invTransposeGL k` and `g⁻¹` to the left side of `B`; `k` fixes `v'` and
     -- `(invTransposeGL k)⁻¹` fixes `v`.
@@ -418,7 +417,7 @@ lemma IsHeckeFunction.heckeFun_comm (hf : IsHeckeFunction (intGL n O.toSubring) 
   -- convolutions term by term.
   let e : GL n F ⧸ K ≃ GL n F ⧸ K :=
     Quotient.congr (invTransposeGL.toEquiv.trans (.mulLeft (x * b))) fun g g' ↦ by
-      simp [leftRel_apply, K, ← invTransposeGL_mem_intGL (g⁻¹ * g'), mul_assoc]
+      simp [leftRel_apply, K, ← invTransposeGL_mem_intGL (g⁻¹ * g')]
   have e_mk (g : GL n F) : e ↑g = ↑(x * b * invTransposeGL g) := rfl
   refine .trans (finsum_congr fun q ↦ ?_) (finsum_comp_equiv e)
   obtain ⟨k, hk⟩ : ∃ k : K, (e q).out = x * b * invTransposeGL q.out * k := by

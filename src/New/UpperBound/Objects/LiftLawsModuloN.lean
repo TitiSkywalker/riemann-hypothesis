@@ -584,7 +584,7 @@ lemma mem_ramified (H : LiftLaw π π' L γ) (f : Matrix (n' ⊕ Unit) (n ⊕ Un
   refine map_mem_ramified _ (fun x ψ ↦ ?_) hφ
   rw [← H.integral_equivariant (scalar (n ⊕ Unit) x)⁻¹ (scalar (n' ⊕ Unit) x) f
     (π.ρ (inclGL (scalar (n ⊕ Unit) x)) ψ)]
-  simp [← smul_eq_diagonal_mul, smul_eq_mul_diagonal, Matrix.mul_assoc]
+  simp [← smul_eq_diagonal_mul, smul_eq_mul_diagonal]
 
 /-- Let the lift `L Ψ : π → π'`, linear in its datum `Ψ`, obey the lift law, and let the function
 `f` of matrices modulo `N` be invariant under the unit scalars that are `1` away from the place `w`.

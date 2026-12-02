@@ -108,15 +108,13 @@ omit [NumberField E] in
 lemma principalMinor_posBlockEmb_eq_det (τ : InfinitePlace E) (k : GInf E (1 : m → ℤˣ)) :
     principalMinor (posBlockEmb j k τ) (fun i : n ↦ blockSigns j i = 1) =
       (k τ : Matrix m m ℂ).det := by
-  simp [← principalMinor_submatrix j, principalMinor_fromBlocks, principalMinor_of_forall,
-    DiscreteSeries.principalMinor_of_forall_not]
+  simp [← principalMinor_submatrix j, principalMinor_fromBlocks, principalMinor_of_forall]
 
 omit [NumberField E] in
 /-- At each place, the negative block of the image of `k` has determinant `1`. -/
 lemma principalMinor_posBlockEmb_eq_one (τ : InfinitePlace E) (k : GInf E (1 : m → ℤˣ)) :
     principalMinor (posBlockEmb j k τ) (fun i : n ↦ blockSigns j i = -1) = 1 := by
-  simp [← principalMinor_submatrix j, principalMinor_fromBlocks, principalMinor_of_forall,
-    DiscreteSeries.principalMinor_of_forall_not]
+  simp [← principalMinor_submatrix j, principalMinor_fromBlocks, DiscreteSeries.principalMinor_of_forall_not]
 
 omit [DecidableEq p] [DecidableEq l] in
 @[simp↓]
@@ -255,7 +253,7 @@ lemma stackedDet_standardFrame (τ : InfinitePlace E) :
     stackedDet τ (standardFrame e) e = variableMinor τ id (e ∘ inr) := by
   trans det (fromBlocks 1 0 (of fun i k ↦ X (τ, i, e (inl k))) (of fun i k ↦ X (τ, i, e (inr k))))
   · refine congrArg det (Matrix.ext ?_)
-    rintro (i | i) (k | k) <;> simp [standardFrame, Matrix.one_apply, apply_ite C]
+    rintro (i | i) (k | k) <;> simp [standardFrame, Matrix.one_apply]
   · simp [variableMinor]
 
 end Blocks
@@ -461,7 +459,7 @@ lemma exists_mul_apply_eq_apply_matchedPoly (f : p ⊕ l ≃ b) (j : m ⊕ l ≃
     -- multiple of `matchedPoly (z⁻¹ ^ 2 • ξ)`, so `h_match` applies.
     have h_frame (z : Circle) (τ : InfinitePlace E) (i : ι τ) :
         η τ i * ((k * t z) τ : Matrix m m ℂ)ᵀ = (z⁻¹ : Circle).val ^ 2 • ξ τ i := by
-      simp [η, ξ, ← ext_iff, Matrix.mul_apply, t, standardFrame, frameTorus, mul_comm, ↓diagTorus,
+      simp [η, ξ, ← ext_iff, Matrix.mul_apply, t, standardFrame, frameTorus, ↓diagTorus,
         Matrix.one_apply, ↓diagonal_apply]
     have h_transl (z : Circle) : ℓ (posBlockEmb j (k * t z)) v =
         ℓ' ((∏ τ, ((k * t z) τ : Matrix m m ℂ).det ^ c τ)⁻¹ •
@@ -470,7 +468,7 @@ lemma exists_mul_apply_eq_apply_matchedPoly (f : p ⊕ l ≃ b) (j : m ⊕ l ≃
     calc
       _ = κ * ((∏ τ, (k τ : Matrix m m ℂ).det ^ c τ) • ℓ (posBlockEmb j k))
             (posFockVector j (stackedDetProd e η)) := by
-        simpa [hℓ, c] using congrArg (fun w ↦ κ * ℓ (posBlockEmb j k) w)
+        simpa [hℓ] using congrArg (fun w ↦ κ * ℓ (posBlockEmb j k) w)
           (realPairWeil_stackedDetProd j e hγ η k⁻¹ 1)
       _ = (2 * π)⁻¹ • ∫ θ in 0..2 * π,
             ((∏ τ, (k τ : Matrix m m ℂ).det ^ c τ) • ℓ (posBlockEmb j k)) (Ω v (.exp θ)) :=
@@ -484,7 +482,7 @@ lemma exists_mul_apply_eq_apply_matchedPoly (f : p ⊕ l ≃ b) (j : m ⊕ l ≃
             ← prod_pow_eq_pow_sum, ← map_mul, mul_pow, prod_mul_distrib]
           -- What is left is an equation between powers of `z` and of `det k τ ≠ 0`.
           field_simp [↓prod_ne_zero_iff, GeneralLinearGroup.det_ne_zero]
-          simp [pow_add, ← pow_mul, mul_pow, prod_mul_distrib, mul_comm, mul_left_comm, mul_assoc]
+          simp [pow_add, ← pow_mul, mul_pow, prod_mul_distrib, mul_comm, mul_assoc]
         simp [field, h_integrand]
   -- Both sides are linear in the polynomials, so the identity passes to combinations.
   intro ξ
@@ -816,7 +814,7 @@ lemma exists_mul_stdClassSum_eq_integral_modKernel {s : n → ℤˣ} (W : Space 
   obtain ⟨α₀, rfl⟩ : ∃ α₀, α = upsilonU1 ^ card l * α₀ := ⟨_, (mul_inv_cancel_left _ α).symm⟩
   have h_tame : IsTameFor 𝔪 α₀ (fun τ : InfinitePlace E ↦ -card (ι τ)) χ := by
     -- Multiplying `α` by `υ ^ (-l)` lowers its weight by `l` and leaves the tame part.
-    simpa [Pi.add_def, sub_add_eq_add_sub, zpow_neg, mul_comm (upsilonU1 ^ card l) α₀] using
+    simpa [Pi.add_def, sub_add_eq_add_sub, mul_comm (upsilonU1 ^ card l) α₀] using
       hα.mul (hasWeight_upsilonU1_zpow (-card l))
   obtain ⟨c₀, hc₀_norm, h_size_ne, hc₀⟩ := h_data h_tame
   have h_char : (upsilonU1 ^ card l * α₀)⁻¹ * upsilonU1 ^ (card b + d) =
@@ -910,7 +908,7 @@ lemma modKernel_one_of_isEmpty [IsEmpty b] {t : b → ℤˣ} {s : n → ℤˣ} (
   -- The datum is the vacuum, and the only lattice vector is `0`.
   have h_vac : (V'.hom W).vacElem 0 = 1 := by
     simp [vacElem_apply_eq_prod_lineTheta, funext_iff, Fintype.prod_empty]
-  simp [modKernel, modDatum, pairTheta, pairWeil, h_triv, h_vac, Modulus.liftFn_one,
+  simp [modKernel, pairTheta, pairWeil, h_triv, h_vac, Modulus.liftFn_one,
     schrodingerOp_boxIndicator, Modulus.isConjDisjoint_places]
 
 /-- For a space `V'` of rank zero and a hermitian space `W` with signs `s`, the integral over the

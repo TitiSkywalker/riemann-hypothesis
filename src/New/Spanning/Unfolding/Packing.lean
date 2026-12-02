@@ -89,7 +89,7 @@ lemma IsBoxPartitionOfUnity.mem_frameBox {c : S.Classes}
   grw [hω.mem_frameBox_besselLength y v hy a, h_size, frameBoxRadius, ← mul_assoc, ← pow_add]
   -- Exponents of `b`: `27 + 6 n + 2 ≤ 37 n`.
   gcongr
-  nlinarith [S.ten_pow_five_le_varrho]
+  linarith [S.ten_pow_five_le_varrho]
 
 /-- The cutoff `S.classCutoff c` of a class `c` is a cutoff for the rational unipotent elements
 fixing the frame, times the indicator of the reduced points. If it is not zero at `y` and
@@ -140,10 +140,10 @@ lemma frameImage_inr_eq_of_frameProducts_eq {g : S.G E} {a : Fin (𝔰.ϱ + 1)}
     (g - 1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) (Sum.inr i) (𝔰.besselFrame a)
   have h_dual (i : Fin 𝔰.ϱ) : w (Sum.inr i) = 0 := by
     cases a using lastCases <;>
-      simpa [w, frameGram, splitGram, Matrix.mul_apply, Matrix.one_apply] using h i.castSucc
+      simpa [w, frameGram, Matrix.mul_apply, Matrix.one_apply] using h i.castSucc
   have h_z : w (Sum.inl (Sum.inr ())) = 0 := by
     cases a using lastCases <;>
-      simpa [w, frameGram, splitGram, middleGram, Matrix.mul_apply, Matrix.one_apply, sub_eq_zero,
+      simpa [w, frameGram, splitGram, middleGram, Matrix.mul_apply, sub_eq_zero,
         S.N_prime.ne_zero] using h (last 𝔰.ϱ)
   have h_unitary :
       ((g : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E)ᴴ * (S.ratMiddle E).splitGram * g).diag
@@ -154,14 +154,14 @@ lemma frameImage_inr_eq_of_frameProducts_eq {g : S.G E} {a : Fin (𝔰.ϱ + 1)}
     cases a using lastCases with
     | last =>
       have h_dual_zero (i : Fin 𝔰.ϱ) : g.val (Sum.inr (Sum.inr i)) 𝔰.z = 0 := by
-        simpa [w, Matrix.one_apply] using h_dual i
+        simpa [w] using h_dual i
       have h_z_one : g.val 𝔰.z 𝔰.z = 1 := by simpa [w, sub_eq_zero] using h_z
       simpa [w, splitGram, middleGram, mulVec, dotProduct, Matrix.mul_apply, Matrix.one_apply,
         h_dual_zero, h_z_one] using h_unitary
     | cast a =>
       have h_dual_zero (i : Fin 𝔰.ϱ) : g.val (Sum.inr (Sum.inr i)) (Sum.inl a) = 0 := by
         simpa [w, Matrix.one_apply] using h_dual i
-      simpa [w, splitGram, middleGram, mulVec, dotProduct, Matrix.mul_apply, Matrix.one_apply,
+      simpa [w, splitGram, mulVec, dotProduct, Matrix.mul_apply, Matrix.one_apply,
         h_dual_zero, mul_assoc] using h_unitary
   have h_middle : w ∘ Sum.inl = 0 := S.eq_zero_of_ratMiddle_form_eq_zero _ h_z h_isotropic
   rintro (j | i)
@@ -313,7 +313,7 @@ lemma frameImage_eq_frameImage_one_of_close {g : S.G E} {d : S.Classes} {r : S.R
   have h_exp : S.b ^ (23 * 𝔰.ϱ) * S.b ^ (6 * 𝔰.n + 2) ≤ S.frameBoxRadius := by
     rw [frameBoxRadius, ← pow_add]
     gcongr
-    nlinarith [S.ten_pow_five_le_varrho]
+    linarith [S.ten_pow_five_le_varrho]
   set ε : ℝ := ‖Φ v (g.val (Sum.inl a) (𝔰.besselFrame b) -
     (1 : S.G E).val (Sum.inl a) (𝔰.besselFrame b))‖
   calc ε ≤ ε * (S.b ^ (23 * 𝔰.ϱ) *
@@ -385,7 +385,7 @@ theorem encard_image_frameImage_le {c : S.Classes} {y : NumberField.InfinitePlac
       (h_box p p.2) (h_size p p.2) fun v a ↦ lt_of_le_of_lt ?_ h_close)
     have h_point : (S.ratToInf (p.val⁻¹ * q.val) v)⁻¹ * ((S.ratToInf p.val)⁻¹ * y) v =
         ((S.ratToInf q.val)⁻¹ * y) v := by
-      simp [mul_assoc]
+      simp
     have h_diff : ‖f p - f q‖ = ‖F q - F p‖ := by
       rw [← Submodule.norm_coe, Submodule.coe_sub, ← sub_sub_sub_cancel_left (F p) (F q) (F γ₀)]
     rw [h_point, h_diff]

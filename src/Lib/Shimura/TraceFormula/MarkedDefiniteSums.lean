@@ -354,12 +354,12 @@ lemma smul_markedTriple (z : GL n E) (x : GL n (𝔸f E)) (y : GL n E) (μ : n) 
 /-- Moving the frame `x` to `x k` conjugates `invAutInFrame y x = x⁻¹ y⁻¹ x` by `k`. -/
 lemma invAutInFrame_mul (y : GL n E) (x k : GL n (𝔸f E)) :
     invAutInFrame y (x * k) = k⁻¹ * invAutInFrame y x * k := by
-  simp [invAutInFrame, mul_assoc]
+  simp [mul_assoc]
 
 /-- The element `invAutInFrame y x = x⁻¹ y⁻¹ x` does not change under `(y, x) ↦ (z y z⁻¹, z x)`. -/
 lemma invAutInFrame_conj (z y : GL n E) (x : GL n (𝔸f E)) :
     invAutInFrame (z * y * z⁻¹) (toFinGL z * x) = invAutInFrame y x := by
-  simp [invAutInFrame, mul_assoc]
+  simp [mul_assoc]
 
 /-- The automorphism `y` in the frame `x` at the split place `w₀`: the inverse transpose of the
 component of `x⁻¹ y⁻¹ x` at `w₀`. -/
@@ -772,9 +772,8 @@ lemma finsum_markedTerm_eq_of_irreducible (hn : Odd (Fintype.card n)) (f : hecke
       ⟦markedTriple (levelGU n 𝔑) (U * x) y μ⟧ := hU_move x
   -- The move keeps the argument of `f`; it remains to match the two sign conditions.
   have h_aut : invAutInFrame y (U * x) = invAutInFrame y x := by
-    have h_comm : Commute (toFinGL y)⁻¹ U := by
-      simpa using hU_comm y⁻¹ (Commute.refl y).inv_right
-    simp [invAutInFrame, mul_assoc, h_comm.left_comm]
+    have h_comm : Commute (toFinGL y)⁻¹ U := hU_comm y⁻¹ (Commute.refl y).inv_right
+    simp [mul_assoc, h_comm.left_comm]
   change countTerm True f u ⟦markedTriple (levelGU n 𝔑) x y μ⟧ =
     countTerm False f u (σ ⟦markedTriple (levelGU n 𝔑) x y μ⟧)
   rw [h_move, markedTriple, markedTriple, countTerm_mk, countTerm_mk, h_aut]

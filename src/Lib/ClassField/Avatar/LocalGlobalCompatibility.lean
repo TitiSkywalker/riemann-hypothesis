@@ -177,7 +177,7 @@ lemma New.GaloisRep.avatarCompatAt_of_isSplit {ℓ : ℕ} [ThePrime ℓ] [PadicI
     simpa [hθ₁.apply_locIdele hw x (hP.1 ⟨_, hx_mem⟩)] using h_inertia s (inv_mem_iff.1 hs)
   · -- `s` is a geometric Frobenius and `θ₁ x = -t` is the root of the Hecke polynomial `X + t`.
     obtain ⟨t, ht⟩ : ∃ t : ℂ, P w = X + C t :=
-      isMonicOfDegree_one_iff.1 (by simpa using hP.isMonicOfDegree h_eig.1)
+      isMonicOfDegree_one_iff.1 (hP.isMonicOfDegree h_eig.1)
     simpa [hθ₁.apply_uniformizer hw x hx_val hP, ht] using
       h_frob hw (P w) hP s (by rwa [pow_one] at hs)
 

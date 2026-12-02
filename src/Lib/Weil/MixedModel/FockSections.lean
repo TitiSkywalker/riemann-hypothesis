@@ -177,11 +177,11 @@ lemma exists_smooth_exponent_coherent {A : EuclideanSpace ℂ p → (ι → ℂ)
   refine ⟨fun ((y, w), x) ↦ e (A x y) w, fun y w x ↦ ?_, ?_, ?_⟩
   · show cexp (e (A x y) w) = realHeisenbergOp (A x y) vacVector w
     rw [realHeisenbergOp_vacVector_apply, ← Complex.exp_add]
-  · simp only [e, dotProduct, Pi.star_apply, RCLike.star_def, mulVec, Pi.sub_apply, star_sub]
+  · simp only [e, dotProduct, Pi.star_apply, RCLike.star_def, mulVec, Pi.sub_apply]
     fun_prop
   · intro r hr t x
     have hr_ne : (r : ℂ) ≠ 0 := mod_cast hr.ne'
-    simp [e, mulVec_smul, star_trivial, field]
+    simp [mulVec_smul, star_trivial, field]
 
 omit [DecidableEq ι] [DecidableEq p] in
 /-- For `d` smooth of compact support and `A x` a smooth family of real-linear maps, the Fourier
@@ -236,7 +236,7 @@ lemma exists_norm_fourier_coherent_le {d : EuclideanSpace ℂ p → ℂ} (d_smoo
     have h_param : ‖(ρ : ℂ)⁻¹ ^ 2‖ ≤ 1 := by
       simpa [abs_of_pos ρ_pos] using inv_le_one_of_one_le₀ (one_le_pow₀ (n := 2) h_one_le)
     -- (`↓` applies the homogeneity of `q` before the default simp lemmas)
-    simpa [f, ↓q_homog _ ρ_pos] using
+    simpa [↓q_homog _ ρ_pos] using
       hC b (ρ⁻¹ • (y, w)) ((ρ : ℂ)⁻¹ ^ 2) (D / ρ ^ m) h_point h_param (by simp [ρ_pos.ne'])
         (by simpa only [q_homog _ ρ_pos] using h_gauss)
   -- The choice `m = 2 * M + n` makes the powers of `ρ` match.
@@ -246,7 +246,7 @@ lemma exists_norm_fourier_coherent_le {d : EuclideanSpace ℂ p → ℂ} (d_smoo
       simp [ρ]
     _ = (ρ⁻¹ ^ 2 * (1 + ‖b‖)) ^ M * ‖f‖ * ρ ^ m := by simp [m, field, pow_add, pow_mul, mul_pow]
     _ ≤ C * (D / ρ ^ m) * ρ ^ m := by gcongr
-    _ = _ := by simp [D, field]
+    _ = _ := by simp [field]
 
 omit [DecidableEq p] in
 /-- Finite moments of the superposition that `MixedModel.exists_isSchwartzVector_slice_eq`
@@ -325,7 +325,7 @@ are `exp (π i ∑ₖ (xₖ b̄ₖ + x̄ₖ bₖ))`. -/
 private lemma realHeisenberg_β_eq_fourierChar (x : p → ℂ) (b : EuclideanSpace ℂ p) :
     ((realHeisenberg 1).β (x + x) ((-↑π * Complex.I) • b.ofLp) : ℂ) =
       (fourierChar (inner ℝ b (.toLp 2 x)) : ℂ) := by
-  simp [realHeisenberg, PiLp.inner_apply, -neg_mul, dotProduct, mul_sum,
+  simp [realHeisenberg, PiLp.inner_apply, dotProduct, mul_sum,
     ← sum_sub_distrib, -mul_re, re_eq_add_conj]
   simp only [Finset.sum_div]
   exact congrArg _ (sum_congr rfl fun i _ ↦ by ring)

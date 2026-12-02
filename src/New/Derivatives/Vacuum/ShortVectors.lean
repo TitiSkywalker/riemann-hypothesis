@@ -107,7 +107,7 @@ lemma IsTightFrame.replace_pairs {w : I → E} {M : ℕ} [DecidableEq I] (hw : I
     have h_old : ∑ i, g i = if σ = τ then (M : ℂ) else 0 := by simpa using hw.sum_mul_conj σ τ
     calc ∑ x, Φ σ (v x) * conj (Φ τ (v x)) = ∑ i, g i + if σ = τ then (t : ℂ) else 0 := by
           rw [← h_cross, ← sum_compl_add_sum (univ.map pair) g, ← sum_coe_sort (univ.map pair)ᶜ]
-          simp only [hv, g, sum_map, Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr, map_add,
+          simp only [hv, sum_map, Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr, map_add,
             add_mul, mul_add, sum_add_distrib]
           ring
       _ = _ := by rw [h_old]; split_ifs <;> simp
@@ -492,7 +492,7 @@ lemma exists_isTightFrame_factor_eq_add {ν : Fin (P.q₁ s).totient → ℕ}
   have hf : (P.q₁ s).totient - 1 < (P.q₁ s).totient :=
     Nat.sub_one_lt (Nat.totient_pos.2 (NeZero.pos _)).ne'
   let i₀ : I := .inr (⟨(P.q₁ s).totient - 1, hf⟩, ⟨1, one_lt_q₁⟩, 1)
-  have hi₀_mem : i₀ ∈ (univ.map pair)ᶜ := by simp [pair, i₀, I, Fin.ext_iff]
+  have hi₀_mem : i₀ ∈ (univ.map pair)ᶜ := by simp [pair, i₀, I]
   have hi₀ : v i₀ = P.ζ s * P.dualVector s ((P.q₁ s).totient - 1) := by simp [v, i₀, orbit]
   exact ⟨h, ↥(univ.map pair)ᶜ ⊕ Fin (P.q₁ s).totient, inferInstance, _, h_frame,
     by rw [h_length, Nat.cast_mul (P.q₁ s)], .inl ⟨i₀, hi₀_mem⟩, hi₀⟩

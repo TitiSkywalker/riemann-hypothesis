@@ -339,12 +339,12 @@ lemma exists_iwahoriHeckeHom_injective [CompactSpace 𝒪[F]] (hϖ : v ϖ.val = 
         fun i j : Fin N ↦ Or.inr (h_ind i j)
     fin_omega
   have hy : y ∈ levelSpace ρ.ρ proIwahori := by
-    simpa [y, Representation.inv_apply_eq_iff] using fun k hk ↦ x.prop ⟨_, h_conj k hk⟩
+    simpa [Representation.inv_apply_eq_iff] using fun k hk ↦ x.prop ⟨_, h_conj k hk⟩
   -- `U (s a) x = 0` says that `P` holds for the inverse of the cycle.
   let φ : Module.End ℂ ρ := compactMean ρ.ρ proIwahori
   let P (σ : Perm (Fin N)) : Prop := φ (ρ (permGL σ⁻¹) y) = 0
   have hx_zero : compactMean ρ.ρ proIwahori (ρ (diagGL (s a)) x) = 0 := congrArg Subtype.val hx
-  have h_start : P (finCycle a)⁻¹ := by simpa [P, φ, y, n] using hx_zero
+  have h_start : P (finCycle a)⁻¹ := by simpa [P, y, n] using hx_zero
   -- The quadratic relation, with `c = 0`, carries `P` across a transposition that removes an
   -- inversion.
   have h_swap (σ : Perm (Fin N)) (i j : Fin N) (hij : i ⋖ j) (hσ : σ j < σ i) (hP : P σ) :
@@ -363,7 +363,7 @@ lemma exists_iwahoriHeckeHom_injective [CompactSpace 𝒪[F]] (hϖ : v ϖ.val = 
       quadratic_relation hij 0 (fun _ ↦ compactMean_apply) (transvectionGL_apply_permGL_inv hy hσ)
         fun u hu ↦ h_diag _ (v_mulSingle_neg_inv_mul_mulSingle_eq_one hu)
     -- the left side vanishes by `hz`, so the first term on the right does
-    simpa [P, w, z, hz, ← map_inv] using h_quad.symm
+    simpa [P, w, hz, ← map_inv] using h_quad.symm
   -- Sorting (`exists_antitone_of_swap`) ends at the monotone permutation `σ = 1`, where `P` says
   -- `y = 0`; and `ρ n` is injective.
   obtain ⟨σ, hP, h_anti⟩ := exists_antitone_of_swap toDual P ⟨_, h_start⟩ h_swap

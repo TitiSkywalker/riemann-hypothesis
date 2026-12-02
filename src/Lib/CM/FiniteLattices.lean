@@ -112,7 +112,7 @@ lemma IsInClass.exists_pow_four_eq_one_and_eq_scaledIdeal_mul {𝒞 : ClassGroup
     change c * x ∈ C.latticeModule ↔ x ∈ D.latticeModule
     rw [hc, hv, ← map_mul, Prod.mk_mul_mk, one_mul]
     simp only [QuadField.mem_scaledIdeal, Units.val_mul, mul_assoc, Units.mul_right_inj]
-  exact ⟨c, Units.ext (by simpa using pow_four_eq_one_of_mul_mem_iff c.ne_zero h_mem), hc⟩
+  exact ⟨c, Units.ext (pow_four_eq_one_of_mul_mem_iff c.ne_zero h_mem), hc⟩
 
 /-- For a prime `d ≡ 7 mod 8`, only finitely many `𝓞_K`-submodules of `ℂ` are the lattice
 `C.latticeModule` of a CM lattice `C` for `K = ℚ(√-d)`. -/

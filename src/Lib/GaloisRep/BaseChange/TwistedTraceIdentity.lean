@@ -298,7 +298,7 @@ lemma New.Space.isSampleTotal_twisted_trace {K L : Subgroup (Gf E n)} (σ : Gf E
             ∑ γ ∈ (h_fin x).toFinset,
               cosetFn L a (x⁻¹ * j γ * σ x) * (ρ γ * s).trace ℂ (WeylIndex n κ.fst → ℂ) :=
         (finsum_comp _ τ.bijective).trans (finsum_eq_sum _ (h_fin x))
-      simp [j, ρ, ← hτ, hs, h_reindex, mul_sum]
+      simp [ρ, ← hτ, hs, h_reindex, mul_sum]
   · -- sort the transporter from `x` to `y` by the second coordinate `g⁻¹ * δ * τ g`
     rintro ⟨y, δ⟩ hy
     have h_fibre (x : Gf E n) : #(S K y x) =
@@ -672,7 +672,7 @@ private lemma New.isBaseChangeMaps (μ : (𝔸f E)ˣ →* ℂˣ) [IsStep (E := E
       (∀ γ : U (1 : Matrix n n E), e (j γ) = baseChangeGf ((stdSpace E n).embFin γ)) ∧
       (∀ γ : U (1 : Matrix n n E), ω (j γ) = j γ) ∧
       ∀ g : Gf E n, galoisGf σ (baseChangeGf g) = baseChangeGf g := by
-    simp +zetaDelta [baseChangeGf, U.map, DFunLike.ext_iff, Gf.val_ext_iff, Units.ext_iff,
+    simp +zetaDelta [baseChangeGf, U.map, Gf.val_ext_iff, Units.ext_iff,
       ← ext_iff, Function.Injective, RingHom.comp]
   refine ⟨j_inj, e_inj, e_ω, e_j, ω_j, σ_bc, fun g hg ↦ ?_, fun δ hδ ↦ ?_,
     fun s u hs hN ↦ hasse_principle_coboundary hσ u hs hN⟩

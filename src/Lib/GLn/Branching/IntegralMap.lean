@@ -244,7 +244,7 @@ private lemma exists_eval_detPowToPoly_eq_mul_branchKernel {c : ℤ} {η : WeylI
   simp [↓← map_toPoly, ← hη, branchKernel, branchVector, weylKernel, rowSubst_highestPoly,
     rankAt_eq_succ ι, detPow, eval_rowSubst, mul_comm _ (x _), prod_range_succ' (_ ^ γ _ ·),
     prod_range_succ, Matrix.map, g, -finRotate_symm_apply, minor, map_det, mul_assoc,
-    blockScalar.eq_unfold, squarePart, prod_mul_distrib]
+    blockScalar.eq_unfold, squarePart]
   simp [det_succ_row_zero, Fin.sum_univ_succ, reindex_equiv (ι _), newRowOrder, mul_pow,
     submatrix, hy, -finRotate_symm_apply, permArray, mul_assoc, prod_mul_distrib, Fin.top_eq_last]
   rw [mul_left_comm]
@@ -304,7 +304,7 @@ lemma exists_int_branching_of_weylKernel {c : ℤ} {η : WeylIndexFamily n κ₀
     -- `μ` is the exponent of the monomial that `branchKernel_borelMul` gives for `β`; it is found
     -- by unification in the `simpa`, so it is left as a hole.
     exact ⟨θ, _, by simpa [β, branchKernel_borelMul, Int.cast_comm, X_pow_eq_monomial,
-      Finsupp.prod, ← monomial_sum_one, sum_add_distrib, mul_assoc] using hθ⟩
+      Finsupp.prod, ← monomial_sum_one, mul_assoc] using hθ⟩
   -- `c` times the kernel at generic `x` and `y` is a polynomial in `y` over `ℤ[x]`. As a
   -- semi-invariant it is a combination of the basis `nablaBasis`, with coordinates `f`. The weight
   -- is written with the zero sum that `nabla_le_span_nablaBasis_mul_detPow 0` expects.
@@ -338,7 +338,7 @@ lemma exists_int_branching_of_weylKernel {c : ℤ} {η : WeylIndexFamily n κ₀
   have hB_kernel {T : Type} [CommRing T] (y : Sigma N × ℕ → T) (x : Sigma n × ℕ → T) :
       eval x (detPowToPoly n κ₀ κ' T ((of B)ᵀ.map (↑) *ᵥ weylEval N (γ + κ') y)) =
         c * branchKernel ι γ κ' x y := by
-    simpa [← eval_map, dotProduct, detPowToPoly, ← hB, map_branchKernel, weylEval, mulVec_eq_sum,
+    simpa [← eval_map, detPowToPoly, ← hB, map_branchKernel, weylEval, mulVec_eq_sum,
       smul_eq_C_mul, mul_comm (eval y _), linearCombination_apply, eval_toPoly, aeval_def] using
       congrArg (eval₂ (aeval x).toRingHom y) hf
   refine ⟨(of B)ᵀ, MvPolynomial.funext fun y ↦ ?_, ?_⟩
@@ -405,7 +405,7 @@ lemma spansBranchingMaps_of_equivariant {c : ℤ} (hc : c ≠ 0) {e e₀ : Φ �
       T' = 0 := by
     have h_row (g : (τ : Φ) → Matrix (n τ) (n τ) ℂ) :
         x ᵥ* T' ᵥ* schur (γ + κ') (blockScalar ι g 1) = d g • x ᵥ* schur κ₀ g ᵥ* T' := by
-      simpa [D, d, sub_eq_zero, vecMul_sub, vecMul_smul] using congrArg (x ᵥ* ·) (hT' g)
+      simpa [D, sub_eq_zero, vecMul_sub, vecMul_smul] using congrArg (x ᵥ* ·) (hT' g)
     -- `x` is an eigenvector of the lower triangular group, under which `v` is cyclic.
     have x_mul_T : x ᵥ* T' = 0 := by
       refine v_cyclic _ fun g hg ↦ ?_

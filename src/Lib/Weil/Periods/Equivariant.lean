@@ -187,7 +187,7 @@ vector to a multiple of the next one, so that it lowers grades by `2`. Then for 
 entries `(b, a)` with `gradeOf b = gradeOf a + 2`. -/
 lemma trace_shift_mul (A : Matrix ι ι (𝔸 E)) :
     (Y.shift * A).trace = (Y.shift * Y.degreePart 2 A).trace := by
-  simp only [trace, diag_apply, mul_apply]
+  simp only [trace, diag_apply]
   refine Finset.sum_congr rfl fun a _ ↦ Finset.sum_congr rfl fun b _ ↦ ?_
   by_cases hab : Y.gradeOf b = Y.gradeOf a + 2 <;>
     simp [degreePart_apply, hab, Y.shift_apply_eq_zero]

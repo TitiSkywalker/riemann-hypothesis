@@ -111,7 +111,7 @@ lemma adjoinRoot_root_mul_star [IsCMField (AdjoinRoot P)] {ν : ℚ}
     (hν : ∀ σ : E →+* ℂ, ∀ r ∈ (P.map σ).roots, r * star r = (ν : ℂ)) :
     root P * star (root P) = ν := by
   refine canonicalEmbedding_injective (AdjoinRoot P) (funext fun φ ↦ ?_)
-  simpa [map_star_complex] using adjoinRoot_embedding_root_mul_star hν φ
+  simpa using adjoinRoot_embedding_root_mul_star hν φ
 
 /-- At the root of `P`, a polynomial over `E` takes the same value whether it is evaluated in
 `E[X]/(P)` or in the finite adeles of this field. -/

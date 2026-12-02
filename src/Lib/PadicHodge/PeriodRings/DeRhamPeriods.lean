@@ -91,7 +91,7 @@ lemma mu_sq_dvd_smul_mu_sub (g : Gp p) : mu ^ 2 ∣ g • mu - (cyclotomicGp g :
   have h_act : g • (theta u : ℂ_[p]) = (theta u : ℂ_[p]) ^ a :=
     smul_eq_pow_cyclotomicCharMod g (mod_cast h_root)
   have h_xi : xi ∣ g • u - u ^ a := by
-    simpa [← theta_eq_zero_iff_xi_dvd, u, Subtype.ext_iff, sub_eq_zero] using h_act
+    simpa [← theta_eq_zero_iff_xi_dvd, Subtype.ext_iff, sub_eq_zero] using h_act
   have h_pow : 1 + g • mu - (1 + mu) ^ a ∈ span {↑p, xi} ^ m := by
     simpa [← smul_pow', pow_right_comm u a, hu] using pow_p_pow_sub_mem_of_xi_dvd h_xi m
   -- The cyclotomic characters of the algebraic closure and of its completion agree.

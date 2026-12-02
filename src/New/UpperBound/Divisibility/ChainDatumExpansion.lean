@@ -427,8 +427,7 @@ lemma IsChainDatum.isWeakChainDatum {ϑ : D.Twist} {Ψ : D.Translations →₀ �
       hw (by simpa using w.asIdeal.mul_mem_right _ h_mem)
   integral := hΨ.integral
   sum_norm_le hQ σ := by
-    have h_log : Real.log (D.M ^ (3 * D.f * D.m * D.n D.m ^ 2)) ≤ D.x ^ 60 := by
-      simpa using D.le_of_hasLogBound
+    have h_log : Real.log (D.M ^ (3 * D.f * D.m * D.n D.m ^ 2)) ≤ D.x ^ 60 := D.le_of_hasLogBound
     exact (hΨ.sum_norm_le hQ σ).trans (Real.le_exp_of_log_le h_log)
   isJointlyInvariant := isJointlyInvariant_of_plainTensor hΨ.isInvariant_plainTensor
 

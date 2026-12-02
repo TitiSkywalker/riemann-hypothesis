@@ -373,7 +373,7 @@ lemma exists_rows_det_eq_pow_mul_det {Λ R E ι₀ ι : Type} [CommRing Λ] [Rin
     hv_eq i e j
   have h_last (e : E) (l : ι) (k : ι₀ ⊕ ι) :
       χ e (M (.inr l) k) = μ e * χ e (w e l k) := by
-    simp [M, Finset.sum_apply, hπ]
+    simp [M, hπ]
   refine ⟨M, fun k ↦ ?_, fun e ↦ ?_⟩
   · rcases k with i | l
     · exact hv i

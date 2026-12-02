@@ -216,7 +216,7 @@ lemma IsOrthogonalLift.toCols₁_mul_framePair (hu : IsOrthogonalLift j γ v u) 
   rw [hu.toCols₁_eq_fromRows]
   ext a (b | b)
   · cases b using lastCases <;> simp [Matrix.mul_apply, Matrix.one_apply, splitGram]
-  · simpa [Matrix.mul_apply, Matrix.one_apply, frameGram, splitGram, mul_comm] using
+  · simpa [Matrix.mul_apply, Matrix.one_apply, frameGram, splitGram] using
       congrFun₂ h_image a b
 
 /-- The first columns of an orthogonal lift are orthogonal to all its columns. -/
@@ -288,7 +288,7 @@ lemma abs_norm_det_gram_eq_abs_norm_subframeMinor_sq :
     refine ⟨?_, fun ⟨a, ha⟩ ↦ ?_⟩
     · -- The index of `e_a` is never the last one, that of `z`.
       rintro (x | x) (x' | x') h <;>
-        simp_all [index, Subtype.ext_iff, (castSucc_lt_last _).ne, (castSucc_lt_last _).ne']
+        simp_all [index, Subtype.ext_iff, (castSucc_lt_last _).ne']
     · cases a using lastCases with
       | last => exact ⟨inr (), rfl⟩
       | cast a => exact ⟨inl ⟨a, by simpa using ha⟩, rfl⟩

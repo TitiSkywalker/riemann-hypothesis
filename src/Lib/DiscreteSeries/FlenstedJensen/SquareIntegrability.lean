@@ -283,11 +283,11 @@ theorem norm_dsCoeff_sq_mul_det_pow_le_one {h : ℕ} (hg : l.HasGap h) {c : ℕ}
     simp [mul_assoc]
   have h_psi : ‖l.dsCoeff g‖ ≤ 1 / √D := by
     have h_formula : l.dsCoeff g = (∫ u, F u ∂haarK ε) / l.lowestKType.kTypeNormSq := by
-      simpa [F, ← h_polar] using dsCoeff_polar hg k 1 hz
+      simpa [← h_polar] using dsCoeff_polar hg k 1 hz
     grw [h_formula, norm_div, norm_integral_le_of_norm_le _ (.of_forall h_point)]
     · -- the two squares have the same integral `kTypeNormSq`, by invariance of `haarK`
       simp only [integral_div, integral_add (h_int.comp_mul_left k) h_int, add_self_div_two,
-        integral_mul_left_eq_self f k, f]
+        integral_mul_left_eq_self f k]
       simp [field, abs_of_pos (kTypeNormSq_pos ..), div_self_le_one]
     · exact (((h_int.comp_mul_left k).add h_int).div_const 2).div_const _
   grw [h_psi, div_pow, sq_sqrt hD_pos.le, one_pow, one_div_mul_cancel hD_pos.ne']
@@ -353,7 +353,7 @@ theorem dsCoeff_neg_mul_borel_inv (hg : l.HasGap h) (g : USign ε) {x : Matrix n
   -- in the order of the factors.
   simp [hx_mem, hx_borel, hx_det, h_det, dsCoeff, flenstedJensen, ← mul_assoc, weightMinors_neg,
     hg.isKDominant_lowestKType.weightMinors_mul_borel hg.neg.injective, ← integral_const_mul,
-    mul_div, Matrix.mul_inv_rev, GeneralLinearGroup.det_ne_zero, ne_of_gt]
+    mul_div, Matrix.mul_inv_rev, GeneralLinearGroup.det_ne_zero]
   ac_rfl
 
 /-- Let `l = 2λ` have gap h (entries distinct and congruent to `card n - 1` mod 2, with |λ i - λ
@@ -819,7 +819,7 @@ theorem norm_dsCoeff_sub_le [hg : l.HasLargeGap B] (hL : ∀ a : n, |l a| ≤ L)
       have h_inv : HasDerivAt (fun s ↦ (u s)⁻¹ʳ) ((2 : ℝ)⁻¹ • (w⁻¹.1 * (A * w⁻¹.1))) t := by
         simpa [Function.comp_def, mul_assoc] using
           (hasFDerivAt_ringInverse (𝕜 := ℝ) w).comp_hasDerivAt_of_eq t h_u hw.symm
-      simpa [γ, γ', hw, mul_add, mul_assoc, smul_comm t (2 : ℝ)⁻¹, add_comm] using
+      simpa [γ, γ', hw, mul_assoc, smul_comm t (2 : ℝ)⁻¹, add_comm] using
         ((((hasDerivAt_id t).smul_const A).mul h_inv).const_add 1).const_mul x.1.1
     have norm_γ : ‖(γ t).1.1‖ ≤ 3 := by
       grw [hγ, norm_add_le, norm_smul, norm_mul_le, norm_inv_le, hA, norm_of_nonneg ht₀, ht₁]

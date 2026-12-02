@@ -179,7 +179,7 @@ lemma ColengthDvd.of_det_dvd [IsDomain O] [ValuationRing O] [Fintype ι] [Decida
     choose w hw using fun j ↦ Ideal.mem_span_singleton.1 (hx j)
     have h_diag : diagonal d *ᵥ w = g⁻¹.val *ᵥ x :=
       funext fun j ↦ by simpa [f, mulVec_diagonal] using (hw j).symm
-    exact ⟨g'⁻¹.val *ᵥ w, by simp [mul_assoc, h_diag]⟩
+    exact ⟨g'⁻¹.val *ᵥ w, by simp [h_diag]⟩
   have h_prod : ∏ j, d j ∣ z := .trans (by simp) h_dvd
   simpa using ((h_chain univ).of_dvd h_prod).trans (of_le (z := 1) (h_image.trans h_le))
 

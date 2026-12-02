@@ -126,7 +126,7 @@ lemma exists_reduction_and_idele_generator {I : Ideal (𝓞 E)} (hI : I ≠ ⊥)
   -- the reduction modulo `T` followed by the inverse.
   obtain ⟨t, h_val, h_one⟩ := exists_idele_v_eq_exp_neg_multiplicity hI
   obtain ⟨a, ha_mem, ha_ne⟩ := I.ne_bot_iff.1 hI
-  have h_int : t.val ∈ Ô E := by simp [mem_Ô, h_val, ← log_le_log]
+  have h_int : t.val ∈ Ô E := by simp [mem_Ô, h_val]
   let T : Ideal (Ô E) := span {⟨t, h_int⟩}
   have h_under : T.under (𝓞 E) = I := under_span_singleton_of_v_eq (t := ⟨t, h_int⟩) hI h_val
   have h_map : I.map (algebraMap (𝓞 E) (Ô E)) = T := by

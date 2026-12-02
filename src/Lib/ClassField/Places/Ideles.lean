@@ -357,7 +357,7 @@ lemma exists_sup_idelesUnitOff_eq_top (hR : R.Finite) (R' : Set (FinPlace K)) (h
   refine ⟨T, hR.union (Set.finite_iUnion fun y ↦ finite_setOf_valued_val_ne_one (q y)),
     Set.subset_union_left, ?_, top_unique fun a _ ↦ ?_⟩
   · -- On `R'` each quotient is a unit, so `T` meets `R'` only inside `R`.
-    simp +contextual [T, q, principalIdele, hx, isUnit_iff.mp]
+    simp +contextual [T, q, hx, isUnit_iff.mp]
   -- The subgroup contains the kernel of `c` and the representative of the class of `a`, hence `a`.
   have h_ker_le : c.ker ≤ principalIdele.range ⊔ idelesUnitOff T :=
     hc.trans_le (sup_le_sup_left (idelesUnitOff_mono (Set.empty_subset T)) _)

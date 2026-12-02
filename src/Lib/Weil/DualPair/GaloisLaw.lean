@@ -234,8 +234,7 @@ f)`, because `σ` takes the phase `semichar x` to `semichar (b x)`. Here `finHei
 lemma map_finHeisenbergOp (hL : V.ScalesTranslations σ b L) (hf : f ∈ V.finitePart) (x : n → 𝔸f E) :
     L (V.finHeisenbergOp x f) = V.finHeisenbergOp (b • x) (L f) := by
   have h_phase : σ (semichar x) = semichar (b • x) := by
-    simp only [semichar, hL.map_selfDualAddChar, star_smul, smul_dotProduct, dotProduct_smul,
-      smul_eq_mul]
+    simp only [semichar, hL.map_selfDualAddChar, star_smul, smul_dotProduct, dotProduct_smul]
     ring_nf
   simp only [finHeisenbergOp, _root_.smul_apply, map_smulₛₗ, h_phase, hL.map_rho hf]
 
@@ -323,7 +322,7 @@ lemma _root_.New.map_schrodingerAct_boxIndicator {a : 𝔸f E} {R : Set (FinPlac
   have h_cut (z : n → 𝔸f E) : idem R • (z + a • y) = idem R • (z + y) := by simp [smul_smul, ha]
   have h_box : σ (boxIndicator n R (x + y)) = boxIndicator n R (x + a • y) := by
     classical
-    simp [integralBox, smul_smul, ha, apply_ite σ]
+    simp [integralBox, smul_smul, ha]
   have h_phase : a * star a * (half * star y ⬝ᵥ idem R • (x + (x + y))) =
       half * star (a • y) ⬝ᵥ idem R • (x + (x + a • y)) := by
     rw [← add_assoc, ← add_assoc, h_cut, star_smul, smul_dotProduct, dotProduct_smul]

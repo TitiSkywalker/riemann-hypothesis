@@ -278,7 +278,7 @@ lemma map_projOn {f : 𝒮 V} {F : (n → 𝔸f E) → Y}
 lemma projOn_integrated : V.projOn S (V.integrated v f) = V.integrated v (V.projOn S f) := by
   apply map_integrated
   intro y g
-  simpa using V.projOn_rho (by simp [realVec]) g
+  exact V.projOn_rho (by simp [realVec]) g
 
 /-! ### Real data and the vacuum -/
 

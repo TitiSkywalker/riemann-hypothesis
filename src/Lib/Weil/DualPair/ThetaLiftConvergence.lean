@@ -162,7 +162,7 @@ theorem _root_.New.Space.exists_reduction_norm_le_height (V : Space E n' t) :
     | zero =>
       obtain ⟨γ, hγ, h_mem⟩ := h_mahler g (by simpa using hg)
       refine ⟨γ, hγ, [], rfl, by simpa [mul_def] using h_mem, fun τ ↦ ?_, by simp⟩
-      simpa using (IsStarProjection.one _).norm_le
+      exact (IsStarProjection.one _).norm_le
     | succ k ih =>
       -- One halving step by `y`, then the induction hypothesis at `g y⁻¹`.
       obtain ⟨y, hy_norm, hy_height⟩ := V.exists_height_mul_inv_le_max g

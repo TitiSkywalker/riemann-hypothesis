@@ -108,7 +108,7 @@ lemma divQuot_injective {a : O} (ha : a ≠ 0) : Function.Injective (divQuot a) 
   rw [divQuot_mk, Submodule.Quotient.mk_eq_zero, mem_one] at ht
   obtain ⟨s, hs⟩ := ht -- s = t/a in K
   refine (Ideal.Quotient.eq_zero_iff_dvd ..).2 ⟨s, IsFractionRing.injective O (FractionRing O) ?_⟩
-  simp [map_mul, hs, ha, Algebra.smul_def, mul_left_comm (algebraMap O (FractionRing O) a)]
+  simp [hs, ha, Algebra.smul_def, mul_left_comm (algebraMap O (FractionRing O) a)]
 
 /-- An element of K/O killed by `a ≠ 0` is the image of some x in O/a under division by `a`. -/
 lemma exists_divQuot_eq {a : O} (ha : a ≠ 0) {y : DivisibleQuot O} (hy : a • y = 0) :
@@ -143,7 +143,7 @@ lemma addVal_le_length_torsionBy {X : Type} [AddCommGroup X] [Module O X] {a : O
   let mulW : O →ₗ[O] torsionBy O X a := LinearMap.toSpanSingleton O _ w
   have h_ker : Ideal.span {a} = LinearMap.ker mulW := by
     ext t
-    have h_smul : t • w = 0 ↔ a * c ∣ t * c := by simp [w, Subtype.ext_iff, smul_smul, hb]
+    have h_smul : t • w = 0 ↔ a * c ∣ t * c := by simp [w, smul_smul, hb]
     simp [mulW, h_smul, Ideal.mem_span_singleton, mul_dvd_mul_iff_right hc]
   rw [← length_quot_span_eq_addVal]
   exact length_le_of_injective ((Ideal.span {a}).liftQ mulW h_ker.le)

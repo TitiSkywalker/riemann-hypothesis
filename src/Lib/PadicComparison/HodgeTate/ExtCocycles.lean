@@ -297,7 +297,7 @@ variable {T T' M M' : Type} [CommRing T] [CommRing T'] [AddCommGroup M] [AddComm
 lemma algebraMapInv_exteriorMap (m : M →ₛₗ[a] M') (x : ExteriorAlgebra T M) :
     algebraMapInv (exteriorMap m x) = a (algebraMapInv x) := by
   induction x using left_induction with
-  | algebraMap r => simp [algebraMapInv, Algebra.algebraMap_eq_smul_one]
+  | algebraMap r => simp [Algebra.algebraMap_eq_smul_one]
   | add x x' ih ih' => simp [ih, ih']
   | ι_mul x m ih => simp [algebraMapInv]
 

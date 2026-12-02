@@ -149,8 +149,7 @@ lemma exists_add_eq_of_interlace {N : ℕ} (hN : 0 < N)
   let d (τ : Φ) (q : ℕ) : ℤ :=
     e₀ τ + diagramWeight (fun _ ↦ N) κ₀ (τ, q) - (e τ + diagramWeight (fun _ ↦ N + 1) κ (τ, q + 1))
   have hd (τ : Φ) (q : ℕ) (hq : q < N) : 0 ≤ d τ q ∧ d τ q ≤ κ τ (q + 1) := by
-    simpa [d, diagramWeight_eq_add_succ τ (Nat.succ_lt_succ hq), sub_le_iff_le_add,
-      add_left_comm] using h_interlace τ q hq
+    simpa [d, diagramWeight_eq_add_succ τ (Nat.succ_lt_succ hq), add_left_comm] using h_interlace τ q hq
   let γ (τ : Φ) (q : ℕ) : ℕ := κ τ q - (d τ (q - 1)).toNat
   let κ₁ (τ : Φ) (q : ℕ) : ℕ := min (κ τ q) (d τ (q - 1)).toNat
   refine ⟨γ, κ₁, funext₂ fun τ q ↦ Nat.sub_add_min_cancel (κ τ q) _, fun τ q hq ↦ ?_, fun τ ↦ ?_⟩
@@ -316,7 +315,7 @@ lemma le_div_two_add_of_paramsCorrespond {γ γ' : InfinitePlace E → ℤ} {l :
     (isBlockRule_iff_isMatch.1 (h_corr w)).exists_row_of_le h_lt.le i
   have h_large : |(card n' : ℤ) - card n| < l w i - 2 * γ' w + card n' := by
     rw [h_eq] at h_outside
-    simpa [shiftedEntry, toHCParam] using h_outside
+    simpa [shiftedEntry] using h_outside
   rw [abs_lt] at h_large
   omega
 
@@ -577,7 +576,7 @@ lemma boxes_lastPathColumns_le_natB_mul (z : Bool) {j : ℕ} (hj : j ≤ D.m) :
         boxes_le_card_mul_of_isHCParam (D.isHCParam_lastPathColumns z hj) h_entry
     _ ≤ card D.Φ * (2 * D.n D.m) * ⌈20 * D.b⌉₊ := by grw [card_lastPathIndex_le z hj]
     -- This compares orders of magnitude of the constants of `D`.
-    _ ≤ D.natB * D.r ^ 4 := by simpa using D.nat_le_of_hasLogBound
+    _ ≤ D.natB * D.r ^ 4 := D.nat_le_of_hasLogBound
 
 section Twist
 
@@ -700,7 +699,7 @@ lemma edges_last : (TwoGridPath.last D.m).edges =
 characters of the edges of the last path splits into one factor for each of these edges. -/
 lemma edgeCharProd_last (g : NodeFamily ϑ) : edgeCharProd g (TwoGridPath.last D.m).edges =
     ∏ z : Bool, ∏ j ∈ range D.m, edgeCharProd g {rowEdge z j D.m} := by
-  have h_inj (z : Bool) : Set.InjOn (fun j ↦ rowEdge z j D.m) (range D.m) := by simp [Set.InjOn]
+  have h_inj (z : Bool) : Set.InjOn (fun j ↦ rowEdge z j D.m) (range D.m) := by simp
   simp only [edgeCharProd, prod_singleton]
   rw [edges_last, prod_union (by simp [disjoint_left]), prod_image (h_inj false),
     prod_image (h_inj true), Fintype.prod_bool, mul_comm]
@@ -780,7 +779,7 @@ lemma IsPathDatum.sum_lastPathPairing_omega_invariant
   rw [← hΨ.sum_tupleAction h_adm, mul_sum]
   refine sum_congr rfl fun S _ ↦ ?_
   simp only [h_pure, edgeCharProd_last, Fintype.prod_bool, map_smul,
-    LinearMap.smul_apply, smul_eq_mul]
+    LinearMap.smul_apply]
   ring
 
 -- Keeps definitional checks from unfolding the finite sums.
@@ -949,7 +948,7 @@ theorem exists_lastPathPeriod_mem_smul_norm_le {ϑ : D.MFoldTwist} {N : ℕ} {Ψ
       have h_ends : (a D.m).val =
           U.block (D.gridDiagEquiv D.m) ((1 : lastPathLevel ϑ false D.m).val, 1) := by
         simp [ha, Prod.mk_one_one]
-      simpa [data, Prod.mk_one_one] using hΨ.sum_lastPathPairing_omega_invariant (Bool.rec 1 a)
+      simpa [Prod.mk_one_one] using hΨ.sum_lastPathPairing_omega_invariant (Bool.rec 1 a)
         h_ends β β'
     exact h_inv.sum_chain_mem_nsmul (lastPathKernel ϑ true) (fun j hj ↦ h_free true j hj.le)
       (hy true) (IsReached true) (fun S _ ↦ h_step S true) (h_start true)
@@ -971,7 +970,7 @@ theorem exists_lastPathPeriod_mem_smul_norm_le {ϑ : D.MFoldTwist} {N : ℕ} {Ψ
       have h_ends : (1 : lastPathLevel ϑ true D.m).val =
           U.block (D.gridDiagEquiv D.m) ((a D.m).val, 1) := by
         simp [ha, Prod.mk_one_one]
-      simpa [hβ', data, Prod.mk_one_one] using hΨ.sum_lastPathPairing_omega_invariant (Bool.rec a 1)
+      simpa [hβ', Prod.mk_one_one] using hΨ.sum_lastPathPairing_omega_invariant (Bool.rec a 1)
         h_ends β β'
     exact h_inv.sum_chain_mem_nsmul (lastPathKernel ϑ false) (fun j hj ↦ h_free false j hj.le)
       (hy false) (IsReached false) (fun S _ ↦ h_step S false) (h_start false) (h_sum_tilde_chain g)

@@ -175,6 +175,6 @@ lemma hasJumps_of_basis [Fintype ι] {u : ι → ℤ} {b : Basis ι ℂ_[p] (T �
   have h_indep : LinearIndependent (PadicAlgCl p) fun i : {i : ι | u i = v} ↦ b i :=
     (b.linearIndependent.restrict_scalars' _).comp _ Subtype.val_injective
   rw [jump, h_span, image_eq_range, finrank_span_eq_card h_indep, Multiset.count_map]
-  simp [eq_comm, Fintype.card_subtype, card_def]
+  simp [eq_comm, card_def]
 
 end New.Period

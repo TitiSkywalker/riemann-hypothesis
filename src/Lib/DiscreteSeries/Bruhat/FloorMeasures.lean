@@ -136,7 +136,7 @@ lemma mul_heisenbergElem (h : s ∈ floorGroup (a + 1)) :
     inclMatrix_mulVec_floor_block a.2 h p.1
   have h_fix : s.val.val *ᵥ Pi.single (inl a) (1 : A) = Pi.single (inl a) 1 := by
     have h_point : orbitPoint a.castSucc s = Pi.single (𝔰.besselFrame a.castSucc) 1 :=
-      (mem_partialUnitriangularGroup_succ_iff (by grind)).1
+      (mem_partialUnitriangularGroup_succ_iff (by tauto)).1
         (mem_partialUnitriangularGroup_of_mem_floorGroup h)
     simpa using orbitPoint_eq_iff.1 h_point
   have h_coord (w : 𝔰.BesselIndex → A) : (s.val.val *ᵥ w) (eStar a) = w (eStar a) := by
@@ -607,7 +607,7 @@ lemma measurable_floorWeyl [H : IsHermitianUnit T.splitGram] :
     measurableEmbedding_units_val.measurableSet_range.mem
   refine measurable_unitary_of_coe
     (measurable_pi_iff.2 fun i ↦ measurable_pi_iff.2 fun j ↦ ?_)
-  simp only [floorWeyl, weylOn, eq_ite_iff, not_and, Pi.star_apply, isUnit_star, star_star,
+  simp only [floorWeyl, weylOn, eq_ite_iff, Pi.star_apply, isUnit_star, star_star,
     of_apply]
   -- each entry is constant, `c`, or its conjugate inverse, on pieces cut out by `IsUnit c`
   apply_rules [Measurable.ite] <;> measurability
@@ -617,7 +617,7 @@ lemma continuous_heisenbergElem [H : IsHermitianUnit T.splitGram]
     {a : Fin 𝔰.ϱ} : Continuous (heisenbergElem (T := T) a) := by
   refine isClosedEmbedding_unitary_coe.continuous_iff.2 ?_
   simp only [↓comp_def, heisenbergElem, eichlerMap, star_neg, mulVec_mulVec, Pi.star_single,
-    star_one, single_vecMul, one_smul, val_of_coe]
+    star_one, single_vecMul, one_smul]
   fun_prop
 
 /-- An element `s` of `G_l` acts on the coordinates of floor at least `l` by a block that preserves

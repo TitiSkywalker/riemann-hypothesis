@@ -244,7 +244,7 @@ lemma IsAppellHumbert.finrank_thetaSpace_nsmul [h : IsAppellHumbert L.hermitianF
       _ = (nsmulAddMonoidHom m : Λ' →+ Λ').range.index :=
           congrArg index (addSubgroupOf_dualLattice_nsmul_eq_range L m)
       _ = m ^ finrank ℤ Λ' := index_range_nsmul Λ' m
-  simpa [Λ', ZLattice.rank ℝ] using sq_eq
+  simpa [ZLattice.rank ℝ] using sq_eq
 
 open scoped Classical in
 /-- The function `℘ f²` for the lattice of `L`, given the value `f′²` at the lattice points,
@@ -399,7 +399,7 @@ lemma theta_half_period_eq_neg (hf : f ∈ L.hermitianForm.thetaSpace (sigmaSign
   set l : ℂ := m * L.ω₁ + L.ω₂
   have l_mem : l ∈ L.lattice := mem_lattice.2 ⟨m, 1, by simp [l]⟩
   have half_notMem : l / 2 ∉ L.lattice := by
-    simpa [l] using (half_mem_lattice_iff_even L m 1).not
+    simpa using (half_mem_lattice_iff_even L m 1).not
   have exponent_eq : L.hermitianForm l (-(l / 2)) + L.hermitianForm l l / 2 = 0 := by simp; ring
   have functional_eq : f (l / 2) = sigmaSign L l *
       exp (L.hermitianForm l (-(l / 2)) + L.hermitianForm l l / 2) * f (-(l / 2)) := by
@@ -790,7 +790,7 @@ lemma exists_lattice_eq_mul_tau (L : PeriodPair) :
   obtain ⟨k, hk⟩ : ∃ k : ℤˣ, |(L.ω₁ * L.ω₂⁻¹).im| = ((k : ℤˣ) * L.ω₁ * L.ω₂⁻¹).im := by
     obtain h_pos | h_neg := abs_choice (L.ω₁ * L.ω₂⁻¹).im
     · exact ⟨1, by simpa using h_pos⟩
-    · exact ⟨-1, by simpa [add_comm] using h_neg⟩
+    · exact ⟨-1, by simpa using h_neg⟩
   let ratio : ℂ := (k : ℤˣ) * L.ω₁ * L.ω₂⁻¹
   have h_area : L.area = ‖L.ω₂‖ ^ 2 * ratio.im := by rw [area_eq_norm_sq_mul_abs_im, hk]
   have h_im : 0 < ratio.im :=
@@ -798,7 +798,7 @@ lemma exists_lattice_eq_mul_tau (L : PeriodPair) :
   let e : ℤ × ℤ ≃ L.lattice := (k.mulLeft.prodCongr 1).trans L.latticeEquivProd.symm.toEquiv
   refine ⟨L.ω₂, ⟨ratio, h_im⟩, e, fun p ↦ ?_, hω₂, h_area⟩
   calc (e p : ℂ) = (k : ℤˣ) * p.1 * L.ω₁ + p.2 * L.ω₂ := by simp [e, latticeEquiv_symm_apply]
-    _ = L.ω₂ * (p.1 * ratio + p.2) := by simp [ratio, field]
+    _ = L.ω₂ * (p.1 * ratio + p.2) := by simp [field]
 
 /-- If the lattice of L is a(ℤτ + ℤ), enumerated by e, then for k ≥ 3 the lattice sum `L.G k` of the
 k-th inverse powers is 2ζ(k)E_k(τ)/aᵏ, where E_k is the normalised Eisenstein series of weight k. -/

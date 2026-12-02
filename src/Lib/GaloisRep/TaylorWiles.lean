@@ -333,8 +333,8 @@ lemma formsOfLevel_le_levelSpace :
   -- plain translation.
   refine fun f ⟨_, hf_lev⟩ ↦ mem_levelSpace.mpr fun ⟨k, hk⟩ ↦ ?_
   -- Both facts follow from `hk`.
-  have hk_off : k ∈ trivialOn n D.places := by simp_all [trivialOn]
-  have hk_lev : k ∈ levelOf L ⊥ := inf_trivialOn_le_levelOf (by simp_all [trivialOn])
+  have hk_off : k ∈ trivialOn n D.places := by simp_all
+  have hk_lev : k ∈ levelOf L ⊥ := inf_trivialOn_le_levelOf (by simp_all)
   have h_fix : D.repOff k f = f := by simpa using mem_levelSpace.mp hf_lev ⟨k, hk_lev⟩
   -- The level acts through the trivial character: the right side is `1 • f`.
   calc
@@ -387,7 +387,7 @@ lemma formsOfLevel_le_of_eigensystem {N : Submodule ℂ (V.forms κ)}
         -- The component of `k` at `D.places` is trivial at `w`, as `w` and `star w` are off
         -- `D.places`.
         have hk_triv : componentOn n D.places (k : Gf E n) ∈ trivialOn n {w} := by
-          simp_all [mem_trivialOn, atPlace_componentOn]
+          simp_all [atPlace_componentOn]
         refine LinearMap.ext fun x ↦ ?_
         rw [End.mul_apply, End.mul_apply]
         exact heckeSplit_comm_of_trivialOn hw j hk_triv
@@ -827,7 +827,7 @@ lemma exists_higman_operator (hQ : ∀ j : J, D.IsOffLevel ![] (Q.place j))
   suffices h_terms : ∑ d : Δ,
       (((D.residueRep Q (φ d⁻¹)).val (T.restrict hT ((D.residueRep Q (φ d)).val y)) : V.forms κ) :
         Gf E n → WeylIndex n κ.fst → ℂ) g i = ∑ d : Δ, u ↑g⁻¹ d • f g i by
-    simpa [f, ← h_sum ↑g⁻¹, -CharP.cast_eq_zero] using h_terms
+    simpa [← h_sum ↑g⁻¹, -CharP.cast_eq_zero] using h_terms
   refine Finset.sum_congr rfl fun d _ ↦ ?_
   have h_cancel : D.residueRep Q (φ d⁻¹) * D.residueRep Q (φ d) = 1 := map_mul_eq_one _ (by simp)
   -- `D.residueRep Q (φ d⁻¹)` translates by `k`, the part off `D.places` of a lift of `φ d⁻¹`; this

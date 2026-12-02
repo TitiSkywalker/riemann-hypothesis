@@ -191,7 +191,7 @@ lemma exists_inner_weightedChain_eq :
   refine ⟨κ, hκ, fun ϑ x y ↦ ?_⟩
   have h_prod : ((List.range' 0 D.m).map fun i ↦ (matrixCard ϑ)⁻¹ • rallisFactor ϑ i).prod =
       (matrixCard ϑ)⁻¹ ^ D.m • D.rallisProduct ϑ := by
-    simpa [rallisProduct, rallisFactor, Function.comp_def, ← List.range_eq_range'] using
+    simpa [rallisProduct, Function.comp_def, ← List.range_eq_range'] using
       (List.smul_prod ((List.range D.m).map (rallisFactor ϑ)) (matrixCard ϑ)⁻¹).symm
   rw [div_eq_mul_inv _ (matrixCard ϑ ^ D.m), mul_assoc _ (matrixCard ϑ ^ D.m)⁻¹, ← inv_pow,
     ← inner_smul_right, ← LinearMap.smul_apply, ← h_prod]
@@ -243,7 +243,7 @@ theorem exists_inner_chain_eq :
     (D.descentPair ϑ 1).gramFactor_div_card
   -- The orders `triangleGLCard` cancel.
   rw [h_chain, h_index, (div_eq_iff (NeZero.out : matrixCard ≠ 0)).1 h_factor]
-  simp [indexFactor, indexConst, matrixCard, mul_pow, field]
+  simp [indexFactor, matrixCard, mul_pow, field]
 
 /-- Let `ij = (i, j)` be a pair with `1 ≤ i < j ≤ m` and `χ_j = D.untwistedLiftChar j` the character
 of the `j`-th lift without twist. Then `quotientRatio i j`, the product of the ratios of Hecke
@@ -368,7 +368,7 @@ lemma exists_chainDeterminant_eq_pow_mul_prod_liftDeterminant :
       D.liftDeterminant ϑ (i + 1) = (A i * cQ) ^ D.targetDim * rallisDet i :=
     h_lift i (ϑ.pow (i + 1))
   have h_det : (D.rallisProduct ϑ).det = ∏ i : Fin D.m, rallisDet i := by
-    simp [rallisProduct, rallisDet, map_list_prod, Function.comp_def, prod_range,
+    simp [rallisProduct, rallisDet, map_list_prod, prod_range,
       ← List.prod_toFinset _ List.nodup_range, List.toFinset_range]
   have h_prod : ∏ j ∈ Icc 1 D.m, D.liftDeterminant ϑ j = ∏ i : Fin D.m,
     D.liftDeterminant ϑ (i + 1) := by

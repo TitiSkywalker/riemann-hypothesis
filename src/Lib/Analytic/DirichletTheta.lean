@@ -128,7 +128,7 @@ lemma summable_and_norm_gaussianTheta_le (hc : ∀ n : ℕ, ‖c n‖ ≤ 1) (ht
     have h_one_sub : 0 < 1 - r := (mul_pos ht (exp_pos _)).trans_le h_mul_exp_le
     calc 3 * (1 - r)⁻¹ - 3 = 3 * r / (1 - r) := by field
       _ ≤ 3 * r / (t * rexp (-t)) := by gcongr
-      _ = 3 * rexp (-t) / t := by simp [r, field]
+      _ = 3 * rexp (-t) / t := by simp [field]
   exact ⟨h_geom.summable.of_norm_bounded h_term, (tsum_of_norm_bounded h_geom h_term).trans h_sum⟩
 
 /-- The absolute value of `θ(u) = u ^ (1/2) ∑_{n ≥ 1} c(n) w(n u)` is `u ^ (1/2)` times that of
@@ -186,7 +186,7 @@ lemma mellin_pow_mul_comp_sq (F : ℝ → ℂ) (k : ℕ) (s : ℂ) :
 lemma gaussianMellin_eq (hs : 0 < s.re) : gaussianMellin j s = Gammaℝ (s + j.val) / 2 := by
   -- `w(t) = t ^ j F(t²)` with `F(u) = e^(-π u)`, a series of Gaussians with a single term.
   let F (u : ℝ) : ℂ := rexp (-π * u)
-  have h_re : 0 < (s + j.val).re := by simpa using hs.trans_le (by simp)
+  have h_re : 0 < (s + j.val).re := hs.trans_le (by simp)
   have h_single : HasSum (fun _ : Unit ↦ Gammaℝ (s + j.val)) (mellin F ((s + j.val) / 2)) := by
     simpa using hasSum_mellin_pi_mul_sq (a := 1) (r := 1) (F := F) h_re (by simp [F]) .of_finite
   rw [(hasSum_unique _).unique h_single, ← mellin_pow_mul_comp_sq]
@@ -207,17 +207,17 @@ lemma mellin_gaussianTheta (hc : ∀ n : ℕ, ‖c n‖ ≤ 1) (hs : 1 < s.re) :
     ((summable_and_norm_gaussianTheta_le (j := j) hc (sqrt_pos.2 hu)).1.div_const
       (√u ^ j.val)).congr fun n ↦ by
         have h_sqrt : (√u : ℂ) ≠ 0 := ofReal_ne_zero.2 (sqrt_pos.2 hu).ne'
-        simp [a, gaussianMonomial, mul_pow, mul_assoc, hu.le, field]
+        simp [gaussianMonomial, mul_pow, mul_assoc, hu.le, field]
   have h_coeff : Summable fun n : ℕ+ ↦ ‖a n‖ / |(n : ℝ)| ^ (s + j.val).re :=
     (summable_pnat_iff_summable_nat.2 (summable_nat_rpow_inv.2 hs)).of_nonneg_of_le
       (fun _ ↦ by positivity) fun n ↦ by simp [a, rpow_add, field, hc]
-  have h_re : 0 < (s + j.val).re := by simpa using (one_pos.trans hs).trans_le (by simp)
+  have h_re : 0 < (s + j.val).re := (one_pos.trans hs).trans_le (by simp)
   have h_mellin : HasSum (fun n : ℕ+ ↦ Gammaℝ (s + j.val) * a n / |(n : ℝ)| ^ (s + j.val))
       (mellin F ((s + j.val) / 2)) :=
     hasSum_mellin_pi_mul_sq h_re (fun u hu ↦ by simpa [F] using (h_series u hu).hasSum) h_coeff
   have h_term (n : ℕ+) : Gammaℝ (s + j.val) * a n / |(n : ℝ)| ^ (s + j.val) / 2 =
       gaussianMellin j s * LSeries.term c s n := by
-    simp [gaussianMellin_eq (one_pos.trans hs), a, cpow_add, field]
+    simp [gaussianMellin_eq (one_pos.trans hs), cpow_add, field]
   calc mellin (gaussianTheta j c) s = mellin F ((s + j.val) / 2) / 2 := by
         rw [h_theta, mellin_pow_mul_comp_sq]
     _ = ∑' n : ℕ+, gaussianMellin j s * LSeries.term c s n := by
@@ -305,7 +305,7 @@ lemma exists_pos_le_norm_gaussianMellin {K : Set ℂ} (hK : IsCompact K)
   -- `Γ_j` is continuous, and has no zero as `Gammaℝ` has none.
   refine hK.exists_forall_le'
     (gaussianMellin_differentiableOn_and_bdd.1.continuousOn.mono h_re).norm fun s hs ↦ ?_
-  have h_re_add : 0 < (s + j.val).re := by simpa using (h_re s hs).trans_le (by simp)
+  have h_re_add : 0 < (s + j.val).re := (h_re s hs).trans_le (by simp)
   simp [gaussianMellin_eq (h_re s hs), Gammaℝ_ne_zero_of_re_pos h_re_add]
 
 /-- A sum over `ℤ` may be taken class by class modulo `q`: if `∑_m w((m + a / q) q t) = S a` for

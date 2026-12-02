@@ -441,8 +441,7 @@ lemma exists_specializeShallow_polyAction_X_eq_sub [NeZero N]
           Finset.sum_comm (α := Fin r × Fin (m + 1)), apply_ite (DFunLike.coe _)]
     rw [polyAction_X, h_matrix, h_sum]
     cases h_even : T.isEven v.2 <;>
-      simp [add_mul, sub_mul, sum_add_distrib, sum_sub_distrib, Matrix.one_apply,
-        apply_ite (DFunLike.coe _)]
+      simp [add_mul, sub_mul, sum_add_distrib, sum_sub_distrib, Matrix.one_apply]
   -- The coefficients involve only variables that are not deep.
   have h_coeff (t : Fin r × Fin (m + 1)) :
       T.specializeShallow r x (T.entryCoeff hm v t) = C (x (T.entryCoeff hm v t)) := by

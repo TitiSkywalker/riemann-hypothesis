@@ -126,7 +126,7 @@ lemma rpow_pow_le_norm_factorial_succ (n : ℕ) :
     _ ≤ (p : ℝ) ^ (-(padicValNat p (n + 1)! : ℝ)) := Real.rpow_le_rpow_of_exponent_le hp.le
       (neg_le_neg ((le_div_iff₀' (sub_pos.2 hp)).2 h_legendre))
     _ = ‖((n + 1)! : ℂ_[p])‖ := by
-        simp [norm_natCast_eq_inv_pow_padicValNat, factorial_ne_zero, Real.rpow_neg]
+        simp [norm_natCast_eq_inv_pow_padicValNat, factorial_ne_zero]
 
 /-- Differentiating `g(z₀ + z₁)` `m` times in `z₀` and `n` times in `z₁` at `0` gives
 `g⁽ᵐ⁺ⁿ⁾(0)`. Here `linearSeries ![1, 1]` is the linear form `z₀ + z₁`. -/

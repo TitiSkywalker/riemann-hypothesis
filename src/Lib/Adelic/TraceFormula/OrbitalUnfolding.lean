@@ -78,7 +78,7 @@ theorem New.Space.exists_kernel_form {E n : Type} [Field E] [CMType E] [Fintype 
   refine ⟨k, fun g ↦ ?_⟩
   -- Conjugate term by term and replace `γ` by `γ⁻¹`, using `e y⁻¹ = conj (e y)`.
   have hφ_inv (y : Gf E n) : starRingEnd ℂ (φ.1 y⁻¹) = Set.indicator K 1 y := by
-    simp [φ, TestFunction.indicator, Set.indicator, apply_ite (starRingEnd ℂ)]
+    simp [φ, TestFunction.indicator, Set.indicator]
   have h_term (γ : U V.J) :
       starRingEnd ℂ (V.kernelTerm e φ (Set.univ.indicator 1) g γ⁻¹ x⁻¹) =
         e (x * V.ratEmbed γ * g).1 * Set.indicator K 1 (x * V.ratEmbed γ * g).2 := by
@@ -438,10 +438,10 @@ lemma row_mul_eq_smul_of_commute {A t : Matrix n n ℂ} {k : (Matrix n n ℂ)ˣ}
   -- `k t k⁻¹` commutes with `diagonal d`, so its `i`-th row vanishes off the diagonal.
   let M : Matrix n n ℂ := k * t * k⁻¹.1
   have h_comm : diagonal d * M = M * diagonal d := by
-    simpa only [M, mul_assoc] using ((hk.mul_left ht).mul_left hk.units_inv_symm_left).eq.symm
+    simpa only [M] using ((hk.mul_left ht).mul_left hk.units_inv_symm_left).eq.symm
   have h_off (b : n) (hb : b ≠ i) : M i b = 0 := by
     have h_entry : d i * M i b = M i b * d b := by simpa using congrFun₂ h_comm i b
-    simpa [mul_comm (d i), d.injective.eq_iff, hb.symm] using h_entry
+    simpa [mul_comm (d i), hb.symm] using h_entry
   have h_row : diagonal (Pi.single i 1) * M = M i i • diagonal (Pi.single i 1) := by
     ext a b
     obtain rfl | ha := eq_or_ne a i

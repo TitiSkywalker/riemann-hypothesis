@@ -126,7 +126,7 @@ lemma norm_taylorCoeff_transform_sub_le (hR : Measurable R)
   obtain ⟨moment_int, moment⟩ := integrableOn_and_integral_pow_mul_exp_neg_mul hH_pos k
   obtain ⟨int_major, major_integral⟩ :=
     integrableOn_and_integral_gamma_mul_quadratic hH_pos k a b
-  have hH_re : 2 < (1 + H : ℂ).re := by simpa using (by linarith : 2 < 1 + H)
+  have hH_re : 2 < (1 + H : ℂ).re := (by linarith : 2 < 1 + H)
   obtain ⟨h_int, h_deriv⟩ := iteratedDeriv_transform hR R_le Φ_eq k (1 + H) hH_re
   have h_real (v : ℝ) : (-v) ^ k * R v * cexp ((1 - (1 + H)) * v) =
       (-1) ^ k * (v ^ k * rexp (-H * v) * R v : ℝ) := by
@@ -167,14 +167,14 @@ lemma norm_iteratedDeriv_dslope_le {H η M : ℝ} (hH : 0 ≤ H) (hη : 0 < η)
     (hF : ∀ s ∈ closedBall (1 + H : ℂ) (H + η), DifferentiableAt ℂ F s ∧ ‖F s‖ ≤ M) (k : ℕ) :
     ‖iteratedDeriv k (dslope F 1) (1 + H)‖ ≤ k ! * (2 * M / η) / (H + η) ^ k := by
   have h_one : (1 : ℂ) ∈ ball (1 + H : ℂ) (H + η) := by
-    simp [dist_eq_norm, abs_of_nonneg hH, hη]
+    simp [abs_of_nonneg hH, hη]
   have h_nhds : closedBall (1 + H : ℂ) (H + η) ∈ 𝓝 1 :=
     mem_of_superset (isOpen_ball.mem_nhds h_one) ball_subset_closedBall
   have h_diff : DifferentiableOn ℂ (dslope F 1) (closedBall (1 + H) (H + η)) :=
     (differentiableOn_dslope h_nhds).2 fun s hs ↦ (hF s hs).left.differentiableWithinAt
   refine norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le k (by positivity)
     (h_diff.diffContOnCl_ball le_rfl) fun s hs ↦ ?_
-  have h_centre : dist (1 : ℂ) (1 + H) = H := by simp [dist_eq_norm, hH]
+  have h_centre : dist (1 : ℂ) (1 + H) = H := by simp [hH]
   have h_far : η ≤ ‖s - 1‖ := by
     linarith [dist_triangle s 1 (1 + H), mem_sphere.1 hs, dist_eq_norm s 1]
   rw [le_div_iff₀' hη]
@@ -235,7 +235,7 @@ lemma abs_sub_le_of_unit_steps
         simp [t, mul_div_cancel₀ _ hn_pos.ne', Real.dist_eq, abs_sub_comm]
     _ ≤ ∑ _ ∈ Finset.range n, L * t :=
         dist_le_range_sum_of_dist_le (f := fun i : ℕ ↦ R (u + i * t)) n fun _ ↦ h_step _
-    _ = L * |v - u| := by simp [abs_of_nonneg (sub_nonneg.2 huv), t, field]
+    _ = L * |v - u| := by simp [abs_of_nonneg (sub_nonneg.2 huv), field]
 
 /-- Let `R` be measurable and Lipschitz with constant `L` on `[0, ∞)`, with transform
 `Φ s = ∫₀^∞ R(v) e^{(1 - s) v} dv` in `re s > 2`, and let `u, δ > 0` and `H = (k + 1) / u > 1`. The
@@ -281,7 +281,7 @@ lemma eventually_log_pow_le_and_pow_le_exp_sqrt (c : ℝ) (A j : ℕ) : ∀ᶠ u
 lemma one_sub_le_re_and_norm_le_of_mem_closedBall {H η : ℝ} (hH : 0 ≤ H) {s : ℂ}
     (hs : s ∈ closedBall (1 + H : ℂ) (H + η)) : 1 - η ≤ s.re ∧ ‖s‖ ≤ 2 * H + η + 1 := by
   rw [mem_closedBall_iff_norm] at hs
-  have h_re : |s.re - (1 + H)| ≤ H + η := by simpa using (abs_re_le_norm _).trans hs
+  have h_re : |s.re - (1 + H)| ≤ H + η := (abs_re_le_norm _).trans hs
   have h_centre : ‖(1 + H : ℂ)‖ = 1 + H := mod_cast Real.norm_of_nonneg (by linarith)
   exact ⟨by linarith [abs_le.1 h_re], by linarith [norm_le_norm_sub_add s (1 + H)]⟩
 

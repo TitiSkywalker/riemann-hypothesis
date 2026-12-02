@@ -95,7 +95,7 @@ lemma GL.sign_mul_det_complementary_minor {R m a b : Type*} [CommRing R] [Fintyp
   have hBM : B * M = fromBlocks 1 B.toBlocks₁₂ 0 (A.submatrix (π ∘ ρ ∘ Sum.inr) (ρ ∘ Sum.inr)) := by
     ext (s | s) (t | t)
     · simp [B, M, transpose_fromRows, hA, Matrix.one_apply]
-    · simp [B, M, mul_apply, toBlocks₁₂, Matrix.one_apply]
+    · simp [M, mul_apply, toBlocks₁₂, Matrix.one_apply]
     · simp [B, M, transpose_fromRows, hA]
     · simp [B, M, mul_apply, toBlocks₁₂, Matrix.one_apply]
   have h_det : (A.submatrix (π ∘ ρ ∘ Sum.inr) (ρ ∘ Sum.inr)).det = B.det * M.det := by
@@ -155,7 +155,7 @@ lemma GL.prod_columns_eq_prod_complementary {M : Type*} [CommMonoid M] {N : ℕ}
   · simp [Fin.neg_def, h_empty, h_empty']
   · let h' : Fin N := -⟨h + 1, hh⟩
     have h_neg : (h' : ℕ) = N - (h + 1) := by simp [h', Fin.neg_def, Nat.mod_eq_of_lt, hh.pos]
-    have h_card : c (h + 1) = c' h' := by rw [h_neg, complementary_columns_symm hc _ (by grind)]
+    have h_card : c (h + 1) = c' h' := by rw [h_neg, complementary_columns_symm hc _ (by aesop)]
     exact Fintype.prod_equiv (finCongr h_card) _ _ fun j ↦ h_match ⟨h + 1, hh⟩ h' j _ (by grind) rfl
 
 /-- The increasing sequence of the indices outside an increasing sequence. -/
@@ -328,7 +328,7 @@ lemma GL.exists_star_matrix (e e' : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ))
     rfl
   calc (P.map (Int.cast : ℤ → R) *ᵥ fillingMatrixOver R n κ' *ᵥ weylEval n κ' y) T
     _ = (sign T : R) * eval y (fillingPoly R (fillingComplement hκ T)) := by
-      simp [P, mulVec, dotProduct, ← fillingMatrixOver_mulVec_weylEval, apply_ite]
+      simp [P, mulVec, dotProduct, ← fillingMatrixOver_mulVec_weylEval]
     _ = ∏ τ : Φ, ∏ h : Fin (rankAt n τ), ∏ j : Fin (κ τ h),
         ((squarePart e y τ).det * col z τ (T τ h j)) ^ min 1 (h : ℕ) := by
       simp only [sign, Units.coe_prod, Units.val_pow_eq_pow_val, Int.cast_prod, Int.cast_pow,
@@ -845,8 +845,7 @@ lemma mixedCartan_mulVec_cartanProduct {Φ n N m : Type} [Fintype Φ] [Decidable
     -- The columns read lie in the block of `N`, or of `m`, because `kp` and `km` are
     -- `HasColumnsBelow`.
     ext
-    simp [hy, hη, hkp, hkm, g, T, inclMatrix, ← card_congr ε,
-      schur_mulVec_weylEval_of_schurDetExp_eq_zero,
+    simp [hy, hη, hkp, hkm, g, T, inclMatrix, schur_mulVec_weylEval_of_schurDetExp_eq_zero,
       inv_fromBlocks_zero₂₁_of_isUnit_iff, Matrix.one_apply, vecMulVec_apply, kronecker_mulVec_vec,
       mul_vecMulVec, vecMulVec_mul, vecMul_transpose, weylEvalAt]
     unfold weylEval nablaBasis tableauPoly minor
@@ -891,8 +890,7 @@ lemma weylRep_mulVec_cartanProduct (hkp : HasColumnsBelow n N kp) (hkm : HasColu
         (vecMulVec (schur kp (fun τ : Φ ↦ (g τ).val.submatrix id (ε ∘ inl)) *ᵥ y)
           (schur km (fun τ : Φ ↦ (g τ)⁻¹.valᵀ.submatrix id (ε ∘ inr)) *ᵥ η))ᵀ.vec := by
     calc _ = schur kp (fun τ : Φ ↦ (g τ).val) ⊗ₖ schur km (fun τ : Φ ↦ (g τ)⁻¹.valᵀ) *ᵥ
-            (mixedCartan n kp km).matrix.map (↑) *ᵥ cartanProduct ε 1 y η := by
-          simpa using (mixedCartan n kp km).intertwines g (cartanProduct ε 1 y η)
+            (mixedCartan n kp km).matrix.map (↑) *ᵥ cartanProduct ε 1 y η := (mixedCartan n kp km).intertwines g (cartanProduct ε 1 y η)
       _ = (vecMulVec
             (schur kp (fun τ : Φ ↦ (g τ).val) *ᵥ schur kp (fun _ : Φ ↦ inclMatrix K (ε ∘ inl)) *ᵥ y)
             (schur km (fun τ : Φ ↦ (g τ)⁻¹.valᵀ) *ᵥ

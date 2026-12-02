@@ -331,7 +331,7 @@ omit [WeilData E] in
 @[local simp]
 lemma smul_finFrameVector (c : 𝔸f E) :
     c • D.finFrameVector g t a w b = D.finFrameVector g t (c • a) (c • w) (c • b) := by
-  simp [finFrameVector, frameAt, G.adeleMatrix, fromCols_map, mulVec_smul]
+  simp [finFrameVector, frameAt, fromCols_map, mulVec_smul]
 
 omit [WeilData E] in
 /-- The adjoint of the frame recovers the three parts, with those along `l` and `k` exchanged. -/
@@ -415,7 +415,7 @@ lemma IsMixedLaw.apply_omega_rho_finFrameVector
     ext1 ((i | i) | i) <;> rfl
   obtain ⟨h_l, h_k, h_i⟩ : D.lCoord *ᵥ v = t.val⁻¹ᴴ *ᵥ finVec a ∧
       D.kCoord *ᵥ v = t.val *ᵥ finVec b ∧ D.iCoord *ᵥ v = finVec w := by
-    simp [hv, h_split, frameAt, G.adeleMatrix, mulVec_add, ← Matrix.mul_assoc]
+    simp [hv, h_split, frameAt, G.adeleMatrix, mulVec_add]
   have h_add : finVec (x + a) = finVec x + finVec a := by simp [finVec, funext_iff, mul_add]
   -- `finVec` scales by `α`, so `stdAddChar` with the factor `j / 2` becomes `selfDualAddChar` with
   -- `half`.
@@ -634,13 +634,12 @@ lemma IsAdapted.omega_schrodingerOp_of_isMixedLaw
     have h_idem : idem S * idem S.conjClosure = idem S := by
       grind [idem_mul_self, idem_conjClosure_eq_add_star, idem_mul_star]
     -- By `finFrameVector_mem_integralBox` the two integrands have the same support.
-    simp [schrodingerAct, h_add, h.finFrameVector_mem_integralBox, ite_and, mul_add,
-      ← mul_assoc, idem_mul_self, ← AddChar.map_add_eq_mul]
+    simp [schrodingerAct, h_add, h.finFrameVector_mem_integralBox, ite_and, ← mul_assoc, idem_mul_self, ← AddChar.map_add_eq_mul]
     simp [h_idem, integralBox, smul_smul]
     congr! 3
     -- The phases differ by a trace `τ + star τ`, which `selfDualAddChar` does not see.
     apply selfDualAddChar_congr (half * idem S * star (x + x + a) ⬝ᵥ b) (zero_mem _)
-    simp [mul_add]
+    simp
     grind [star_dotProduct, idem_mul_self, idem_conjClosure_eq_add_star, idem_mul_star]
   have h_off (a : p → 𝔸f E) :
       idem S.conjClosureᶜ • (x + idem S.conjClosure • a) = idem S.conjClosureᶜ • x := by

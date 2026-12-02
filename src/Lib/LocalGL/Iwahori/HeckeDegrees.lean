@@ -168,7 +168,7 @@ private lemma existsUnique_inv_mul_mem_proIwahori {t : Fin N → (LocField w)ˣ}
     -- Conjugation by `t` divides the entry `(i, j)` by `t i / t j`.
     simp only [mul_assoc, _root_.mul_inv_rev, mul_inv_cancel_left]
     rw [← mul_assoc u⁻¹, mem_proIwahori_iff_of_unitriangular h_conj_tri]
-    simp [Ψ, UnitriangularClasses, funext_iff, Quotient.eq_zero_iff_dvd, diagGL, inv_mul_le_iff₀,
+    simp [Ψ, funext_iff, Quotient.eq_zero_iff_dvd, diagGL, inv_mul_le_iff₀,
       le_div_iff₀, zero_lt_iff, (Valuation.integer.integers v).dvd_iff_le,
       Algebra.algebraMap_ofSubsemiring_apply]
   -- `Ψ` is injective: in each column compare the entries from the bottom up.
@@ -517,7 +517,7 @@ lemma partialHecke_hyperplane_count_of_invariant (hϖ : v ϖ.val = exp (-1)) {x 
     simp only [hn_val, M, Matrix.map_apply, of_apply, residueOrZero_coe]
     split
     · have hi : u i = if r = i then 1 else 0 := by grind
-      simp [hi, apply_ite (IsLocalRing.residue _), diagonal_apply]
+      simp [hi, diagonal_apply]
     · exact (u i).out_eq
   have hψ_inv (u : Fin N → ResField w) (z : V) : ψ (ρ (n u)⁻¹ z) = ψ z := by
     have h_diag : ∀ i ≠ r, ∀ l ≠ i, (n u).val i l = 0 := by

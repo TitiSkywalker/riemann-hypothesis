@@ -233,8 +233,7 @@ lemma card_le_of_subset_placesAboveM {T : Finset (FinPlace D.E)} (hT : ↑T ⊆ 
     by_cases hG : D.IsChosen v
     · exact ⟨⟨0, i, v, hG, hi⟩, by simp [place]⟩
     · exact ⟨⟨1, i, star v, (D.isChosen_star_iff hi).2 hG, by simpa⟩, by simp [place]⟩
-  have card_chosen (i : Fin 2) : Fintype.card (D.ChosenPlace i) = D.f := by
-    simpa using D.card_chosenPlace i
+  have card_chosen (i : Fin 2) : Fintype.card (D.ChosenPlace i) = D.f := D.card_chosenPlace i
   have h_le : #T ≤ #(univ : Finset (Fin 2 × Sigma D.ChosenPlace)) :=
     card_le_card_of_surjOn place surj
   simpa [card_chosen, ← mul_assoc, ← two_mul] using h_le
@@ -447,7 +446,7 @@ lemma count_jumps_comp_star (κ : Weight D.E) (k : ℕ) (σ : D.E →+* ℂ) (u 
       (jumps κ k σ).count (-u - -(k.pred : ℤ)) := by
   have h_conj : σ.comp starRingAut.toRingHom = ComplexEmbedding.conjugate σ :=
     Eq.symm (isConj_complexConj D.E σ)
-  simp only [h_conj, jumps, Multiset.count_map, Nat.pred_eq_sub_one]
+  simp only [jumps, Multiset.count_map, Nat.pred_eq_sub_one]
   congr! 2
   grind [Φ_mk_eq_or_star_eq, mk_conjugate_eq, Multiset.mem_range]
 
@@ -620,7 +619,7 @@ theorem IsRepOfType.twist_avatar {O : DescentPair D.E r n} {ϑ : D.Twist}
     have hψ_star : ψ (star w) = 1 := hψ_off (star w) (h_setting.isChosen_chosenPlace i).not_star
     have hw_split : w.IsSplit := O.isConjApart_chosenPlace.star_ne i i
     have hμ_kill : PolyKillsAt μ₁ A s (X - C (φ (algebraMap (ResField w) K u.val))) := by
-      simpa [μ₁, μ, θ, φ, u, T] using isLabelledAt_avatar ha k' j hψ_star hw_split hy
+      simpa [μ₁, μ, θ, φ, u] using isLabelledAt_avatar ha k' j hψ_star hw_split hy
     have hR_kill : PolyKillsAt R A s (((c i).aroots K).map fun x : K ↦ X - C (φ x)).prod :=
       hR.labelled hy
     -- So it acts on `μ • R` through the values of `φ` at these roots times `u`.

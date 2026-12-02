@@ -211,8 +211,7 @@ lemma RealPlace.conjTranspose_realFrameGram_mulVec {γ : 𝔰.G₁} {x x' : Fin 
     exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 h_form.symm
 
 /-- An element `y` preserves the form `J₁`, so `J₁ y = (y⁻¹)ᴴ J₁`. -/
-lemma RealPlace.J₁_mul_coe (y : 𝔰.G₁) : 𝔰.J₁ * y.val.val = y⁻¹.val.valᴴ * 𝔰.J₁ := by
-  simpa using U.form_mul_inv_eq y⁻¹
+lemma RealPlace.J₁_mul_coe (y : 𝔰.G₁) : 𝔰.J₁ * y.val.val = y⁻¹.val.valᴴ * 𝔰.J₁ := U.form_mul_inv_eq y⁻¹
 
 /-- The columns of `(1 - J₁) * frameCols` lie in the `-1` eigenspace of `J₁`, that is `J₁ * ((1 -
 J₁) * frameCols) = -((1 - J₁) * frameCols)`. -/
@@ -974,7 +973,7 @@ theorem RealPlace.exists_majorant_volumeRatio_inv_pow (hi_le : i ≤ 𝔰.ϱ) {�
       _ = (2 ^ (i + 1) * ‖L.det‖ ^ 2) ^ i *
           (2 ^ (i + 1) * (‖L (last i) (last i)‖ ^ 2 / ‖G.det‖)) ^ 𝔰.k /
           ‖(subframeBlock hi_le Z).det‖ ^ (𝔰.k + i) := by
-        simp only [C, h_det, div_pow, inv_pow, mul_pow]
+        simp only [C, h_det, div_pow, inv_pow]
         field_simp
         ring
       _ ≤ (2 ^ (i + 1) * (ρ ^ (i + 1)) ^ 2) ^ i * (2 ^ (i + 1) * θ ^ (2 * (j - i))) ^ 𝔰.k /

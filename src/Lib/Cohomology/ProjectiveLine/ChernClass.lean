@@ -197,7 +197,7 @@ private lemma isPrimitiveRoot_tateRoot_tateGen {c : C} {K : Type} [CommRing K] [
   have h_ne_zero : NeZero (ℓ : K) := ⟨h_unit.ne_zero⟩
   have h_val : ((tateRoot ψ (tateGen g c (.of ⟨⟩))).val : K) =
       φ ((compatibleRootsOfUnity (A := A)).val (.ofAdd (1 / ℓ))) := by
-    simp only [tateRoot, tateGen, freeAb.desc_of]
+    simp only [tateGen, freeAb.desc_of]
     rfl
   have h_root : (cyclotomic ℓ K).IsRoot ((tateRoot ψ (tateGen g c (.of ⟨⟩))).val : K) := by
     rw [h_val, ← map_cyclotomic ℓ φ]

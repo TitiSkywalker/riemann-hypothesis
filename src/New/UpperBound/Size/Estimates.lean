@@ -164,8 +164,7 @@ lemma sum_localPrimeSumTotal_mul_log_le (T : Finset ℕ) (hT : ∀ p ∈ T, p.Pr
         sum_le_sum_of_subset_of_nonneg h_subset fun p _ _ ↦
           nsmul_nonneg (mul_nonneg (D.localPrimeSumTotal_nonneg p) (Real.log_natCast_nonneg p)) 2
     _ = ∑ τ : D.Φ, D.primeSum (D.weight τ) τ := by
-        simp only [h_prime_sum, localPrimeSumTotal, sum_mul, smul_sum, nsmul_eq_mul, Nat.cast_ofNat,
-          mul_assoc]
+        simp only [h_prime_sum, localPrimeSumTotal, sum_mul, smul_sum, nsmul_eq_mul, mul_assoc]
         exact sum_comm
 
 /-! ### Rows of the diagrams, the norm of `piMBar` and the size of jets -/
@@ -373,7 +372,7 @@ lemma sum_allowedLoss_mul_log_le (U : Finset ℕ) :
       calc 2 * D.loss p * Real.log p
         _ ≤ 2 * (D.f * D.logB ^ 2 * (D.a / p * (↑(2 * p) / c))) * D.logX₁ := by
           grw [loss, h_factor, h_log_p, cast_div_le]
-        _ = T / c := by simp [T, field]
+        _ = T / c := by simp [field]
         _ ≤ _ := h_single hc_pos (hc_le.trans (le_floor hp_lt.le)) hr h_served
     · -- The level `N` takes `c = 1`.
       calc 2 * D.m * D.f * D.b * Real.log p

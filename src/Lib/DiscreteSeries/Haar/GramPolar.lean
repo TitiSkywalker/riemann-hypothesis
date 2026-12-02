@@ -255,7 +255,7 @@ theorem exists_hasFDerivAt_cayleyChart_mul (hσ : IsGramSection J V σ) {t y : M
       (σ t)ᴴ * logDerivU (cayleyChart J) y p.2 * σ t + (σ t)ᴴ * J * fderiv ℝ σ t p.1 := by
     rw [hD_apply, Matrix.mul_add, U.gram_invariant, add_comm]
     -- By definition the logarithmic derivative is v ↦ γᴴ * J * dγ v.
-    simp [P, g, logDerivU, conjTranspose_mul, Matrix.mul_assoc]
+    simp [P, g, logDerivU, Matrix.mul_assoc]
   have h_block : |(skewAddHerm.symm.toLinearMap ∘ₗ LinearMap.mulLeft ℝ P ∘ₗ D.toLinearMap).det| =
       ‖(σ t).det‖ ^ (2 * card ι) * cayleyDensity J y :=
     hσ.abs_det_skewAddHerm_symm_comp ht hy h_tangent
@@ -379,7 +379,7 @@ theorem lintegral_eq_cayleyChart_mul (hσ : IsGramSection J V σ) {K : Matrix ι
       rw [← lintegral_indicator h_meas, lintegral_eq_comp_skewAddHerm (hK.indicator h_meas),
         Set.image_comp, e.image_eq_preimage_symm,
         ← lintegral_indicator (e.symm.continuous.measurable h_meas)]
-      simp only [← Function.comp_def K, Set.indicator_comp_right]
+      simp only [← Function.comp_def K]
       rfl
     _ = (2 ^ card ι)⁻¹ * ∫⁻ p in A, ENNReal.ofReal (cayleyDensity J p.2) * K (Φ p) := by
       rw [lintegral_image_eq_lintegral_abs_det_fderiv_mul volume hA (fun p hp ↦

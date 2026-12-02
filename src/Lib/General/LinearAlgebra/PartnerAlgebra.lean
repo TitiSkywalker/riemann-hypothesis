@@ -179,7 +179,7 @@ lemma firstCols_mul_invFirstRows_mul (h_kill : invLastRows e k * y = 0) :
   have h_sum : firstCols e k * invFirstRows e k + lastCols * invLastRows e k = 1 := by
     rw [← k.mul_inv]
     ext i j
-    simp [lastCols, mul_apply, ← e.sum_comp, Fintype.sum_sum_type]
+    simp [lastCols, mul_apply, ← e.sum_comp]
   simpa [Matrix.add_mul, Matrix.mul_assoc, h_kill] using congrArg (· * y) h_sum
 
 variable [DecidableEq a] [DecidableEq b]
@@ -235,7 +235,7 @@ lemma _root_.New.IsValuationPair.exists_firstCols_iff (hO : IsValuationPair O) :
   -- The square factor `D` is primitive, so it is an element `g` of `GL b O`.
   obtain ⟨g, hg, rfl⟩ := isPrimitiveMatrix_iff.1 ((isPrimitiveMatrix_firstCols e hk).mul_iff.1 hy)
   -- The factor `g` is absorbed into the basis.
-  exact (exists_mul_eq_firstCols_iff e (inv_mem hg)).1 ⟨k, hk, by simp [Matrix.mul_assoc]⟩
+  exact (exists_mul_eq_firstCols_iff e (inv_mem hg)).1 ⟨k, hk, by simp⟩
 
 end Blocks
 

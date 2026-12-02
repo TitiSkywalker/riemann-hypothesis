@@ -230,7 +230,7 @@ lemma tsum_div_two_pow_lt_top {ι : Type*} {exps : ι → p → ℕ} {d k N : �
           (A / ((2 ^ d) ^ ∑ i : p, x i) ^ k) =
         C * N * A * ∏ i : p, ratio ^ x i := by
     simp [ratio, toNat_add, division_def, prod_pow_eq_pow_sum, ← mul_sum, ENNReal.inv_pow,
-      sum_add_distrib, mul_assoc]
+      sum_add_distrib]
     ring
   calc ∑' L : ι, (A / ((2 ^ d) ^ ∑ i : p, exps L i) ^ k : ℝ≥0∞)
     _ = ∑' x : p → ℕ, ((exps ⁻¹' {x}).encard : ℝ≥0∞) * (A / ((2 ^ d) ^ ∑ i : p, x i) ^ k) := by

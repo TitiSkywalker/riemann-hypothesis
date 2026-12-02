@@ -332,7 +332,7 @@ lemma isAdmissibleCombination_cutSumAt {k : ℕ} (hk : k ≤ 2 * D.ϱ + 1)
     induction c using QuotientGroup.induction_on with | H x =>
     obtain ⟨n, hn⟩ : ∃ n : ℕ, cutMultiplicity ϑ k hk x ∣ ϑ.normQ ^ n :=
       exists_cutMultiplicity_dvd ϑ hc
-    simpa [div_eq_mul_inv] using div_mem_integralAway (hn.mul_left 1)
+    simpa using div_mem_integralAway (hn.mul_left 1)
   have h_size (hQ : ϑ.Q = ∅) (σ : ℂ ≃+* ℂ) :
       ∑ c ∈ cutPoints ϑ k hk, ‖σ (cutMultiplicity ϑ k hk c : ℂ)⁻¹‖ ≤ D.residueMatrixCount := by
     have h_card : (cutPoints ϑ k hk).card ≤ D.residueMatrixCount :=
@@ -360,7 +360,7 @@ lemma isAdmissibleCombination_cutSum (k : ℕ) (hk : k ≤ 2 * D.ϱ + 2)
         S fun i : ℕ ↦ ⟦(y i).val⟧)
       Set.univ ϑ.normQ 1 (ϑ.Q = ∅) (D.residueMatrixCount ^ k) (cutSum ϑ k hk S) := by
   induction k generalizing S with
-  | zero => simpa only [pow_zero, cutSum] using .single 1 (Set.mem_univ 1)
+  | zero => simpa only [pow_zero] using .single 1 (Set.mem_univ 1)
   | succ k ih =>
     exact (ih (by omega) (cutSumAt ϑ k (by omega) S)).bind 1 D.residueMatrixCount
       (fun y _ ↦ isAdmissibleCombination_cutSumAt ϑ (by omega) S y) (one_mul 1).dvd

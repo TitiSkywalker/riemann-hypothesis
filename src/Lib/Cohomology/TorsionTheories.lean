@@ -623,7 +623,7 @@ lemma IsCohomDense.isCohomEquiv_of_bijective_on {F M N : AbFunctor C} {α : M �
     refine h_dense.of_preimage_le (pointMap ⟨⟩) fun b f hb ↦ ?_
     -- `α b` is injective and sends `M.map f s` to `N.map f (α c s) = 0`
     refine (h_bij b hb).injective (?_ : α b (M.map f.down s) = α b 0)
-    simp [α.naturality_apply, hs]
+    simp [hs]
   have h_coker (c : C) (t : N.obj c) : abCoker.π α c t ∈ locallyZero F (abCoker α) c := by
     refine h_dense.of_preimage_le (pointMap ⟨⟩) fun b f hb ↦ ?_
     -- `α b` is onto, so the cokernel of `α` is zero at `b`

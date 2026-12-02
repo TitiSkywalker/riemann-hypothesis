@@ -176,7 +176,7 @@ lemma New.Variety.finrank_cotangent_le {d : ℕ} {X : Scheme} {R B : CommRingCat
   let diff : B → k ⊗[B] Ω[B⁄R] := fun y ↦ 1 ⊗ₜ[B] D R B y
   have diff_mul (x y : B) :
       diff (x * y) = algebraMap B k x • diff y + algebraMap B k y • diff x := by
-    simp [diff, tmul_add, smul_tmul']
+    simp [diff, tmul_add]
   let τ : B →+* TrivSqZeroExt k (Dual k (Dual k (k ⊗[B] Ω[B⁄R]))) :=
     { toFun x := .inl (algebraMap B k x) + .inr (Dual.eval k _ (diff x))
       map_one' := by simp [diff]
@@ -187,7 +187,7 @@ lemma New.Variety.finrank_cotangent_le {d : ℕ} {X : Scheme} {R B : CommRingCat
   refine h_tangent (.of k _) (specMap τ ≫ j) ?_ ?_ fun l hl ↦
     ext_on_range (span_tmul_differential (R := R) (B := B) k) ?_
   · -- the constant part of `τ` is `t`; `-Spec.map_comp` keeps the two composites combined
-    simp [τ, ← map_comp_assoc, -Spec.map_comp, ← ofHom_comp, specMap_comp_mono_eq_iff]
+    simp [τ, ← map_comp_assoc, ← ofHom_comp, specMap_comp_mono_eq_iff]
   · -- `τ` is constant on `R`, as `D` is `R`-linear
     simp [τ, diff, hj, ← Spec.map_comp, algebraMap_eq_inl, map_inj, ConcreteCategory.hom_ext_iff]
   · -- if the pull-back along `l` is constant, `l` kills every `dx`, and these span
@@ -253,7 +253,7 @@ lemma New.Variety.eq_zero_of_eventually_eval_eq_zero {R : Type*} [CommRing R] {d
     (hQ : ∀ᶠ w : Fin d → ℂ in nhds b, MvPolynomial.eval (Z w) (Q.map u) = 0) : Q = 0 := by
   have poly_zero : ∀ y : Fin d → ℂ, MvPolynomial.eval y (Q.map u) = 0 :=
     eq_zero_of_submersion (.eval_mvPolynomial _) hZ hZ' hQ
-  exact MvPolynomial.map_injective _ hu (MvPolynomial.funext (by simpa using poly_zero))
+  exact MvPolynomial.map_injective _ hu (MvPolynomial.funext (poly_zero))
 
 /-- In an affine chart `W`, let `A = R[X₁, …, X_d]` act, let `u : R → ℂ` be injective, and let
 the function coming from each `P` in `A` have the value `P(Z w)` at `φ w` for `w` near `b`, with

@@ -323,7 +323,7 @@ theorem continuous_liftUnitriangular : Continuous (liftUnitriangular (𝔰 := �
 lemma isFreeEntry_iff_level (a : Fin 𝔰.ϱ) (i : 𝔰.BesselIndex) :
     IsFreeEntry (a, i) ↔ ¬level i ≤ level (.inl a : 𝔰.BesselIndex) ∧ level i < 2 * 𝔰.ϱ - a := by
   -- By cases on the column: e_b, x_k, z or e*_b, the condition is an inequality of levels.
-  obtain b | (k | _) | b := i <;> simp [IsFreeEntry, level] <;> lia
+  obtain b | (k | _) | b := i <;> simp [level] <;> lia
 
 /-- The free positions of 𝖴⁰ in row e_a are the columns outside the frame e_0, …, e_{ϱ-1}, z of
 level strictly between a and 2ϱ − a. -/
@@ -512,7 +512,7 @@ theorem injective_freeEntries_besselU :
   have h_frame : ∀ i j : 𝔰.BesselIndex, level i < level j → j ∈ Set.range 𝔰.besselFrame →
       ∃ a : Fin 𝔰.ϱ, i = .inl a ∧ IsFreeEntry (a, j) := by
     -- An index outside the rows e_a has level at least ϱ, and the frame has level at most ϱ.
-    simp [IsFreeEntry, level, exists_fin_succ']
+    simp [level, exists_fin_succ']
     lia
   have hw_mem : w ∈ besselU0 := by
     refine mem_besselU0_iff_apply.2 fun i j hij ↦ ?_
@@ -546,7 +546,7 @@ lemma exists_measurableEquiv_freeEntries_eq_prod :
   have h_free : ∀ x : {y : Fin 𝔰.n × Fin 𝔰.n // y.1 < y.2} ⊕ Subtype IsFreeEntry₀,
       IsFreeEntry (Sum.elim frame Subtype.val x) := by
     -- The columns of the frame to the right of row a have level between a + 1 and ϱ.
-    simp [frame, IsFreeEntry, forall_fin_succ']
+    simp [frame, forall_fin_succ']
     lia
   have h_bij : Bijective (Subtype.coind (Sum.elim frame Subtype.val) h_free) := by
     refine ⟨?_, ?_⟩
@@ -676,7 +676,7 @@ lemma eichlerVectors_eq_of_coe_eq (hu : u.val.val = eichlerMatrix ω μ) : eichl
     inclMatrix_gram_eq_one, inclMatrix_gram_eq_zero]
 
 lemma eichlerScalars_eq_of_coe_eq (hu : u.val.val = eichlerMatrix ω μ) : eichlerScalars u = μ := by
-  simp [eichlerScalars, hu, eichlerMatrix, Matrix.mul_assoc, Matrix.mul_add, Matrix.mul_sub,
+  simp [eichlerScalars, hu, eichlerMatrix, Matrix.mul_assoc, Matrix.mul_sub,
     Matrix.add_mul, Matrix.sub_mul, inclMatrix_gram_mul_eq_self, inclMatrix_gram_mul_eq_zero,
     inclMatrix_gram_eq_one, inclMatrix_gram_eq_zero]
 
@@ -727,7 +727,7 @@ lemma mul_mem_homogeneousBall {ρ ρ' : ℝ} {u v : (𝔰.middleGram (1 : ℂ)).
     calc ‖eichlerScalars u.val + eichlerScalars v.val +
           (eichlerVectors u.val)ᴴ * eichlerVectors v.val‖ ≤ ρ ^ 2 + ρ' ^ 2 + ρ * ρ' := by
           grw [norm_add₃_le, l2_opNorm_mul, l2_opNorm_conjTranspose, hu_ω, hu_μ, hv_ω, hv_μ]
-      _ ≤ (ρ + ρ') ^ 2 := by nlinarith [mul_nonneg hρ ((norm_nonneg _).trans hv_ω)]
+      _ ≤ (ρ + ρ') ^ 2 := by linarith [mul_nonneg hρ ((norm_nonneg _).trans hv_ω)]
 
 /-- On the frame-fixing unipotent group 𝖴⁰, the measure `besselHaar₀` is the pushforward of Lebesgue
 measure under `unipotentOf`. For ρ > 0 it gives `homogeneousBall ρ` (‖ω‖ ≤ ρ, ‖μ‖ ≤ ρ² in operator

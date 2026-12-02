@@ -109,7 +109,7 @@ modulo `p`. -/
 lemma natCast_dvd_frobE_zero_pow_sub_frobE (hk : k.IsUnramified) (a : ℕ) :
     (p : k.S) ∣ k.frobE 0 ^ p ^ a - k.frobE a := by
   obtain ⟨hE, -, -⟩ := hk
-  simpa [k.dvd_iff_coe_dvd, val_frobE, hE, phi_pow_smul_z, ← sub_sub, dvd_sub_left] using
+  simpa [k.dvd_iff_coe_dvd, val_frobE, hE, phi_pow_smul_z, ← sub_sub] using
     sub_dvd_pow_sub_pow (k.z + p) k.z (p ^ a)
 
 /-- Let `S` be a side on an unramified chart and `i` a letter, and suppose that no multiple of `p`
@@ -182,7 +182,7 @@ lemma exists_sub_mem_deepElements_of_smul_sub_mem (hk : k.IsUnramified) {a : ℕ
     calc _ = (k.frobE a + p * r) • (w' : S.extensionLattice.Ambient) -
           ((p : k.S) * r) • (w' : S.extensionLattice.Ambient) := by
           rw [← eq_add_of_sub_eq' hr, ← hAw_eq]
-          simp [smul_eq_val_smul, mul_smul, Nat.cast_smul_eq_nsmul, -map_smul]
+          simp [mul_smul, Nat.cast_smul_eq_nsmul, -map_smul]
       _ = k.frobEUnit a ^ (1 : ℤ) • (w' : S.extensionLattice.Ambient) := by
           simp [smul_eq_val_smul, add_smul, -map_smul]
   have h_smul_eq : p • (x - m) = A ((p : ℤ_[p]) • x - w) + (A w - p • r • w') := by
@@ -258,7 +258,7 @@ lemma exists_sum_smul_sub_mem_deepElements (hk : k.IsUnramified) {a : ℕ} {u : 
     refine ⟨sub_mem (smul_mem _ _ h_sum_deep.1) (locKisinPart_kerWithOrders_le_deepElements hw').1,
       ?_⟩
     -- The option makes the definitional steps explicit, which keeps the kernel check short.
-    simpa -implicitDefEqProofs [w', eq_sub_of_add_eq' h_wz, smul_sum, smul_comm _ (β _),
+    simpa -implicitDefEqProofs [eq_sub_of_add_eq' h_wz, smul_sum, smul_comm _ (β _),
       ← h_split, hy_incl, add_sub, sum_add_distrib] using h_sum
   exact ⟨β, ⟨j, hβ_one⟩, exists_sub_mem_deepElements_of_smul_sub_mem hk h_free h_sum_deep hw'
     h_deep⟩

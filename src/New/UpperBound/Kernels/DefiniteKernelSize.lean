@@ -86,7 +86,7 @@ lemma modKernelStdSpace_embFin_mul {a b : AutChar E} {e e' : InfinitePlace E →
     simp [← map_det, ← mapMatrix_apply, principalMinor_of_forall,
       DiscreteSeries.principalMinor_of_forall_not]
   rw [modKernelStdSpace, modKernel, ← h_inv, pairTheta, modDatum, pairWeil_integrated_all, h_real]
-  simp [modKernel, pairTheta, modDatum, pairWeil_integrated_fin, S, T]
+  simp [modKernel, pairTheta, modDatum, S, T]
 
 omit [WeilData E]
 /-- If the finite adelic points `g`, `g'` have integral invertible components at all primes above
@@ -149,7 +149,7 @@ lemma jet_jetSeries_pairWeil_vacuumDatum {P : Parameters} {D : Data P} {d : ℕ}
       V.θ (V.integrated (Fock.polyVector _ Q) (ω (vacuumDatum _ _ 𝔪 Ψ).val)) := by
     rw [← pairWeil_integrated_fin, modKernelStdSpace, modKernel, pairTheta]
     rfl
-  simp [ω, V, h_kernel, jet_jetSeries_of_isHomogeneous _ hQ, mul_assoc, mul_left_comm s]
+  simp [ω, V, h_kernel, jet_jetSeries_of_isHomogeneous _ hQ, mul_assoc]
 
 /-- Let the automorphic characters `a`, `b` of `U(1)` have exponents `ea`, `eb` at the infinite
 places and residue characters `ψ`, `ψ'`, let `𝔪` contain `q * D.M ^ 2`, let the values of `Ψ` be
@@ -184,7 +184,7 @@ lemma norm_modKernelScale_mul_modKernelStdSpace_le_one {P : Parameters} {D : Dat
     simp only [f, ω, V, smul_smul, jet_jetSeries_pairWeil_vacuumDatum hQ]
     simp [modKernelScale, δ, denomExp]
   rw [← jet_eq, ← hQ₀]
-  exact norm_jet_jetSeries_le_one (by simp [δ, ne]) (pairWeil_mem_standardData ha hb h_std hg hh) _
+  exact norm_jet_jetSeries_le_one (by simp [ne]) (pairWeil_mem_standardData ha hb h_std hg hh) _
 
 /-- Growth of a homogeneous polynomial `Q` of degree `d` under an automorphism `σ` of `ℂ`: a bound
 `B` for `‖σ (Q z)‖` on the polydisc `‖σ (z i)‖ ≤ ρ` gives the bound `B * t ^ d` on the polydisc

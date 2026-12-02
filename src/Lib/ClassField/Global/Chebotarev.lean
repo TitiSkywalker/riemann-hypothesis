@@ -43,7 +43,7 @@ lemma New.chebotarev {K : Type} [Field K] [NumberField K] [Algebra K Ω] {W : Se
   -- `L` the extension cut out by `U` is cyclic, and the second inequality gives primes `w` of `L`
   -- of prime norm whose Frobenius is `g` modulo `U`. The prime of `K` below `w` has the same norm.
   obtain ⟨g, hg_mem⟩ : ∃ g : Gal(Ω/K), g ∈ W := hW_ne
-  have h_one_mem : (1 : Gal(Ω/K)) ∈ (fun x : Gal(Ω/K) ↦ g * x) ⁻¹' W := by simpa using hg_mem
+  have h_one_mem : (1 : Gal(Ω/K)) ∈ (fun x : Gal(Ω/K) ↦ g * x) ⁻¹' W := hg_mem
   obtain ⟨⟨U, hU_normal⟩, hU : ∀ x ∈ U.toSubgroup, g * x ∈ W⟩ :=
     ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one
       (hW.preimage (continuous_const_mul g)) h_one_mem

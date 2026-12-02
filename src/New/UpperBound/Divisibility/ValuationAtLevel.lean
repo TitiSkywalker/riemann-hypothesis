@@ -421,7 +421,7 @@ lemma doubleLiftChain_gluedDoubleLiftDatum_eq_smul_chain : ∃ c : ℂ,
       ∏ l ∈ range (2 * i + 2), (D.upCommutationFactor ϑ l : ℂ), ?_, fun v φ h_ram ↦ ?_⟩
   · -- Only the numbers `gluedFactor` can have negative valuation.
     have h_upCommutationFactor_le (j : ℕ) : ‖ιₚ (D.upCommutationFactor ϑ j)‖ ≤ 1 := by
-      simpa [upCommutationFactor, div_le_one₀, field] using
+      simpa [upCommutationFactor, div_le_one₀] using
         norm_detCharAt_diagN_anti (D.n_mono j.le_succ)
     have h_gluedFactor_le (i : ℕ) (hi : i ∈ range (D.ϱ + 1)) :
         ‖ιₚ (D.gluedFactor ϑ i)‖ ≤ D.N ^ (2 * D.f * D.b) :=

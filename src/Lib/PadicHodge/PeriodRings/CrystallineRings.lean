@@ -288,7 +288,7 @@ lemma isUnit_smul_of_dvd_mu {a : Ainf} (ha : a ∣ mu) : IsUnit (↑(m • a) : 
   have h_unit_B :
       IsUnit (algebraMap BPlus Bmax (algebraMap Ainf BPlus (frobEnd^[n.toAdd] (g • a)))) :=
     isUnit_of_dvd (S := Bmax) _ (h_dvd n.toAdd)
-  simpa [← FrobGal.smul_def, Algebra.cast, ← IsScalarTower.algebraMap_apply, -isUnit_map_iff] using
+  simpa [← FrobGal.smul_def, ← IsScalarTower.algebraMap_apply, -isUnit_map_iff] using
     h_unit_B
 
 open scoped Classical in
@@ -566,8 +566,7 @@ lemma Amax.exists_lift_quotient {y b : Ainf} (hb : y ∣ xi - p * b) (n : ℕ) :
   have hp_mem : (p : Ainf) ^ n ∈ span {y, (p : Ainf) ^ n} :=
     subset_span (Set.mem_insert_of_mem y (Set.mem_singleton _))
   -- The quotient is `p`-adically complete, as `p ^ n` vanishes in it.
-  have h_pow : (p : Ainf ⧸ span {y, (p : Ainf) ^ n}) ^ n = 0 := by
-    simpa using Ideal.Quotient.eq_zero_iff_mem.mpr hp_mem
+  have h_pow : (p : Ainf ⧸ span {y, (p : Ainf) ^ n}) ^ n = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr hp_mem
   have h_complete : IsAdicComplete (span {(p : Ainf ⧸ span {y, (p : Ainf) ^ n})})
       (Ainf ⧸ span {y, (p : Ainf) ^ n}) :=
     isAdicComplete_of_p_pow_eq_zero h_pow
@@ -869,8 +868,7 @@ lemma BdRPlus.exists_Ainf_approx (x : BdRPlus) (n : ℕ) :
   -- `hz : x - z = ξ ^ n * c`
   obtain ⟨z, c, hz⟩ := x.exists_xi_pow_dvd_sub n
   obtain ⟨m, a, v, -, ha⟩ : ∃ (m : ℕ) (a : Ainf), ∃ v ∈ amaxImage,
-      p ^ m * z = a + p ^ m * mu ^ n * v := by
-    simpa using z.exists_Ainf_approx 0 n
+      p ^ m * z = a + p ^ m * mu ^ n * v := z.exists_Ainf_approx 0 n
   refine ⟨m, a, ?_⟩
   -- in `B_dR⁺`, `p ^ m z = a + p ^ m ξ ^ n τ ^ n v`, as `μ = ξ τ`
   have h_z : (p : BdRPlus) ^ m * z = a + p ^ m * (xi ^ n * tau ^ n) * v := by

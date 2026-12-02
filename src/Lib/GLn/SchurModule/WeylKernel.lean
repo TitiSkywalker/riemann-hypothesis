@@ -258,7 +258,7 @@ lemma weylKernel_borelMul (b : Φ × ℕ × ℕ → R) :
       (borelMul fst (C ∘ b) (C ∘ y) : (Σ τ : Φ, n τ) × ℕ → A) = C ∘ borelMul fst b y :=
     funext fun x ↦ by simp [borelMul]
   simp only [MvPolynomial.aeval_eq_eval, h_C_borelMul] at h_semi
-  simpa [K, ← C_mul', map_finsuppProd, weylKernel_symm (R := R), comp_def] using h_semi
+  simpa [K, ← C_mul', map_finsuppProd, weylKernel_symm (R := R)] using h_semi
 
 /-- For a vector ξ of the Weyl module over a commutative ring `R` and an array `y` over `R`, the
 value at `y` of the polynomial `toPoly n κ ξ = Σ_i (Gξ)_i b_i` equals ev_yᵀ G ξ. Here the b_i are

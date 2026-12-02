@@ -52,7 +52,7 @@ lemma addVal_ell_le_finrank (O : CoeffRing ℓ) (K : IntermediateField ℚ_[ℓ]
   have h_dvd : (ℓ : ↑O) ∣ ϖ ^ d := by
     simpa [O.dvd_iff_norm_le] using norm_pow_natDegree_minpoly_le h_norm
   have h_deg : d ≤ finrank ℚ_[ℓ] K := by
-    simpa only [d, K.minpoly_eq] using minpoly.natDegree_le (A := ℚ_[ℓ]) (⟨ϖ.1, hK _ ϖ.2⟩ : K)
+    simpa only [K.minpoly_eq] using minpoly.natDegree_le (A := ℚ_[ℓ]) (⟨ϖ.1, hK _ ϖ.2⟩ : K)
   calc addVal O (ℓ : ↑O) ≤ addVal O (ϖ ^ d) := addVal_le_iff_dvd.2 h_dvd
     _ = d := hϖ.addVal_pow _
     _ ≤ finrank ℚ_[ℓ] K := Nat.cast_le.2 h_deg
@@ -82,7 +82,7 @@ lemma natDegree_minpoly_le_of_pow_eq_one {k : ℕ} [NeZero k] {ζ : PadicAlgCl �
         rw [← Nat.card_coe_set_eq, Nat.card_eq_fintype_card,
           card_rootSet_eq_natDegree (Algebra.IsSeparable.isSeparable _ ζ) (IsAlgClosed.splits _)]
     _ ≤ (Set.range fun j : Fin k ↦ ζ ^ ℓ ^ j.1).ncard := Set.ncard_le_ncard h_roots
-    _ ≤ k := by simpa [Nat.card_coe_set_eq] using Finite.card_range_le fun j : Fin k ↦ ζ ^ ℓ ^ j.1
+    _ ≤ k := by simpa using Finite.card_range_le fun j : Fin k ↦ ζ ^ ℓ ^ j.1
 
 /-- If a coefficient ring `O`, the ring of integers of a finite Galois extension of `ℚ_ℓ`, holds a
 primitive `m`-th root of unity `ζ` of `ℚ̄_ℓ` and `m` is prime to `ℓ`, then the residue field of

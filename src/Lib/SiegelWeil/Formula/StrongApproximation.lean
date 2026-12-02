@@ -88,7 +88,7 @@ lemma New.Exchange.exists_torus_mul_quasiReflection_fixes {D : G E s → ℂ}
     clear * -
     match_scalars
     all_goals
-      simp only [← map_mul, ← map_add, ← map_neg, ← map_sub, ← map_one toAdele]
+      simp only [← map_add, ← map_neg, ← map_sub, ← map_one toAdele]
       grind [σ.ne_zero, star_eq_zero]
   -- So it is a point of the radical of `H` times `H.levi (t, x)`, with `x` its `W₀`-block.
   obtain ⟨c', z', t, x, h_eq, -, hx⟩ := H.exists_eq_radicalElement_mul_levi h_line
@@ -190,8 +190,7 @@ lemma New.Exchange.IsAutFunction.apply_eq_apply_one {S : Set (FinPlace E)}
       closurePart R (H.levi (t, x)) =
         H.levi (cutGL (idemAdele_conjClosure_mul_self (S := R)) t, closurePart R x) :=
     ext_adeleMatrix <| by
-      simp [Splitting.levi, cutGL, ← H.sum_frame_mul_coord_eq_one, -coe_units_inv, Matrix.mul_assoc,
-        Matrix.add_mul, Matrix.mul_add]
+      simp [Splitting.levi, cutGL, ← H.sum_frame_mul_coord_eq_one, -coe_units_inv, Matrix.add_mul, Matrix.mul_add]
       module
   -- Weak approximation in `W₀`: up to points trivial on `R`, the rational points are dense.
   have h_levi (R : Set (FinPlace E)) (hR : R.Finite) (t : GL Unit (𝔸 E)) (x : G E s₀) :

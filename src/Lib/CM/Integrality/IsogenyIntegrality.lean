@@ -91,7 +91,7 @@ lemma rescale_translatedY_mem_integralSeriesRing {C' : CMLattice d} {a : ℂ} {N
   have hθ_const (D : CMLattice d) : constantCoeff (taylorVia ιₚ D.θ) = 1 := by
     rw [constantCoeff_taylorVia, theta_zero, map_one]
   have h_const : constantCoeff R₁ = 1 := by
-    simpa [constantCoeff_rescale, hθ_const] using (congrArg constantCoeff hθ).symm
+    simpa [constantCoeff_rescale] using (congrArg constantCoeff hθ).symm
   obtain ⟨S, hS, h_inv⟩ : ∃ S ∈ C.integralSeriesRing, R₁ * S = 1 :=
     C.isSeriesGenerator_translatedY.exists_mul_eq_one hR₁ (by rw [h_const, norm_one])
   have hθ_ne : (taylorVia ιₚ C.θ ^ N) ^ 3 ≠ 0 :=

@@ -198,7 +198,7 @@ groups of signs `s`. -/
 @[fun_prop]
 lemma continuous_conjWeylRep (ξ : WeylIndex n κ → ℂ) :
     Continuous (conjWeylRep (s := s) κ e · ξ) := by
-  simp [conjWeylRep, weylRep, smul_mulVec]
+  simp [conjWeylRep, weylRep]
   fun_prop
 
 /-- For matrix representations S, R of a compact group with a Haar measure ν and a matrix M such
@@ -312,7 +312,7 @@ lemma schur_orthogonality (e : Φ → ℤ) (f : (WeylIndex n κ → ℂ) →ₗ[
       using h_mean (traceLinearMap _ ℂ ℂ)
   calc
     _ = z * f b := by
-      simpa [← smul_one_eq_diagonal, mul_comm, conjWeylRep] using
+      simpa [mul_comm, conjWeylRep] using
         h_mean (f ∘ₗ toLin'.toLinearMap.flip b)
     _ = _ := by simp [hz, inv_mul_eq_div, -Fintype.card_pi]
 

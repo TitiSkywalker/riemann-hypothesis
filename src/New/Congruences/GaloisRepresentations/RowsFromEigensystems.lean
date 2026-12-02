@@ -136,7 +136,7 @@ lemma countP_low_weights_descentPair {j : ℕ} (hj : j ∈ D.LiftIndex) (σ : D.
   have h_count (N : ℕ) :
       card ((Multiset.range N).filter fun q : ℕ ↦ D.k ≤ q + 1) = N + 1 - D.k := by
     induction N with
-    | zero => simpa using (Nat.sub_eq_zero_of_le D.k_pos).symm
+    | zero => exact (Nat.sub_eq_zero_of_le D.k_pos).symm
     | succ N ih => grind [range_succ, filter_cons_of_pos, filter_cons_of_neg, card_cons]
   rw [countP_map, filter_congr h_iff, h_count, D.r_add_one, Nat.add_sub_cancel_left]
 
@@ -284,7 +284,7 @@ lemma IsRepOfType.isMainSummandLike_twistByChar [PadicIso ℓ]
     grind [IsLiftSetting]
   have h_type (σ : D.E →+* ℂ) (u : ℤ) : u + -(O.hasWeight.inv.toAlgebraic 0 a).val.2.toAdd σ =
       u - (a - cmSign σ * O.weight (NumberField.InfinitePlace.mk σ)) := by
-    simp [HasWeight.toAlgebraic, IsHeckeOfType.toAlgebraic, cmSign, apply_ite, sub_eq_add_neg]
+    simp [HasWeight.toAlgebraic, IsHeckeOfType.toAlgebraic, cmSign, apply_ite]
     grind
   -- the twist is a representation of a type, its jumps lowered by the infinity type of the
   -- character

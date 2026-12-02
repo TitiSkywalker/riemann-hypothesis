@@ -504,7 +504,7 @@ lemma ideleAbs_alpha_eq_prod (P : Parameters) (s : ℕ) :
   let x : (𝔸 (P.E s))ˣ := a * star a * y.map (toAdele (E := P.E s))
   have h_unit (w : FinPlace (P.E s)) : Valued.v (x.val.snd w) = 1 := by
     simpa [x, a, y] using v_alpha_mul_star_mul_relDifferentGen w
-  refine (pow_left_inj₀ (by simp [ideleAbs_nonneg_and_ne_zero]) (by positivity) two_ne_zero).1 ?_
+  refine (pow_left_inj₀ (by simp) (by positivity) two_ne_zero).1 ?_
   calc ideleAbs a ^ 2 = ideleAbs x := by
         rw [map_mul, map_mul, ideleAbs_star, ideleAbs_toAdele, mul_one, sq]
     _ = ∏ v : P.Φ s, ‖x.val.fst v‖ ^ 2 := ideleAbs_eq_prod_of_v_eq_one h_unit
@@ -534,7 +534,7 @@ lemma norm_gal_vacuumRoot (P : Parameters) (s : ℕ) (σ : Gal(ℂ/K P)) :
   calc (‖vacuumRoot P s‖ ^ 2) ^ f = (‖chiFin (P.α s)‖ ^ 2)⁻¹ := by
         rw [pow_right_comm, ← norm_pow, vacuumRoot_pow_numInfPlaces, norm_inv, inv_pow]
     _ = ideleAbs (finIdeleIncl (P.α s)) := by
-        simp [chiFin, chiAdelic, norm_coe, ideleAbs_nonneg_and_ne_zero]
+        simp [chiFin, chiAdelic, norm_coe]
     _ = (∏ v : P.Φ s, v (P.deltaE s).val) / √P.d ^ f := by
         simp [ideleAbs_alpha_eq_prod, infinitePlace_apply_deltaE, prod_mul_distrib, hf,
           h_sqrt_pos.ne']

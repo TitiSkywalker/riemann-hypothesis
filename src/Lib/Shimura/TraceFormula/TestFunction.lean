@@ -267,7 +267,7 @@ lemma exists_iwahori_hecke_element (π : Representation ℂ (GL (Fin a) (𝔸f E
   -- `z` is a similitude, since its inverse, the scalar `N`, scales the standard form by `N * N`
   have hz : z ∈ GU E (Fin a) := by
     refine ⟨N * N, by simpa, 1, gram_inv_of_gram_eq ?_⟩
-    simp [smul_one_eq_diagonal, ← Matrix.diagonal_natCast, Matrix.diagonal_mul_diagonal]
+    simp [smul_one_eq_diagonal, ← Matrix.diagonal_natCast]
   have h_int_ij (i j : Fin a) : (N : 𝔸f E) * (conjAtSplit w (diagGL t))⁻¹ i j ∈ Ô E := h_int (i, j)
   have hzt : z * conjAtSplit w (diagGL t) ∈ GUPlus E (Fin a) :=
     ⟨mul_mem hz (by simp), fun i j ↦ by simpa [z, ← nsmul_eq_mul'] using h_int_ij i j⟩

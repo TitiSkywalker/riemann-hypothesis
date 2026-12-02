@@ -333,7 +333,7 @@ lemma alternant_succ {N : ℕ} (hl_anti : Antitone l) (i : Fin (N + 1)) (x : Fin
   have h_mono (j : Fin N) : p j.castSucc ≤ p j.succ := add_le_add (hl_anti (by grind)) (by simp)
   rw [alternant, interlacing, det_pow_eq_det_sub_mul_geom_sum x i p h_mono, det_succ_row _ i]
   -- Write both sides as sums over permutations, the left side also over the exponents `g`.
-  simp [p, alternant, sum_univ_succ, det_apply', prod_univ_sum, Finset.mul_sum,
+  simp [alternant, sum_univ_succ, det_apply', prod_univ_sum, Finset.mul_sum,
     Equiv.prod_comp _ fun a ↦ x (i.succAbove a) - x i, -val_rev, prod_mul_distrib,
     prod_pow_eq_pow_sum]
   rw [univ.sum_comm, ite_sum_zero, ← sum_filter, ← sum_filter]
@@ -440,7 +440,7 @@ lemma degree_rowExpansion_mem_interlacing (hf : f ∈ nabla R c l) :
     aeval fun y ↦ .CC (X y) + .X * .CC (single (c x, i) (X (y.1, i + 1)) (c y.1, y.2))
   have hθ (p : MatrixPoly {a // a ≠ x} R) : (θ p).coeff 0 = .C p := by
     induction p using MvPolynomial.induction_on with
-    | C r => simp [P, θ, Polynomial.algebraMap_apply]
+    | C r => simp [P, Polynomial.algebraMap_apply]
     | add p q hp hq => rw [map_add, Polynomial.coeff_add, hp, hq, map_add]
     | mul_X p y hp =>
       have h_X : (θ (X y)).coeff 0 = .C (X y) := by simp [P, θ]
@@ -467,7 +467,7 @@ lemma degree_rowExpansion_mem_interlacing (hf : f ∈ nabla R c l) :
     -- Casework on the row `y` and on the column `j` against `i` and `i + 1`; each case is a ring
     -- identity.
     by_cases hy : y = x
-    · simp +zetaDelta [rowExpansion, ite_and, mul_sub, hy, single_apply, algHom, mul_assoc,
+    · simp +zetaDelta [rowExpansion, mul_sub, hy, single_apply, algHom, mul_assoc,
         borelMul]
       split_ifs <;> subst_vars <;> simp_all [sub_eq_zero, mul_assoc] <;> ring
     · simp +zetaDelta [rowExpansion, ite_and, mul_sub, hy, single_apply, algHom, mul_assoc,
@@ -488,7 +488,7 @@ lemma degree_rowExpansion_mem_interlacing (hf : f ∈ nabla R c l) :
     -- The flags stop `simp` from splitting the powers `s ^ [p = (c x, i)]` into cases, and from
     -- rewriting `C (a ^ n)` as `C a ^ n`.
     simp [b, prod_mul_distrib, -pow_ite, -Prod.mk.injEq, prod_pow_eq_pow_sum, ↓if_mem_support, prod,
-      single_apply, mul_pow, ← pow_mul, -C_pow]
+      single_apply, mul_pow, ← pow_mul]
   have h_top : (((Ψ f).coeff δ).coeff (γ i)).coeff 0 = (rowExpansion x f).coeff γ := by
     -- Expand `f` along row `x` and apply `Ψ` term by term; only the term of `γ` contributes.
     have h_expand : (Ψ f).coeff δ = ∑ n ∈ (rowExpansion x f).support,
@@ -594,7 +594,7 @@ lemma HasLeadingTerm.leadingCoeff_mem_nabla
         γ.prod fun j e ↦ β (c x, j, j) ^ e := by
     -- `W` is a constant, so it comes out of the coefficient; it is the product of the factors for
     -- `l` and for `γ`. `↓` splits this product before the definitions unfold.
-    simp [A, β, Ψ, γ, W, leadingCoeff, ↓prod_add_index', pow_add, ↓prod_mapDomain_index,
+    simp [A, β, Ψ, W, leadingCoeff, ↓prod_add_index', pow_add, ↓prod_mapDomain_index,
       ← map_pow, Finsupp.prod, ← map_prod, mul_assoc, coeff_map, -C_pow, Algebra.smul_def,
       MvPolynomial.algebraMap_eq]
     ring

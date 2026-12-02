@@ -239,7 +239,7 @@ lemma dataInner_heisenbergCombination (c c' : (n → 𝔸f E) →₀ ℂ) (f f' 
         boxIndicator n S.conjClosure z *
           schrodingerAct S (-y) (schrodingerAct S (y + z) (boxIndicator n S)) 0 := by
     apply fourier_boxIndicator y z
-    simp [schrodingerAct, integralBox, apply_ite, ← add_assoc, ← map_add_eq_mul,
+    simp [schrodingerAct, apply_ite, ← add_assoc, ← map_add_eq_mul,
       ← inv_eq_conj, ← map_neg_eq_inv]
     grind [add_mem_cancel_left]
   -- On the left translate back by `-y`, which leaves the translation by `z` between projections.
@@ -252,7 +252,7 @@ lemma dataInner_heisenbergCombination (c c' : (n → 𝔸f E) →₀ ℂ) (f f' 
         (semichar (idem S.conjClosure • z) • schrodingerAct S z (boxIndicator n S)) 0 =
           boxIndicator n S 0 :=
       congrFun (schrodingerAct_boxIndicator hS hz) 0
-    simp_all [mem_integralBox, idem_mul_mem_Ô, ← heisenbergRep_right_rho, Heisenberg.Rep.mul,
+    simp_all [mem_integralBox, ← heisenbergRep_right_rho, Heisenberg.Rep.mul,
       Heisenberg.self_eq_one, schrodingerAct_schrodingerAct, finHeisenbergOp, smul_smul,
         idem_mul_self]
     grind
@@ -262,7 +262,7 @@ lemma dataInner_heisenbergCombination (c c' : (n → 𝔸f E) →₀ ℂ) (f f' 
           boxIndicator n S.conjClosure (idem S.conjClosure • z) •
             V.finHeisenbergOp (idem S.conjClosure • z) (V.projOn S f') :=
       V.projOn_finHeisenbergOp (V.projOn_projOn f') _
-    simp_all [dataInner_projOn, schrodingerAct, integralBox, apply_ite,
+    simp_all [dataInner_projOn, integralBox, apply_ite,
       finHeisenbergOp, ← heisenbergRep_right_rho, smul_smul, idem_mul_self, Heisenberg.Rep.mul]
 
 /-- The name does not depend on the choice of coefficients: for `S` disjoint from its conjugate,
@@ -428,7 +428,7 @@ lemma Space.boxProd_schrodingerOp {Θ : (n → 𝔸f E) → ℂ} (hS : S.IsConjD
             schrodingerAct S y' (boxIndicator n₂ S) (x ∘ e ∘ .inr)) =
         schrodingerAct S ((y ⊕ᵥ y') ∘ e.symm) (boxIndicator n S) := by
     simp [reindex_equiv e, dotProduct, ← e.sum_comp, AddChar.map_add_eq_mul, schrodingerAct,
-      mul_add, sum_add_distrib, mem_integralBox, funext_iff]
+      mul_add, mem_integralBox, funext_iff]
     grind
   -- Expanded, both sides are double sums of the same multiples of `V.ϱ _ V.vacElem`, up to joining
   -- the two vectors before or after `finVec`.
@@ -478,12 +478,12 @@ lemma schrodingerOp_union {Ψ' : (n → 𝔸f E) → ℂ} {T : Set (FinPlace E)}
           schrodingerAct (S ∪ T) (idem S.conjClosure • z)
             (schrodingerAct (S ∪ T) (idem T.conjClosure • y) (boxIndicator n (S ∪ T))) := by
       ext x
-      simp_all [schrodingerAct, ← ite_and, Set.disjoint_left, Finsupp.sum.eq_1]
+      simp_all [schrodingerAct, ← ite_and, Set.disjoint_left]
       -- One goal for the box and one for each of the two phases.
       congr! 3 <;> simp [mem_integralBox, idem_mul_mem_Ô, DFunLike.ext_iff, idem_apply] <;> grind
     -- The translation by the part of `y` vanishes above `S ∪ S̄`, so it commutes with `projOn S`.
     have h_off : ∀ i, ∀ w ∈ S.conjClosure, (finVec (idem T.conjClosure • y) i).2 w = 0 := by
-      simp_all [Set.disjoint_left, finVec, Finsupp.sum.eq_1, idem_apply]
+      simp_all [Set.disjoint_left, finVec, idem_apply]
       grind [star_star]
     have h_idem (U : Set (FinPlace E)) (hU : U ⊆ S ∪ T) :
         idem (S ∪ T).conjClosure * idem U.conjClosure = idem U.conjClosure := by

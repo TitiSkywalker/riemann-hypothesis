@@ -565,7 +565,7 @@ lemma PlaceData.integrable_and_integral_succ_eq_mul_floorForm {W : T.G → Eucli
     simp only [formTerm, enorm_mul]
     grw [hχ_le]
     -- The remaining double integral over floor `b` splits into the two factors `pivotL1Norm`.
-    simp only [one_mul, pivotL1Norm, partialCorrelationProduct, enorm_mul, enorm_conj,
+    simp only [one_mul, partialCorrelationProduct, enorm_mul, enorm_conj,
       _root_.mul_inv_rev,
       inv_inv, mul_assoc, inv_mul_cancel_left]
     exact (lintegral_lintegral_mul (by fun_prop) (by fun_prop)).le
@@ -575,7 +575,7 @@ lemma PlaceData.integrable_and_integral_succ_eq_mul_floorForm {W : T.G → Eucli
   constructor
   · have h_int : Integrable fun c : A ↦ (ρ c).toReal • ∫ z : T.G × T.G, succTerm (z, c) ∂ν :=
       (integrable_withDensity_iff_integrable_smul' hρm hρ).1 h_succ_int.integral_prod_right
-    simpa [succTerm, χ, ν, integrable_congr hΨ, mul_assoc, integral_const_mul] using
+    simpa [succTerm, ν, integrable_congr hΨ, mul_assoc, integral_const_mul] using
       (h_int.const_mul _).const_mul t
   · -- The integrals of `succTerm` and `formTerm` are equal; Fubini gives the two sides.
     have h_fubini : ∫ c : A, (ρ c).toReal • ∫ z : T.G × T.G, succTerm (z, c) ∂ν =
@@ -626,7 +626,7 @@ theorem Gauge.integral_weight_mul_floorForm_succ {W : T.G → EuclideanSpace ℂ
     rintro _ ⟨c, rfl⟩
     have h_density : F.headDensity (a + 1) (update p a c) (update q a c) =
         F.headDensity a p q * P.modulus (c : A) ^ (𝔰.k + 1 + 2 * (𝔰.ϱ - (a + 1))) := by
-      simp [headDensity, ← sq, LT.lt.ne, ← rpow_two, -rpow_ofNat, field, prod_range,
+      simp [headDensity, ← sq, LT.lt.ne, ← rpow_two, -rpow_ofNat, prod_range,
         Fin.prod_univ_castSucc]
     have h_weyl : (weylElem (a + 1) (update p a c) : T.G) = weylElem a p * floorWeyl a (c : A) := by
       simp [weylElem_succ, (commute_weylElem _).eq]

@@ -178,7 +178,7 @@ lemma HasLatticeBounds.latticeMinus_componentOn {V : Space E ι ε} {Y : Grading
   have hq_pow : ∀ w ∈ Tᶜ, v ((q ^ k) w) = 1 := by
     simp +contextual [T, finAdele_pow_apply, hq]
   have hq_star_pow : ∀ w ∈ Tᶜ, v ((star q ^ k) w) = 1 := by
-    simp +contextual [T, finAdele_pow_apply, hq]
+    simp +contextual [T, hq]
   have h_agree : idem Tᶜ • y ∈ V.lattice 1 ↔ idem Tᶜ • y ∈ V.lattice x :=
     ⟨h_incl hq_star_pow h_bounds.lower, h_incl hq_pow h_bounds.upper⟩
   rw [V.mem_lattice_iff_idem_smul T, V.mem_lattice_iff_idem_smul (x := x) T, h_on, h_off, h_agree]

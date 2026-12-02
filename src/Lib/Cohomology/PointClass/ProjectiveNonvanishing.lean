@@ -180,7 +180,7 @@ private lemma pull_mk₀_comp_contractionPow_one_eq_pull_extClass_oneSubMu
     -- the image under `f` of the lift at `X`, times `1 + mulMu t` for the contraction `t` of `w`.
     obtain ⟨w, hw_smul, hω_app⟩ :=
       hω (HodgeTatePair.toHodgeTest.obj X) ⟨_, unimodular.map (HodgeTatePair.toSqZero X) hv⟩
-    simp [D, α, ← Functor.map_comp]
+    simp [D, ← Functor.map_comp]
     -- `erw`: the terms match `hω_app` and `Gm.ext` only up to unfolding `ShortComplex.map`.
     erw [hω_app, ← sub_eq_iff_eq_add', freeAb.desc_of, Gm.ext]
     change _ *
@@ -694,7 +694,7 @@ lemma projSpace.exists_hodgeTateMap_pointClass_line :
     · -- Both sides send a point `u` of the torus to `-[a u]`.
       rintro c ⟨⟨_ | _⟩, t⟩
       · simp [W]
-      · simp [W]
+      · simp
         rfl
     · -- `a` is invariant under the twist.
       rintro c ⟨⟨_ | _⟩, t⟩
@@ -705,7 +705,7 @@ lemma projSpace.exists_hodgeTateMap_pointClass_line :
       -- `(1 - μ) * [ε * u] = (1 - μ) * (1 + μ) * [u] = [u]`.
       rintro c ⟨⟨_ | _⟩, t⟩
       · simp [W]
-      simp [W]
+      simp
       refine sub_eq_of_eq_add (Gm.ext.2 (.symm ?_))
       change (1 - mulMu c _) * _ = _
       -- The values of `W` and `one` on generators are `desc_of` only up to unfolding, hence `erw`.
@@ -713,7 +713,7 @@ lemma projSpace.exists_hodgeTateMap_pointClass_line :
       simp [hA, pointOrTorusTwist, charTwist, pointOrTorus, teichmullerLift_epsTilt, AddEquiv.ulift,
         -AddMonoidAlgebra.coe_algebraMap, -Bool.cond_eq_ite]
     · -- `Gm.ofCoord` commutes with `proj`.
-      rintro c ⟨⟨_ | _⟩, t⟩ <;> simp [W]
+      rintro c ⟨⟨_ | _⟩, t⟩ <;> simp
   obtain ⟨j', h_pull⟩ :=
     exists_map_eq_map_of_isTodaCancellation A hA_inv ha_twist h_toda ξT h_compare
   -- The point goes to `1`, a unit for the multiplication of `R[1/p]`.

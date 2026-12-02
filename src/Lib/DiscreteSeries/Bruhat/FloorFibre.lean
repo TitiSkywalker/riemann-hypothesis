@@ -152,7 +152,7 @@ lemma leFibreMeasure_quadricMeasure {ι : Type} [Fintype ι] [DecidableEq ι] {T
     rw [Place.form_flatChart hT hp]
     simp [skewOfLevel, field]
   have h_cont (p : (ℂ × (ι → ℂ)) × skewAdjoint ℂ) : Continuous fun t : ℝ ↦ ψ t p := by
-    simp only [ψ, Place.flatChart, continuous_pi_iff, Sum.forall, Sum.elim_inl, Sum.elim_inr]
+    simp only [ψ, Place.flatChart, continuous_pi_iff, Sum.forall, Sum.elim_inl]
     exact ⟨fun _ ↦ by fun_prop, fun _ ↦ continuous_const⟩
   have h_integral (K : (Fin 2 ⊕ ι → ℂ) → ENNReal) (hK : Measurable K) :
       ∫⁻ t in Set.univ, ∫⁻ p, 2⁻¹ * K (ψ t p) ∂volume.prod complexPlace.skewMeasure =
@@ -293,7 +293,7 @@ lemma leFibreMeasure_dualPoint (a : Fin 𝔰.ϱ) :
   have h_low (i : I) : floorOf i.1 < 𝔰.ϱ := by
     rcases i.2 with h | h
     · exact h.trans a.2
-    · simp [h, floorOf]
+    · simp [h]
   have hf : f.Injective := involutive_oppositeIndex.injective.comp Subtype.val_injective
   have h_ne (i : S) : (.inl a : 𝔰.BesselIndex) ≠ i.1 := fun h ↦ by simpa [← h] using i.2
   have hg : g.Injective :=
@@ -307,7 +307,7 @@ lemma leFibreMeasure_dualPoint (a : Fin 𝔰.ϱ) :
   have h_base : inclMatrix ℂ f *ᵥ c = Pi.single (eStar a) 1 := by
     have hc : c = Pi.single ⟨.inl a, .inr rfl⟩ 1 := by
       funext i
-      simp [c, I, h_low, Pi.single_apply, Subtype.ext_iff, involutive_oppositeIndex.eq_iff]
+      simp [c, I, Pi.single_apply, Subtype.ext_iff, involutive_oppositeIndex.eq_iff]
     rw [hc, mulVec_single_one]
     ext i
     simp [inclMatrix, f, one_apply, Pi.single_apply]
@@ -317,7 +317,7 @@ lemma leFibreMeasure_dualPoint (a : Fin 𝔰.ϱ) :
     have h_single : inclMatrix ℂ (fun _ : Unit ↦ (.inl a : 𝔰.BesselIndex)) *ᵥ (fun _ ↦ p.1) =
         p.1 • Pi.single (.inl a) 1 := by
       ext i
-      simp [inclMatrix, mulVec, dotProduct, one_apply, Pi.single_apply]
+      simp [inclMatrix, mulVec, one_apply, Pi.single_apply]
     rw [Function.comp_apply, h_base, inclMatrix_sumElim_mulVec, h_single, dualPoint, add_assoc,
       add_comm (p.1 • _)]
   rw [h_point, ← Measure.map_map (by fun_prop) h_param.measurable, h_param.map_eq]
@@ -398,8 +398,7 @@ lemma leFibreMeasure_heisenbergMeasure (a : Fin 𝔰.ϱ) :
         rw [lintegral_lintegral_swap (by fun_prop)]
     _ = ∫⁻ v, ∫⁻ p : ℝ × skewAdjoint ℂ, K (ψ p.1 (v, p.2))
           ∂((2 : ENNReal)⁻¹ • volume).prod complexPlace.skewMeasure := by
-        simp (disch := first | fun_prop | finiteness) only [prod_smul_left,
-          lintegral_const_mul', lintegral_prod, lintegral_smul_measure, smul_eq_mul]
+        simp (disch := first | fun_prop | finiteness) only [lintegral_const_mul', lintegral_prod, lintegral_smul_measure, smul_eq_mul]
     _ = ∫⁻ y, K y ∂volume.map (dualPoint a) := (lintegral_map_dualPoint a hq hK).symm
 
 /-- The dual vector `e*_a` of floor `a`, of index `eStar a`. For the form `h` of matrix `J₁`, on the
