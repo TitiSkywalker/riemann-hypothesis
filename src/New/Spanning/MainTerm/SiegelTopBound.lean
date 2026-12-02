@@ -61,6 +61,9 @@ variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : Filling E 𝔰}
 
 section Factorisation
 
+
+noncomputable instance _root_.instShortcutStarAddMonoidLocProdClosed6c5104 (E : Type) [Field E] [New.CMType E] (T : Finset (New.FinPlace E)) [T.StarStable] : StarAddMonoid (New.LocProd T) := inferInstance
+
 variable (S T) in
 /-- A skew frequency `b` at the places of `T`, as a self-adjoint finite adele: extend by zero and
 multiply by `-ϖ⁻¹`, where `ϖ = S.deltaE` generates the different. -/
