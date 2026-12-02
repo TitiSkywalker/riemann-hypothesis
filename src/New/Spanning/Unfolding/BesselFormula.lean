@@ -69,7 +69,8 @@ def unitSignEquiv (n : Type) [Fintype n] [DecidableEq n] :
 
 /-- The isomorphism `unitSignEquiv` does not change the matrix. -/
 lemma coe_unitSignEquiv {n : Type} [Fintype n] [DecidableEq n] (u : USign (1 : n → ℤˣ)) :
-    (unitSignEquiv n u : GL n ℂ) = u := rfl
+    (unitSignEquiv n u : GL n ℂ) = u :=
+  by ext <;> rfl
 
 namespace Filling.Fits
 
