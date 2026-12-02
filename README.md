@@ -1,3 +1,110 @@
+> **About these branches.** The `treant/NN-<step>` branches apply [Treant](https://github.com/TitiSkywalker/Treant)'s performance pipeline to this project, one stage per branch, each on top of the one before. They start from `686902ae1d` (the 806-file version, before the community's optimizations). This branch, `treant/12-imports`, is the final state. The theorems, their statements and their axioms are unchanged. Everything below the line is the project's original README.
+
+# Treant performance run (2026-12-02)
+
+## Result
+The final tree costs **5.74% fewer instructions** to elaborate than `686902ae1d`, measured over the whole project.
+
+| tree | total | imports | elaboration |
+|---|---|---|---|
+| `686902ae1d` (base) | 8.4577e13 | 8.3473e12 | 7.6229e13 |
+| after stage 09 (no `module` conversion) | 8.2610e13 (−2.33%) | | |
+| **final, `treant/12-imports`** | **7.9723e13 (−5.74%)** | 6.8875e12 (−17.49%) | 7.2835e13 (−4.45%) |
+
+**How it is measured.** Each module is re-elaborated on one thread with synchronous elaboration (`lean -j1 -DElab.async=false` plus the lakefile options), against the tree's own oleans, and counted with `perf stat -e instructions:u`. The imports column is a run of the header alone; elaboration is the total minus the header. Repeat runs agree within ±0.02%. `Lib.Cohomology.LerayHirsch` is left out of every row, because it fails under synchronous elaboration in every tree, base included. The final row is a from-scratch build of the round-trip tree.
+
+## Stages
+Each row is measured against the stage before it. The cumulative column is measured against base.
+
+| branch | step | what changed | diff | Δ total (imports / elab) | cumulative |
+|---|---|---|---|---|---|
+| `treant/01-dead_modules` | dead_modules | nothing (every module is reachable) | — | 0 | 0.00% |
+| `treant/02-dead_commands` | dead_commands | 1 inert command | 1 file, −2 | 0 | 0.00% |
+| `treant/03-dead_theorems` | dead_theorems | 356 unused theorems and definitions (336 KB) | 155 files, −5,075 | −0.64% (+0.01 / −0.71) | −0.64% |
+| `treant/04-merge` | merge | 2 of 3 thin wrapper modules folded in | 14 files | −0.03% (−0.26 / −0.00) | −0.67% |
+| `treant/05-speedup_trials` | speedup_trials | 1,259 single-tactic edits in 522 files (1,025 dropped `simp` arguments, 164 `simpa`→term, 42 `grind`→`tauto`, 28 `nlinarith`→`linarith`) | 522 files, +1,256 / −1,360 | −1.46% (+0.00 / −1.62) | −2.11% |
+| `treant/06-imports` | imports | 372 import edits in 88 files | 82 files | −0.01% (−0.10 / −0.00) | −2.13% |
+| `treant/07-dead_modules` | dead_modules | `New.Spanning.RemainingTerms.Denominators` deleted | 1 file, −49 | −0.01% (−0.13 / +0.00) | −2.14% |
+| `treant/08-instances` | instances | 2 shortcut instances | 2 files, +6 | −0.05% (+0.01 / −0.05) | −2.18% |
+| `treant/09-kernel` | kernel | 1 slow `rfl` → `by ext <;> rfl` | 1 file | −0.17% (+0.00 / −0.19) | −2.35% |
+| `treant/10-modularize` | modularize | `Lib` and `New` turned into `module` files; 50 automatic repair edits in 28 files | 799 files, +49,483 / −2,880 | **−3.49%** (−17.24 / −1.95) | −5.75% |
+| `treant/11-merge` | merge | 1 wrapper module folded in | 3 files | −0.01% (−0.12 / ±0) | −5.76% |
+| `treant/12-imports` | imports | 4,187 import edits in 173 files | 173 files, +661 / −3,736 | −0.00% (+0.01 / −0.00) | −5.76% |
+
+Stage-by-stage numbers are measured on each stage's work tree. The final row of the Result table is the round-trip tree built from scratch, which accounts for the 0.02-point difference.
+
+### Instances (stage 08)
+| shortcut | module | module cost |
+|---|---|---|
+| `StarAddMonoid (LocProd T)` | SiegelTopBound | 283.3G → 261.1G (−7.8%) |
+| `CoeT (GL ι ℂ_[p]) P (Matrix …)` | HodgeTateJumps | 236.0G → 224.1G (−5.0%) |
+
+### Kernel (stage 09)
+In `New.Spanning.Unfolding.BesselFormula`, `(unitSignEquiv n u : GL n ℂ) = u := rfl` became `by ext <;> rfl`. Its kernel check dropped from 210,662 heartbeats to 15, and the module went from 221.9G to 86.7G instructions.
+
+### Modularize (stage 10)
+- **Repairs.** All 798 files of `Lib` and `New` became `module` files. 28 files needed proof repairs, all found automatically by comparing each file with its non-module version:
+  - `backward.proofsInPublic`: 12
+  - `exact by`: 11
+  - `import all`: 10
+  - autoParam binder: 9
+  - field case: 2
+  - implicit argument: 2
+  - 1 each: the non-module proof term, a module dependency, a definition lemma, an instance budget.
+- **Cost rule.** One file got `backward.proofsInPublic` because, as a module, it cost far more than as a plain file.
+- **Privatization.** Only 1 declaration was made private.
+- **Effect.** Import loading fell 17.2%, elaboration 1.95%.
+
+## Per module (base → final)
+785 modules got cheaper and 14 more expensive. 4 modules are gone: 3 folded into others by merge, 1 deleted as dead.
+
+| largest drops | base | final | change |
+|---|---|---|---|
+| New.Determinant.Exchange.OneSquare | 239.4G | 83.0G | −65.3% |
+| Lib.GaloisRep.TaylorWiles | 359.8G | 211.7G | −41.2% |
+| New.OneLift.ComparisonOperator.GluingMaps | 620.5G | 482.4G | −22.3% |
+| New.Spanning.Unfolding.BesselFormula | 221.9G | 84.4G | −62.0% |
+| Lib.Shimura.ThetaModuli.FamilyFromPoints | 308.7G | 193.6G | −37.3% |
+| Lib.ClassField.Global.AlbertBrauerHasseNoether | 163.3G | 73.2G | −55.2% |
+| Lib.GaloisRep.BaseChange.CommutingHeckeFamilies | 197.3G | 115.5G | −41.5% |
+| Lib.Shimura.ThetaNormality.RiemannRelation | 201.2G | 124.3G | −38.2% |
+| Lib.ClassField.HeckeCharacter.SplittingCharacters | 77.1G | 14.4G | −81.3% |
+| Lib.LocalGL.Green.LabelCharacters | 138.1G | 77.8G | −43.7% |
+
+| largest rises | base | final | change |
+|---|---|---|---|
+| Lib.General.Measure.IdempotentKernel | 15.5G | 65.2G | +320.1% (absorbed `QuotientMeasure.Basic` by merge) |
+| Lib.ClassField.Places.GaloisDefs | 22.1G | 67.0G | +203.2% (absorbed `ContinuousCocycles` by merge) |
+| New.OneLift.HeckeValues.TwistedValueHeights | 325.8G | 367.2G | +12.7% |
+| Lib.Analytic.PolyaVinogradov | 26.7G | 61.9G | +132.4% (absorbed `DirichletTheta` by merge) |
+| Lib.LocalGL.Green.HallAlgebra | 383.9G | 395.5G | +3.0% |
+| Lib.PadicHodge.Characters | 272.0G | 275.7G | +1.4% |
+
+The three largest rises are modules that absorbed a merged wrapper, so their cost includes the wrapper's.
+
+## Full build
+A from-scratch `lake build Lib New Main Challenge` of the project's own modules, with Mathlib already built, counted with `perf stat -e instructions:u`. These counts include Lake and parallel elaboration, so they are context only; the per-module counts above are the measure.
+
+| tree | modules built | instructions:u |
+|---|---|---|
+| base | 800 | 8.7117e13 |
+| after stage 09 | 797 | 8.5186e13 (−2.22%) |
+| **final** | 796 | **8.2924e13 (−4.81%)** |
+
+## Verification
+- **Round trip.** The 12 stage patches, applied in order to a fresh clone of `686902ae1d`, give exactly this tree.
+- **Build.** A from-scratch `lake build Lib New Main Challenge` is green.
+- **`sorry`.** The only `sorry` warnings are the 5 in `Challenge.lean`, the same as base.
+- **Statements.** The statement guard of `Main` and `Challenge` (the five theorems' statements) is byte-equal to base.
+- **Axioms.** `[propext, Classical.choice, Quot.sound]`, the same as base.
+- **Size.** 804 → 800 files; 23,956 → 23,601 declarations. Lines go from 477,144 to 515,640, because `module` files list their Mathlib imports one by one.
+
+## Not in this run
+- **proof_mutation and the other proof-rewriting steps.** They belong to Treant's rewrite line, not the performance line.
+- **For comparison:** the community's first optimization commit from the same start, C35, measures +0.01% on the same toolchain. Their later main is on Lean v4.37, so instruction counts can't be compared directly.
+
+---
+
 > **About this repository.** The `main` branch of this repository is a copy of the readable
 > edition (`grh/`) of https://github.com/lsernau/grh-lean at commit
 > 72fead102f663d5c7a407964a13dc0cf9d977207, moved to the repository root, with build cache
