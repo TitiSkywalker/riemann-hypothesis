@@ -1,7 +1,6 @@
 module
 
 public import Lib.Speed
-public import Aesop.BuiltinRules
 public import Init.Classical
 public import Init.Coe
 public import Init.Core
@@ -18,20 +17,6 @@ public import Init.NotationExtra
 public import Init.Prelude
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Analysis.CStarAlgebra.Classes
-public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-public import Mathlib.Combinatorics.SimpleGraph.Basic
-public import Mathlib.Data.ZMod.Units
-public import Mathlib.NumberTheory.DirichletCharacter.Basic
-public import Mathlib.NumberTheory.LSeries.DirichletContinuation
-public import Mathlib.NumberTheory.MulChar.Basic
-public import Mathlib.NumberTheory.MulChar.Lemmas
-public import Mathlib.RingTheory.WittVector.IsPoly
-public import Mathlib.Tactic.Basify
-public import Mathlib.Tactic.ENatToNat
-public import Mathlib.Tactic.ReduceModChar
 
 @[expose] public section
 

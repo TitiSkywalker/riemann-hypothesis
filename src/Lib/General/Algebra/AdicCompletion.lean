@@ -1,9 +1,6 @@
 module
 
 public import Lib.Speed
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Tactic.GeneralizeProofs
 public import Init.Classical
 public import Init.Coe
 public import Init.Core
@@ -33,48 +30,11 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
-public import Lake.Build.Trace
-public import Lean.Meta.Tactic.Grind.Arith.Simproc
-public import Lean.Meta.Tactic.Grind.ForallProp
-public import Lean.Meta.Tactic.Grind.MatchDiscrOnly
-public import Lean.Meta.Tactic.Grind.SimpUtil
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Analysis.Normed.Field.Instances
-public import Mathlib.NumberTheory.Padics.Complex
-public import Mathlib.NumberTheory.Padics.PadicNumbers
-public import Mathlib.RingTheory.AdicCompletion.Algebra
-public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
-public import Mathlib.RingTheory.AdicCompletion.Completeness
-public import Mathlib.RingTheory.AdicCompletion.Functoriality
-public import Mathlib.RingTheory.AdicCompletion.LocalRing
-public import Mathlib.RingTheory.Coalgebra.IsFrobenius
-public import Mathlib.RingTheory.Flat.Basic
-public import Mathlib.RingTheory.Flat.Localization
-public import Mathlib.RingTheory.Henselian
-public import Mathlib.RingTheory.HopfAlgebra.Basic
-public import Mathlib.RingTheory.Ideal.Finsupp
-public import Mathlib.RingTheory.RegularLocalRing.Defs
-public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.RingTheory.TotallySplit
-public import Mathlib.RingTheory.Valuation.Integral
-public import Mathlib.RingTheory.WittVector.Basic
-public import Mathlib.RingTheory.WittVector.Defs
-public import Mathlib.RingTheory.WittVector.IsPoly
-public import Mathlib.Tactic.Basify
-public import Mathlib.Tactic.ENatToNat
-public import Mathlib.Tactic.GRewrite.Elab
-public import Mathlib.Tactic.Monotonicity.Lemmas
-public import Mathlib.Tactic.NormNum.Result
-public import Mathlib.Tactic.Polynomial.Basic
-public import Mathlib.Tactic.ReduceModChar
-public import Mathlib.Tactic.Ring.Common
-public import Mathlib.Tactic.Set
-public import Mathlib.Tactic.Widget.Calc
-public import Mathlib.Topology.Algebra.Valued.NormedValued
-public import Mathlib.Topology.Algebra.Valued.ValuedField
-public import Mathlib.Topology.Sheaves.Presheaf
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 @[expose] public section
 

@@ -1,7 +1,9 @@
 module
 
 public import Lib.Cohomology.ProperBaseChange.SubringSplitting
+public import Lib.General.Algebra.MultivariatePolynomials
 public import Lib.Cohomology.Etale.ProperFunctors
+public import Lib.General.Geometry.GeometricPoints
 public import Lib.Cohomology.ProjectiveLine.ChernClass
 public import Aesop.BuiltinRules
 public import Batteries.Logic

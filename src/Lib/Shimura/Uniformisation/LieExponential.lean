@@ -2,7 +2,14 @@ module
 
 public import Lib.General.Analysis.HolomorphicIntegrals
 public import Lib.General.Geometry.GeometricPoints
+public import Lean.Meta.Tactic.Grind.Arith.Simproc
+public import Lean.Meta.Tactic.Grind.ForallProp
+public import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+public import Lean.Meta.Tactic.Grind.SimpUtil
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Lib.Adelic.Adeles.AdditiveCharacter
+public import Lib.GLn.SchurModule.Basic
+public import Lib.PadicComparison.Descent.TestCategory
 public import Aesop.BuiltinRules
 public import Batteries.Tactic.Congr
 public import Init.BinderPredicates

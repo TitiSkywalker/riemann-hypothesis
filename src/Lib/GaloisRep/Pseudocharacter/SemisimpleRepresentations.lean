@@ -2,6 +2,7 @@ module
 
 public import Lib.General.LinearAlgebra.Eigenvalues
 public import Lib.ClassField.Places.DecompositionCompletion
+public import Lib.ClassField.Places.DecompositionCyclotomic
 public import Lib.PadicComparison.Descent.TestCategory
 public import Lib.General.LinearAlgebra.MatrixNormBounds
 public import Lib.General.NumberTheory.CoefficientRings

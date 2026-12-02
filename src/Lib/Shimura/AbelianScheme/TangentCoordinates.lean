@@ -1,9 +1,7 @@
 module
 
 public import Lib.General.Geometry.PointsOfProperSchemes
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Logic
+import Lake.Build.Trace
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -24,12 +22,6 @@ public import Init.NotationExtra
 public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Data.Matrix.ColumnRowPartitioned
-public import Mathlib.RingTheory.PiTensorProduct
-public import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
 
 @[expose] public section
 

@@ -1,9 +1,7 @@
 module
 
 public import Lib.Cohomology.Hodge.CupProduct
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Logic
+import Lake.Build.Trace
 public import Init.Classical
 public import Init.Coe
 public import Init.Core
@@ -30,7 +28,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
-public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 

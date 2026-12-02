@@ -1,8 +1,7 @@
 module
 
 public import Lib.PadicHodge.Kisin.Charts
-public import Aesop.BuiltinRules
-public import Aesop.Main
+import Lake.Build.Trace
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -26,8 +25,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Module.Torsion.PrimaryComponent
 
 @[expose] public section
 

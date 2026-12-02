@@ -1,13 +1,14 @@
 module
 
-public import Lib.Adelic.Hecke.ClassSums
+import Lib.Adelic.Hecke.ClassSums
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Lib.ClassField.GaloisCohomology.ShapiroCorestriction
-public import Lib.ClassField.Places.LocalFields
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Logic
-public import Batteries.Tactic.Init
-public import Batteries.Tactic.PermuteGoals
+import Lib.ClassField.Places.LocalFields
+public import Lib.ClassField.Places.DecompositionCyclotomic
 public import Init.BinderNameHint
 public import Init.BinderPredicates
 public import Init.ByCases
@@ -48,10 +49,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Lean.Meta.Tactic.NormCast
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Category.Grp.AB
 
 @[expose] public section
 

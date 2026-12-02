@@ -1,9 +1,8 @@
 module
 
 public import Lib.Cohomology.Etale.FilteredLimits
+import Lake.Build.Trace
 public import Lib.PadicComparison.Completion
-public import Aesop.BuiltinRules
-public import Aesop.Main
 public import Init.Core
 public import Init.Data.Cast
 public import Init.Data.Function
@@ -22,7 +21,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Mathlib.GroupTheory.Nilpotent
 
 @[expose] public section
 

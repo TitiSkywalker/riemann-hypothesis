@@ -2,6 +2,7 @@ module
 
 public import Lib.Adelic.Adeles.IdeleModulus
 public import Lib.ClassField.LocalDuality.DualityInequality
+public import Lib.Adelic.Hecke.ClassSums
 public import Lib.ClassField.Places.TameInertia
 public import Aesop.BuiltinRules
 public import Aesop.Main

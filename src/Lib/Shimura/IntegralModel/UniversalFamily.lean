@@ -2,6 +2,7 @@ module
 
 public import Lib.General.Geometry.SerreTheorem
 public import Lib.General.Geometry.GaloisCovers
+public import Lib.General.NumberTheory.FrobeniusOrbits
 public import Lib.Shimura.HeckeTower.Model
 public import Lib.Shimura.Uniformisation.TorusModel
 public import Aesop.BuiltinRules

@@ -1,10 +1,11 @@
 module
 
 public import Lib.PadicComparison.Descent.AlmostDescent
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Logic
-public import Batteries.Tactic.Init
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Init.BinderNameHint
 public import Init.Classical
 public import Init.Coe
@@ -36,9 +37,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.AddConstMap.Basic
-public import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
 
 @[expose] public section
 

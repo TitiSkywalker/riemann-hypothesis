@@ -1,10 +1,13 @@
 module
 
-public import Lib.General.Groups.ProfiniteCharacters
-public import Lib.ClassField.Places.DecompositionCyclotomic
+import Lib.General.Groups.ProfiniteCharacters
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
+import Lib.ClassField.Places.DecompositionCyclotomic
 public import Lib.ClassField.Places.ValuationSubrings
-public import Aesop.BuiltinRules
-public import Batteries.Logic
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -42,14 +45,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.TacticsExtra
-public import Lean.Meta.Tactic.NormCast
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
-public import Mathlib.Algebra.Module.StablyFree.Basic
-public import Mathlib.RingTheory.Etale.Weakly
-public import Mathlib.RingTheory.PicardGroup
-public import Mathlib.Tactic.FieldSimp.Lemmas
-public import Mathlib.Tactic.Zify
 
 @[expose] public section
 

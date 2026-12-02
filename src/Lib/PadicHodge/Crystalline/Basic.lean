@@ -1,9 +1,8 @@
 module
 
 public import Lib.ClassField.Places.DecompositionCompletion
+import Lake.Build.Trace
 public import Lib.PadicHodge.PeriodRings.DeRhamPeriods
-public import Aesop.BuiltinRules
-public import Aesop.Main
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -25,7 +24,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 

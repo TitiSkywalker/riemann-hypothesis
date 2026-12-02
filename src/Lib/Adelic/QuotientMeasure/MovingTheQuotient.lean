@@ -1,7 +1,6 @@
 module
 
 public import Lib.General.Measure.IdempotentKernel
-public import Aesop.BuiltinRules
 public import Init.Coe
 public import Init.Core
 public import Init.Data.Function
@@ -14,7 +13,6 @@ public import Init.Notation
 public import Init.Prelude
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Mathlib.Tactic.FunProp.Elab
 
 @[expose] public section
 

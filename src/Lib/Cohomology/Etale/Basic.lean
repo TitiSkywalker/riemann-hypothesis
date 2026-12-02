@@ -1,8 +1,11 @@
 module
 
 public import Lib.General.Algebra.AbsIntegrallyClosed
-public import Aesop.BuiltinRules
-public import Aesop.Main
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -26,81 +29,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Category.CommAlgCat.Basic
-public import Mathlib.Algebra.Category.FGModuleCat.Basic
-public import Mathlib.Algebra.Category.Grp.AB
-public import Mathlib.Algebra.Category.Grp.Abelian
-public import Mathlib.Algebra.Category.Grp.Adjunctions
-public import Mathlib.Algebra.Category.Grp.Colimits
-public import Mathlib.Algebra.Category.Grp.EpiMono
-public import Mathlib.Algebra.Category.Grp.FiniteGrp
-public import Mathlib.Algebra.Category.Grp.Limits
-public import Mathlib.Algebra.Category.Grp.Preadditive
-public import Mathlib.Algebra.Category.Grp.Zero
-public import Mathlib.Algebra.Category.ModuleCat.Basic
-public import Mathlib.Algebra.Category.Ring.Basic
-public import Mathlib.Algebra.Divisibility.Prod
-public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Basic
-public import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives
-public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExactSequences
-public import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
-public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Map
-public import Mathlib.Algebra.Homology.ShortComplex.Ab
-public import Mathlib.Algebra.Homology.ShortComplex.Abelian
-public import Mathlib.Algebra.Homology.ShortComplex.Basic
-public import Mathlib.Algebra.Homology.ShortComplex.Exact
-public import Mathlib.Algebra.Homology.ShortComplex.PreservesHomology
-public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
-public import Mathlib.Algebra.TrivSqZeroExt.Basic
-public import Mathlib.Algebra.TrivSqZeroExt.Ideal
-public import Mathlib.AlgebraicGeometry.GammaSpecAdjunction
-public import Mathlib.AlgebraicGeometry.Group.Affine
-public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
-public import Mathlib.AlgebraicGeometry.Scheme
-public import Mathlib.CategoryTheory.Abelian.Basic
-public import Mathlib.CategoryTheory.Abelian.Exact
-public import Mathlib.CategoryTheory.Abelian.FunctorCategory
-public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic
-public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.FunctorCategory
-public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Basic
-public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives
-public import Mathlib.CategoryTheory.Adjunction.Whiskering
-public import Mathlib.CategoryTheory.Category.Basic
-public import Mathlib.CategoryTheory.ConcreteCategory.Basic
-public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
-public import Mathlib.CategoryTheory.Functor.ReflectsIso.Exact
-public import Mathlib.CategoryTheory.Functor.ReflectsIso.Jointly
-public import Mathlib.CategoryTheory.Generator.Basic
-public import Mathlib.CategoryTheory.Generator.Presheaf
-public import Mathlib.CategoryTheory.Limits.Filtered
-public import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
-public import Mathlib.CategoryTheory.Limits.FunctorCategory.Filtered
-public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
-public import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
-public import Mathlib.CategoryTheory.Linear.Basic
-public import Mathlib.CategoryTheory.Linear.FunctorCategory
-public import Mathlib.CategoryTheory.Preadditive.AdditiveFunctor
-public import Mathlib.CategoryTheory.Preadditive.Basic
-public import Mathlib.CategoryTheory.Preadditive.FunctorCategory
-public import Mathlib.CategoryTheory.Preadditive.Injective.Basic
-public import Mathlib.CategoryTheory.Preadditive.Projective.Basic
-public import Mathlib.CategoryTheory.Subfunctor.Basic
-public import Mathlib.CategoryTheory.Subfunctor.Image
-public import Mathlib.Combinatorics.Quiver.ReflQuiver
-public import Mathlib.RingTheory.Coalgebra.IsFrobenius
-public import Mathlib.RingTheory.Henselian
-public import Mathlib.RingTheory.HopfAlgebra.Basic
-public import Mathlib.RingTheory.LocalProperties.Reduced
-public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.RingTheory.Valuation.LocalSubring
-public import Mathlib.Tactic.Basic
-public import Mathlib.Tactic.ENatToNat
-public import Mathlib.Tactic.Linter.Style
-public import Mathlib.Tactic.Widget.Calc
-public import Mathlib.Topology.ContinuousMap.LocallyConstant
-public import Mathlib.Topology.LocallyConstant.Algebra
-public import Mathlib.Topology.LocallyConstant.Basic
 
 @[expose] public section
 

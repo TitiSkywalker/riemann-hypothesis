@@ -1,6 +1,7 @@
 module
 
 public import Lib.Cohomology.PointClass.NoetherNormalization
+public import Lib.General.Algebra.MultivariatePolynomials
 public import Lib.PadicComparison.Primitive.PeriodCoefficients
 public import Aesop.BuiltinRules
 public import Aesop.Main

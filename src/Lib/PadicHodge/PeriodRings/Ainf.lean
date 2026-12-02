@@ -1,10 +1,7 @@
 module
 
 public import Lib.PadicHodge.PeriodRings.AxTheorem
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Classes.RatCast
-public import Batteries.Tactic.Init
+import Lake.Build.Trace
 public import Init.Classical
 public import Init.Coe
 public import Init.Core
@@ -34,20 +31,6 @@ public import Init.Omega.LinearCombo
 public import Init.Prelude
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.CharP.Pi
-public import Mathlib.Algebra.Order.Star.Rat
-public import Mathlib.FieldTheory.Finite.GaloisField
-public import Mathlib.FieldTheory.IsAlgClosed.Classification
-public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
-public import Mathlib.LinearAlgebra.TensorAlgebra.Basis
-public import Mathlib.RingTheory.Algebraic.Cardinality
-public import Mathlib.RingTheory.PiTensorProduct
-public import Mathlib.RingTheory.PicardGroup
-public import Mathlib.RingTheory.WittVector.Compare
-public import Mathlib.RingTheory.WittVector.DiscreteValuationRing
-public import Mathlib.Topology.Algebra.Module.Cardinality
 
 @[expose] public section
 

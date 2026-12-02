@@ -1,10 +1,13 @@
 module
 
 public import Lib.PadicHodge.PeriodRings.AxTheorem
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Lib.ClassField.Places.LocalFields
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Classes.RatCast
+import Lib.ClassField.Places.DecompositionCyclotomic
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -39,12 +42,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.TacticsExtra
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.GroupWithZero.Action.Hom
-public import Mathlib.Algebra.Order.Star.Rat
-public import Mathlib.Analysis.Normed.Algebra.Basic
-public import Mathlib.Topology.Algebra.Ring.Compact
 
 @[expose] public section
 

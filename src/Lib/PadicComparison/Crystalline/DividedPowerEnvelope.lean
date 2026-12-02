@@ -1,11 +1,12 @@
 module
 
 public import Lib.PadicComparison.Completion
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Lib.PadicComparison.ToricTower
-public import Aesop.BuiltinRules
-public import Batteries.Logic
-public import Batteries.Tactic.PermuteGoals
-public import Batteries.Util.ExtendedBinder
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -42,9 +43,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 

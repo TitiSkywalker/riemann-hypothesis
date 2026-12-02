@@ -1,9 +1,7 @@
 module
 
 public import Lib.Cohomology.Etale.Basic
-public import Aesop.BuiltinRules
-public import Batteries.Tactic.Init
-public import Batteries.Tactic.PermuteGoals
+import Lake.Build.Trace
 public import Init.BinderNameHint
 public import Init.BinderPredicates
 public import Init.ByCases
@@ -28,48 +26,6 @@ public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
 public import Init.WF
-public import Lean.Meta.Tactic.NormCast
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.DualNumber
-public import Mathlib.Algebra.Module.FinitePresentation
-public import Mathlib.Algebra.Module.StablyFree.Basic
-public import Mathlib.Algebra.MvPolynomial.PDeriv
-public import Mathlib.Data.Finset.Finsupp
-public import Mathlib.Data.Finsupp.PWO
-public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
-public import Mathlib.RingTheory.Etale.Basic
-public import Mathlib.RingTheory.Etale.StandardEtale
-public import Mathlib.RingTheory.Etale.Weakly
-public import Mathlib.RingTheory.Extension.Generators
-public import Mathlib.RingTheory.Extension.Presentation.Basic
-public import Mathlib.RingTheory.Extension.Presentation.Submersive
-public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
-public import Mathlib.RingTheory.Flat.Basic
-public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
-public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
-public import Mathlib.RingTheory.Flat.TorsionFree
-public import Mathlib.RingTheory.KrullDimension.Zero
-public import Mathlib.RingTheory.LocalRing.Module
-public import Mathlib.RingTheory.MvPolynomial.Homogeneous
-public import Mathlib.RingTheory.MvPolynomial.Ideal
-public import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
-public import Mathlib.RingTheory.Nullstellensatz
-public import Mathlib.RingTheory.RegularLocalRing.Defs
-public import Mathlib.RingTheory.Smooth.StandardSmooth
-public import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
-public import Mathlib.RingTheory.Support
-public import Mathlib.RingTheory.TotallySplit
-public import Mathlib.RingTheory.Unramified.LocalStructure
-public import Mathlib.Tactic.CancelDenoms.Core
-public import Mathlib.Tactic.Linarith.Frontend
-public import Mathlib.Tactic.Linarith.Lemmas
-public import Mathlib.Tactic.Linarith.Preprocessing
-public import Mathlib.Tactic.NormNum.Result
-public import Mathlib.Tactic.Polynomial.Basic
-public import Mathlib.Tactic.Ring.Common
-public import Mathlib.Tactic.Set
 
 @[expose] public section
 

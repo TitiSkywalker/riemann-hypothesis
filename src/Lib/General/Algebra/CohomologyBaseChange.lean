@@ -2,7 +2,6 @@ module
 
 public import Lib.Cohomology.Etale.BijectiveComparisons
 public import Lib.PadicComparison.Descent.TestCategory
-public import Aesop.BuiltinRules
 public import Init.Coe
 public import Init.Core
 public import Init.Data.Cast
@@ -17,8 +16,6 @@ public import Init.Notation
 public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 

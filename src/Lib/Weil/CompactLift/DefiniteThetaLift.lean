@@ -1,6 +1,7 @@
 module
 
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Lib.PadicComparison.Descent.TestCategory
 public import Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import Lib.Weil.Lift

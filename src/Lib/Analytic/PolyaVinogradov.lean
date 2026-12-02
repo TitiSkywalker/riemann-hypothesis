@@ -1,41 +1,11 @@
 module
 
 public import Lib.Analytic.ZeroSymmetry
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Classes.RatCast
-public import Batteries.Logic
-public import Lake.Build.Trace
-public import Lean.Meta.Tactic.Grind.Arith.Simproc
-public import Lean.Meta.Tactic.Grind.ForallProp
-public import Lean.Meta.Tactic.Grind.MatchDiscrOnly
-public import Lean.Meta.Tactic.Grind.SimpUtil
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.NumberTheory.Harmonic.Bounds
-public import Mathlib.NumberTheory.Harmonic.Defs
-public import Mathlib.Tactic.CancelDenoms.Core
-public import Mathlib.Tactic.FieldSimp.Lemmas
-public import Mathlib.Tactic.GRewrite.Elab
-public import Mathlib.Tactic.Linarith.Lemmas
-public import Mathlib.Tactic.Linarith.Preprocessing
-public import Mathlib.Tactic.Linter.Style
-public import Mathlib.Tactic.Monotonicity.Lemmas
-public import Mathlib.Tactic.NormNum.Result
-public import Mathlib.Tactic.Polynomial.Basic
-public import Mathlib.Tactic.Ring.Common
-public import Mathlib.Tactic.Widget.Calc
-public import Mathlib.Topology.Sheaves.Presheaf
-public import Batteries.Tactic.Trans
-public import Mathlib.Analysis.Complex.ExponentialBounds
-public import Mathlib.Analysis.Complex.HalfPlane
-public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.RingTheory.PiTensorProduct
-public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.Tactic.FunProp.Elab
-public import Mathlib.Topology.Separation.CompletelyRegular
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 @[expose] public section
 

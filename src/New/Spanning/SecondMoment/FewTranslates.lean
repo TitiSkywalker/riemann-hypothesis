@@ -1,8 +1,8 @@
 module
 
-public import New.Spanning.SecondMoment.PositiveType
-public import Aesop.BuiltinRules
-public import Batteries.Logic
+import New.Spanning.SecondMoment.PositiveType
+import Lake.Build.Trace
+import Lib.Adelic.Adeles.Basic
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -30,19 +30,10 @@ public import Init.Prelude
 public import Init.SimpLemmas
 public import Init.Tactics
 public import Init.TacticsExtra
-public import Lean.Meta.Tactic.NormCast
-public import Lib.PadicComparison.Descent.TestCategory
-public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+import Lib.PadicComparison.Descent.TestCategory
+import Lib.Shimura.Uniformisation.HolomorphicFamilies
+import Lib.GLn.SchurModule.Basic
 public import Lib.Speed
-public import Mathlib.Algebra.Order.Floor.Semiring
-public import Mathlib.Algebra.Order.Ring.Star
-public import Mathlib.Algebra.Order.Star.Int
-public import Mathlib.Analysis.InnerProductSpace.Trace
-public import Mathlib.Order.CompletePartialOrder
-public import Mathlib.RepresentationTheory.Basic
-public import Mathlib.RingTheory.Coalgebra.CoassocSimps
-public import Mathlib.Tactic.CancelDenoms.Core
-public import Mathlib.Tactic.Zify
 
 @[expose] public section
 

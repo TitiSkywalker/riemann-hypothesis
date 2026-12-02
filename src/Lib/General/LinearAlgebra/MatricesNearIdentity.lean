@@ -1,10 +1,13 @@
 module
 
-public import Lib.Shimura.ComplexTheta.AppellHumbertData
+import Lib.Shimura.ComplexTheta.AppellHumbertData
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
+import Lib.Adelic.Adeles.AdditiveCharacter
 public import Lib.DiscreteSeries.FlenstedJensen.Defs
-public import Aesop.BuiltinRules
-public import Batteries.Logic
-public import Batteries.Tactic.Init
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -32,12 +35,6 @@ public import Init.Notation
 public import Init.Prelude
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Analysis.CStarAlgebra.Module.Constructions
-public import Mathlib.Analysis.CStarAlgebra.Module.Defs
-public import Mathlib.Tactic.CancelDenoms.Core
-public import Mathlib.Tactic.Linarith.Preprocessing
 
 @[expose] public section
 

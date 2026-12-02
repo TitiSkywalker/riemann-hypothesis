@@ -1,11 +1,16 @@
 module
 
-public import Lib.General.Groups.CongruenceSubgroups
-public import Lib.General.Measure.IdempotentKernel
+import Lake.Build.Trace
+import Lake.Util.String
+import Lib.Speed
+import Lib.General.Measure.IdempotentKernel
 public import Lib.Cohomology.Etale.Basic
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Lib.General.Geometry.ProjectiveSpace
 public import Lib.Shimura.AbelianScheme.Basic
-public import Aesop.BuiltinRules
 public import Init.Classical
 public import Init.Coe
 public import Init.Core
@@ -28,7 +33,6 @@ public import Init.NotationExtra
 public import Init.Prelude
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Mathlib.AlgebraicGeometry.AffineSpace
 
 @[expose] public section
 

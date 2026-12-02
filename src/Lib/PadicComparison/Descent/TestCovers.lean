@@ -1,10 +1,9 @@
 module
 
 public import Lib.Cohomology.Etale.FilteredLimits
+import Lake.Build.Trace
 public import Lib.General.Algebra.CohomologyBaseChange
 public import Lib.General.Geometry.EtaleCharts
-public import Aesop.BuiltinRules
-public import Batteries.Tactic.PermuteGoals
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -28,10 +27,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Regular.Pi
-public import Mathlib.Data.List.Intervals
 
 @[expose] public section
 

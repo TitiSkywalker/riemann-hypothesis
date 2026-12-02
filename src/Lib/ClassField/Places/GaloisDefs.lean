@@ -1,9 +1,6 @@
 module
 
 public import Lib.Speed
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Classes.RatCast
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -34,48 +31,11 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Lake.Build.Trace
-public import Lean.Meta.Tactic.Grind.Arith.Simproc
-public import Lean.Meta.Tactic.Grind.ForallProp
-public import Lean.Meta.Tactic.Grind.MatchDiscrOnly
-public import Lean.Meta.Tactic.Grind.SimpUtil
-public import Lean.Meta.Tactic.NormCast
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Order.Floor.Ring
-public import Mathlib.Algebra.Order.Star.Int
-public import Mathlib.Algebra.Order.ToIntervalMod
-public import Mathlib.Algebra.Pointwise.Stabilizer
-public import Mathlib.FieldTheory.Galois.IsGaloisGroup
-public import Mathlib.GroupTheory.Divisible
-public import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
-public import Mathlib.NumberTheory.NumberField.Basic
-public import Mathlib.NumberTheory.Padics.PadicIntegers
-public import Mathlib.RepresentationTheory.Intertwining
-public import Mathlib.RepresentationTheory.Invariants
-public import Mathlib.RingTheory.DedekindDomain.AdicValuation
-public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
-public import Mathlib.RingTheory.Ideal.Quotient.ChineseRemainder
-public import Mathlib.RingTheory.Invariant.Defs
-public import Mathlib.RingTheory.IsGaloisGroup.Defs
-public import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
-public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.RingTheory.WittVector.IsPoly
-public import Mathlib.Tactic.Basify
-public import Mathlib.Tactic.FunProp.Elab
-public import Mathlib.Tactic.Linarith.Frontend
-public import Mathlib.Tactic.Linarith.Lemmas
-public import Mathlib.Tactic.Linter.Style
-public import Mathlib.Tactic.NormNum.Result
-public import Mathlib.Tactic.Polynomial.Basic
-public import Mathlib.Tactic.Qify
-public import Mathlib.Tactic.ReduceModChar
-public import Mathlib.Tactic.Ring.Common
-public import Mathlib.Tactic.Set
-public import Mathlib.Tactic.Widget.Calc
-public import Mathlib.Topology.Algebra.Group.TopologicalAbelianization
-public import Mathlib.Topology.Instances.AddCircle.Defs
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 @[expose] public section
 

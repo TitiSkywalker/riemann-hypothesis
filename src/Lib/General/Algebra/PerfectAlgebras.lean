@@ -1,9 +1,11 @@
 module
 
 public import Lib.PadicComparison.Descent.TestCovers
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Tactic.Init
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Init.Classical
 public import Init.Coe
 public import Init.Core
@@ -33,13 +35,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.CategoryTheory.Limits.Shapes.Connected
-public import Mathlib.FieldTheory.IsPerfectClosure
-public import Mathlib.FieldTheory.PerfectClosure
-public import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
-public import Mathlib.RingTheory.TensorProduct.IncludeLeftSubRight
 
 @[expose] public section
 

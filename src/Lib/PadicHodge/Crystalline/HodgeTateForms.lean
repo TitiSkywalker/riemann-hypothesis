@@ -1,6 +1,8 @@
 module
 
 public import Lib.PadicHodge.TateSen
+public import Lib.Adelic.Hecke.ClassSums
+public import Lib.ClassField.GaloisCohomology.KummerCyclicClasses
 public import Lib.General.NumberTheory.CoefficientRings
 public import Aesop.BuiltinRules
 public import Init.ByCases

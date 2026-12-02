@@ -1,9 +1,7 @@
 module
 
 public import Lib.General.Measure.IdempotentKernel
-public import Aesop.BuiltinRules
-public import Batteries.Tactic.Congr
-public import Batteries.Tactic.PermuteGoals
+import Lake.Build.Trace
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -23,10 +21,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Tactic.FunProp.Elab
 
 @[expose] public section
 

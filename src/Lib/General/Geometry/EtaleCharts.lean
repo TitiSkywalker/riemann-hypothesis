@@ -1,10 +1,11 @@
 module
 
 public import Lib.Cohomology.Etale.DenseSubfunctors
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Tactic.Congr
-public import Batteries.Tactic.Init
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -26,22 +27,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.RingTheory.Etale.Basic
-public import Mathlib.RingTheory.Etale.Kaehler
-public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
-public import Mathlib.RingTheory.Kaehler.Basic
-public import Mathlib.RingTheory.Kaehler.Polynomial
-public import Mathlib.RingTheory.Localization.Away.AdjoinRoot
-public import Mathlib.RingTheory.RegularLocalRing.Defs
-public import Mathlib.RingTheory.RingHom.Etale
-public import Mathlib.RingTheory.Smooth.Basic
-public import Mathlib.RingTheory.TensorProduct.IsBaseChangeFree
-public import Mathlib.RingTheory.TotallySplit
-public import Mathlib.RingTheory.Unramified.Basic
-public import Mathlib.RingTheory.Unramified.Finite
 
 @[expose] public section
 

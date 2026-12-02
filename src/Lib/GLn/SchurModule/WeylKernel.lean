@@ -1,6 +1,7 @@
 module
 
 public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.Adelic.Adeles.AdditiveCharacter
 public import Lib.GLn.SchurModule.TensorModel
 public import Aesop.BuiltinRules
 public import Aesop.Main

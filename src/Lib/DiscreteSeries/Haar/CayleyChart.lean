@@ -1,10 +1,9 @@
 module
 
 public import Lib.General.Measure.HaarNormalisation
+import Lake.Build.Trace
 public import Lib.General.LinearAlgebra.HermitianMatrices
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Logic
+public import Lib.General.Analysis.GaussianIntegral
 public import Init.Coe
 public import Init.Core
 public import Init.Data.Cast
@@ -30,15 +29,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Analysis.Calculus.FDeriv.Star
-public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
-public import Mathlib.Combinatorics.SimpleGraph.Basic
-public import Mathlib.LinearAlgebra.Matrix.Bilinear
-public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
-public import Mathlib.RingTheory.Coalgebra.CoassocSimps
-public import Mathlib.Tactic.Linarith.Lemmas
 
 @[expose] public section
 

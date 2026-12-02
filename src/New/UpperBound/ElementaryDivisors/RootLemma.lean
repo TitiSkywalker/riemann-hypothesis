@@ -1,8 +1,11 @@
 module
 
 public import New.UpperBound.ElementaryDivisors.TwistingData
-public import Aesop.BuiltinRules
-public import Batteries.Tactic.Init
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -42,27 +45,7 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Lean.Meta.Tactic.NormCast
-public import Lib.General.Groups.BesselGroups
-public import Lib.General.Groups.CongruenceSubgroups
 public import Lib.Speed
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexCohomology
-public import Mathlib.Algebra.Order.Floor.Semiring
-public import Mathlib.Algebra.Order.Star.Real
-public import Mathlib.Algebra.Polynomial.Taylor
-public import Mathlib.Algebra.Ring.IsFormallyReal
-public import Mathlib.Basic.PEquiv
-public import Mathlib.Basic.Real.Star
-public import Mathlib.Data.Finsupp.Pointwise
-public import Mathlib.Data.Matrix.PEquiv
-public import Mathlib.LinearAlgebra.Matrix.Permutation
-public import Mathlib.LinearAlgebra.Matrix.Swap
-public import Mathlib.Logic.Equiv.PartialEquiv
-public import Mathlib.RingTheory.PiTensorProduct
-public import Mathlib.RingTheory.SimpleRing.Principal
 
 @[expose] public section
 

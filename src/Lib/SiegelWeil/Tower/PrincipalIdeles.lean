@@ -1,7 +1,7 @@
 module
 
 public import Lib.Adelic.Adeles.AdditiveCharacter
-public import Aesop.BuiltinRules
+import Lake.Build.Trace
 public import Init.Coe
 public import Init.Core
 public import Init.Data.Function
@@ -15,9 +15,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.MeasureTheory.Integral.Pi
-public import Mathlib.Tactic.FunProp.Elab
 
 @[expose] public section
 

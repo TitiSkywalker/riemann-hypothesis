@@ -2,8 +2,7 @@ module
 
 public import Lib.Adelic.Hecke.Basic
 public import Lib.General.Measure.IdempotentKernel
-public import Aesop.BuiltinRules
-public import Batteries.Classes.RatCast
+import Lake.Build.Trace
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -38,20 +37,10 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
 public import Init.TacticsExtra
-public import Lean.Meta.Tactic.Grind.Arith.Simproc
-public import Lean.Meta.Tactic.Grind.ForallProp
-public import Lean.Meta.Tactic.Grind.MatchDiscrOnly
-public import Lean.Meta.Tactic.Grind.SimpUtil
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Order.Star.Rat
-public import Mathlib.Combinatorics.SimpleGraph.Basic
-public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.Tactic.FunProp.Elab
-public import Mathlib.Tactic.GRewrite.Elab
-public import Mathlib.Tactic.Monotonicity.Lemmas
-public import Mathlib.Topology.Sheaves.Presheaf
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 @[expose] public section
 

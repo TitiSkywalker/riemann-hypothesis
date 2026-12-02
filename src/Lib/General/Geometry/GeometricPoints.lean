@@ -1,11 +1,11 @@
 module
 
-public import Lib.General.Groups.CongruenceSubgroups
+import Lib.General.Groups.CongruenceSubgroups
+import Lake.Build.Trace
 public import Lib.Cohomology.Etale.Basic
+import Lean.Meta.Tactic.Grind.PropagatorAttr
 public import Lib.Shimura.AbelianScheme.Basic
 public import Lib.General.Geometry.DenseComplexPoints
-public import Aesop.BuiltinRules
-public import Batteries.Tactic.Init
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -23,12 +23,6 @@ public import Init.Prelude
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.AlgebraicGeometry.AlgClosed.Basic
-public import Mathlib.AlgebraicGeometry.Geometrically.Reduced
-public import Mathlib.Analysis.Complex.Polynomial.Basic
-public import Mathlib.RingTheory.Etale.Weakly
-public import Mathlib.Tactic.FunProp.Elab
 
 @[expose] public section
 

@@ -2,6 +2,11 @@ module
 
 public import Lib.General.Analysis.HolomorphicIntegrals
 public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lean.Meta.Tactic.Grind.Arith.Simproc
+public import Lean.Meta.Tactic.Grind.ForallProp
+public import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+public import Lean.Meta.Tactic.Grind.SimpUtil
+public import Lib.Adelic.Adeles.AdditiveCharacter
 public import Aesop.BuiltinRules
 public import Batteries.Logic
 public import Batteries.Tactic.Init

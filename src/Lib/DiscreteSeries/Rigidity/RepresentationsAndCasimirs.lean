@@ -1,9 +1,11 @@
 module
 
 public import Lib.DiscreteSeries.FlenstedJensen.Defs
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Classes.RatCast
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -45,15 +47,6 @@ public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
 public import Init.TacticsExtra
-public import Lean.Meta.Tactic.NormCast
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Analysis.CStarAlgebra.Module.Constructions
-public import Mathlib.Analysis.CStarAlgebra.Module.Defs
-public import Mathlib.Tactic.CancelDenoms.Core
-public import Mathlib.Tactic.Qify
-public import Mathlib.Tactic.Rify
 
 @[expose] public section
 

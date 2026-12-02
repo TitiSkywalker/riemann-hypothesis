@@ -2,10 +2,12 @@ module
 
 public import Lib.Adelic.Hecke.Basic
 public import Lib.General.Topology
+import Lake.Build.Trace
 public import Lib.Adelic.Adeles.AdditiveCharacter
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Logic
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -23,11 +25,6 @@ public import Init.Notation
 public import Init.Prelude
 public import Init.SimpLemmas
 public import Init.SizeOf
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Combinatorics.SimpleGraph.Basic
-public import Mathlib.GroupTheory.IsPerfect
-public import Mathlib.Tactic.FunProp.Elab
 
 @[expose] public section
 

@@ -1,11 +1,11 @@
 module
 
 public import Lib.GLn.SchurModule.Basic
-public import Aesop.BuiltinRules
-public import Batteries.Data.Fin.Lemmas
-public import Batteries.Data.Nat.Basic
-public import Batteries.Tactic.Congr
-public import Batteries.Tactic.Init
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -54,19 +54,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
 public import Init.WF
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Order.Sub.Prod
-public import Mathlib.Algebra.Polynomial.Bivariate
-public import Mathlib.CategoryTheory.Category.Basic
-public import Mathlib.Combinatorics.SimpleGraph.Basic
-public import Mathlib.Data.Finsupp.Pointwise
-public import Mathlib.Order.Grade
-public import Mathlib.Tactic.ENatToNat
-public import Mathlib.Tactic.GRewrite.Elab
-public import Mathlib.Tactic.Monotonicity.Lemmas
-public import Mathlib.Topology.Sheaves.Presheaf
 
 @[expose] public section
 

@@ -1,8 +1,6 @@
 module
 
 public import Lib.Speed
-public import Aesop.BuiltinRules
-public import Batteries.Tactic.Init
 public import Init.BinderNameHint
 public import Init.ByCases
 public import Init.Classical
@@ -22,21 +20,7 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Lake.Build.Trace
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.CategoryTheory.Category.Basic
-public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
-public import Mathlib.NumberTheory.MulChar.Basic
-public import Mathlib.NumberTheory.MulChar.Lemmas
-public import Mathlib.RingTheory.PiTensorProduct
-public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.RingTheory.WittVector.IsPoly
-public import Mathlib.Tactic.Basic
-public import Mathlib.Tactic.Basify
-public import Mathlib.Tactic.ENatToNat
-public import Mathlib.Tactic.Polynomial.Basic
-public import Mathlib.Tactic.ReduceModChar
-public import Mathlib.Tactic.Widget.Calc
+import Lake.Build.Trace
 
 @[expose] public section
 

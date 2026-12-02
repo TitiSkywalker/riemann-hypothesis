@@ -2,6 +2,10 @@ module
 
 public import Lib.General.Analysis.HolomorphicIntegrals
 public import Lib.DiscreteSeries.FlenstedJensen.Defs
+public import Lean.Meta.Tactic.Grind.Arith.Simproc
+public import Lean.Meta.Tactic.Grind.ForallProp
+public import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+public import Lean.Meta.Tactic.Grind.SimpUtil
 public import Aesop.BuiltinRules
 public import Batteries.Tactic.PermuteGoals
 public import Init.ByCases

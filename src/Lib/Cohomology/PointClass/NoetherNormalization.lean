@@ -1,12 +1,14 @@
 module
 
 public import Lib.General.Geometry.ProjectiveSpace
-public import Lib.General.Algebra.MultivariatePolynomials
-public import Lib.PadicComparison.Descent.TestCategory
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
+import Lib.General.Algebra.MultivariatePolynomials
+import Lib.PadicComparison.Descent.TestCategory
 public import Lib.General.Geometry.PointsOfProperSchemes
-public import Aesop.BuiltinRules
-public import Batteries.Tactic.Init
-public import Batteries.Util.ExtendedBinder
 public import Init.BinderNameHint
 public import Init.ByCases
 public import Init.Classical
@@ -39,13 +41,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.MvPolynomial.Funext
-public import Mathlib.GroupTheory.CosetCover
-public import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
-public import Mathlib.RingTheory.Invariant.Galois
 
 @[expose] public section
 

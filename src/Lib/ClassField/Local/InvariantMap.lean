@@ -1,8 +1,9 @@
 module
 
 public import Lib.ClassField.LocalDuality.KummerFiniteness
-public import Aesop.BuiltinRules
-public import Aesop.Main
+import Lake.Build.Trace
+import Lib.Adelic.Hecke.ClassSums
+import Lib.ClassField.Places.LocalFields
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -36,10 +37,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
 public import Init.TacticsExtra
-public import Lean.Meta.Tactic.NormCast
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.GroupWithZero.Action.Hom
 
 @[expose] public section
 

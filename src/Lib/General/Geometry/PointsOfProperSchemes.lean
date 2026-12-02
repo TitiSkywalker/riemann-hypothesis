@@ -1,9 +1,13 @@
 module
 
 public import Lib.Shimura.AbelianScheme.Basic
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Lib.General.Geometry.EtaleCharts
 public import Lib.Cohomology.ProperBaseChange.PlaceSpace
-public import Aesop.BuiltinRules
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -20,10 +24,6 @@ public import Init.NotationExtra
 public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.AlgebraicGeometry.QuasiAffine
-public import Mathlib.AlgebraicGeometry.ValuativeCriterion
-public import Mathlib.CategoryTheory.Sites.SubcanonicalOver
 
 @[expose] public section
 

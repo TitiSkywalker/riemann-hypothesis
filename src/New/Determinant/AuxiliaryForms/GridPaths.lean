@@ -1,6 +1,6 @@
 module
 
-public import Aesop.BuiltinRules
+import Aesop.BuiltinRules
 public import Init.ByCases
 public import Init.Classical
 public import Init.Core
@@ -44,73 +44,11 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Lean.Meta.Tactic.Grind.Arith.Simproc
-public import Lean.Meta.Tactic.Grind.ForallProp
-public import Lean.Meta.Tactic.Grind.MatchDiscrOnly
-public import Lean.Meta.Tactic.Grind.SimpUtil
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Lib.Speed
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib
-public import Mathlib.Algebra.Group.Monoid
-public import Mathlib.Algebra.Group.Nat.Defs
-public import Mathlib.Algebra.Group.Semigroup
-public import Mathlib.Algebra.Order.Group.Nat
-public import Mathlib.Algebra.Order.GroupWithZero.Canonical
-public import Mathlib.Algebra.Order.Monoid.Defs
-public import Mathlib.Algebra.Order.Monoid.Unbundled.Basic
-public import Mathlib.Algebra.Order.Monoid.Unbundled.Defs
-public import Mathlib.Algebra.Order.Ring.Nat
-public import Mathlib.Algebra.Order.SuccPred
-public import Mathlib.Algebra.Ring.Nat
-public import Mathlib.Basic.FunLike.Basic
-public import Mathlib.Basic.Logic.Basic
-public import Mathlib.Basic.SProd
-public import Mathlib.Basic.SetLike.Basic
-public import Mathlib.Data.Finset.Basic
-public import Mathlib.Data.Finset.Card
-public import Mathlib.Data.Finset.Defs
-public import Mathlib.Data.Finset.Empty
-public import Mathlib.Data.Finset.Erase
-public import Mathlib.Data.Finset.Image
-public import Mathlib.Data.Finset.Insert
-public import Mathlib.Data.Finset.Lattice.Basic
-public import Mathlib.Data.Finset.Lattice.Lemmas
-public import Mathlib.Data.Finset.Prod
-public import Mathlib.Data.Finset.Range
-public import Mathlib.Data.Finset.SDiff
-public import Mathlib.Data.Int.Order.Basic
-public import Mathlib.Data.Nat.Basic
-public import Mathlib.Data.Nat.Cast.Defs
-public import Mathlib.Data.Nat.Init
-public import Mathlib.Data.Nat.Notation
-public import Mathlib.Logic.Embedding.Basic
-public import Mathlib.Logic.Equiv.PartialEquiv
-public import Mathlib.Logic.Function.Basic
-public import Mathlib.Order.Basic
-public import Mathlib.Order.BooleanAlgebra.Basic
-public import Mathlib.Order.BoundedOrder.Basic
-public import Mathlib.Order.Defs.Lattice
-public import Mathlib.Order.Defs.PartialOrder
-public import Mathlib.Order.Heyting.Basic
-public import Mathlib.Order.Lattice
-public import Mathlib.Order.Notation
-public import Mathlib.Order.RelClasses
-public import Mathlib.Order.SuccPred.Nat
-public import Mathlib.Tactic.Attr.Core
-public import Mathlib.Tactic.Basic
-public import Mathlib.Tactic.Basify
-public import Mathlib.Tactic.Bound
-public import Mathlib.Tactic.Choose
-public import Mathlib.Tactic.ENatToNat
-public import Mathlib.Tactic.Lemma
-public import Mathlib.Tactic.Monotonicity.Lemmas
-public import Mathlib.Tactic.Push
-public import Mathlib.Tactic.SetNotationForOrder
-public import Mathlib.Tactic.ToAdditive
-public import Mathlib.Tactic.ToDual
-public import Mathlib.Topology.Sheaves.Presheaf
 
 @[expose] public section
 

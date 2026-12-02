@@ -2,6 +2,8 @@ module
 
 public import Lib.Shimura.GoodReduction.TorsionSizes
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Lib.GLn.SchurModule.Basic
+public import Lib.PadicComparison.Descent.TestCategory
 public import Aesop.BuiltinRules
 public import Batteries.Logic
 public import Batteries.Util.ExtendedBinder

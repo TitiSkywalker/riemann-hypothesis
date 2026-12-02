@@ -1,8 +1,11 @@
 module
 
 public import Lib.General.Algebra.AdicCompletion
-public import Aesop.BuiltinRules
-public import Batteries.Tactic.Init
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -43,18 +46,6 @@ public import Init.Omega.LinearCombo
 public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
-public import Lean.Meta.Tactic.NormCast
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Order.Star.Int
-public import Mathlib.RingTheory.MvPowerSeries.Derivative
-public import Mathlib.RingTheory.MvPowerSeries.Expand
-public import Mathlib.RingTheory.PiTensorProduct
-public import Mathlib.RingTheory.PowerSeries.Expand
-public import Mathlib.Tactic.Linarith.Frontend
-public import Mathlib.Tactic.Linarith.Lemmas
-public import Mathlib.Tactic.WLOG
-public import Mathlib.Tactic.Zify
 
 @[expose] public section
 

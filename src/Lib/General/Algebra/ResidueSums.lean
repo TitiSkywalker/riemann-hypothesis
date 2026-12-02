@@ -1,7 +1,6 @@
 module
 
 public import Lib.Speed
-public import Aesop.BuiltinRules
 public import Init.ByCases
 public import Init.Classical
 public import Init.Coe
@@ -31,12 +30,11 @@ public import Init.Notation
 public import Init.Prelude
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Lake.Build.Trace
-public import Lean.Meta.Tactic.Grind.Arith.Simproc
-public import Lean.Meta.Tactic.Grind.ForallProp
-public import Lean.Meta.Tactic.Grind.MatchDiscrOnly
-public import Lean.Meta.Tactic.Grind.SimpUtil
-public import Mathlib.LinearAlgebra.Lagrange
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 @[expose] public section
 

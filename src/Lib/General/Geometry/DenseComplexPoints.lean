@@ -1,9 +1,7 @@
 module
 
 public import Lib.General.Geometry.ProjectiveSpace
-public import Aesop.BuiltinRules
-public import Batteries.Logic
-public import Batteries.Tactic.Init
+import Lake.Build.Trace
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -24,14 +22,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
-public import Mathlib.Analysis.CStarAlgebra.Classes
-public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
-public import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
-public import Mathlib.RingTheory.PicardGroup
-public import Mathlib.RingTheory.Valuation.RankOne
-public import Mathlib.Tactic.FieldSimp.Lemmas
-public import Mathlib.Tactic.Widget.Calc
 
 @[expose] public section
 

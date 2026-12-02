@@ -1,7 +1,7 @@
 module
 
 public import Lib.Adelic.Unitary.Defs
-public import Aesop.BuiltinRules
+import Lake.Build.Trace
 public import Init.BinderPredicates
 public import Init.Coe
 public import Init.Core

@@ -1,12 +1,12 @@
 module
 
 public import Lib.Cohomology.Etale.RelativeChains
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Lib.General.Algebra.PerfectAlgebras
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Logic
-public import Batteries.Tactic.Init
-public import Batteries.Tactic.PermuteGoals
 public import Init.BinderNameHint
 public import Init.BinderPredicates
 public import Init.ByCases
@@ -36,13 +36,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Category.Grp.Ulift
-public import Mathlib.Algebra.Group.Pi.Units
-public import Mathlib.Algebra.Order.PUnit
-public import Mathlib.CategoryTheory.Limits.Types.Pushouts
-public import Mathlib.RingTheory.Flat.Equalizer
-public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 
 @[expose] public section
 

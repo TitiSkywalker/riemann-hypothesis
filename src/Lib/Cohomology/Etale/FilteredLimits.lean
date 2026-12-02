@@ -1,8 +1,11 @@
 module
 
 public import Lib.Cohomology.Etale.DenseSubfunctors
-public import Aesop.BuiltinRules
-public import Aesop.Main
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Init.Classical
 public import Init.Coe
 public import Init.Core
@@ -32,18 +35,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Lean.Meta.Tactic.SplitIf
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Colim
-public import Mathlib.CategoryTheory.Limits.Constructions.Over.Connected
-public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Images
-public import Mathlib.CategoryTheory.Limits.Preserves.Over
-public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Over
-public import Mathlib.CategoryTheory.MorphismProperty.Representable
-public import Mathlib.CategoryTheory.Subfunctor.Subobject
-public import Mathlib.CategoryTheory.WithTerminal.Lemmas
 
 @[expose] public section
 set_option backward.proofsInPublic true

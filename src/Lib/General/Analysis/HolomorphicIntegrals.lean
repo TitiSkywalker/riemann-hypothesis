@@ -1,6 +1,7 @@
 module
 
 public import Lib.General.Groups.CongruenceSubgroups
+public import Lake.Build.Trace
 public import Lib.General.Topology
 public import Lib.General.Analysis.GaussianIntegral
 public import Lib.General.Measure.HaarNormalisation

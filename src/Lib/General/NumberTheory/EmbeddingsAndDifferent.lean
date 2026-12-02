@@ -1,6 +1,11 @@
 module
 
 public import Lib.Adelic.Adeles.AdditiveCharacter
+public import Lake.Build.Trace
+public import Lean.Meta.Tactic.Grind.Arith.Simproc
+public import Lean.Meta.Tactic.Grind.ForallProp
+public import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+public import Lean.Meta.Tactic.Grind.SimpUtil
 public import Aesop.BuiltinRules
 public import Init.Classical
 public import Init.Coe

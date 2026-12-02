@@ -1,8 +1,6 @@
 module
 
 public import Lib.Speed
-public import Aesop.BuiltinRules
-public import Batteries.Tactic.Init
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -23,21 +21,6 @@ public import Init.NotationExtra
 public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.FiniteSupport.Basic
-public import Mathlib.CategoryTheory.Shift.Basic
-public import Mathlib.GroupTheory.DoubleCoset
-public import Mathlib.RepresentationTheory.Coinduced
-public import Mathlib.RepresentationTheory.Rep.Basic
-public import Mathlib.RingTheory.WittVector.IsPoly
-public import Mathlib.Tactic.Basify
-public import Mathlib.Tactic.Core
-public import Mathlib.Tactic.FailIfNoProgress
-public import Mathlib.Tactic.Polynomial.Basic
-public import Mathlib.Tactic.ReduceModChar
-public import Mathlib.Topology.LocallyConstant.Basic
 
 @[expose] public section
 

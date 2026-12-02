@@ -1,12 +1,13 @@
 module
 
 public import Lib.Adelic.Adeles.Basic
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Lib.General.Groups.CongruenceSubgroups
 public import Lib.General.Measure.IdempotentKernel
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Classes.RatCast
-public import Batteries.Logic
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -35,12 +36,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Analysis.Complex.Circle
-public import Mathlib.Analysis.Normed.Field.UnitBall
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Dynamics.FixedPoints.Topology
-public import Mathlib.Tactic.FieldSimp.Lemmas
 
 @[expose] public section
 

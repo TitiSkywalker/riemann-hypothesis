@@ -1,10 +1,11 @@
 module
 
 public import New.UpperBound.ElementaryDivisors.RootLemma
-public import Aesop.BuiltinRules
-public import Batteries.Classes.RatCast
-public import Batteries.Logic
-public import Batteries.Tactic.Init
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Init.ByCases
 public import Init.Classical
 public import Init.Coe
@@ -56,18 +57,7 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.TacticsExtra
-public import Lean.Meta.Tactic.NormCast
-public import Lib.GLn.SchurModule.Basic
-public import Lib.General.Groups.BesselGroups
 public import Lib.Speed
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
-public import Mathlib.LinearAlgebra.Matrix.RowCol
-public import Mathlib.Tactic.FieldSimp.Lemmas
-public import Mathlib.Tactic.Qify
-public import Mathlib.Tactic.Rify
 
 @[expose] public section
 

@@ -1,9 +1,8 @@
 module
 
-public import Lib.General.Geometry.GeometricPoints
+import Lib.General.Geometry.GeometricPoints
+import Lake.Build.Trace
 public import Lib.General.Geometry.PointsOfProperSchemes
-public import Aesop.BuiltinRules
-public import Aesop.Main
 public import Init.Coe
 public import Init.Core
 public import Init.Data.Function
@@ -20,9 +19,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.CategoryTheory.Limits.Shapes.Connected
 
 @[expose] public section
 

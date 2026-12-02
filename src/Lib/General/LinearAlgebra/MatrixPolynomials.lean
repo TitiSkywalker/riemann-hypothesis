@@ -1,7 +1,7 @@
 module
 
 public import Lib.GaloisRep.BaseChange.Defs
-public import Aesop.BuiltinRules
+import Lake.Build.Trace
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -20,9 +20,6 @@ public import Init.Notation
 public import Init.Prelude
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.LinearAlgebra.PiTensorProduct.Generators
-public import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
 
 @[expose] public section
 

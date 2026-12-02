@@ -1,11 +1,8 @@
 module
 
 public import Lib.ClassField.Places.GaloisDefs
+import Lake.Build.Trace
 public import Lib.General.Topology
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Classes.RatCast
-public import Batteries.Tactic.Init
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -28,19 +25,6 @@ public import Init.NotationExtra
 public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Category.Grp.Injective
-public import Mathlib.Algebra.Module.CharacterModule
-public import Mathlib.Algebra.Module.Injective
-public import Mathlib.Analysis.Complex.Circle
-public import Mathlib.Analysis.Complex.Exponential
-public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
-public import Mathlib.Analysis.SpecialFunctions.Complex.Log
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.GroupTheory.FiniteAbelian.Basic
-public import Mathlib.GroupTheory.FiniteAbelian.Duality
-public import Mathlib.Tactic.ENatToNat
-public import Mathlib.Topology.Instances.ZMod
 
 @[expose] public section
 

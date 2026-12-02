@@ -1,9 +1,12 @@
 module
 
 public import Lib.Cohomology.Hodge.CupProduct
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Lib.General.Geometry.EtaleCharts
-public import Aesop.BuiltinRules
-public import Aesop.Main
 public import Init.Classical
 public import Init.Coe
 public import Init.Conv
@@ -24,14 +27,6 @@ public import Init.NotationExtra
 public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Data.Set.PowersetCard
-public import Mathlib.LinearAlgebra.CliffordAlgebra.Basic
-public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
-public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
-public import Mathlib.Order.Hom.PowersetCard
-public import Mathlib.RingTheory.Flat.TorsionFree
 
 @[expose] public section
 

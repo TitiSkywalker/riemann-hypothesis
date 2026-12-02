@@ -1,10 +1,9 @@
 module
 
-public import Lib.General.Algebra.MultivariatePolynomials
+import Lib.General.Algebra.MultivariatePolynomials
+import Lake.Build.Trace
 public import Lib.General.Geometry.GeometricPoints
-public import Lib.General.LinearAlgebra.MatrixPolynomials
-public import Aesop.BuiltinRules
-public import Batteries.Tactic.Init
+import Lib.General.LinearAlgebra.MatrixPolynomials
 public import Init.BinderNameHint
 public import Init.BinderPredicates
 public import Init.ByCases
@@ -34,10 +33,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Group.Ideal
-public import Mathlib.Algebra.Order.Group.Ideal
 
 @[expose] public section
 

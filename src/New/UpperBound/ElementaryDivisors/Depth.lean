@@ -1,10 +1,11 @@
 module
 
 public import New.UpperBound.ElementaryDivisors.TwistingData
-public import Aesop.BuiltinRules
-public import Batteries.Data.BinaryHeap.WF
-public import Batteries.Logic
-public import Batteries.Tactic.Init
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Init.ByCases
 public import Init.Classical
 public import Init.Coe
@@ -55,28 +56,8 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Lib.GLn.SchurModule.Basic
-public import Lib.General.Algebra.MultivariatePolynomials
+import Lib.General.Algebra.MultivariatePolynomials
 public import Lib.Speed
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Bool
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.CharP.Algebra
-public import Mathlib.Algebra.Order.Floor.Semiring
-public import Mathlib.CategoryTheory.Category.Basic
-public import Mathlib.Data.Nat.Cast.Order.Field
-public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
-public import Mathlib.Logic.Equiv.PartialEquiv
-public import Mathlib.RingTheory.Bialgebra.Basic
-public import Mathlib.RingTheory.Coalgebra.IsFrobenius
-public import Mathlib.RingTheory.Henselian
-public import Mathlib.RingTheory.HopfAlgebra.Basic
-public import Mathlib.RingTheory.Nullstellensatz
-public import Mathlib.RingTheory.PiTensorProduct
-public import Mathlib.RingTheory.RegularLocalRing.Defs
-public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.Tactic.FieldSimp.Lemmas
 
 @[expose] public section
 

@@ -1,12 +1,17 @@
 module
 
-public import Lib.GLn.SchurModule.Basic
+import Lib.GLn.SchurModule.Basic
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Lib.General.Geometry.ProjectiveSpace
 public import Lib.Shimura.ComplexTheta.AppellHumbertData
-public import Lib.PadicComparison.Descent.TestCategory
+import Lib.Adelic.Adeles.Basic
+import Lib.General.Groups.CongruenceSubgroups
+import Lib.PadicComparison.Descent.TestCategory
 public import Lib.Shimura.AbelianScheme.TangentCoordinates
-public import Aesop.BuiltinRules
-public import Batteries.Logic
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -33,16 +38,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.DualNumber
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-public import Mathlib.Analysis.Analytic.Polynomial
-public import Mathlib.Analysis.Convex.Contractible
-public import Mathlib.RingTheory.Complex
-public import Mathlib.RingTheory.DualNumber
-public import Mathlib.Tactic.DefEqTransformations
 
 @[expose] public section
 

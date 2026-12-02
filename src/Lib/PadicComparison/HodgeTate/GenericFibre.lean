@@ -1,10 +1,9 @@
 module
 
-public import Lib.PadicHodge.PeriodRings.CrystallineRings
-public import Lib.PadicComparison.Completion
+import Lib.PadicHodge.PeriodRings.CrystallineRings
+import Lake.Build.Trace
+import Lib.PadicComparison.Completion
 public import Lib.PadicComparison.Descent.TestCovers
-public import Aesop.BuiltinRules
-public import Aesop.Main
 public import Init.Classical
 public import Init.Coe
 public import Init.Core

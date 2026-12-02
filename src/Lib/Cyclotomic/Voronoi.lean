@@ -1,12 +1,6 @@
 module
 
 public import Lib.Analytic.ZeroSymmetry
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Classes.RatCast
-public import Batteries.Logic
-public import Batteries.Tactic.PermuteGoals
-public import Batteries.Tactic.Trans
 public import Init.ByCases
 public import Init.Classical
 public import Init.Coe
@@ -55,40 +49,11 @@ public import Init.Omega.LinearCombo
 public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
-public import Lake.Build.Trace
-public import Lean.Meta.Tactic.Grind.Arith.Simproc
-public import Lean.Meta.Tactic.Grind.ForallProp
-public import Lean.Meta.Tactic.Grind.MatchDiscrOnly
-public import Lean.Meta.Tactic.Grind.SimpUtil
-public import Lean.Meta.Tactic.NormCast
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Order.Star.Int
-public import Mathlib.Algebra.Order.Star.Rat
-public import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
-public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-public import Mathlib.NumberTheory.Bernoulli
-public import Mathlib.NumberTheory.BernoulliPolynomials
-public import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
-public import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
-public import Mathlib.NumberTheory.LSeries.Nonvanishing
-public import Mathlib.NumberTheory.Multiplicity
-public import Mathlib.NumberTheory.ZetaValues
-public import Mathlib.RingTheory.PiTensorProduct
-public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.Tactic.FieldSimp.Lemmas
-public import Mathlib.Tactic.GRewrite.Elab
-public import Mathlib.Tactic.Linarith.Lemmas
-public import Mathlib.Tactic.Monotonicity.Lemmas
-public import Mathlib.Tactic.NormNum.Result
-public import Mathlib.Tactic.Polynomial.Basic
-public import Mathlib.Tactic.Ring.Common
-public import Mathlib.Tactic.Set
-public import Mathlib.Tactic.Widget.Calc
-public import Mathlib.Tactic.Zify
-public import Mathlib.Topology.Instances.AddCircle.Real
-public import Mathlib.Topology.Sheaves.Presheaf
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 @[expose] public section
 

@@ -1,12 +1,15 @@
 module
 
-public import Lib.General.Groups.CongruenceSubgroups
-public import Lib.PadicComparison.HodgeTate.ExtCocycles
+import Lib.General.Groups.CongruenceSubgroups
+import Lake.Build.Trace
+import Lib.PadicComparison.HodgeTate.ExtCocycles
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Lib.Cohomology.Hodge.DepthVanishing
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Logic
-public import Batteries.Tactic.Init
+public import Lib.Cohomology.Etale.RelativeChains
+import Lib.PadicComparison.Descent.TestCategory
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -41,9 +44,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 

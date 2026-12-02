@@ -1,7 +1,6 @@
 module
 
 public import Lib.Speed
-public import Aesop.BuiltinRules
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Core
@@ -16,18 +15,6 @@ public import Init.Notation
 public import Init.Prelude
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.RingTheory.WittVector.IsPoly
-public import Mathlib.Tactic.Basify
-public import Mathlib.Tactic.FunProp.Elab
-public import Mathlib.Tactic.GRewrite.Elab
-public import Mathlib.Tactic.Linter.Style
-public import Mathlib.Tactic.Monotonicity.Lemmas
-public import Mathlib.Tactic.ReduceModChar
-public import Mathlib.Tactic.Widget.Calc
-public import Mathlib.Topology.Sheaves.Presheaf
 
 @[expose] public section
 

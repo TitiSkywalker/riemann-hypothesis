@@ -1,7 +1,6 @@
 module
 
 public import Lib.Speed
-public import Aesop.BuiltinRules
 public import Init.Core
 public import Init.Grind.Tactics
 public import Init.Notation

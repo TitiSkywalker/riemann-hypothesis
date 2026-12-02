@@ -3,6 +3,8 @@ module
 public import Lib.General.LinearAlgebra.Eigenvalues
 public import Lib.LocalGL.Iwahori.ParahoricStructure
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Lib.GLn.SchurModule.Basic
+public import Lib.PadicComparison.Descent.TestCategory
 public import Aesop.BuiltinRules
 public import Aesop.Main
 public import Init.BinderPredicates

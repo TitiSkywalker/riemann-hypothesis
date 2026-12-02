@@ -1,8 +1,7 @@
 module
 
 public import Lib.ClassField.Places.GaloisDefs
-public import Aesop.BuiltinRules
-public import Aesop.Main
+import Lake.Build.Trace
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -28,16 +27,6 @@ public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
 public import Init.WF
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.GroupWithZero.Action.Hom
-public import Mathlib.Algebra.Order.Star.Rat
-public import Mathlib.CategoryTheory.Category.Basic
-public import Mathlib.CategoryTheory.Shift.Basic
-public import Mathlib.GroupTheory.Nilpotent
-public import Mathlib.RingTheory.UniqueFactorizationDomain.Nat
-public import Mathlib.Tactic.ENatToNat
 
 @[expose] public section
 

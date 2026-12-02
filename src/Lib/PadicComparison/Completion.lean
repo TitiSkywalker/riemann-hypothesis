@@ -1,9 +1,7 @@
 module
 
 public import Lib.General.Algebra.CohomologyBaseChange
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Tactic.Init
+import Lake.Build.Trace
 public import Init.BinderNameHint
 public import Init.ByCases
 public import Init.Classical
@@ -25,9 +23,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Category.Grp.Ulift
-public import Mathlib.RingTheory.Regular.Category
 
 @[expose] public section
 

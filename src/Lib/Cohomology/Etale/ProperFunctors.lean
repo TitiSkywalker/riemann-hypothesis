@@ -1,13 +1,11 @@
 module
 
-public import Lib.General.Geometry.GeometricPoints
+import Lib.General.Geometry.GeometricPoints
+import Lake.Build.Trace
+import Lib.General.Groups.CongruenceSubgroups
 public import Lib.Cohomology.Etale.RelativeChains
 public import Lib.Cohomology.Etale.EllAdicCohomology
 public import Lib.General.Geometry.PointsOfProperSchemes
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Tactic.Congr
-public import Batteries.Tactic.Init
 public import Init.BinderNameHint
 public import Init.BinderPredicates
 public import Init.Classical
@@ -33,10 +31,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.CategoryTheory.Sites.LocalSite
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import Lib.LocalGL.Green.TauFunctions
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Lib.PadicComparison.Descent.TestCategory
 public import Lib.SiegelWeil.SingularForms.UnimodularCoefficients
 public import Aesop.BuiltinRules
 public import Batteries.Logic

@@ -1,14 +1,12 @@
 module
 
-public import Lib.Adelic.Adeles.Basic
-public import Lib.General.Measure.IdempotentKernel
-public import Lib.General.Algebra.MultivariatePolynomials
-public import Lib.Cohomology.Hodge.Kunneth
+import Lib.Adelic.Adeles.Basic
+import Lake.Build.Trace
+import Lib.General.Measure.IdempotentKernel
+import Lib.General.Algebra.MultivariatePolynomials
+import Lib.Cohomology.Hodge.Kunneth
 public import Lib.Cohomology.Hodge.DiagonalClass
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Logic
-public import Batteries.Tactic.Congr
+import Lib.General.Groups.CongruenceSubgroups
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -33,8 +31,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 

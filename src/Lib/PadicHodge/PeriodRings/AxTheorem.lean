@@ -1,11 +1,9 @@
 module
 
 public import Lib.General.Algebra.AbsIntegrallyClosed
+import Lake.Build.Trace
 public import Lib.General.Algebra.AdicCompletion
 public import Lib.ClassField.Places.ProfiniteGalois
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Logic
 public import Init.ByCases
 public import Init.Classical
 public import Init.Core
@@ -32,25 +30,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.TacticsExtra
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
-public import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
-public import Mathlib.Algebra.Ring.IsFormallyReal
-public import Mathlib.Data.Finset.Slice
-public import Mathlib.RingTheory.AdicCompletion.Topology
-public import Mathlib.RingTheory.Perfection
-public import Mathlib.RingTheory.Perfectoid.FontaineTheta
-public import Mathlib.RingTheory.Perfectoid.Untilt
-public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
-public import Mathlib.RingTheory.Polynomial.Cyclotomic.Eval
-public import Mathlib.RingTheory.Teichmuller
-public import Mathlib.RingTheory.WittVector.Teichmuller
-public import Mathlib.RingTheory.WittVector.TeichmullerSeries
-public import Mathlib.Tactic.FieldSimp.Lemmas
-public import Mathlib.Tactic.NthRewrite
-public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 
 @[expose] public section
 

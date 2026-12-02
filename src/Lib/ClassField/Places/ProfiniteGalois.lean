@@ -1,7 +1,11 @@
 module
 
 public import Lib.ClassField.Places.GaloisDefs
-public import Aesop.BuiltinRules
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Init.Classical
 public import Init.Core
 public import Init.Data.Function
@@ -21,17 +25,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.FieldTheory.Galois.Infinite
-public import Mathlib.FieldTheory.Galois.Profinite
-public import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
-public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
-public import Mathlib.RingTheory.Flat.TorsionFree
-public import Mathlib.RingTheory.Henselian
-public import Mathlib.RingTheory.RegularLocalRing.Defs
-public import Mathlib.Topology.Algebra.Group.ClosedSubgroup
-public import Mathlib.Topology.LocallyConstant.Basic
-public import Mathlib.Topology.Separation.Connected
 
 @[expose] public section
 

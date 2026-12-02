@@ -1,10 +1,12 @@
 module
 
 public import Lib.Cohomology.Etale.DenseSubfunctors
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Lib.Cohomology.Hodge.CupProduct
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Logic
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -35,11 +37,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.GroupTheory.FreeGroup.GeneratorEquiv
-public import Mathlib.RingTheory.Flat.TorsionFree
 
 @[expose] public section
 

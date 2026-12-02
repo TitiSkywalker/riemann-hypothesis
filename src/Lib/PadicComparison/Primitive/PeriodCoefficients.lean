@@ -1,6 +1,7 @@
 module
 
 public import Lib.PadicComparison.HodgeTate.GenericFibre
+public import Lib.PadicComparison.Completion
 public import Lib.Cohomology.TorsionTheories
 public import Lib.PadicComparison.Descent.AlmostDescent
 public import Lib.PadicHodge.ArtinSchreierSequence

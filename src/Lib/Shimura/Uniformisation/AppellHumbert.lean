@@ -1,9 +1,15 @@
 module
 
 public import Lib.Adelic.Unitary.Defs
+public import Lean.Meta.Tactic.Grind.Arith.Simproc
+public import Lean.Meta.Tactic.Grind.ForallProp
+public import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+public import Lean.Meta.Tactic.Grind.SimpUtil
 public import Lib.General.Analysis.HolomorphicIntegrals
 public import Lib.Shimura.AbelianScheme.Pairings
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Lib.GLn.SchurModule.Basic
+public import Lib.PadicComparison.Descent.TestCategory
 public import Aesop.BuiltinRules
 public import Aesop.Main
 public import Batteries.Logic

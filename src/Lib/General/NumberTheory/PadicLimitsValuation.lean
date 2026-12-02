@@ -1,6 +1,9 @@
 module
 
 public import Lib.General.Geometry.GaloisCovers
+public import Lib.GLn.SchurModule.Basic
+public import Lib.General.NumberTheory.FrobeniusOrbits
+public import Lib.PadicComparison.Descent.TestCategory
 public import Lib.General.NumberTheory.CoefficientRings
 public import Lib.GaloisRep.Main.SelmerModules
 public import Aesop.BuiltinRules

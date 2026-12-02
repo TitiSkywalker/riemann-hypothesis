@@ -1,9 +1,10 @@
 module
 
 public import Lib.General.Algebra.CartanMap
+import Lake.Build.Trace
 public import Lib.ClassField.Local.InvariantMap
-public import Aesop.BuiltinRules
-public import Aesop.Main
+import Lib.Adelic.Hecke.ClassSums
+import Lib.ClassField.Places.LocalFields
 public import Init.Coe
 public import Init.Core
 public import Init.Data.Cast
@@ -28,7 +29,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 

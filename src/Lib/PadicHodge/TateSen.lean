@@ -1,10 +1,9 @@
 module
 
 public import Lib.ClassField.Places.TameInertia
-public import Aesop.BuiltinRules
-public import Batteries.Logic
-public import Batteries.Tactic.Init
-public import Batteries.Tactic.PermuteGoals
+import Lake.Build.Trace
+import Lib.ClassField.GaloisCohomology.KummerCyclicClasses
+import Lib.General.Measure.IdempotentKernel
 public import Init.BinderNameHint
 public import Init.BinderPredicates
 public import Init.ByCases
@@ -39,9 +38,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
 public import Init.WF
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.FieldTheory.NormalizedTrace
 
 @[expose] public section
 

@@ -1,8 +1,7 @@
 module
 
 public import Lib.General.LinearAlgebra.IntegralLattices
-public import Aesop.BuiltinRules
-public import Aesop.Main
+import Lake.Build.Trace
 public import Init.BinderPredicates
 public import Init.Coe
 public import Init.Core
@@ -22,20 +21,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
 public import Init.TacticsExtra
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.MeasureTheory.Measure.Haar.Basic
-public import Mathlib.MeasureTheory.Measure.Haar.DistribChar
-public import Mathlib.MeasureTheory.Measure.Haar.Unique
-public import Mathlib.NumberTheory.MulChar.Basic
-public import Mathlib.RingTheory.Coalgebra.IsFrobenius
-public import Mathlib.RingTheory.Henselian
-public import Mathlib.RingTheory.HopfAlgebra.Basic
-public import Mathlib.RingTheory.RegularLocalRing.Defs
-public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.Tactic.DefEqTransformations
-public import Mathlib.Tactic.FunProp.Elab
 
 @[expose] public section
 

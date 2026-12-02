@@ -1,9 +1,7 @@
 module
 
 public import Lib.General.Measure.IdempotentKernel
-public import Aesop.BuiltinRules
-public import Batteries.Logic
-public import Batteries.Tactic.Init
+import Lake.Build.Trace
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -24,46 +22,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Order.Archimedean.Real.Hom
-public import Mathlib.Analysis.CStarAlgebra.ContinuousMap
-public import Mathlib.Analysis.Calculus.ContDiff.Basic
-public import Mathlib.Analysis.Calculus.ContDiff.Comp
-public import Mathlib.Analysis.Calculus.ContDiff.Defs
-public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
-public import Mathlib.Analysis.Calculus.ContDiff.Operations
-public import Mathlib.Analysis.Calculus.FDeriv.Comp
-public import Mathlib.Analysis.Calculus.FDeriv.Const
-public import Mathlib.Analysis.Calculus.FDeriv.Mul
-public import Mathlib.Analysis.Calculus.FDeriv.Prod
-public import Mathlib.Analysis.Complex.Circle
-public import Mathlib.Analysis.Complex.Exponential
-public import Mathlib.Analysis.Distribution.DerivNotation
-public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
-public import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
-public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
-public import Mathlib.Analysis.Distribution.TemperateGrowth
-public import Mathlib.Analysis.Fourier.FourierTransform
-public import Mathlib.Analysis.Fourier.Notation
-public import Mathlib.Analysis.InnerProductSpace.l2Space
-public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
-public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
-public import Mathlib.Analysis.Normed.Lp.lpSpace
-public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Combinatorics.SimpleGraph.Basic
-public import Mathlib.MeasureTheory.Function.ContinuousMapDense
-public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.Tactic.FieldSimp.Lemmas
-public import Mathlib.Tactic.FunProp.Elab
-public import Mathlib.Tactic.GRewrite.Elab
-public import Mathlib.Tactic.Linarith.Frontend
-public import Mathlib.Tactic.Linarith.Lemmas
-public import Mathlib.Tactic.Monotonicity.Lemmas
-public import Mathlib.Tactic.Ring.Common
-public import Mathlib.Topology.Sheaves.Presheaf
-public import Mathlib.Topology.UniformSpace.Uniformizable
 
 @[expose] public section
 

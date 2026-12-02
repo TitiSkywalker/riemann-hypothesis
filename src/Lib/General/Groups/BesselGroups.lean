@@ -1,7 +1,7 @@
 module
 
 public import Lib.General.Groups.CongruenceSubgroups
-public import Aesop.BuiltinRules
+import Lake.Build.Trace
 public import Init.ByCases
 public import Init.Classical
 public import Init.Coe
@@ -32,16 +32,10 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
-public import Lean.Meta.Tactic.Grind.Arith.Simproc
-public import Lean.Meta.Tactic.Grind.ForallProp
-public import Lean.Meta.Tactic.Grind.MatchDiscrOnly
-public import Lean.Meta.Tactic.Grind.SimpUtil
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Analysis.Complex.Exponential
-public import Mathlib.Analysis.Complex.Trigonometric
-public import Mathlib.Combinatorics.SimpleGraph.Basic
-public import Mathlib.Data.Matrix.ColumnRowPartitioned
-public import Mathlib.Tactic.Widget.Calc
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 @[expose] public section
 

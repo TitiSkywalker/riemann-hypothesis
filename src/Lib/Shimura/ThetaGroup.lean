@@ -1,9 +1,13 @@
 module
 
-public import Lib.Adelic.Adeles.Basic
+import Lib.Adelic.Adeles.Basic
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 public import Lib.Shimura.AbelianScheme.Pairings
-public import Aesop.BuiltinRules
-public import Aesop.Main
+import Lib.General.Measure.IdempotentKernel
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -31,9 +35,6 @@ public import Init.NotationExtra
 public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 
