@@ -1,4 +1,5 @@
 import Lib.Shimura.AbelianScheme.Pairings
+import Lib.Adelic.Adeles.Basic
 
 /-!
 # Lifts of morphisms to sections of line bundles, and theta structures on abelian schemes

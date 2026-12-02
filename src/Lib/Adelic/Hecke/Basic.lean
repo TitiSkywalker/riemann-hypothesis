@@ -1,4 +1,5 @@
-import Lib.Base
+import Lib.Speed
+import Mathlib
 
 /-!
 # Level spaces, Hecke operators, stabilisers and class sums

@@ -1,4 +1,6 @@
-import Lib.Base
+import Lib.Speed
+import Mathlib
+import Lake.Build.Trace
 
 /-!
 # Orthogonality, Fourier inversion and matrix Gauss sums over a finite ring

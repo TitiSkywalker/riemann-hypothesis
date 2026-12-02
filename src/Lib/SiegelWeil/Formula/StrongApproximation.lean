@@ -1,4 +1,11 @@
-import Lib.SiegelWeil.Formula.LagrangianZeroTerms
+import Lib.LocalGL.Green.TauFunctions
+import Lib.Shimura.Uniformisation.HolomorphicFamilies
+import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+import Lib.General.Geometry.ProjectiveSpace
+import Lib.LocalGL.Green.CuspidalFunctions
+import Lib.PadicComparison.Descent.TestCategory
+import Lib.Shimura.AbelianScheme.TangentCoordinates
+import Lib.Weil.DualPair.MixedModel
 import Lib.SiegelWeil.SingularForms.UnimodularCoefficients
 
 /-!

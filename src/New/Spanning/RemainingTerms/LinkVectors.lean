@@ -1,4 +1,4 @@
-import New.Spanning.RemainingTerms.Data
+import New.Spanning.RemainingTerms.BorderedDeterminant
 import New.Spanning.Unfolding.TermStructure
 
 /-!

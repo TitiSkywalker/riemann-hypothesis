@@ -1,4 +1,8 @@
 import Lib.General.Groups.CongruenceSubgroups
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 /-!
 # Block triangular groups, unipotent Bessel groups, Levi and parahoric subgroups

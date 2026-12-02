@@ -1,5 +1,9 @@
 import Lib.General.Analysis.GaussianIntegral
 import Lib.General.Groups.CongruenceSubgroups
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 /-!
 # Determinants of positive semidefinite matrices, principal minors and hermitian involutions

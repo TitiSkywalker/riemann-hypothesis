@@ -1,4 +1,9 @@
-import Lib.Base
+import Lib.Speed
+import Mathlib
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 /-!
 # Monotone paths through two square grids, and their turns

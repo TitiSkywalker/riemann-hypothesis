@@ -1,4 +1,6 @@
-import Lib.Base
+import Lib.Speed
+import Mathlib
+import Lake.Build.Trace
 
 /-!
 # Chains of linear maps, tensor products of their data, and separation by forms

@@ -1,5 +1,12 @@
-import New.OneLift.ComparisonOperator.GluedLattices
-import New.OneLift.HeckeValues.CharacterLiftNorm
+import New.OneLift.TestedForms
+import Lib.LocalGL.Green.LabelCharacters
+import Lib.Weil.DualPair.ThetaIntegrals
+import New.UpperBound.Objects.AuxiliaryPair
+import New.Determinant.Norms.AdjointThetaLift
+import Lib.General.Groups.IndexOfProduct
+import Lib.SiegelWeil.RallisInner.SharpData
+import New.OneLift.HeckeValues.CharacterLift
+import New.Spanning.Multiplicities.HeckeEigensystems
 import New.UpperBound.Size.ShortColumns
 
 /-!

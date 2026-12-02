@@ -1,4 +1,5 @@
 import Lib.SiegelWeil.Formula.StrongApproximation
+import Lib.SiegelWeil.Formula.LagrangianZeroTerms
 import Lib.SiegelWeil.Tower.LargeSideConstantTerm
 import New.Determinant.Exchange.EquivariantDifference
 import New.Determinant.Exchange.NegativeIndices

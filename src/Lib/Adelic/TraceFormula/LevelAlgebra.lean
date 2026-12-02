@@ -1,4 +1,5 @@
 import Lib.Adelic.Hecke.Basic
+import Lake.Build.Trace
 
 /-!
 # The elements of a group algebra that keep a level

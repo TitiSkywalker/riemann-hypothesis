@@ -1,5 +1,6 @@
 import Lib.Adelic.TraceFormula.ChangingSigns
 import Lib.Adelic.TraceFormula.ReduciblePolynomials
+import Lib.Weil.Construction.AdelicRepresentation
 import Lib.Weil.Periods.Grading
 
 /-!

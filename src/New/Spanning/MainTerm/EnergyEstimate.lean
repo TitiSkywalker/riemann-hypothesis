@@ -1,6 +1,8 @@
 import New.Spanning.MainTerm.FiniteSieveSystem
 import New.Spanning.RemainingTerms.Size
-import New.UpperBound.Objects.LabelsAndIndexTypes
+import New.Reduction.Data.AdmissibleData
+import New.Derivatives.Vacuum.IntegralVacuum
+import New.Reduction.Zeros.PrimeError
 
 /-!
 # Main-term bound for the second moment over open reductions fixing given vectors

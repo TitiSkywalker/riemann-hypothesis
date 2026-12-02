@@ -1,4 +1,6 @@
-import Lib.Base
+import Lib.Speed
+import Mathlib
+import Lake.Build.Trace
 
 /-!
 # The Pieri cone, the step map and the slab: interlacing and volume of the cone

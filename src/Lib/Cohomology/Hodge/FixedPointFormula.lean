@@ -1,4 +1,6 @@
-import Lib.Adelic.Unitary.Defs
+import Lib.Adelic.Adeles.Basic
+import Lib.General.Measure.IdempotentKernel
+import Lib.General.Groups.CongruenceSubgroups
 import Lib.Cohomology.Hodge.DiagonalClass
 import Lib.Cohomology.Hodge.Kunneth
 import Lib.General.Algebra.MultivariatePolynomials

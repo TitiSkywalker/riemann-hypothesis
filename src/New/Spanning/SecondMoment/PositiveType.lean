@@ -1,4 +1,6 @@
-import Lib.Adelic.Unitary.Defs
+import Lib.Adelic.Adeles.Basic
+import Lib.Adelic.Hecke.Basic
+import Lib.General.Groups.CongruenceSubgroups
 import Lib.General.Analysis.FiniteFourier
 import Lib.General.LinearAlgebra.IntegralLattices
 

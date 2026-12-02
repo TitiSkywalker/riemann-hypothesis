@@ -1,4 +1,10 @@
-import Lib.Base
+import Lib.Speed
+import Mathlib
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 /-!
 # Line bundles on schemes via ring-valued points: descent and the Picard group

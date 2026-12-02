@@ -1,4 +1,5 @@
-import Lib.Base
+import Lib.Speed
+import Mathlib
 
 /-!
 # The index of a product of subgroups is the product of the indices

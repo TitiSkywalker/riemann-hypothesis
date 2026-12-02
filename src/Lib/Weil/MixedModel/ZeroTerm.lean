@@ -1,4 +1,7 @@
-import Lib.DiscreteSeries.Holomorphic.MaximalCompactMinors
+import Lib.Adelic.Witt.WittTheorem
+import Lib.DiscreteSeries.Rigidity.RepresentationsAndCasimirs
+import Lib.General.Analysis.HolomorphicIntegrals
+import Lib.General.Measure.IntegralOperators
 import Lib.Weil.MixedModel.NamedData
 import Lib.Weil.MixedModel.RealTheta
 

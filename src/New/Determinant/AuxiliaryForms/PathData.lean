@@ -1,7 +1,8 @@
 import Lib.Weil.DualPair.Flip
 import New.Determinant.AuxiliaryForms.GridPaths
 import New.Determinant.Chain.SquareLaw
-import New.Determinant.Twist.FitTwists
+import New.OneLift.HeckeValues.CharacterLift
+import New.UpperBound.Objects.Rows
 import New.OneLift.ComparisonOperator.ExchangeData
 
 /-!

@@ -1,4 +1,5 @@
 import Lib.Base
+import Lake.Build.Trace
 
 /-!
 # Matrix norm estimates, the Ostrowski–Taussky inequality, and the complex Gaussian integral

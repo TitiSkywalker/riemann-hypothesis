@@ -1,10 +1,14 @@
-import Lib.CM.Sigma.Basic
+import Lib.General.NumberTheory.ImaginaryQuadraticField
+import Lib.Shimura.ComplexTheta.AppellHumbertData
+import Lib.General.Analysis.FourierTransforms
+import Lib.General.Analysis.HolomorphicIntegrals
+import Lib.General.NumberTheory.EmbeddingsAndDifferent
 import Lib.DiscreteSeries.Bessel.FrameFibre
 import Lib.DiscreteSeries.Bruhat.FloorFibre
 import Lib.DiscreteSeries.Bruhat.SphereFibres
-import Lib.Weil.Construction.HeisenbergModel
 import New.Spanning.Bessel.Basic
 import New.Spanning.Frames.Correlations
+import New.Spanning.Frames.TwoGauges
 
 /-!
 # Floor measures at the complex place: Haar measure, place datum and gauge

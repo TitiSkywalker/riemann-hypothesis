@@ -1,4 +1,5 @@
-import Lib.Base
+import Lib.Speed
+import Mathlib
 
 /-!
 # Traces on the range of an idempotent from traces of a raising operator

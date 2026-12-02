@@ -1,4 +1,5 @@
 import New.Determinant.AuxiliaryForms.PathData
+import New.Determinant.Norms.AdjointThetaLift
 import New.Determinant.Exchange.RemovingPlanes
 
 /-!

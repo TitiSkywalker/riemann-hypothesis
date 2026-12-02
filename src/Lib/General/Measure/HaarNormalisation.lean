@@ -1,4 +1,5 @@
 import Lib.Adelic.Hecke.Basic
+import Lake.Build.Trace
 
 /-!
 # Uniqueness of Haar measure, integrals over subgroups and Gaussian normalisation of volumes

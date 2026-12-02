@@ -1,7 +1,9 @@
 import Lib.DiscreteSeries.Bruhat.ComplexPlace
 import Lib.SiegelWeil.Formula.LagrangianZeroTerms
-import New.OneLift.ComparisonOperator.GluedLattices
-import New.OneLift.FalseLifts.BottomOfTower
+import Lib.SiegelWeil.SingularForms.UnimodularCoefficients
+import Lib.Weil.DualPair.ThetaIntegrals
+import Lib.Weil.Periods.DescentVanishing
+import Lib.Adelic.QuotientMeasure.UnfoldingInStages
 
 /-!
 # Vanishing of theta descents from W to W plus hyperbolic planes

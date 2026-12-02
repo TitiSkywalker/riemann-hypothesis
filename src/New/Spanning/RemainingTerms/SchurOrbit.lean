@@ -1,4 +1,5 @@
 import New.Spanning.RemainingTerms.ColumnLattice
+import Lib.GLn.SchurModule.Basic
 import New.Spanning.RemainingTerms.FrameParts
 import New.Spanning.RemainingTerms.LinkLattice
 import New.Spanning.RemainingTerms.SchurTest

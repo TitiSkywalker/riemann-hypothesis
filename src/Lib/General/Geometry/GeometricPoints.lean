@@ -1,6 +1,7 @@
 import Lib.Cohomology.Etale.Basic
 import Lib.General.Geometry.DenseComplexPoints
 import Lib.Shimura.AbelianScheme.Basic
+import Lib.General.Groups.CongruenceSubgroups
 
 /-!
 # Geometric points, specialisation, separating products and integral abelian varieties

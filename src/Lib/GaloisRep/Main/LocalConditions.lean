@@ -1,4 +1,10 @@
-import Lib.GaloisRep.Main.Defs
+import Lib.Adelic.Adeles.LocalFactors
+import Lib.General.NumberTheory.ImaginaryQuadraticField
+import Lib.Shimura.ComplexTheta.AppellHumbertData
+import Lib.Adelic.Unitary.CongruenceLevels
+import Lib.ClassField.Places.TameInertia
+import Lib.General.Analysis.FiniteFourier
+import Lib.Weil.Construction.WeilData
 import Lib.PadicHodge.Crystalline.HodgeTateJumps
 import Lib.PadicHodge.Crystalline.Regularity
 

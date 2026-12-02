@@ -1,4 +1,6 @@
-import Lib.Base
+import Lib.Speed
+import Mathlib
+import Lake.Build.Trace
 
 /-!
 # Open subgroups, a tube lemma, and procyclic images of ℓ-adic characters

@@ -1,6 +1,7 @@
 import Lib.Adelic.AutomorphicForms.BlockPeriods
 import Lib.General.LinearAlgebra.BlockEmbeddings
 import Lib.Weil.DualPair.MixedModel
+import Lib.Adelic.Witt.IwasawaDecomposition
 import Lib.Weil.Periods.BesselIntegral
 import Lib.Weil.Periods.Equivariant
 

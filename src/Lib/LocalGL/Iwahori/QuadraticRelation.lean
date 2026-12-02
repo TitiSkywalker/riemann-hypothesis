@@ -1,4 +1,4 @@
-import Lib.Adelic.Unitary.ComponentsAndBlockSums
+import Lib.Adelic.Witt.WittTheorem
 import Lib.General.LinearAlgebra.Eigenvalues
 import Lib.LocalGL.Iwahori.ParahoricStructure
 import Lib.Shimura.Uniformisation.HolomorphicFamilies

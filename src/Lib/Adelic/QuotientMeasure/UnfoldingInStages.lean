@@ -1,4 +1,8 @@
 import Lib.General.Measure.IdempotentKernel
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 /-!
 # Pushing forward quotient measures, unfolding in stages and vanishing criteria

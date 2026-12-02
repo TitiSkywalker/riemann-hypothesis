@@ -1,4 +1,19 @@
-import New.Reduction.OneSidedBound
+import Lib.GaloisRep.BaseChange.CommutingHeckeFamilies
+import Lib.GaloisRep.Main.SelmerModules
+import Lib.PadicComparison.HodgeTate.GenericFibre
+import Lib.Shimura.Uniformisation.HolomorphicFamilies
+import Statements
+import Lib.Adelic.Adeles.LocalFactors
+import Lib.ClassField.Global.AlbertBrauerHasseNoether
+import Lib.Cyclotomic.Voronoi
+import Lib.GLn.SchurModule.Basic
+import Lib.General.Algebra.FittingIdealsAndLengths
+import Lib.General.Geometry.ProjectiveSpace
+import Lib.PadicComparison.Completion
+import Lib.PadicComparison.Descent.TestCovers
+import Lib.Shimura.AbelianScheme.TangentCoordinates
+import Lib.Shimura.HeckeTower.HeckeData
+import Lib.Weil.Unramified.SplitHecke
 
 /-!
 # From non-vanishing in Re s > 1/2 to zeros on the critical line

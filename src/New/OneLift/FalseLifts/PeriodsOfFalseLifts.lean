@@ -1,4 +1,6 @@
 import New.OneLift.FalseLifts.HyperbolicPlaneStep
+import New.OneLift.ComparisonOperator.GluedLattices
+import New.OneLift.FalseLifts.BottomOfTower
 
 /-!
 # The tower of descents and the periods of false lifts

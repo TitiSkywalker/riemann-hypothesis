@@ -1,4 +1,4 @@
-import New.Determinant.AuxiliaryForms.GridPaths
+import Lib.Base
 import New.OneLift.ComparisonOperator.ExchangeData
 import New.OneLift.HeckeValues.TwistedRatio
 

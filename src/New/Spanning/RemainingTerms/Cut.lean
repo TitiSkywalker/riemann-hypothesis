@@ -1,5 +1,6 @@
 import New.Spanning.RemainingTerms.LinkLattice
 import New.Spanning.RemainingTerms.LinkVectors
+import New.Spanning.RemainingTerms.Data
 
 /-!
 # The cut: from the lattice of a link to the vectors common to two links

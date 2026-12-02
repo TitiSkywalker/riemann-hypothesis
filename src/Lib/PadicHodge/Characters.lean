@@ -1,5 +1,6 @@
 import Lib.ClassField.Global.ExistenceTheorem
 import Lib.GaloisRep.Main.LocalConditions
+import Lib.GaloisRep.Main.Defs
 import Lib.General.NumberTheory.PadicLimitsValuation
 
 /-!

@@ -1,5 +1,6 @@
 import Lib.DiscreteSeries.Bruhat.FourierKernels
 import New.Spanning.Frames.Correlations
+import New.Spanning.Frames.TwoGauges
 
 /-!
 # Volumes on quadrics and on sections

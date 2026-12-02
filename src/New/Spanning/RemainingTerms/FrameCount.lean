@@ -1,4 +1,4 @@
-import Lib.GLn.SchurModule.Basic
+import Lib.Base
 import New.Spanning.Unfolding.ReducedPoints
 
 /-!

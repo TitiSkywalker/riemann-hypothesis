@@ -1,4 +1,9 @@
 import Lib.Analytic.ZeroSymmetry
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 /-!
 # Gauss sums of primitive characters and the Pólya–Vinogradov bound

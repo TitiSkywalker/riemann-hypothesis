@@ -1,5 +1,6 @@
 import Lib.General.Analysis.HolomorphicIntegrals
 import Lib.Shimura.AbelianScheme.Pairings
+import Lib.Adelic.Unitary.Defs
 import Lib.Shimura.Uniformisation.HolomorphicFamilies
 
 /-!

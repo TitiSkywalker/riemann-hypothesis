@@ -1,5 +1,9 @@
 import Lib.Analytic.Primes
-import New.Spanning.RemainingTerms.Size
+import Lib.Shimura.HeckeTower.HeckeData
+import Lib.Adelic.Adeles.SemilocalProducts
+import Lib.GLn.SchurModule.Basic
+import Lib.Shimura.Uniformisation.AdelicFrames
+import Lib.Weil.Unramified.HeckeGL
 import New.UpperBound.Objects.LabelsAndIndexTypes
 
 /-!

@@ -1,6 +1,8 @@
 import Lib.Adelic.AutomorphicForms.Basic
 import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
-import Lib.Adelic.Witt.IwasawaDecomposition
+import Lib.GaloisRep.Main.SelmerModules
+import Lib.Cyclotomic.Voronoi
+import Lib.General.Algebra.FittingIdealsAndLengths
 import Lib.Weil.Fock.OscillatorPair
 import Lib.Weil.MixedModel.ThetaInvariance
 import Lib.Weil.Periods.Grading

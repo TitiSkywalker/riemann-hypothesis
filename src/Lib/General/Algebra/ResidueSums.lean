@@ -1,4 +1,10 @@
-import Lib.DiscreteSeries.FlenstedJensen.Defs
+import Lib.Speed
+import Mathlib
+import Lake.Build.Trace
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 /-!
 # Sums of residues at simple real poles

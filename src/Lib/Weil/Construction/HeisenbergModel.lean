@@ -1,4 +1,8 @@
 import Lib.General.Analysis.HolomorphicIntegrals
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 /-!
 # Heisenberg cocycles, vacua, the reproducing model and Schur's lemma

@@ -1,5 +1,4 @@
 import New.Spanning.Frames.Levels
-import New.Spanning.Frames.TwoGauges
 
 /-!
 # The scale, near points and partial correlations

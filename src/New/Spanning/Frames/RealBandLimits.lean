@@ -1,5 +1,6 @@
 import Lib.Cohomology.Etale.Basic
 import New.Spanning.Frames.RealShells
+import Lib.Weil.Construction.HeisenbergModel
 
 /-!
 # The normalized cell integral Ξ and the local bounds at ℂ for cut Bessel functions

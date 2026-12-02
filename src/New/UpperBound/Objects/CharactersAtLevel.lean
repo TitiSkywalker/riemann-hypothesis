@@ -1,4 +1,8 @@
-import New.UpperBound.Divisibility.MarkedPrimes
+import New.UpperBound.Size.ShortColumns
+import Lib.CM.FormalGroup.PrimeNotation
+import Lib.GLn.Dual
+import New.UpperBound.Kernels.JetConjugatesAndBounds
+import New.UpperBound.Objects.Columns
 import New.UpperBound.Objects.Rows
 
 /-!

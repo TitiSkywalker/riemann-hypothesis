@@ -1,5 +1,9 @@
 import Lib.Adelic.Hecke.Basic
 import Lib.General.Measure.IdempotentKernel
+import Lean.Meta.Tactic.Grind.Arith.Simproc
+import Lean.Meta.Tactic.Grind.ForallProp
+import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+import Lean.Meta.Tactic.Grind.SimpUtil
 
 /-!
 # Class sums as integrals over Γ\G, orbit unfolding and means over compact subgroups

@@ -1,4 +1,6 @@
-import Lib.Adelic.Unitary.Defs
+import Lib.Adelic.Adeles.AdditiveCharacter
+import Lib.Adelic.Hecke.Basic
+import Lib.General.Topology
 import Lib.GLn.SchurModule.TensorModel
 import Lib.Shimura.ComplexTheta.AppellHumbertData
 

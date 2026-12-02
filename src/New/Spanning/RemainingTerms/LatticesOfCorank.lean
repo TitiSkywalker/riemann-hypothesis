@@ -1,4 +1,5 @@
 import New.Spanning.RemainingTerms.FramesOverLattice
+import Lib.GLn.SchurModule.Basic
 import New.Spanning.Unfolding.Climbing
 
 /-!

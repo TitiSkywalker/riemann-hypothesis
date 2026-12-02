@@ -1,4 +1,6 @@
-import Lib.Adelic.Unitary.Defs
+import Lib.Adelic.Adeles.Basic
+import Lib.General.Measure.IdempotentKernel
+import Lib.Base
 
 /-!
 # Characters of finite groups: averages, virtual characters and central projections

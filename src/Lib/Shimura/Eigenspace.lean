@@ -1,5 +1,6 @@
 import Lib.Cohomology.WoodsHole
 import Lib.PadicComparison.CrystallineFrobenius
+import Lib.GaloisRep.Main.Defs
 import Lib.PadicHodge.Limit.CrystallineLimit
 import Lib.Shimura.CongruenceRelation.EichlerShimura
 import Lib.Shimura.Transfer.Lefschetz

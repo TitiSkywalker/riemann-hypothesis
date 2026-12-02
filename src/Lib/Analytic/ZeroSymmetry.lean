@@ -1,4 +1,5 @@
-import Lib.Base
+import Lib.Speed
+import Mathlib
 
 /-!
 # Zeros of L(s, χ) and of L(1 − s, χ⁻¹)
