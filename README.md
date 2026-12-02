@@ -91,6 +91,85 @@ A from-scratch `lake build Lib New Main Challenge` of the project's own modules,
 | after stage 09 | 797 | 8.5186e13 (−2.22%) |
 | **final** | 796 | **8.2924e13 (−4.81%)** |
 
+## Memory and disk
+The final tree needs **46% less memory per module** and **13% less disk** for its build, measured on the same three trees as above. The memory drop comes from stage 10, the `module` conversion; stages 01–09 leave memory and disk unchanged.
+
+### Memory per module
+Each module re-elaborated on one thread with synchronous elaboration, as in the Result table. Peak RSS is `ru_maxrss` from `wait4`, so it is exact and does not depend on machine load. `Lib.Cohomology.LerayHirsch` is left out, as above.
+
+| tree | modules | max | p50 | p99 | sum over modules |
+|---|---|---|---|---|---|
+| base | 803 | 9.54 GiB | 6.71 GiB | 7.67 GiB | 5,439 GiB |
+| after stage 09 | 800 | 9.57 GiB | 6.73 GiB | 7.55 GiB | 5,419 GiB (−0.36%) |
+| **final** | 799 | **7.71 GiB** | **3.68 GiB** | **4.22 GiB** | **2,937 GiB (−46.0%)** |
+
+Over the 799 modules all three trees share, the sum is +0.01% after stage 09 and −45.73% in the final tree. 798 of the 799 got at least 30% smaller. The only one that grew is `Main`, by +0.3%.
+
+**Why.** Almost all of a module's peak comes from loading its imports. Run on its import header alone, the median module peaks at 6.65 GiB in base, against 6.71 GiB for the whole file. In the final tree the figures are 3.66 and 3.68 GiB. Mathlib is a `module` library. A non-module file that imports it loads each import's private part (`.olean.private`, 3.45 GiB over all of Mathlib) as well as the public `.olean` (1.69 GiB). A `module` file loads only the public part. In base no RH file is a module. In the final tree all of `Lib` and `New` are. `Main` and `Challenge` stay plain files: `Main` imports all of `New` and Mathlib, so it stays at 7.7 GiB.
+
+| largest modules | base | after 09 | final |
+|---|---|---|---|
+| New.Congruences.FitTwistsExist | 9.54 GiB | 9.57 GiB | 5.96 GiB |
+| Lib.Shimura.ThetaModuli.FamilyFromPoints | 8.71 GiB | 6.93 GiB | 3.59 GiB |
+| Lib.PadicComparison.Primitive.PeriodCoefficients | 7.80 GiB | 7.80 GiB | 4.78 GiB |
+| New.Reduction.MainInequality | 7.74 GiB | 7.73 GiB | 4.04 GiB |
+| New.Reduction.OneSidedBound | 7.73 GiB | 7.73 GiB | 4.04 GiB |
+| Lib.PadicComparison.HodgeTate.GaloisWeight | 7.72 GiB | 7.71 GiB | 4.66 GiB |
+| New.Main | 7.71 GiB | 6.74 GiB | 3.66 GiB |
+| Main | 7.68 GiB | 7.67 GiB | 7.71 GiB |
+| New.Determinant.Twist.LongForms | 7.67 GiB | 7.68 GiB | 4.01 GiB |
+| New.OneLift.LiftVolumeHeight | 7.58 GiB | 7.58 GiB | 4.01 GiB |
+
+`Statements` fell from 6.57 to 1.99 GiB (−70%), the largest relative drop.
+
+### Memory of a full build (under load)
+A from-scratch `lake build Lib New Main Challenge` with Treant's light profiler (`treant profile --light`), Mathlib already built, at `LEAN_NUM_THREADS=128`. The machine was shared with another long job (load 200–500), so these numbers depend on the schedule and are context only.
+
+| | base | after 09 | final |
+|---|---|---|---|
+| peak RSS of one module's `lean` (`wait4`): max | 10.04 GiB | 10.04 GiB | 7.73 GiB |
+| same: p50 / p99 | 6.84 / 7.73 GiB | 6.84 / 7.69 GiB | 3.00 / 3.68 GiB |
+| whole build, summed RSS (sampled every 5 s) | 198.7 GiB | 192.2 GiB | 79.0 GiB |
+| whole build, summed RssAnon (sampled every 5 s) | 15.3 GiB | 15.4 GiB | 15.2 GiB |
+| instructions:u | 8.7162e13 | 8.5152e13 (−2.31%) | 8.2842e13 (−4.96%) |
+
+- **Summed RSS** counts the mmapped Mathlib `.olean` pages once per process, so it overstates real memory use, which shares those pages. **RssAnon** is each process's private memory. It stays at about 15 GiB in all three trees, so the drop is in file-backed pages, not in Lean's own heap.
+- The sampled sums are lower bounds, because the sampler runs every 5 s. Treant's report also gives an upper bound, the largest sum of per-module peaks over modules whose build intervals overlap: 288.4, 281.6 and 119.6 GiB.
+- Under this load the build itself took 1,778 s, 1,586 s and 910 s of wall time. That is logistics, not a measure. The instruction counts agree with the Full build table within 0.1%.
+
+### Disk
+The size of the project's own `.lake/build` after that build. Mathlib and the other packages are 6.59 GiB in every tree (Mathlib 6.26 GiB) and are not included.
+
+| | base | after 09 | final |
+|---|---|---|---|
+| **total** | **7.64 GiB** | 7.66 GiB (+0.3%) | **6.63 GiB (−13.3%)** |
+| `.olean` (+ `.server` + `.private`) | 2,255 MiB | 2,235 MiB (−0.9%) | 2,218 MiB (−1.6%) |
+| … of which public `.olean` | 2,255 MiB | 2,235 MiB | 334 MiB |
+| `.ilean` | 72.3 MiB | 71.4 MiB | 71.6 MiB |
+| `.c` / `.ir` | 7.6 MiB | 7.6 MiB | 35.9 MiB |
+| `.trace` and `.hash` | 2.5 MiB | 2.6 MiB | 5.0 MiB |
+| `.setup.json` (Lake's import lists) | 5,490 MiB | 5,531 MiB (+0.7%) | 4,457 MiB (−18.8%) |
+
+- **`.setup.json` is most of the build.** Lake writes one per module, listing the artifact paths of every transitive import. The paths are absolute, so the size depends on the directory name. Counting each path prefix as zero bytes, the totals are 3,824, 3,804 and 3,091 MiB, which is −0.5% and −19.2%. Module files list fewer artifacts per import.
+- **`.olean` per module** (the three files summed): p50 2.36 MiB, p99 9.0 MiB, max 66.4 MiB (`New.Congruences.FitTwistsExist`), almost the same in all three trees. In the final tree the public part is p50 0.34 MiB and max 3.5 MiB: proofs and private declarations moved into `.olean.private`, which only non-module importers load.
+- **`.c` / `.ir`.** Module files also write `.ir` for their definitions, so this grows from 7.6 to 35.9 MiB. It is still under 1% of the build.
+
+### Source
+| | files | lines | bytes |
+|---|---|---|---|
+| base | 804 | 477,144 | 30,050,883 |
+| after 09 | 801 (−3) | 472,173 (−1.04%) | 29,706,807 (−1.14%) |
+| final | 800 (−4) | 515,640 (+8.07%) | 31,241,094 (+3.96%) |
+
+The final tree has more lines because `module` files list their Mathlib imports one by one (stage 10).
+
+### How it was measured
+- **Per-module memory.** `scripts/det_cost.py run <tree> <prefix> -w 128` from Treant `9a8ddba`. Its sixth column is `ru_maxrss` from `wait4` on each module's `perf stat lean -j1 -DElab.async=false …` (perf's own RSS is about 10 MB). The import part is the `--header-only` run.
+- **Full build.** `BuildProfiler(tree, targets=["Lib", "New", "Main", "Challenge"], lean_threads=128, light=True)` (Treant `3fcd663`; the same as `treant profile --light`), in copies of the three trees with `.lake/build` deleted first. Each module's `lean` runs as `time -f %M perf stat -e instructions:u lean …`, so its peak RSS comes from `wait4` at no extra cost. Lake's process tree is sampled every 5 s. All three builds are green, with the same 5 `sorry` warnings, all in `Challenge.lean`.
+- **Disk.** The same run walks `.lake/build` once after the build, sizing each module's files by suffix, and each package's `.lake/build` separately.
+- **Source.** `scripts/e2e/count.sh <tree> scripts`.
+- **Overhead of the light profiler.** On Treant's `tests/basic` fixture (42 small modules), the light profiler adds 2.0% to the build's instructions, about 15 M per module for the `time` and `perf` wrapper. On RH's modules, at about 100 G instructions each, that is about 0.015%.
+
 ## Verification
 - **Round trip.** The 12 stage patches, applied in order to a fresh clone of `686902ae1d`, give exactly this tree.
 - **Build.** A from-scratch `lake build Lib New Main Challenge` is green.
