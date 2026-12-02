@@ -1,7 +1,36 @@
-import Lib.Adelic.Adeles.Basic
-import Lib.ClassField.Places.ProfiniteGalois
-import Lib.General.Algebra.AdicCompletion
-import Lib.General.Topology
+module
+
+public import Lib.Adelic.Adeles.Basic
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.Topology
+public import Lib.ClassField.Places.ProfiniteGalois
+public import Aesop.BuiltinRules
+public import Batteries.Tactic.Init
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.NeZero
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.RingTheory.Invariant.Profinite
+public import Mathlib.RingTheory.Valuation.IsTrivialOn
+public import Mathlib.RingTheory.Valuation.LocalSubring
+
+@[expose] public section
 
 /-!
 # Valuation subrings over primes, primes from p-adic embeddings, and the efg formula
@@ -203,12 +232,12 @@ lemma FinPlace.isPlaceOver_placeOver [NumberField K] [Algebra K New.Ω] (v : Fin
     (over_def (maximalIdeal _) v.asIdeal).le hx
   exact hx_max (h_loc.map_nonunit _ hx_unit)
 
-private lemma absNorm_span_natCast_rat {p : ℕ} : absNorm (span {(p : 𝓞 ℚ)}) = p := by
+lemma absNorm_span_natCast_rat {p : ℕ} : absNorm (span {(p : 𝓞 ℚ)}) = p := by
   -- `↓`: `absNorm_span_natCast` applies before simp turns the norm into `Algebra.norm`.
   simp [↓absNorm_span_natCast, rank]
 
 /-- For a prime number `p`, the ideal `(p)` of `𝓞 ℚ` is prime, as its norm `p` is prime. -/
-private lemma prime_span_natCast_rat {p : ℕ} (hp : p.Prime) : _root_.Prime (span {(p : 𝓞 ℚ)}) := by
+lemma prime_span_natCast_rat {p : ℕ} (hp : p.Prime) : _root_.Prime (span {(p : 𝓞 ℚ)}) := by
   have h_irred : Irreducible (absNorm (span {(p : 𝓞 ℚ)})) := by rwa [absNorm_span_natCast_rat]
   exact (irreducible_of_irreducible_absNorm h_irred).prime
 

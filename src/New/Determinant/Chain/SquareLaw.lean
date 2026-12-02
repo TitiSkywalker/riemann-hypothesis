@@ -1,4 +1,57 @@
-import New.Determinant.Exchange.MatchingPartners
+module
+
+public import New.Determinant.Exchange.MatchingPartners
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Sum.Basic
+public import Init.Data.Sum.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.Witt.WittTheorem
+public import Lib.Cohomology.Etale.Basic
+public import Lib.General.Analysis.FiniteFourier
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.IntegralLattices
+public import Lib.General.LinearAlgebra.PartnerAlgebra
+public import Lib.Speed
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Algebra.Ring.IsFormallyReal
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.Analysis.Normed.Ring.Basic
+public import Mathlib.Analysis.RCLike.Basic
+public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
+public import Mathlib.Tactic.FieldSimp.Lemmas
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.LinearCombination.Lemmas
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 /-!
 # The finite square law for theta lifts: special data, matched functions and Fourier form

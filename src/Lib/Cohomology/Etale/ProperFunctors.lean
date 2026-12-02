@@ -1,7 +1,44 @@
-import Lib.Cohomology.Etale.EllAdicCohomology
-import Lib.Cohomology.Etale.RelativeChains
-import Lib.General.Geometry.GeometricPoints
-import Lib.General.Geometry.PointsOfProperSchemes
+module
+
+public import Lib.General.Geometry.GeometricPoints
+public import Lib.Cohomology.Etale.RelativeChains
+public import Lib.Cohomology.Etale.EllAdicCohomology
+public import Lib.General.Geometry.PointsOfProperSchemes
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Tactic.Congr
+public import Batteries.Tactic.Init
+public import Init.BinderNameHint
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Function
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Subtype.Order
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.CategoryTheory.Sites.LocalSite
+
+@[expose] public section
 
 /-!
 # Local-to-global principle, density criteria and proper functors for cohomology on test rings
@@ -78,7 +115,7 @@ lemma IsRelAffine.preimage (h : IsRelAffine U.ι) (f : X ⟶ Y) : IsRelAffine (U
 
 /-- Pull-back along `(f, -g) : M ⟶ N ⊞ N'` sends the class with components `x`, `y` to
 `f^* x - g^* y`. -/
-private lemma map_biprod_lift_neg_biprodAddEquiv_symm {F M N N' : AbFunctor TestRing} (f : M ⟶ N)
+lemma map_biprod_lift_neg_biprodAddEquiv_symm {F M N N' : AbFunctor TestRing} (f : M ⟶ N)
     (g : M ⟶ N') {n : ℕ} (x : H N F n) (y : H N' F n) :
     H.map F (Limits.biprod.lift f (-g)) n (biprodAddEquiv.symm (x, y)) =
       H.map F f n x - H.map F g n y := by
@@ -97,7 +134,7 @@ lemma TestCohomology.isCohomEquiv_sup_of_isCohomDense
 
 /-- The restriction `Hⁿ(W) → Hⁿ(U) × Hⁿ(V)` on test rings is the restriction to `U ⊔ V`, followed by
 the pull-back along `ℤ[U] ⊞ ℤ[V] → ℤ[U ⊔ V]` and the splitting of the cohomology of the sum. -/
-private lemma TestCohomology.prod_map_homOfLe_eq_comp (hUW : U ≤ W) (hVW : V ≤ W)
+lemma TestCohomology.prod_map_homOfLe_eq_comp (hUW : U ≤ W) (hVW : V ≤ W)
     (h_le : U.whisker testIncl ⊔ V.whisker testIncl ≤ W.whisker testIncl) (n : ℕ) :
     ⇑((map Λ (homOfLe hUW) n).prod (map Λ (homOfLe hVW) n)) =
       biprodAddEquiv ∘
@@ -107,7 +144,7 @@ private lemma TestCohomology.prod_map_homOfLe_eq_comp (hUW : U ≤ W) (hVW : V �
   symm
   funext x
   simp [biprodAddEquiv, H.map, ← Functor.map_comp]
-  rfl
+  all_goals rfl
 
 /-- Mayer–Vietoris for subfunctors `U, V ≤ W` of `Y`, in the cohomology `H` of the free abelian
 functors `ℤ[−]` restricted to test rings (`testIncl`), with coefficients `locConstCoeff Λ`
@@ -356,7 +393,7 @@ lemma isZeroLocusFamily_zeroPoints {S : CommRingCat} (s : X ⟶ reprBy S) :
 back along `p : Z ⟶ Y`. If `U (e) ⊔ U (1 - e)` is dense in `Y` on test rings, then the restriction
 `Hⁿ(U a) → Hⁿ(U (a ⊔ (e))) × Hⁿ(U (a ⊔ (1 - e)))` of the preimages is bijective: the union of the
 two pieces is dense in `U a`, and they meet only over the zero ring. -/
-private lemma bijective_prod_map_sup_span_of_isCohomDense {U : Ideal R → Subfunctor Y}
+lemma bijective_prod_map_sup_span_of_isCohomDense {U : Ideal R → Subfunctor Y}
     (hU : IsZeroLocusFamily U) {e : R}
     (h_dense : IsCohomDense (locConstCoeff Λ) ((U (span {e}) ⊔ U (span {1 - e})).whisker testIncl))
     {Z : PointFunctor} (p : Z ⟶ Y) (a : Ideal R) (n : ℕ) :
@@ -380,7 +417,7 @@ private lemma bijective_prod_map_sup_span_of_isCohomDense {U : Ideal R → Subfu
 bijective, or an idempotent `e` splits `a`: neither `e` nor `1 - e` lies in `a`. The first case
 holds for `a = ⊤`, where both groups vanish, and, by `h_conn`, for proper `a` that no idempotent
 splits. -/
-private lemma bijective_map_fromPreimage_or_exists_isIdempotentElem {U : Ideal R → Subfunctor Y}
+lemma bijective_map_fromPreimage_or_exists_isIdempotentElem {U : Ideal R → Subfunctor Y}
     (hU : IsZeroLocusFamily U) (u : X ⟶ Y)
     (h_conn : ∀ a : Ideal R, a ≠ ⊤ → (∀ e : R, IsIdempotentElem e → e ∈ a ∨ 1 - e ∈ a) →
       IsTestCohomEquiv Λ (fromPreimage (U a) u))

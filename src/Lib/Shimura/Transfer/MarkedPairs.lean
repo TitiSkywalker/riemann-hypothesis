@@ -1,4 +1,35 @@
-import Lib.Adelic.TraceFormula.ChangingSigns
+module
+
+public import Lib.Adelic.TraceFormula.ChangingSigns
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.LinearAlgebra.RootSystem.Base
+
+@[expose] public section
 
 /-!
 # Eigenline reflections of a separable matrix, and the term of the count at a marked triple
@@ -80,7 +111,7 @@ lemma finsum_countTerm_eq_sum {ε : Prop} (w : E[X] → n → ℂ)
 /-- For `y` with separable characteristic polynomial, some `k` conjugates the diagonal matrix of
 the listed roots `numberedRoots (Φ v₀) _` of that polynomial to Φ_{v₀}(y), and the diagonal matrix
 with `1` at `i` and `-1` elsewhere to `markedReflection y i`, for every `i`. -/
-private lemma exists_conj_diagonal_markedReflection (hy_sep : y.val.charpoly.Separable) :
+lemma exists_conj_diagonal_markedReflection (hy_sep : y.val.charpoly.Separable) :
     ∃ k : GL n ℂ,
       y.val.map (Φ v₀) = toConjAct k • diagonalAlgHom ℂ (numberedRoots (Φ v₀) y.val.charpoly) ∧
       ∀ i : n, markedReflection y i = toConjAct k • (diagonal (Pi.single i 2) - 1) := by
@@ -173,7 +204,7 @@ lemma isReflection_markedReflection_and_exists_eq_iff (hy_sep : y.val.charpoly.S
 
 /-- Under the permutation representation of a group `G` on `k[H]`, the coefficient of `g • v` at
 `g • q` is the coefficient of `v` at `q`. -/
-private lemma _root_.Representation.coeff_ofMulAction_smul {G H k : Type*} [Group G] [MulAction G H]
+lemma _root_.Representation.coeff_ofMulAction_smul {G H k : Type*} [Group G] [MulAction G H]
     [Semiring k] (g : G) (v : MonoidAlgebra k H) (q : H) :
     (Representation.ofMulAction k G H g v).coeff (g • q) = v.coeff q := by
   simp

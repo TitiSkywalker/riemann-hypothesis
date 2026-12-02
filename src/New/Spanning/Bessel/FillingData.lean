@@ -1,10 +1,121 @@
-import Lib.DiscreteSeries.Character.FormalDegree
-import New.Determinant.AuxiliaryForms.DeepLevelPoincarePeriod
-import New.Spanning.Bessel.CutTailBound
-import New.Spanning.Bessel.SchurBound
-import New.Spanning.Frames.RealBandLimits
-import New.Spanning.Unfolding.Climbing
-import New.UpperBound.Objects.Rows
+module
+
+public import New.Spanning.Bessel.CutTailBound
+public import New.Spanning.Bessel.SchurBound
+public import New.Spanning.Frames.RealBandLimits
+public import New.Spanning.Unfolding.Climbing
+public import New.Determinant.AuxiliaryForms.DeepLevelPoincarePeriod
+public import New.UpperBound.Objects.Rows
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Classes.RatCast
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Bool
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Int.Package
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Coprime
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Dvd
+public import Init.Data.Nat.Gcd
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Simproc
+public import Init.Data.NeZero
+public import Init.Data.OfScientific.Basic
+public import Init.Data.Order.PackageFactories
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Sum.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.AC
+public import Init.Grind.Cases
+public import Init.Grind.Config
+public import Init.Grind.Ext
+public import Init.Grind.Homo.Fin
+public import Init.Grind.Injective
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ordered.Linarith
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Ring.OfScientific
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Ring.Fin
+public import Init.GrindInstances.Ring.Int
+public import Init.GrindInstances.Ring.Nat
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Lean.Meta.Tactic.NormCast
+public import Lib.Adelic.Adeles.AdditiveCharacter
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
+public import Lib.Adelic.Unitary.CongruenceLevels
+public import Lib.Adelic.Unitary.Defs
+public import Lib.DiscreteSeries.Bessel.Basic
+public import Lib.DiscreteSeries.Bessel.SchurBound
+public import Lib.DiscreteSeries.Bruhat.ComplexPlace
+public import Lib.DiscreteSeries.Bruhat.FloorGroups
+public import Lib.DiscreteSeries.Character.FormalDegree
+public import Lib.DiscreteSeries.Character.WeylCharacterFormula
+public import Lib.DiscreteSeries.FlenstedJensen.Defs
+public import Lib.DiscreteSeries.FlenstedJensen.PsiKTypes
+public import Lib.DiscreteSeries.FlenstedJensen.RightDerivatives
+public import Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability
+public import Lib.DiscreteSeries.Haar.CayleyChart
+public import Lib.DiscreteSeries.Haar.GramPolar
+public import Lib.DiscreteSeries.Haar.TotalMass
+public import Lib.DiscreteSeries.Holomorphic.MaximalCompactMinors
+public import Lib.GLn.SchurModule.Basic
+public import Lib.GLn.SchurModule.SchurMatrix
+public import Lib.GLn.SchurModule.SchurNorm
+public import Lib.GLn.SchurModule.SchurOrthogonality
+public import Lib.GLn.SchurModule.WeylKernel
+public import Lib.General.Groups.BesselGroups
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.HermitianMatrices
+public import Lib.General.LinearAlgebra.IntegralLattices
+public import Lib.General.LinearAlgebra.MinorProducts
+public import Lib.General.Measure.IdempotentKernel
+public import Lib.General.Measure.QuadricDisintegration
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.Speed
+public import Lib.Weil.Periods.Grading
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Filling data from admissible data, with Bessel systems at the real places

@@ -1,7 +1,45 @@
-import Lib.Adelic.Adeles.StrongApproximation
-import Lib.Cohomology.Etale.Basic
-import Lib.General.Measure.HaarModulus
-import Lib.Shimura.ComplexTheta.AppellHumbertData
+module
+
+public import Lib.Cohomology.Etale.Basic
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.Adelic.Adeles.StrongApproximation
+public import Lib.General.Measure.HaarModulus
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Classes.RatCast
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Lean.Meta.Tactic.NormCast
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Category.ModuleCat.Topology.Basic
+public import Mathlib.Algebra.Order.Star.Int
+public import Mathlib.Algebra.Order.Star.Rat
+public import Mathlib.Tactic.Zify
+
+@[expose] public section
 
 /-!
 # Adelic frames over a CM field, torsion classes, period lattices and period maps

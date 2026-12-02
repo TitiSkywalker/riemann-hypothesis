@@ -1,6 +1,40 @@
-import Lib.Adelic.Unitary.ComponentsAndBlockSums
-import Lib.LocalGL.Green.CuspidalFunctions
-import Lib.LocalGL.Shintani.CosetRootChoice
+module
+
+public import Lib.LocalGL.Green.CuspidalFunctions
+public import Lib.LocalGL.Shintani.CosetRootChoice
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Bool
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Norm
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Descent of class functions along a coset and lifts from GL_n(k') ⋊ Gal(k'/k)
@@ -110,7 +144,7 @@ variable {k k' Z : Type*} {k₀ R : Type*} [Field k] [Field k'] [Field k₀] [Al
   {Φ : GalSemidirect k k' n → ℂ} (X : Hall k₀)
 
 /-- Renumbering the rows and columns along `e` commutes with the action of `τ` on the entries. -/
-private lemma reindexGL_comp_galActionGL {n' : Type*} [Fintype n'] [DecidableEq n'] (e : n ≃ n')
+lemma reindexGL_comp_galActionGL {n' : Type*} [Fintype n'] [DecidableEq n'] (e : n ≃ n')
     (τ : Gal(k'/k)) :
     (reindexGL e).toMonoidHom.comp (galActionGL k k' n τ).toMonoidHom =
       (galActionGL k k' n' (MonoidHom.id Gal(k'/k) τ)).toMonoidHom.comp (reindexGL e).toMonoidHom :=
@@ -156,22 +190,22 @@ lemma isClassFunction_evalGL : IsClassFunction (F.evalGL (n := n)) := by
     simClassOf_eq_of_equiv x.toLin.toLinearEquiv fun v ↦ by simp
   exact congrArg F h_sim.symm
 
-private lemma evalGL_sub (X Y : Hall k₀) (γ : GL n k₀) :
+lemma evalGL_sub (X Y : Hall k₀) (γ : GL n k₀) :
     (X - Y).evalGL γ = X.evalGL γ - Y.evalGL γ := rfl
 
-private lemma evalGL_mulMoebius (X : Hall k₀) (γ : GL n k₀) :
+lemma evalGL_mulMoebius (X : Hall k₀) (γ : GL n k₀) :
     X.mulMoebius.evalGL γ = X.evalGL γ * moebius.evalGL γ := rfl
 
 omit [Finite k₀] in
 /-- If `Φ` descends to `X` (`New.DescendsTo`) and `Y` takes the same values as `X` on
 `GL n k₀`, then `Φ` descends to `Y`. -/
-private lemma DescendsTo.of_evalGL_eq {X Y : Hall k₀} (h_desc : DescendsTo Φ X)
+lemma DescendsTo.of_evalGL_eq {X Y : Hall k₀} (h_desc : DescendsTo Φ X)
     (h_eq : ∀ γ : GL n k₀, X.evalGL γ = Y.evalGL γ) : DescendsTo Φ Y :=
   fun σ hσ s γ hs hγ ↦ (h_desc σ hσ s γ hs hγ).trans (h_eq γ)
 
 /-- On `GL_m(k₀)`, the function `moebius + (1 - constOne) ^ (m + 1) * -moebius` agrees with
 `moebius`: its second term vanishes on classes of dimension at most `m`. -/
-private lemma evalGL_moebius_add_one_sub_constOne_pow_mul {m : ℕ} (γ : GL (Fin m) k₀) :
+lemma evalGL_moebius_add_one_sub_constOne_pow_mul {m : ℕ} (γ : GL (Fin m) k₀) :
     (moebius + (1 - constOne) ^ (m + 1) * -moebius : Hall k₀).evalGL γ =
       (moebius : Hall k₀).evalGL γ := by
   have h_zero : ((1 - constOne) ^ (m + 1) * -moebius : Hall k₀) (simClassOf γ.val.toLin') = 0 :=
@@ -181,7 +215,7 @@ private lemma evalGL_moebius_add_one_sub_constOne_pow_mul {m : ℕ} (γ : GL (Fi
 
 /-- One step `J ↦ J - (constOne * J - 1)` of the iteration that approaches `moebius` takes
 `moebius + (1 - constOne) ^ N * -moebius` to the same expression with exponent `N + 1`. -/
-private lemma moebius_add_one_sub_constOne_pow_succ_mul (N : ℕ) :
+lemma moebius_add_one_sub_constOne_pow_succ_mul (N : ℕ) :
     (moebius + (1 - constOne) ^ (N + 1) * -moebius : Hall k₀) =
       (moebius + (1 - constOne) ^ N * -moebius) -
         (constOne * (moebius + (1 - constOne) ^ N * -moebius) - 1) := by
@@ -551,7 +585,7 @@ lemma simClassOf_leftMulMatrix {A : Type*} [Ring A] [Algebra k A] [Finite A] (b 
 omit [Finite k'] [Finite L] in
 /-- Let `b` be a basis of `L` over `k`, and `σ ∈ Gal(k'/k)`. Applying `σ` to the factor `k'` of
 `k' ⊗[k] L` applies `σ` to the coordinates in the basis of `k' ⊗[k] L` over `k'` induced by `b`. -/
-private lemma basis_repr_congr_one_apply (b : Basis (Fin m) k L) (σ : Gal(k'/k))
+lemma basis_repr_congr_one_apply (b : Basis (Fin m) k L) (σ : Gal(k'/k))
     (x : k' ⊗[k] L) (j : Fin m) :
     (basis k' b).repr (Algebra.TensorProduct.congr σ (1 : Gal(L/k)) x) j =
       σ ((basis k' b).repr x j) := by
@@ -561,7 +595,7 @@ private lemma basis_repr_congr_one_apply (b : Basis (Fin m) k L) (σ : Gal(k'/k)
 
 /-- Let `σ ∈ Gal(k'/k)` have fixed field `k` and act on `k' ⊗[k] L` through the factor `k'`. A unit
 of `k' ⊗[k] L` is `1 ⊗ y` for a unit `y` of `L` exactly when `σ` fixes it. -/
-private lemma mem_range_unitsMap_includeRight_iff {σ : Gal(k'/k)} (hσ : HasFixedField k σ)
+lemma mem_range_unitsMap_includeRight_iff {σ : Gal(k'/k)} (hσ : HasFixedField k σ)
     (x : (k' ⊗[k] L)ˣ) :
     x ∈ (Units.map (includeRight : L →ₐ[k] k' ⊗[k] L).toRingHom.toMonoidHom).range ↔
       Algebra.TensorProduct.congr σ (1 : Gal(L/k)) x.val = x.val := by
@@ -591,7 +625,7 @@ of `(k' ⊗[k] L)ˣ ⋊ Gal(k'/k)` with `ϑ s = θ (φ u)` whenever `s` lies ove
 `(New.Hall.greenCuspidal k θ).mulMoebius`, that is, to `((β_θ·μ) ∗ 𝟙)·μ`, where `μ` is the inverse
 of `𝟙` for the induction product: its value at each such `s` equals that class function at
 `s ^ orderOf σ ∈ GL_m(k)`. -/
-private lemma descendsTo_induceClassFn_greenCuspidal_mulMoebius [Finite k] (hrank : finrank k L = m)
+lemma descendsTo_induceClassFn_greenCuspidal_mulMoebius [Finite k] (hrank : finrank k L = m)
     (φ : k' ⊗[k] L →ₐ[k'] K) (b : Basis (Fin m) k L) {β : Gal(k'/k) →* MulAut (k' ⊗[k] L)ˣ}
     (hβ_val : ∀ (τ : Gal(k'/k)) (u : (k' ⊗[k] L)ˣ),
       (β τ u : k' ⊗[k] L) = Algebra.TensorProduct.congr τ (1 : Gal(L/k)) u)
@@ -655,7 +689,7 @@ character with `ϑ(s) = ∏_τ θ(φ(τ s₁))`, where `s₁` is the unit part o
 induced from `ϑ` along `ρ` over `Gal(k'/k)` satisfies `DescendsTo` (equals `X` on `GL_m(k')`) for
 every `X : Hall k'` whose rank-`m` inner product with every `Y` is the mean over units `t` of
 `conj θ(φ(∏_τ τ t))` times `Y` at the class of multiplication by `t`. -/
-private lemma descendsTo_induceClassFn_of_rankInner_eq (φ : k' ⊗[k] L →ₐ[k'] K)
+lemma descendsTo_induceClassFn_of_rankInner_eq (φ : k' ⊗[k] L →ₐ[k'] K)
     (B : Basis (Fin m) k' (k' ⊗[k] L)) {β : Gal(k'/k) →* MulAut (k' ⊗[k] L)ˣ}
     (hβ_val : ∀ (τ : Gal(k'/k)) (u : (k' ⊗[k] L)ˣ),
       (β τ u : k' ⊗[k] L) = Algebra.TensorProduct.congr τ (1 : Gal(L/k)) u)

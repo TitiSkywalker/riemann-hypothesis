@@ -1,10 +1,82 @@
-import Lib.Speed
-import Mathlib
-import Lake.Build.Trace
-import Lean.Meta.Tactic.Grind.Arith.Simproc
-import Lean.Meta.Tactic.Grind.ForallProp
-import Lean.Meta.Tactic.Grind.MatchDiscrOnly
-import Lean.Meta.Tactic.Grind.SimpUtil
+module
+
+public import Lib.Speed
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Tactic.GeneralizeProofs
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Coprime
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Lemmas
+public import Init.Data.RArray
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ordered.Linarith
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Lake.Build.Trace
+public import Lean.Meta.Tactic.Grind.Arith.Simproc
+public import Lean.Meta.Tactic.Grind.ForallProp
+public import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+public import Lean.Meta.Tactic.Grind.SimpUtil
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Analysis.Normed.Field.Instances
+public import Mathlib.NumberTheory.Padics.Complex
+public import Mathlib.NumberTheory.Padics.PadicNumbers
+public import Mathlib.RingTheory.AdicCompletion.Algebra
+public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
+public import Mathlib.RingTheory.AdicCompletion.Completeness
+public import Mathlib.RingTheory.AdicCompletion.Functoriality
+public import Mathlib.RingTheory.AdicCompletion.LocalRing
+public import Mathlib.RingTheory.Coalgebra.IsFrobenius
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.RingTheory.Flat.Localization
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.Ideal.Finsupp
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.RingTheory.TotallySplit
+public import Mathlib.RingTheory.Valuation.Integral
+public import Mathlib.RingTheory.WittVector.Basic
+public import Mathlib.RingTheory.WittVector.Defs
+public import Mathlib.RingTheory.WittVector.IsPoly
+public import Mathlib.Tactic.Basify
+public import Mathlib.Tactic.ENatToNat
+public import Mathlib.Tactic.GRewrite.Elab
+public import Mathlib.Tactic.Monotonicity.Lemmas
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Polynomial.Basic
+public import Mathlib.Tactic.ReduceModChar
+public import Mathlib.Tactic.Ring.Common
+public import Mathlib.Tactic.Set
+public import Mathlib.Tactic.Widget.Calc
+public import Mathlib.Topology.Algebra.Valued.NormedValued
+public import Mathlib.Topology.Algebra.Valued.ValuedField
+public import Mathlib.Topology.Sheaves.Presheaf
+
+@[expose] public section
 
 /-!
 # Adic completeness: p-adic tools, extension by continuity, topological bases
@@ -251,6 +323,7 @@ open Ideal MulSemiringAction AdicCompletion IsLocalization Algebra algebraMap
 variable (M : Type*) {R : Type*} {S : Type*} [Monoid M] [CommRing R] [MulSemiringAction M R]
   [CommRing S] {I : Ideal R} {J : Ideal S} (f : R →+* S) {π : R}
 
+set_option backward.proofsInPublic true in
 /-- For a ring homomorphism f: R → S carrying the ideal I into J, the induced ring homomorphism
 from the I-adic completion of R to the J-adic completion of S. -/
 @[irreducible]

@@ -1,6 +1,30 @@
-import Mathlib.Probability.Kernel.Composition.MeasureCompProd
-import Lib.DiscreteSeries.Bruhat.FloorGroups
-import Lib.General.Measure.QuadricDisintegration
+module
+
+public import Lib.DiscreteSeries.Bruhat.FloorGroups
+public import Lib.General.Measure.QuadricDisintegration
+public import Aesop.BuiltinRules
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Prod
+public import Init.Data.Sum.Basic
+public import Init.Data.Sum.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Mathlib.Probability.Kernel.Deterministic
+
+@[expose] public section
 
 /-!
 # Solving the equation of a quadric in a block of coordinates

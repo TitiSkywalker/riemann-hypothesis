@@ -1,6 +1,45 @@
-import Lib.General.Algebra.MultivariatePolynomials
-import Lib.General.Geometry.GeometricPoints
-import Lib.General.LinearAlgebra.MatrixPolynomials
+module
+
+public import Lib.General.Algebra.MultivariatePolynomials
+public import Lib.General.Geometry.GeometricPoints
+public import Lib.General.LinearAlgebra.MatrixPolynomials
+public import Aesop.BuiltinRules
+public import Batteries.Tactic.Init
+public import Init.BinderNameHint
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.List.Basic
+public import Init.Data.List.Perm
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Nat.Sqrt.Basic
+public import Init.Data.NeZero
+public import Init.Data.Prod
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Group.Ideal
+public import Mathlib.Algebra.Order.Group.Ideal
+
+@[expose] public section
 
 /-!
 # Flat families of ideals cut out by points and the flat closure of theta points
@@ -375,7 +414,7 @@ lemma IsCutOut.ncard_diff_leadingExponents_le [Finite J]
 /-- Let `S j` be sets of exponents such that modulo `T` every polynomial of total degree at most `j`
 is congruent to one supported on `S j`, and no nonzero polynomial supported on `S j` lies in `T`.
 Then `A[X] ⧸ T` is flat over `A`. -/
-private lemma flat_of_exists_restrictSupport_of_eq_zero {S : ℕ → Set (J →₀ ℕ)}
+lemma flat_of_exists_restrictSupport_of_eq_zero {S : ℕ → Set (J →₀ ℕ)}
     (h_span : ∀ (j : ℕ) (x : MvPolynomial J A), x.totalDegree ≤ j →
       ∃ s ∈ restrictSupport A (S j), mkₐ A T s = mkₐ A T x)
     (h_free : ∀ (j : ℕ) (s : MvPolynomial J A), s ∈ restrictSupport A (S j) → s ∈ T → s = 0) :

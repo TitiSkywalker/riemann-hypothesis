@@ -1,4 +1,43 @@
-import Lib.Weil.Construction.ProductsAndTransport
+module
+
+public import Lib.Weil.Construction.ProductsAndTransport
+public import Aesop.BuiltinRules
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Control.Lawful.Lemmas
+public import Init.Core
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Order.Classes
+public import Init.Data.RArray
+public import Init.Data.Sum.Basic
+public import Init.Data.Sum.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Data named by Schwartz–Bruhat functions: Heisenberg laws, transport, Weil action
@@ -123,7 +162,7 @@ lemma smul_schrodingerOp (c : ℂ) (f : 𝒮 V) :
 omit [Fintype n] [DecidableEq n] in
 /-- The translation vector `finVec (idem U.conjClosure • y)` vanishes at every place of `T` and of
 its conjugate when `U ∪ Ū` is disjoint from `T`: there the idempotent of `U ∪ Ū` is `0`. -/
-private lemma finVec_idem_smul_snd_eq_zero_of_disjoint {U T : Set (FinPlace E)}
+lemma finVec_idem_smul_snd_eq_zero_of_disjoint {U T : Set (FinPlace E)}
     (hUT : Disjoint U.conjClosure T) (y : n → 𝔸f E) :
     ∀ i : n, ∀ w ∈ T.conjClosure, (finVec (idem U.conjClosure • y) i).2 w = 0 := by
   intro i w hw
@@ -497,7 +536,7 @@ lemma schrodingerOp_union {Ψ' : (n → 𝔸f E) → ℂ} {T : Set (FinPlace E)}
 omit [WeilData E] in
 /-- The finite parts of the entries of `g.adeleMatrix` are the entries of the finite component
 `g.snd`. -/
-private lemma map_snd_adeleMatrix (g : G E s) :
+lemma map_snd_adeleMatrix (g : G E s) :
     g.adeleMatrix.map (fun a : 𝔸 E ↦ a.2) = ((↑g.snd : GL n (𝔸f E)) : Matrix n n (𝔸f E)) :=
   Matrix.ext fun _ _ ↦ rfl
 

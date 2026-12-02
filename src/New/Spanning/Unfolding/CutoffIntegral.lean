@@ -1,5 +1,89 @@
-import Lib.DiscreteSeries.Bessel.UnipotentHaarMeasure
-import New.Spanning.Unfolding.Packing
+module
+
+public import New.Spanning.Unfolding.Packing
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Batteries.Tactic.PermuteGoals
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Fin.Package
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Int.Package
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Order.PackageFactories
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Sum.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Homo.Fin
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Ring.Int
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Lib.Adelic.Adeles.AdditiveCharacter
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Adeles.IdeleModulus
+public import Lib.Adelic.Adeles.LocalFactors
+public import Lib.Adelic.Unitary.Defs
+public import Lib.Cohomology.Etale.Basic
+public import Lib.DiscreteSeries.Bessel.Basic
+public import Lib.DiscreteSeries.Bessel.UnipotentHaarMeasure
+public import Lib.DiscreteSeries.Bruhat.FloorGroups
+public import Lib.DiscreteSeries.Haar.CayleyChart
+public import Lib.General.Groups.BesselGroups
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.HermitianMatrices
+public import Lib.General.LinearAlgebra.IntegralLattices
+public import Lib.General.Measure.HaarModulus
+public import Lib.General.Measure.IdempotentKernel
+public import Lib.General.Measure.IntegralOperators
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+public import Lib.General.NumberTheory.LatticeCovolumes
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.Shimura.Uniformisation.AdelicFrames
+public import Lib.Speed
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Category.Grp.AB
+public import Mathlib.Topology.UniformSpace.Uniformizable
+
+@[expose] public section
 
 /-!
 # The Bessel kernel and the integral of a class cutoff over the real unipotent group
@@ -186,7 +270,7 @@ lemma exists_classBasis_eq_fromBlocks {E : Type} [Field E] [CMType E] [HasPrimit
   -- The witness `M` is read off from the product of the block matrices that define `classBasis c`.
   use ?_, by
     simp [Matrix.fromBlocks_multiply, classBasis, toBesselH, besselLatticeBasis]
-    rfl
+    all_goals rfl
   -- det M is the determinant of the unitary representative of c over the conjugate of `S.piN`.
   -- Apply `genIndex` to the unitarity relation and to `piN_mul_star`, and take positive square
   -- roots.
@@ -215,7 +299,7 @@ lemma classUnipotent_sub_one_div_M_row_integral {E : Type} [Field E] [CMType E]
   have h_conj : finAdeleMatrix ((S.M : E)⁻¹ • ((γ : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) - 1)) *
       (classBasis c).val = (classBasis c).val * S.ideleM⁻¹ • (k - 1) := by
     simp [k, coe_translateByClassReps, Matrix.map_sub, -Nat.cast_mul, sub_mul, mul_assoc, mul_sub]
-    rfl
+    all_goals rfl
   have h_level : S.translateByClassReps c c γ ∈ S.principalLevel := γ.2.2
   have h_int : (S.ideleM⁻¹ • (k - 1)) (inl a) j ∈ Ô E :=
     (S.principalLevel_eq_unitaryLevel.le h_level).2 _ j

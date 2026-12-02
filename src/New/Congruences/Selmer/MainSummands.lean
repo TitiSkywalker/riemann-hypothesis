@@ -1,6 +1,70 @@
-import New.Congruences.GaloisRepresentations.AttachedRepresentations
-import New.Congruences.LocalLoss.LocalLattices
-import New.Congruences.Selmer.SelmerData
+module
+
+public import New.Congruences.Selmer.SelmerData
+public import New.Congruences.LocalLoss.LocalLattices
+public import New.Congruences.GaloisRepresentations.AttachedRepresentations
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Bool
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Nat.Simproc
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Ring.Int
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.ClassField.GaloisCohomology.TameSelmerCocycles
+public import Lib.ClassField.Global.CMSplittingCharacters
+public import Lib.ClassField.Local.ArtinMap
+public import Lib.ClassField.LocalDuality.CrystallineDuality
+public import Lib.ClassField.Places.DecompositionCompletion
+public import Lib.ClassField.Places.GaloisDefs
+public import Lib.ClassField.Places.ProfiniteGalois
+public import Lib.ClassField.Places.ValuationSubrings
+public import Lib.Cohomology.Etale.Basic
+public import Lib.GaloisRep.Main.LocalConditions
+public import Lib.GaloisRep.Main.SelmerModules
+public import Lib.GaloisRep.Pseudocharacter.SemisimpleRepresentations
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.Algebra.FittingIdealsAndLengths
+public import Lib.General.NumberTheory.CoefficientRings
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+public import Lib.General.NumberTheory.PadicLimitsValuation
+public import Lib.PadicHodge.BlochKato
+public import Lib.PadicHodge.Crystalline.Basic
+public import Lib.PadicHodge.PeriodRings.AxTheorem
+public import Lib.Speed
+public import Mathlib.Topology.Algebra.Module.Compact
+
+@[expose] public section
 
 /-!
 # Main summands are Selmer data

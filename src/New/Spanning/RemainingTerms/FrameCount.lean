@@ -1,5 +1,63 @@
-import Lib.Base
-import New.Spanning.Unfolding.ReducedPoints
+module
+
+public import New.Spanning.Unfolding.ReducedPoints
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Batteries.Tactic.PermuteGoals
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lean.Meta.Tactic.NormCast
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Adeles.IdeleModulus
+public import Lib.Adelic.Witt.WittTheorem
+public import Lib.Base
+public import Lib.DiscreteSeries.Bessel.Basic
+public import Lib.DiscreteSeries.Bruhat.FloorGroups
+public import Lib.General.Analysis.GaussianIntegral
+public import Lib.General.Groups.BesselGroups
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.HermitianMatrices
+public import Lib.General.LinearAlgebra.IntegralLattices
+public import Lib.General.Measure.HaarModulus
+public import Lib.General.NumberTheory.SUnitsAndClassNumber
+public import Lib.Speed
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Tactic.Core
+public import Mathlib.Tactic.FailIfNoProgress
+public import Mathlib.Tactic.NthRewrite
+
+@[expose] public section
 
 /-!
 # Frames of near terms: short shared vectors and moves between frames

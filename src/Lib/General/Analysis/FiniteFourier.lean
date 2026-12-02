@@ -1,6 +1,44 @@
-import Lib.Speed
-import Mathlib
-import Lake.Build.Trace
+module
+
+public import Lib.Speed
+public import Aesop.BuiltinRules
+public import Batteries.Tactic.Init
+public import Init.BinderNameHint
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.NeZero
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lake.Build.Trace
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.CategoryTheory.Category.Basic
+public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
+public import Mathlib.NumberTheory.MulChar.Basic
+public import Mathlib.NumberTheory.MulChar.Lemmas
+public import Mathlib.RingTheory.PiTensorProduct
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.RingTheory.WittVector.IsPoly
+public import Mathlib.Tactic.Basic
+public import Mathlib.Tactic.Basify
+public import Mathlib.Tactic.ENatToNat
+public import Mathlib.Tactic.Polynomial.Basic
+public import Mathlib.Tactic.ReduceModChar
+public import Mathlib.Tactic.Widget.Calc
+
+@[expose] public section
 
 /-!
 # Orthogonality, Fourier inversion and matrix Gauss sums over a finite ring

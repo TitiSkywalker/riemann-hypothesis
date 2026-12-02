@@ -1,8 +1,75 @@
-import New.Determinant.AuxiliaryForms.RegularParameters
-import New.Spanning.MainTerm.BadTypes
-import New.Spanning.Multiplicities.EqualMultiplicities
-import New.Spanning.Unfolding.Moments
-import New.Spanning.Unfolding.SeriesPeriod
+module
+
+public import New.Determinant.AuxiliaryForms.RegularParameters
+public import New.Spanning.MainTerm.BadTypes
+public import New.Spanning.Multiplicities.EqualMultiplicities
+public import New.Spanning.Unfolding.SeriesPeriod
+public import New.Spanning.Unfolding.Moments
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.OfScientific.Basic
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Config
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Ordered.Linarith
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Ring.OfScientific
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Adeles.StrongApproximation
+public import Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
+public import Lib.Adelic.AutomorphicForms.Basic
+public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
+public import Lib.Adelic.AutomorphicForms.RealConvolution
+public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
+public import Lib.Adelic.Hecke.Basic
+public import Lib.Adelic.Hecke.ClassSums
+public import Lib.Adelic.Reduction.DefiniteClassSums
+public import Lib.Adelic.Unitary.CongruenceLevels
+public import Lib.Adelic.Unitary.Defs
+public import Lib.DiscreteSeries.Character.FormalDegree
+public import Lib.DiscreteSeries.Character.WeylCharacterFormula
+public import Lib.DiscreteSeries.FlenstedJensen.Defs
+public import Lib.DiscreteSeries.Haar.CayleyChart
+public import Lib.DiscreteSeries.Holomorphic.MaximalCompactMinors
+public import Lib.GLn.SchurModule.Basic
+public import Lib.GLn.SchurModule.SchurOrthogonality
+public import Lib.General.Groups.BesselGroups
+public import Lib.General.Groups.CharacterTheory
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.HermitianMatrices
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+public import Lib.LocalGL.Green.LabelCharacters
+public import Lib.LocalGL.Green.TauFunctions
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.SiegelWeil.Mass
+public import Lib.Speed
+public import Lib.Weil.DualPair.FiniteAction
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # The dimension of the target and one good translate of the Poincaré map

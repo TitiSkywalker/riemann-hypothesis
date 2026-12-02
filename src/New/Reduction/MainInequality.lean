@@ -1,5 +1,48 @@
-import New.Determinant.Twist.LongForms
-import New.Reduction.ShortAndEnough
+module
+
+public import New.Reduction.ShortAndEnough
+public import New.Determinant.Twist.LongForms
+public import Aesop.BuiltinRules
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.OfScientific.Basic
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Config
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Ordered.Linarith
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Ring.OfScientific
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lean.Meta.Tactic.NormCast
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.AutomorphicForms.Basic
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
+public import Lib.Adelic.Unitary.Defs
+public import Lib.GLn.SchurModule.Basic
+public import Lib.General.Groups.CongruenceSubgroups
+
+@[expose] public section
 
 /-!
 # The main inequality

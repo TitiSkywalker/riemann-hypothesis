@@ -1,5 +1,69 @@
-import New.Spanning.Bessel.Orthonormality
-import New.Spanning.Unfolding.CutoffIntegral
+module
+
+public import New.Spanning.Bessel.Orthonormality
+public import New.Spanning.Unfolding.CutoffIntegral
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Nat.Simproc
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.GetElem
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Lean.Meta.Tactic.NormCast
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Hecke.ClassSums
+public import Lib.Adelic.Unitary.Defs
+public import Lib.Cohomology.Etale.Basic
+public import Lib.DiscreteSeries.Bessel.Basic
+public import Lib.DiscreteSeries.Bessel.UnipotentHaarMeasure
+public import Lib.DiscreteSeries.Bruhat.FloorGroups
+public import Lib.DiscreteSeries.Haar.CayleyChart
+public import Lib.General.Groups.BesselGroups
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.Measure.IdempotentKernel
+public import Lib.General.Measure.IntegralOperators
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.Speed
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Tactic.Linarith.Preprocessing
+
+@[expose] public section
 
 /-!
 # Sums of amplitudes over blocks

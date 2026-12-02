@@ -1,6 +1,60 @@
-import Lib.Weil.Periods.LatticeBounds
-import New.UpperBound.Seesaw.IntegralAsCosetSum
-import New.UpperBound.Seesaw.UnfoldingStages
+module
+
+public import New.UpperBound.Seesaw.IntegralAsCosetSum
+public import New.UpperBound.Seesaw.UnfoldingStages
+public import Aesop.BuiltinRules
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.GrindInstances.Ring.Int
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Adeles.StrongApproximation
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.Adelic.Hecke.Basic
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.Unitary.CongruenceLevels
+public import Lib.Adelic.Unitary.Defs
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.Speed
+public import Lib.Weil.Periods.Grading
+public import Lib.Weil.Periods.LatticeBounds
+public import Lib.Weil.Periods.PointLattice
+public import Lib.Weil.Unramified.HeckeGL
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # The outer variables: finitely many classes, with weights

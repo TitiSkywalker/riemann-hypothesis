@@ -1,4 +1,46 @@
-import Lib.Weil.DualPair.KernelLaws
+module
+
+public import Lib.Weil.DualPair.KernelLaws
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Batteries.Tactic.Congr
+public import Init.ByCases
+public import Init.Classical
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ordered.Linarith
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Flipping a dual pair by adjoints: Weil actions and theta kernels modulo ideals
@@ -339,13 +381,13 @@ noncomputable def Modulus.flipScalar (n := Unit) [Fintype n] [DecidableEq n] : G
 /-- The Heisenberg translate of the vacuum of a space `X` by the finite vector with entries
 −α w_i / 𝔪.generator at the places dividing 𝔪 and 0 at the other places (`New.finVec` multiplies
 by α), for an integral vector `w`. -/
-private def Modulus.vacTranslate {ι : Type} [Fintype ι] [DecidableEq ι] {r : ι → ℤˣ}
+def Modulus.vacTranslate {ι : Type} [Fintype ι] [DecidableEq ι] {r : ι → ℤˣ}
     (X : Space E ι r) (w : ι → Ô E) : 𝒮 X :=
   X.ϱ (finVec (idem 𝔪.places • -(↑𝔪.generator⁻¹ : 𝔸f E) • Subtype.val ∘ w)) X.vacElem
 
 /-- The translate of the vacuum by a vector above 𝔪 is the operator named by the indicator of the
 translated integral box, applied to the vacuum. -/
-private lemma Modulus.vacTranslate_eq_schrodingerOp_boxIndicator {ι : Type} [Fintype ι]
+lemma Modulus.vacTranslate_eq_schrodingerOp_boxIndicator {ι : Type} [Fintype ι]
     [DecidableEq ι] {r : ι → ℤˣ} (X : Space E ι r) (w : ι → Ô E) :
     𝔪.vacTranslate X w =
       X.schrodingerOp 𝔪.places
@@ -380,7 +422,7 @@ constant C, with |C|² = N𝔪^(mn), such that ω_{a,b}(u, 1) sends the vacuum t
 (`New.Modulus.vacTranslate`) by every integral w to C times the operator named by the lift of the
 point mass at the class of w modulo 𝔪, applied to the vacuum. Here ω_{a,b} is `New.pairWeil` of the
 pair (V, S), and N𝔪 is the number of elements of O_E/𝔪. -/
-private lemma Modulus.exists_pairWeil_vacTranslate (V : Space E m (-t)) (a b : AutChar E) :
+lemma Modulus.exists_pairWeil_vacTranslate (V : Space E m (-t)) (a b : AutChar E) :
     ∃ C : ℂ, ‖C‖ ^ 2 = card 𝔪.ResidueRing ^ (card m * card n) ∧ ∀ w : n × m → Ô E,
       pairWeil V S a b ((1, scalarFin m (divStar (star 𝔪.generator))), 1, 1)
           (𝔪.vacTranslate (V.hom S) w) =
@@ -432,7 +474,7 @@ space of rank m with signs −t, and v an integral n × m matrix. The flip φ = 
 the unit −c carries the vacuum translate by v (`New.Modulus.vacTranslate`) of Hom(V, S) to the
 operator of Hom(S, T) named by the lift of the character ρ ↦ ψ(tr(ρ v)) modulo 𝔪, applied to the
 vacuum; here ψ is `New.Modulus.primAddChar` shifted by −c̄. -/
-private lemma Modulus.flipCoords_map_vacTranslate {c : (Ô E)ˣ}
+lemma Modulus.flipCoords_map_vacTranslate {c : (Ô E)ˣ}
     (hc_neg : star ((-c : (Ô E)ˣ) : 𝔸f E) * ((-c : (Ô E)ˣ) : 𝔸f E) = -1) (V : Space E m (-t))
     (v : Matrix n m (Ô E)) :
     (flipCoords (s := s) hc_neg (neg_neg t).symm).map (𝔪.vacTranslate (V.hom S) (matrixToVec v)) =

@@ -1,6 +1,82 @@
-import Lib.CM.FiniteLattices
-import Lib.Weil.Construction.CanonicalTheta
-import New.Derivatives.Vacuum.TightFrames
+module
+
+public import New.Derivatives.Vacuum.TightFrames
+public import Aesop.BuiltinRules
+public import Batteries.Classes.RatCast
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderNameHint
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lean.Meta.Tactic.NormCast
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Adeles.StrongApproximation
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.Adelic.Landherr
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.Unitary.Defs
+public import Lib.CM.ChowlaSelberg
+public import Lib.CM.ConjugateCurve
+public import Lib.CM.FiniteLattices
+public import Lib.CM.GoodReduction
+public import Lib.CM.Sigma.Basic
+public import Lib.CM.Sigma.ThetaSections
+public import Lib.Cohomology.Etale.Basic
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.Algebra.IntegralPowerSeries
+public import Lib.General.Analysis.MeanValueAndTaylor
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.PolarDecomposition
+public import Lib.General.Measure.IdempotentKernel
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.Speed
+public import Lib.Weil.Construction.AdelicRepresentation
+public import Lib.Weil.Construction.CanonicalTheta
+public import Lib.Weil.Construction.FiniteMultiplier
+public import Lib.Weil.Construction.FourierInversion
+public import Lib.Weil.Construction.HeisenbergModel
+public import Lib.Weil.Construction.ThetaDictionary
+public import Lib.Weil.Construction.ThetaJets
+public import Lib.Weil.Construction.VacuumProjections
+public import Lib.Weil.Construction.WeilData
+public import Lib.Weil.MixedModel.NamedData
+public import Lib.Weil.MixedModel.RealTheta
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.RingTheory.PiTensorProduct
+public import Mathlib.Tactic.Linarith.Lemmas
+
+@[expose] public section
 
 /-!
 # The integral vacuum θ°: integrality and bounds of its values, standard data at p

@@ -1,5 +1,55 @@
-import Lib.ClassField.GaloisCohomology.KummerCyclicClasses
-import Lib.PadicHodge.Crystalline.Basic
+module
+
+public import Lib.ClassField.GaloisCohomology.KummerCyclicClasses
+public import Lib.PadicHodge.Crystalline.Basic
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Bootstrap
+public import Init.Data.Int.DivMod.Lemmas
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Coprime
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Dvd
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Init.TacticsExtra
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.GroupTheory.Nilpotent
+
+@[expose] public section
 
 /-!
 # Tame inertia, Frobenius on roots of unity over ℚ_p, the cyclotomic character, Weil pairs
@@ -191,7 +241,7 @@ lemma IsLocalGalois.exists_inertia_smul_eq_of_pow_eq {x y : Ω} {n : ℕ} (hn_po
 `f g ^ n = 1` for all `g`; let `n` be a unit of `A` and `y₁ ^ (n ^ M * n) = π` for the
 uniformiser `π` (the section hypothesis `hπ`). Then every element of inertia that fixes `y₁` lies
 in the kernel of `f`. -/
-private lemma IsLocalGalois.stabilizer_le_ker_of_pow_eq {P : Type*} [Monoid P] {n : ℕ}
+lemma IsLocalGalois.stabilizer_le_ker_of_pow_eq {P : Type*} [Monoid P] {n : ℕ}
     (hn : A.valuation n = 1) (f : inertiaGroup Γ A →* P) (hf : f.ker.IsOpen)
     (hP : ∀ g : inertiaGroup Γ A, f g ^ n = 1) {M : ℕ} (card_dvd : f.ker.index ∣ n ^ M) {y₁ : Ω}
     (hy : y₁ ^ (n ^ M * n) = algebraMap k Ω π) :
@@ -240,7 +290,7 @@ lemma IsFrob.conj_mem_inertiaGroup {q : ℕ} {φ : Γ} (hφ : IsFrob A q φ) (s 
 omit hπ in
 /-- If `f` is trivial on the stabiliser of `y` in inertia (where `y ^ n = π`), then `f g = f s ^ i`
 whenever `g` moves `y` by the `i`-th power of the ratio by which `s` moves it. -/
-private lemma map_eq_pow_of_smul_div_eq (hn : A.valuation n = 1) (hy : y ^ n = algebraMap k Ω π)
+lemma map_eq_pow_of_smul_div_eq (hn : A.valuation n = 1) (hy : y ^ n = algebraMap k Ω π)
     {P : Type*} [Monoid P] {f : inertiaGroup Γ A →* P}
     (h_stab : stabilizer (inertiaGroup Γ A) y ≤ f.ker) (s g : inertiaGroup Γ A) (i : ℕ)
     (h_eq : (g : Γ) • y / y = ((s : Γ) • y / y) ^ i) : f g = f s ^ i := by

@@ -1,6 +1,74 @@
-import Lib.ClassField.GreenbergWiles.RelationsModL
-import Lib.GaloisRep.Main.Defs
-import New.Congruences.FirstOrder.EvenClasses
+module
+
+public import New.Congruences.FirstOrder.EvenClasses
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Gcd
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.ClassField.GaloisCohomology.TameSelmerCocycles
+public import Lib.ClassField.Global.AlbertBrauerHasseNoether
+public import Lib.ClassField.Global.CMSplittingCharacters
+public import Lib.ClassField.GreenbergWiles.Relations
+public import Lib.ClassField.GreenbergWiles.RelationsModL
+public import Lib.ClassField.GreenbergWiles.SelmerLevels
+public import Lib.ClassField.GreenbergWiles.SplitPrimeReciprocity
+public import Lib.ClassField.Local.ArtinMap
+public import Lib.ClassField.Places.DecompositionCompletion
+public import Lib.ClassField.Places.DecompositionCyclotomic
+public import Lib.ClassField.Places.GaloisDefs
+public import Lib.ClassField.Places.ProfiniteGalois
+public import Lib.ClassField.Places.ValuationSubrings
+public import Lib.GaloisRep.Main.Defs
+public import Lib.GaloisRep.Main.SelmerModules
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.Algebra.FittingIdealsAndLengths
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.Groups.ProfiniteCharacters
+public import Lib.General.NumberTheory.CoefficientRings
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+public import Lib.General.NumberTheory.PadicLimitsValuation
+public import Lib.General.Topology
+public import Lib.Speed
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Module.CharacterModule
+public import Mathlib.GroupTheory.IndexNormal
+public import Mathlib.GroupTheory.Nilpotent
+public import Mathlib.RepresentationTheory.Invariants
+public import Mathlib.RingTheory.QuotSMulTop
+public import Mathlib.RingTheory.RamificationInertia.Inertia
+public import Mathlib.Topology.Instances.AddCircle.Defs
+public import Mathlib.Topology.Sheaves.Presheaf
+
+@[expose] public section
 
 /-!
 # Kummer maps

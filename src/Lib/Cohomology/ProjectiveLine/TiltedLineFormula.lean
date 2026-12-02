@@ -1,5 +1,39 @@
-import Lib.Cohomology.ProjectiveLine.PerfectLine
-import Lib.Cohomology.ProperBaseChange.Theorem
+module
+
+public import Lib.Cohomology.ProperBaseChange.Theorem
+public import Lib.Cohomology.ProjectiveLine.PerfectLine
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Bool
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Rat.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
+
+@[expose] public section
 
 /-!
 # Leray–Hirsch bases and the projective line formula for the tilted theory
@@ -850,7 +884,7 @@ lemma hasLineFormula_of_isTodaCancellation {B K : AbFunctor C} {i : W' ⟶ W} {�
 open Period in
 /-- The roots of unity `compatibleRootsOfUnity` of `A`, mapped to `ℂ_ℓ`, lift to a character `χ` of
 `ℚ` with values in `O^♭`: the untilt of `χ s` is the image of the root of unity at `s`. -/
-private lemma exists_tilt_lift_compatibleRootsOfUnity [Algebra A ℂ_[ℓ]] :
+lemma exists_tilt_lift_compatibleRootsOfUnity [Algebra A ℂ_[ℓ]] :
     ∃ χ : Multiplicative ℚ →* OFlat, ∀ s : Multiplicative ℚ,
       ((χ s).untilt : ℂ_[ℓ]) = algebraMap A ℂ_[ℓ]
         ((compatibleRootsOfUnity (A := A)).val s : A) := by
@@ -867,7 +901,7 @@ character of `ℚ` with values in `O^♭`, whose operators `1 - Δ` (`oneSub`, w
 commute with the gluing map (`oneSub_comp_gluing`). Let `f`, `α`, `κ` satisfy the three conditions
 of `exists_isTodaCancellation` for this square (`h_torus`, `h_disc`, `h_kummer`), with `κ` at the
 origin equal to `tateGen`. Then the class `η` is cancelled, with `ε` the generator `tateGen`. -/
-private lemma exists_isTodaCancellation_etaClass_of_squares [Algebra A ℂ_[ℓ]]
+lemma exists_isTodaCancellation_etaClass_of_squares [Algebra A ℂ_[ℓ]]
     (χ : Multiplicative ℚ →* OFlat)
     (f : freeAb twoDiscs ⟶ (cocycle (genericTestOver A)).extension.X₂)
     (α : freeAb (tiltPointsSum pointOrTorus) ⟶ (kummerSeq (genericTestOver A)).X₂)

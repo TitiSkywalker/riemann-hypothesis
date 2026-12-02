@@ -1,10 +1,115 @@
-import Lib.Weil.Periods.Unfolding
-import New.UpperBound.Objects.CharactersAtLevel
-import New.UpperBound.Objects.RowChain
-import New.UpperBound.Seesaw.Frequency
-import New.UpperBound.Seesaw.GluedLevel
-import New.UpperBound.Seesaw.LevelIdeles
-import New.UpperBound.Seesaw.Sandwich
+module
+
+public import New.UpperBound.Seesaw.Sandwich
+public import New.UpperBound.Seesaw.GluedLevel
+public import New.UpperBound.Objects.CharactersAtLevel
+public import New.UpperBound.Objects.RowChain
+public import New.UpperBound.Seesaw.Frequency
+public import New.UpperBound.Seesaw.LevelIdeles
+public import Aesop.BuiltinRules
+public import Batteries.Data.Nat.Basic
+public import Batteries.Tactic.Congr
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Basic
+public import Init.Data.Int.DivMod.Bootstrap
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Order
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Prod
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Sum.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.GetElem
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lib.Adelic.Adeles.AdditiveCharacter
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Adeles.StrongApproximation
+public import Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
+public import Lib.Adelic.AutomorphicForms.Basic
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
+public import Lib.Adelic.Reduction.DefiniteClassSums
+public import Lib.Adelic.Reduction.FiniteVolume
+public import Lib.Adelic.Reduction.FirstMinimumShortBases
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.Unitary.CongruenceLevels
+public import Lib.Adelic.Unitary.Defs
+public import Lib.Adelic.Unitary.RationalPoints
+public import Lib.ClassField.HeckeCharacter.Basic
+public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+public import Lib.DiscreteSeries.Haar.CayleyChart
+public import Lib.DiscreteSeries.Theta.FockDualPair
+public import Lib.GLn.SchurModule.Basic
+public import Lib.General.Algebra.LevelModulus
+public import Lib.General.Algebra.MultivariatePolynomials
+public import Lib.General.Analysis.GaussianIntegral
+public import Lib.General.Analysis.HolomorphicIntegrals
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.HermitianMatrices
+public import Lib.General.LinearAlgebra.TensorChains
+public import Lib.General.Measure.IdempotentKernel
+public import Lib.General.Measure.IntegralOperators
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Lib.Speed
+public import Lib.Weil.CompactLift.DefiniteThetaLift
+public import Lib.Weil.CompactLift.ThetaKernelDefs
+public import Lib.Weil.Construction.AdelicRepresentation
+public import Lib.Weil.Construction.FiniteMultiplier
+public import Lib.Weil.Construction.HeisenbergModel
+public import Lib.Weil.Construction.ProductsAndTransport
+public import Lib.Weil.Construction.ThetaJets
+public import Lib.Weil.Construction.VacuumProjections
+public import Lib.Weil.Construction.WeilData
+public import Lib.Weil.DualPair.Defs
+public import Lib.Weil.DualPair.FiniteAction
+public import Lib.Weil.DualPair.Flip
+public import Lib.Weil.DualPair.MixedModel
+public import Lib.Weil.DualPair.TwoEdges
+public import Lib.Weil.DualPair.WeilAction
+public import Lib.Weil.Fock.Basic
+public import Lib.Weil.Fock.PolynomialVectors
+public import Lib.Weil.MixedModel.AdaptedSplitting
+public import Lib.Weil.MixedModel.IsotropicSplitting
+public import Lib.Weil.MixedModel.RealTheta
+public import Lib.Weil.MixedModel.ZeroTerm
+public import Lib.Weil.Periods.BesselIntegral
+public import Lib.Weil.Periods.ConstantTerm
+public import Lib.Weil.Periods.Equivariant
+public import Lib.Weil.Periods.Grading
+public import Lib.Weil.Periods.PointLattice
+public import Lib.Weil.Periods.Unfolding
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+
+@[expose] public section
 
 /-!
 # Unfolding the chain of lifts: double lifts and the functions of the unfolding

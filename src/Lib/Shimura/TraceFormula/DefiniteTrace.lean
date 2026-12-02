@@ -1,5 +1,50 @@
-import Lib.Adelic.Reduction.FiniteVolume
-import Lib.Shimura.Transfer.MarkedPairs
+module
+
+public import Lib.Adelic.Reduction.FiniteVolume
+public import Lib.Shimura.Transfer.MarkedPairs
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Classes.RatCast
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Conv
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Module.Basic
+public import Init.Grind.Norm
+public import Init.Grind.Ordered.Linarith
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unitary
+public import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
+
+@[expose] public section
 
 /-!
 # Trace formula for algebraic forms, finiteness of signed frame classes, the definite side
@@ -59,7 +104,7 @@ open Function LinearMap New Finset Variety
 /-- Let `S g` be finite sets of elements of `Γ` with `γ ∈ S g ↔ g⁻¹ * (e γ * r) ∈ K`, empty for
 `g ∈ D`. Then for every `v ∈ W` the function `g ↦ ∑ γ ∈ S g, ρ γ v` is equivariant along `e`
 (it lies in `ρ.coindV e`), vanishes on `D` and is right `K`-invariant. -/
-private lemma New.pi_sum_apply_mem_coindV_inf_levelSpace {A G Γ W : Type*} [Field A] [Group G]
+lemma New.pi_sum_apply_mem_coindV_inf_levelSpace {A G Γ W : Type*} [Field A] [Group G]
     [Group Γ] [AddCommGroup W] [Module A W] {e : Γ →* G} {ρ : Representation A Γ W}
     {K : Subgroup G} {D : Set G} (r : G) (S : G → Finset Γ)
     (h_mem_S : ∀ (g : G) (γ : Γ), γ ∈ S g ↔ g⁻¹ * (e γ * r) ∈ K) (h_empty : ∀ g ∈ D, S g = ∅)
@@ -83,7 +128,7 @@ automorphism of `G` preserving `K`, and let `T` send `F` to the right translate 
 the group ring element `a`. Then the trace of `T ∘ J ∘ (F ↦ F r) ∘ ι` on `M` is `∑ᶠ γ, cosetFn K a
 (r⁻¹ * σ (e γ) * σ r) * trace (s * ρ γ)`. Here `cosetFn K a x` is the sum of the coefficients `a g`
 over the `g` with `g K = x K`. -/
-private lemma New.trace_mul_comp_proj_comp_eq_finsum_cosetFn {A G Γ W M : Type*} [Field A]
+lemma New.trace_mul_comp_proj_comp_eq_finsum_cosetFn {A G Γ W M : Type*} [Field A]
     [Group G] [Group Γ] [AddCommGroup W] [Module A W] [Module.Finite A W] [AddCommGroup M]
     [Module A M] [Module.Finite A M] {e : Γ →* G} {ρ : Representation A Γ W} {K : Subgroup G}
     (ι : M →ₗ[A] G → W) (r : G) (S : G → Finset Γ)
@@ -212,7 +257,7 @@ lemma New.Variety.exists_star_mul_mul_mem_unitary {n : Type*} [Fintype n] [Decid
 /-- There is a compact set `B` of adelic matrices such that every frame `x` for an invertible
 rational form `J` (that is, `xᴴ J x` is a unit of `Ẑ` times `1`) can be completed by archimedean
 components `a` to an adelic matrix `g = (a, x)` whose Gram matrix `gᴴ J g` lies in `B`. -/
-private lemma New.Variety.exists_isCompact_gram_mkAdelicGL_mem (E n : Type) [Field E] [CMBase E]
+lemma New.Variety.exists_isCompact_gram_mkAdelicGL_mem (E n : Type) [Field E] [CMBase E]
     [Fintype n] [DecidableEq n] :
     ∃ B : Set (GL n (𝔸 E)), IsCompact B ∧
       ∀ (J : GL n E) (x : GL n (𝔸f E)), IsFrameFor J.val x →
@@ -248,7 +293,7 @@ private lemma New.Variety.exists_isCompact_gram_mkAdelicGL_mem (E n : Type) [Fie
 
 /-- If `r` and `y` are frames for the same rational form `β` and lie in one coset of `V`, then
 `r` and `Y y`, for `Y` in `GL_n(E)`, lie in one double coset `GL_n(E) r (GU E n ⊓ V)`. -/
-private lemma New.Variety.doubleCoset_mk_eq_of_isFrameFor {E n : Type} [Field E] [CMBase E]
+lemma New.Variety.doubleCoset_mk_eq_of_isFrameFor {E n : Type} [Field E] [CMBase E]
     [Fintype n] [DecidableEq n] {V : Subgroup (GL n (𝔸f E))} {β : Matrix n n E}
     {r y : GL n (𝔸f E)} (hr : IsFrameFor β r) (hy : IsFrameFor β y)
     (h_coset : (r : GL n (𝔸f E) ⧸ V) = (y : GL n (𝔸f E) ⧸ V)) (Y : GL n E) :
@@ -329,6 +374,7 @@ open Set DoubleCoset Quotient Submodule
 open scoped NumberField
 
 namespace New.Variety
+open scoped NumberField
 
 variable {E : Type} [Field E] [CMBase E] {n : Type} [Fintype n] [DecidableEq n] (𝔑 : 𝓞 E) {W : Type}
   [AddCommGroup W] [Module ℂ W] (ξ : Representation ℂ (GL n E) W)
@@ -375,11 +421,12 @@ abbrev DefiniteClass : Type :=
 end New.Variety
 
 namespace New.Variety
+open scoped NumberField
 
 variable {E : Type} [Field E] [CMBase E] {n : Type} [Fintype n] [DecidableEq n] {𝔑 : 𝓞 E} {W : Type}
   [AddCommGroup W] [Module ℂ W] (ξ : Representation ℂ (GL n E) W)
 
-private lemma mem_GU_of_mem_levelGU {k : GL n (𝔸f E)} (hk : k ∈ levelGU n 𝔑) : k ∈ GU E n :=
+lemma mem_GU_of_mem_levelGU {k : GL n (𝔸f E)} (hk : k ∈ levelGU n 𝔑) : k ∈ GU E n :=
   levelGU_le_GU hk
 
 /-- At a neat level `𝔑` there are only finitely many definite classes. -/
@@ -391,6 +438,7 @@ lemma finite_definiteClass (hN : IsNeat n 𝔑) : Finite (DefiniteClass n 𝔑) 
   exact Set.Finite.to_subtype (h_classes_finite.subset fun c hc ↦ ⟨c.out, ⟨1, hc⟩, c.out_eq⟩)
 
 namespace DefiniteClass
+open scoped NumberField
 
 /-- The chosen representative `x_j` of the definite class `j`. -/
 def frame (j : DefiniteClass n 𝔑) : GL n (𝔸f E) := j.val.out

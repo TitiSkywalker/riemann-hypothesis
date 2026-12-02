@@ -1,5 +1,45 @@
-import Lib.SiegelWeil.Formula.WeilRange
-import Lib.SiegelWeil.UnramifiedSeries.VacuumCoefficients
+module
+
+public import Lib.SiegelWeil.UnramifiedSeries.VacuumCoefficients
+public import Lib.SiegelWeil.Formula.WeilRange
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Order.Lemmas
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Doubling: clean data, the doubling identity and the inner product formula

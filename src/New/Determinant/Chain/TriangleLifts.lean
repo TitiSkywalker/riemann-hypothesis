@@ -1,6 +1,89 @@
-import New.Determinant.AuxiliaryForms.PathData
-import New.Determinant.Norms.AdjointThetaLift
-import New.Determinant.Exchange.RemovingPlanes
+module
+
+public import New.Determinant.Exchange.RemovingPlanes
+public import New.Determinant.AuxiliaryForms.PathData
+public import New.Determinant.Norms.AdjointThetaLift
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Bool
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.NeZero
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Subtype.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Ring.Nat
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.AutomorphicForms.Basic
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.Adelic.AutomorphicForms.RealConvolution
+public import Lib.Adelic.Hecke.Basic
+public import Lib.Adelic.Reduction.FiniteVolume
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.Unitary.CongruenceLevels
+public import Lib.Adelic.Unitary.Defs
+public import Lib.ClassField.HeckeCharacter.Basic
+public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+public import Lib.ClassField.HeckeCharacter.TameModulus
+public import Lib.DiscreteSeries.FlenstedJensen.Defs
+public import Lib.DiscreteSeries.Theta.FockDualPair
+public import Lib.General.Algebra.LevelModulus
+public import Lib.General.Analysis.FiniteFourier
+public import Lib.General.Analysis.GaussianIntegral
+public import Lib.General.Analysis.HolomorphicIntegrals
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.BlockEmbeddings
+public import Lib.SiegelWeil.RallisInner.Doubling
+public import Lib.SiegelWeil.RallisInner.SharpData
+public import Lib.SiegelWeil.UnramifiedSeries.VacuumCoefficients
+public import Lib.Speed
+public import Lib.Weil.Construction.AdelicRepresentation
+public import Lib.Weil.Construction.HeisenbergModel
+public import Lib.Weil.Construction.VacuumProjections
+public import Lib.Weil.Construction.WeilData
+public import Lib.Weil.DualPair.Defs
+public import Lib.Weil.DualPair.FiniteAction
+public import Lib.Weil.DualPair.Flip
+public import Lib.Weil.DualPair.KernelDecay
+public import Lib.Weil.DualPair.KernelLaws
+public import Lib.Weil.DualPair.ThetaLiftConvergence
+public import Lib.Weil.DualPair.WeilAction
+public import Lib.Weil.Fock.Basic
+public import Lib.Weil.Lift
+public import Lib.Weil.MixedModel.NamedData
+public import Lib.Weil.Seesaw
+
+@[expose] public section
 
 /-!
 # Theta lifts as a triangle of arrows: spaces, lifts, descents and the first lift

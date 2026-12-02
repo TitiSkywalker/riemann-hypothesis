@@ -1,5 +1,35 @@
-import Lib.PadicHodge.Crystalline.HodgeTateJumps
-import Lib.PadicHodge.Crystalline.Regularity
+module
+
+public import Lib.PadicHodge.Crystalline.HodgeTateJumps
+public import Lib.PadicHodge.Crystalline.Regularity
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.NeZero
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Period matrices over a chart: lattice bases and existence for crystalline lattices
@@ -235,7 +265,7 @@ lemma frobEnd_extendToBPlus_eq_extendToBPlus_frobEnd_of_comm {f f' : Ainf →ₗ
 /-- Let `ψ` be a right inverse of `φ = frobEnd` on `A_inf`, and let `φ` be injective. For an
 `S`-linear map `f` on `A_inf`, the map `ψ ∘ f ∘ φ` is again `S`-linear, since `φ` maps `S` into
 itself. -/
-private noncomputable def frobeniusConj (f : Ainf →ₗ[c.S] Ainf) {ψ : Ainf → Ainf}
+noncomputable def frobeniusConj (f : Ainf →ₗ[c.S] Ainf) {ψ : Ainf → Ainf}
     (φ_inj : Injective (frobEnd : Ainf → Ainf)) (hψ : ∀ a : Ainf, frobEnd (ψ a) = a) :
     Ainf →ₗ[c.S] Ainf where
   toFun := ψ ∘ f ∘ frobEnd
@@ -541,7 +571,7 @@ lemma exists_spanning_matrix (hU : c.IsPeriodMatrix U h v) :
 
 omit [DecidableEq d] in
 /-- If `p` does not divide `δ`, then `δ ∣ l · (p ^ n x)` gives `δ ∣ l · x`. -/
-private lemma dvd_dotProduct_of_dvd_dotProduct_pow_smul {δ : Ainf} (hδ : ¬(p : Ainf) ∣ δ)
+lemma dvd_dotProduct_of_dvd_dotProduct_pow_smul {δ : Ainf} (hδ : ¬(p : Ainf) ∣ δ)
     (l x : d → Ainf) (n : ℕ) (h_dvd : δ ∣ l ⬝ᵥ p ^ n • x) : δ ∣ l ⬝ᵥ x := by
   rw [dotProduct_smul, nsmul_eq_mul, Nat.cast_pow] at h_dvd
   exact dvd_of_dvd_prime_pow_mul prime_p hδ h_dvd

@@ -1,7 +1,99 @@
-import Lib.GLn.SchurModule.Polarisation
-import New.Determinant.Exchange.TheoremForPartners
-import New.OneLift.ComparisonOperator.DeterminantProducts
-import New.OneLift.ComparisonOperator.OneExchange
+module
+
+public import New.OneLift.ComparisonOperator.OneExchange
+public import New.Determinant.Exchange.TheoremForPartners
+public import New.OneLift.ComparisonOperator.DeterminantProducts
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Batteries.Tactic.Trans
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Conv
+public import Init.Core
+public import Init.Data.Bool
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Basic
+public import Init.Data.Int.DivMod.Bootstrap
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Order
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Prod
+public import Init.Data.Rat.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Sum.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.AutomorphicForms.Basic
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.Adelic.Hecke.Basic
+public import Lib.Adelic.Hecke.ClassSums
+public import Lib.Adelic.Reduction.DefiniteClassSums
+public import Lib.Adelic.Reduction.FiniteVolume
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.Unitary.Defs
+public import Lib.Adelic.Witt.WittTheorem
+public import Lib.ClassField.HeckeCharacter.Basic
+public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+public import Lib.ClassField.HeckeCharacter.SplittingCharacters
+public import Lib.ClassField.HeckeCharacter.TameModulus
+public import Lib.DiscreteSeries.FlenstedJensen.Defs
+public import Lib.DiscreteSeries.Haar.CayleyChart
+public import Lib.DiscreteSeries.Haar.TotalMass
+public import Lib.DiscreteSeries.Holomorphic.MaximalCompactMinors
+public import Lib.GLn.SchurModule.GramMatrix
+public import Lib.GLn.SchurModule.Polarisation
+public import Lib.General.Algebra.LevelModulus
+public import Lib.General.Analysis.GaussianIntegral
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.BlockEmbeddings
+public import Lib.General.LinearAlgebra.HermitianMatrices
+public import Lib.General.LinearAlgebra.MatrixPolynomials
+public import Lib.General.LinearAlgebra.PartnerAlgebra
+public import Lib.General.Measure.IdempotentKernel
+public import Lib.PadicComparison.Descent.TestCategory
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Lib.SiegelWeil.Tower.FiniteTateIntegral
+public import Lib.Speed
+public import Lib.Weil.Construction.AdelicRepresentation
+public import Lib.Weil.Construction.CanonicalTheta
+public import Lib.Weil.Construction.HeisenbergModel
+public import Lib.Weil.Construction.VacuumProjections
+public import Lib.Weil.Construction.WeilData
+public import Lib.Weil.DualPair.Defs
+public import Lib.Weil.DualPair.KernelLaws
+public import Lib.Weil.DualPair.ThetaIntegrals
+public import Lib.Weil.DualPair.ThetaLiftConvergence
+public import Lib.Weil.DualPair.WeilAction
+public import Lib.Weil.Fock.Basic
+public import Lib.Weil.Fock.PolynomialVectors
+public import Lib.Weil.Fock.WeightedNorms
+public import Lib.Weil.MixedModel.NamedData
+public import Lib.Weil.MixedModel.SchwartzBruhat
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Analysis.Complex.MeanValue
+public import Mathlib.MeasureTheory.Integral.CircleAverage
+
+@[expose] public section
 
 /-!
 # Explicit real data: the exchange identity for a definite space with determinant data

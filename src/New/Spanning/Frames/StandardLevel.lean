@@ -1,6 +1,79 @@
-import Lib.SiegelWeil.OneVector.StandardQuadrics
-import New.Spanning.Frames.QuadricPlancherel
-import New.Spanning.Unfolding.BesselLevelStructure
+module
+
+public import New.Spanning.Unfolding.BesselLevelStructure
+public import New.Spanning.Frames.QuadricPlancherel
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.List.Basic
+public import Init.Data.List.FinRange
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Nat.Simproc
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.RArray
+public import Init.Data.Subtype.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Sum.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Ring.Int
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Lean.Meta.Tactic.NormCast
+public import Lib.Adelic.Adeles.LocalFactors
+public import Lib.Adelic.Witt.WittTheorem
+public import Lib.Base
+public import Lib.DiscreteSeries.Bruhat.FloorGroups
+public import Lib.DiscreteSeries.Bruhat.FloorMeasures
+public import Lib.DiscreteSeries.Bruhat.FourierKernels
+public import Lib.DiscreteSeries.Bruhat.QuadricBlocks
+public import Lib.GaloisRep.Hilbert90.UnitaryGroups
+public import Lib.General.Groups.BesselGroups
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.HermiteForm
+public import Lib.General.LinearAlgebra.IntegralLattices
+public import Lib.General.Measure.HaarModulus
+public import Lib.General.Measure.IdempotentKernel
+public import Lib.General.Measure.QuadricDisintegration
+public import Lib.General.Topology
+public import Lib.SiegelWeil.Mass
+public import Lib.SiegelWeil.OneVector.FinitePlaceDensity
+public import Lib.SiegelWeil.OneVector.StandardQuadrics
+public import Lib.Speed
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.Algebra.ProperConstSMul
+
+@[expose] public section
 
 /-!
 # Place data and gauges at a finite place from the lattice of integral vectors

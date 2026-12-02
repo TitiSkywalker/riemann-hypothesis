@@ -1,7 +1,27 @@
-import Lib.GaloisRep.Main.LocalConditions
-import Lib.PadicComparison.HodgeTate.GaloisWeight
-import Lib.PadicComparison.Primitive.ComparisonTheorem
-import Lib.PadicComparison.Primitive.Periods
+module
+
+public import Lib.GaloisRep.Main.LocalConditions
+public import Lib.PadicComparison.Primitive.Periods
+public import Lib.PadicComparison.HodgeTate.GaloisWeight
+public import Lib.PadicComparison.Primitive.ComparisonTheorem
+public import Aesop.BuiltinRules
+public import Init.Classical
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.SimpLemmas
+
+@[expose] public section
 
 /-!
 # The period map for ℓ-adic cohomology on p-adic tests, and Hodge–Tate weights
@@ -133,7 +153,7 @@ from `x`, and let `β` act as `σ` on the elements `θ (a ⊗ 1 ⊗ w)` with `w`
 (`ActsAsOnFrobeniusFixed`). Then the comparison `x ↦ γ (σ a ⊗ x)` is the comparison
 `x ↦ γ (a ⊗ x)` followed by `β`, since Witt vectors of locally constant `𝔽_p`-valued functions are
 fixed by Frobenius. -/
-private lemma coeffHom_eq_coeffHom_trans_of_actsAsOnFrobeniusFixed
+lemma coeffHom_eq_coeffHom_trans_of_actsAsOnFrobeniusFixed
     (γ : genericTest ⋙ asModules (wittLocConst p) ⋙ tensorWith K K ⟶ Ψ)
     (hγ : ∀ (c : PadicTest) (a : K) (x : (wittLocConst p).obj (genericTest.obj c)),
       γ.app c (a ⊗ₜ x) =

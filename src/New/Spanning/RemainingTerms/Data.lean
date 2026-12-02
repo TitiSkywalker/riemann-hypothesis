@@ -1,6 +1,35 @@
-import New.Spanning.RemainingTerms.BorderedDeterminant
-import New.Spanning.RemainingTerms.Discriminants
-import New.Spanning.RemainingTerms.OrbitSize
+module
+
+public import New.Spanning.RemainingTerms.Discriminants
+public import New.Spanning.RemainingTerms.OrbitSize
+public import New.Spanning.RemainingTerms.BorderedDeterminant
+public import Aesop.BuiltinRules
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Adeles.IdeleModulus
+public import Lib.General.Groups.BesselGroups
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.IntegralLattices
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+public import Lib.Speed
+
+@[expose] public section
 
 /-!
 # The data of a term and of a pair of terms

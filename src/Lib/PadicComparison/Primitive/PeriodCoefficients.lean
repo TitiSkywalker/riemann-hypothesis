@@ -1,7 +1,38 @@
-import Lib.Cohomology.TorsionTheories
-import Lib.PadicComparison.Descent.AlmostDescent
-import Lib.PadicComparison.HodgeTate.GenericFibre
-import Lib.PadicHodge.ArtinSchreierSequence
+module
+
+public import Lib.PadicComparison.HodgeTate.GenericFibre
+public import Lib.Cohomology.TorsionTheories
+public import Lib.PadicComparison.Descent.AlmostDescent
+public import Lib.PadicHodge.ArtinSchreierSequence
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.NeZero
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Tilts and period coefficients of p-adic tests: products, comparisons, theories
@@ -192,7 +223,7 @@ open CategoryTheory TensorProduct Function Functor Module LinearMap AlgebraTenso
 /-- If `p * y` lies in `W(𝔪) = wittOfMaxIdeal`, for `𝔪` the maximal ideal of `O♭`, so does `y`:
 `W(𝔪)` is the kernel of the map to the Witt vectors of the residue field, a domain in which
 `p ≠ 0`. -/
-private lemma mem_wittOfMaxIdeal_of_natCast_mul_mem {p : ℕ} [ThePrime p] {y : Ainf}
+lemma mem_wittOfMaxIdeal_of_natCast_mul_mem {p : ℕ} [ThePrime p] {y : Ainf}
     (h : (p : Ainf) * y ∈ wittOfMaxIdeal) : y ∈ wittOfMaxIdeal := by
   aesop (add simp [wittOfMaxIdeal, p_nonzero])
 
@@ -245,7 +276,7 @@ to `O♭`-algebras with perfect values on which `pFlat` is regular, compared by 
 `C` and `C'` whose cohomology is taken. If the comparison is bijective for the coefficients
 `b ↦ b ⊗ (O♭ ⊗ S) ⊗ 𝔪`, then it is bijective for the coefficients `b ↦ ((S ⊗ W(𝔪)) ⊗ W(b))^`. Here
 `𝔪` is the maximal ideal of `O♭`, `W(𝔪) = wittOfMaxIdeal`, and `^` is the `p`-adic completion. -/
-private lemma CoeffCompBijective.completion_wittOfMaxIdeal_of_almostCoeff {C C' : Type 1}
+lemma CoeffCompBijective.completion_wittOfMaxIdeal_of_almostCoeff {C C' : Type 1}
     [Category C] [Category C'] {p : ℕ} [ThePrime p] {N : AbFunctor C} {N' : AbFunctor C'}
     {φ : C' ⥤ C} {α : N' ⟶ φ ⋙ N} {S : Type} [CommRing S] [Algebra Ainf S]
     (h_reg : IsSMulRegular S p) {ψ : C ⥤ CommAlg OFlat} {ψ' : C' ⥤ CommAlg OFlat}
@@ -348,7 +379,7 @@ private lemma CoeffCompBijective.completion_wittOfMaxIdeal_of_almostCoeff {C C' 
 `b ↦ S ⊗ W(b)` are isomorphic, for a period ring pair `(S, K)`: tensored with `W(b)`, the maps of
 `exists_comp_eq_tau_smul_id` compose to `τ`, a unit of `K`. Here `W(𝔪) = wittOfMaxIdeal`, for `𝔪`
 the maximal ideal of `O♭`. -/
-private lemma nonempty_completion_wittOfMaxIdeal_iso {p : ℕ} [ThePrime p] {S K : Type}
+lemma nonempty_completion_wittOfMaxIdeal_iso {p : ℕ} [ThePrime p] {S K : Type}
     [CommRing S] [Algebra Ainf S] [CommRing K] [Algebra S K] (hK : IsPeriodRingPair p S K) :
     Nonempty ((asModules (wittFunctor (k := OFlat)) ⋙ tensorWith S (S ⊗[Ainf] wittOfMaxIdeal)) ⋙
         moduleCompletion S p ⋙ tensorWith K K ≅
@@ -382,7 +413,7 @@ private lemma nonempty_completion_wittOfMaxIdeal_iso {p : ℕ} [ThePrime p] {S K
       refine funext fun a : K ⊗[S] Q.obj Y ↦ ?_
       -- Both sides are `τ • a`: `simp` unfolds the base change, and the rest is by definition.
       simp [tensorWith, algebraMap_smul]
-      rfl
+      all_goals rfl
     rw [h_fun]
     exact hK.isUnit_tau.smul_bijective
   exact ⟨isoOfAppBijective (whiskerRight u G) fun b ↦

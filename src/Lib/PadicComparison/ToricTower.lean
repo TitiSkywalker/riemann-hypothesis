@@ -1,4 +1,46 @@
-import Lib.PadicComparison.Descent.AlmostDescent
+module
+
+public import Lib.PadicComparison.Descent.AlmostDescent
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderNameHint
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Dvd
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Tactics
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.AddConstMap.Basic
+public import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
+
+@[expose] public section
 
 /-!
 # Wang sequence on C × Bℕ, lines, and root systems of units via periodic sequences
@@ -127,14 +169,14 @@ lemma TimesBNat.isLine_fst {X : C ⥤ Type 1} :
 
 /-- The retraction in the Wang sequence at one object, for a map `t` of a set `X` to itself: it
 sends `(x, 0)` to `0` and `(x, k + 1)` to its value at `(t x, k)` minus `(x, k)`. -/
-private def wangRetraction {X : Type 1} (t : X → X) : ℕ → X → FreeAbelianGroup (X × ULift.{1} ℕ)
+def wangRetraction {X : Type 1} (t : X → X) : ℕ → X → FreeAbelianGroup (X × ULift.{1} ℕ)
   | 0, _ => 0
   | k + 1, x => wangRetraction t k (t x) - of (x, ⟨k⟩)
 
 /-- The maps `(x, k) ↦ γ^k x` from `Y × ℕ` to `Y`, with `γ = shiftEnd Y 1`, are natural on
 C × Bℕ: a map `(f, j)` sends `(x, k)` to `(Y(f, 0) x, k + j)`, and `Y(f, j) ∘ γ^k` is
 `γ^(k + j) ∘ Y(f, 0)`. -/
-private lemma TimesBNat.shiftEnd_naturality {D D' : TimesBNat C} (f : D ⟶ D') :
+lemma TimesBNat.shiftEnd_naturality {D D' : TimesBNat C} (f : D ⟶ D') :
     (fst C ⋙ incl C ⋙ Y ⊗ natWithShift).map f ≫
         (↾fun x ↦ (shiftEnd Y x.2.down).asHom.app D'.1 x.1 :
           (fst C ⋙ incl C ⋙ Y ⊗ natWithShift).obj D' ⟶ Y.obj D') =
@@ -596,19 +638,19 @@ lemma injective_of_isCell {T : Type} [CommRing T] [IsCell p T] (g : OC →+* T) 
 
 /-- The map of tests `c ⟶ D` whose tilt agrees on constant sequences with the `O^♭`-algebra map `ϕ`
 from the periodic sequences over the tilt of `c` to the tilt of `D`. -/
-private def PadicTest.baseOfHom {c D : PadicTest}
+def PadicTest.baseOfHom {c D : PadicTest}
     (ϕ : periodicSeq c.TiltRing →ₐ[OFlat] D.TiltRing) : c ⟶ D :=
   tilt.preimage (X := c) (ofHom (ϕ.comp (toAlgHom OFlat c.TiltRing (periodicSeq c.TiltRing))))
 
 /-- The tilt of `PadicTest.baseOfHom ϕ` is `ϕ` on constant sequences. -/
-private lemma PadicTest.tiltMap_baseOfHom_apply {c D : PadicTest}
+lemma PadicTest.tiltMap_baseOfHom_apply {c D : PadicTest}
     (ϕ : periodicSeq c.TiltRing →ₐ[OFlat] D.TiltRing) (y : c.TiltRing) :
     tiltMap (baseOfHom ϕ).1 y = ϕ (algebraMap c.TiltRing (periodicSeq c.TiltRing) y) :=
   ConcreteCategory.congr_hom (tilt.map_preimage _) y
 
 /-- `PadicTest.baseOfHom ϕ` is the map of tests `f` whose tilt agrees with `ϕ` on constant
 sequences. -/
-private lemma PadicTest.baseOfHom_eq_of_forall_algebraMap {c D : PadicTest}
+lemma PadicTest.baseOfHom_eq_of_forall_algebraMap {c D : PadicTest}
     {ϕ : periodicSeq c.TiltRing →ₐ[OFlat] D.TiltRing} {f : c ⟶ D}
     (h_const :
       ∀ y : c.TiltRing, ϕ (algebraMap c.TiltRing (periodicSeq c.TiltRing) y) = tiltMap f.1 y) :
@@ -619,7 +661,7 @@ private lemma PadicTest.baseOfHom_eq_of_forall_algebraMap {c D : PadicTest}
 /-- A termwise relation between the untilts `♯` of two periodic sequences passes through `ϕ`: if
 `(w k)^♯ = t * (w' k)^♯` for every `k`, then `(ϕ w)^♯ = t' * (ϕ w')^♯`, where `t'` is the image of
 `t` under `PadicTest.baseOfHom ϕ`. -/
-private lemma PadicTest.untilt_map_eq_mul_of_forall {c D : PadicTest}
+lemma PadicTest.untilt_map_eq_mul_of_forall {c D : PadicTest}
     (ϕ : periodicSeq c.TiltRing →ₐ[OFlat] D.TiltRing) (t : c.ProdRing)
     (w w' : periodicSeq c.TiltRing) (hw : ∀ k : ℕ, (w.val k).untilt = t * (w'.val k).untilt) :
     (ϕ w).untilt = (baseOfHom ϕ).1 t * (ϕ w').untilt := by
@@ -641,7 +683,7 @@ private lemma PadicTest.untilt_map_eq_mul_of_forall {c D : PadicTest}
 the periodic sequences `x n` over the tilt of `c` have untilts `k ↦ ζ n ^ k * r n`. For a map of
 tests `f : c ⟶ D` and a character `u` in the ring of `D` with `u 1 = f (r 1)`, exactly one `ϕ`
 from the periodic sequences to the tilt of `D` has `baseOfHom ϕ = f` and `(ϕ (x n))^♯ = u n`. -/
-private lemma PadicTest.existsUnique_baseOfHom_eq_and_untilt_eq {c D : PadicTest}
+lemma PadicTest.existsUnique_baseOfHom_eq_and_untilt_eq {c D : PadicTest}
     (ζ r : Multiplicative ℚ≥0 →* c.ProdRing)
     (hζ_def : ζ = c.structureMap.toMonoidHom.comp (untilt.comp epsPowNNRat))
     (hr_unit : IsUnit (r (ofAdd 1)))
@@ -702,7 +744,7 @@ private lemma PadicTest.existsUnique_baseOfHom_eq_and_untilt_eq {c D : PadicTest
 /-- Let `v` be a unit of the ring of the test `c`, and `ζ` the character `a ↦ (ε ^ a)^♯` of `ℚ≥0`
 in that ring. There are a root system `r` of `v` (a character of `ℚ≥0` with `r 1 = v`) and periodic
 sequences `x n` over the tilt of `c` whose untilts are `k ↦ ζ n ^ k * r n`. -/
-private lemma PadicTest.exists_rootSystem_periodicSeq (c : PadicTest) {v : c.ProdRing}
+lemma PadicTest.exists_rootSystem_periodicSeq (c : PadicTest) {v : c.ProdRing}
     (hv : IsUnit v) :
     ∃ (r : Multiplicative ℚ≥0 →* c.ProdRing) (x : Multiplicative ℚ≥0 → periodicSeq c.TiltRing),
       r (ofAdd 1) = v ∧ ∀ (n : Multiplicative ℚ≥0) (k : ℕ),

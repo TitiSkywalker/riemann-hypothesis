@@ -1,5 +1,67 @@
-import New.Derivatives.Divisibility.NullFrames
-import New.Derivatives.FormalGroup.ThetaProducts
+module
+
+public import New.Derivatives.Divisibility.NullFrames
+public import New.Derivatives.FormalGroup.ThetaProducts
+public import Aesop.BuiltinRules
+public import Batteries.Tactic.Init
+public import Init.BinderNameHint
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Homo.Fin
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSemiringAdapter
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Envelope
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Nat
+public import Init.GrindInstances.Ring.Nat
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lean.Meta.Tactic.NormCast
+public import Lib.Adelic.Adeles.Basic
+public import Lib.CM.FormalGroup.PrimeNotation
+public import Lib.CM.Sigma.Basic
+public import Lib.Cohomology.Etale.Basic
+public import Lib.GLn.SchurModule.Basic
+public import Lib.GLn.SchurModule.SchurMatrix
+public import Lib.General.Algebra.AbsIntegrallyClosed
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.Algebra.IntegralPowerSeries
+public import Lib.General.Algebra.SeriesCongruences
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.Speed
+public import Lib.Weil.Construction.ThetaJets
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Notation
+public import Mathlib.Algebra.Order.Group.PosPart
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Tactic.CancelDenoms.Core
+public import Mathlib.Tactic.Linarith.Preprocessing
+
+@[expose] public section
 
 /-!
 # Divisibility of the jets of a series with the normal form along products of minors

@@ -1,4 +1,28 @@
-import Lib.ClassField.Global.CMSplittingCharacters
+module
+
+public import Lib.ClassField.Global.CMSplittingCharacters
+public import Aesop.BuiltinRules
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Selmer groups unramified outside a set and cocycles of tamely ramified actions
@@ -130,7 +154,7 @@ noncomputable def affineAction (hc : ∀ g h : Gal(Ω/E), c (g * h) = c g + ρ g
     (by simp [Equiv.ext_iff, Units.smul_def, hc, mul_smul, add_assoc])
 
 /-- The affine action of a cocycle `c` sends `u` to `c g + ρ g • u`. -/
-private lemma affineAction_apply_eq (hc : ∀ g h : Gal(Ω/E), c (g * h) = c g + ρ g • c h)
+lemma affineAction_apply_eq (hc : ∀ g h : Gal(Ω/E), c (g * h) = c g + ρ g • c h)
     (g : Gal(Ω/E)) (u : n → B) : affineAction hc g u = c g + ρ g • u := by
   simp [affineAction, Units.smul_def]
 

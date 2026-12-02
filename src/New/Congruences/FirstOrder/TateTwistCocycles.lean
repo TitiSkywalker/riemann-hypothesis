@@ -1,6 +1,56 @@
-import Lib.PadicHodge.BlochKato
-import New.Congruences.FirstOrder.EvenClasses
-import New.Congruences.FirstOrder.FittingBlock
+module
+
+public import New.Congruences.FirstOrder.EvenClasses
+public import New.Congruences.FirstOrder.FittingBlock
+public import Aesop.BuiltinRules
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Bool
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.ClassField.GaloisCohomology.TameSelmerCocycles
+public import Lib.ClassField.Global.CMSplittingCharacters
+public import Lib.ClassField.Local.ArtinMap
+public import Lib.ClassField.Places.DecompositionCompletion
+public import Lib.ClassField.Places.GaloisDefs
+public import Lib.ClassField.Places.ProfiniteGalois
+public import Lib.ClassField.Places.ValuationSubrings
+public import Lib.Cohomology.Etale.Basic
+public import Lib.GaloisRep.Main.LocalConditions
+public import Lib.GaloisRep.Main.SelmerModules
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.Algebra.FittingIdealsAndLengths
+public import Lib.General.NumberTheory.CoefficientRings
+public import Lib.General.NumberTheory.PadicLimitsValuation
+public import Lib.PadicHodge.BlochKato
+public import Lib.PadicHodge.Crystalline.Basic
+public import Lib.PadicHodge.PeriodRings.AxTheorem
+public import Lib.Speed
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Cocycles of Tate twists: the even part and the triangle cost

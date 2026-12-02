@@ -1,4 +1,45 @@
-import Lib.CM.Sigma.Basic
+module
+
+public import Lib.CM.Sigma.Basic
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Order.Classes
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Linarith
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Analysis.Complex.MeanValue
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
+public import Mathlib.Geometry.Manifold.Algebra.SMul
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.MeasureTheory.Integral.CircleAverage
+public import Mathlib.Topology.Instances.AddCircle.Real
+
+@[expose] public section
 
 /-!
 # Circle means, Taylor series at zero, a power bound, and smooth matrix operations

@@ -1,7 +1,98 @@
-import New.Determinant.AuxiliaryForms.PathData
-import New.Determinant.Chain.Moduli
-import New.OneLift.ComparisonOperator.GluedLattices
-import New.UpperBound.Seesaw.LevelIdeles
+module
+
+public import New.OneLift.ComparisonOperator.GluedLattices
+public import New.Determinant.AuxiliaryForms.PathData
+public import New.UpperBound.Seesaw.LevelIdeles
+public import New.Determinant.Chain.Moduli
+public import Aesop.BuiltinRules
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Bool
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Subtype.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Sum.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Lean.Meta.Tactic.SplitIf
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Adeles.StrongApproximation
+public import Lib.Adelic.AutomorphicForms.Basic
+public import Lib.Adelic.AutomorphicForms.Cuspidality
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.Adelic.AutomorphicForms.RealConvolution
+public import Lib.Adelic.Hecke.Basic
+public import Lib.Adelic.Hecke.ClassSums
+public import Lib.Adelic.Landherr
+public import Lib.Adelic.Reduction.FiniteVolume
+public import Lib.Adelic.Reduction.FirstMinimumShortBases
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.Unitary.CongruenceLevels
+public import Lib.Adelic.Unitary.Defs
+public import Lib.Adelic.Unitary.RationalPoints
+public import Lib.Adelic.Witt.WittTheorem
+public import Lib.ClassField.HeckeCharacter.Basic
+public import Lib.ClassField.HeckeCharacter.TameModulus
+public import Lib.General.Algebra.LevelModulus
+public import Lib.General.Analysis.GaussianIntegral
+public import Lib.General.Groups.BesselGroups
+public import Lib.General.Groups.CharacterTheory
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.BlockEmbeddings
+public import Lib.General.LinearAlgebra.PartnerAlgebra
+public import Lib.General.Measure.IdempotentKernel
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.Speed
+public import Lib.Weil.Construction.AdelicRepresentation
+public import Lib.Weil.Construction.HeisenbergModel
+public import Lib.Weil.Construction.WeilData
+public import Lib.Weil.DualPair.Defs
+public import Lib.Weil.DualPair.Flip
+public import Lib.Weil.DualPair.KernelDecay
+public import Lib.Weil.DualPair.KernelLaws
+public import Lib.Weil.DualPair.ThetaLiftConvergence
+public import Lib.Weil.DualPair.WeilAction
+public import Lib.Weil.Fock.Basic
+public import Lib.Weil.Lift
+public import Lib.Weil.Seesaw
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Bool
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.GroupTheory.CoprodI
+
+@[expose] public section
 
 /-!
 # Periods on the diagonal and path data on the first path
@@ -147,7 +238,7 @@ lemma diagonalPeriodForm_formRep (D : Data P) (ϑ : D.MFoldTwist) {j : ℕ} {hj 
   have h_mul (x) : ι (x * (1, u)) = ι x * (1, U.block (D.gridDiagEquiv j) (u, 1)) := by
     refine Prod.ext ?_ ?_
     · simp [ι, Prod.mul_def]
-      rfl
+      all_goals rfl
     · refine .trans ?_ ((U.block _).map_mul (x.2, (gridModulus ϑ).flipScalar Unit ^ j) (u, 1))
       simp
       rfl
@@ -293,7 +384,7 @@ lemma formRep_formMap_column_tupleAction {D : Data P} {ϑ : D.MFoldTwist} {g : N
       refine ((D.isEdgeFamily_grid_succ_right (z := z) id zero_le hb).isArrow_modDatum.2
         |>.formRep_formLift_of_eq_smul (pairWeil_modDatum_single k u) _).trans ?_
       simp [gridChar_det, edgeCharProd, hk, hu, div_eq_mul_inv]
-      rfl -- Both sides are the transposed lift that defines `transposedMove`.
+      all_goals rfl -- Both sides are the transposed lift that defines `transposedMove`.
     have he : columnEdge z 0 b ∉ (GridPath.column hb).edges z := by
       intro h_mem
       obtain ⟨-, -, h_le, -⟩ := GridPath.eq_and_le_of_mem_edges h_mem

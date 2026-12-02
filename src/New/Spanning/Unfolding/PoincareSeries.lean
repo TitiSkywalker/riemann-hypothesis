@@ -1,6 +1,96 @@
-import New.Spanning.Bessel.LargeFunction
-import New.Spanning.Unfolding.AmplitudeSums
-import New.UpperBound.Objects.Rows
+module
+
+public import New.Spanning.Bessel.LargeFunction
+public import New.Spanning.Unfolding.AmplitudeSums
+public import New.UpperBound.Objects.Rows
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Control.Lawful.Lemmas
+public import Init.Core
+public import Init.Data.Bool
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Lemmas
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Simproc
+public import Init.Data.Order.Lemmas
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Sum.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Homo.Fin
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Ring.Int
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Lib.Adelic.Adeles.AdditiveCharacter
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Adeles.StrongApproximation
+public import Lib.Adelic.AutomorphicForms.Basic
+public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
+public import Lib.Adelic.AutomorphicForms.RealConvolution
+public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
+public import Lib.Adelic.Hecke.Basic
+public import Lib.Adelic.Hecke.ClassSums
+public import Lib.Adelic.Reduction.DefiniteClassSums
+public import Lib.Adelic.Reduction.FiniteVolume
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.Unitary.CongruenceLevels
+public import Lib.Adelic.Unitary.Defs
+public import Lib.DiscreteSeries.Bessel.Basic
+public import Lib.DiscreteSeries.Bruhat.FloorGroups
+public import Lib.DiscreteSeries.FlenstedJensen.Defs
+public import Lib.DiscreteSeries.FlenstedJensen.PsiKTypes
+public import Lib.DiscreteSeries.Haar.CayleyChart
+public import Lib.GLn.SchurModule.Basic
+public import Lib.GLn.SchurModule.SchurMatrix
+public import Lib.General.Groups.BesselGroups
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.HermitianMatrices
+public import Lib.General.LinearAlgebra.IntegralLattices
+public import Lib.General.Measure.IdempotentKernel
+public import Lib.General.Measure.IntegralOperators
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+public import Lib.General.Topology
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.Speed
+public import Lib.Weil.Periods.Grading
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Poincaré series of fitting spaces, unfolding, Petersson products and source form coordinates
@@ -397,7 +487,7 @@ theorem integrable_cutBessel : Integrable (X.cutBessel a) := by
 omit [S.IsAdmissible] [HasPrimitiveRoot5040 E] in
 /-- A function y invariant under Γ = `V.Γ` moves into the sum over Γ of the translates of
 `X.cutBessel a`. -/
-private theorem mul_tsum_cutBessel {y : New.G E ε → ℂ}
+theorem mul_tsum_cutBessel {y : New.G E ε → ℂ}
     (hy_inv : ∀ (γ : V.Γ) (g : New.G E ε), y (γ * g) = y g) :
     y g * ∑' γ : V.Γ, X.cutBessel a (γ * g) = ∑' γ : V.Γ, y (γ * g) * X.cutBessel a (γ * g) := by
   simp only [hy_inv, tsum_mul_left]
@@ -429,7 +519,7 @@ theorem integral_mul_tsum_cutBessel {e : GInf E ε → ℂ} {y : New.G E ε → 
 
 omit [S.IsAdmissible] [HasPrimitiveRoot5040 E] in
 /-- The product of y with the Poincaré series of φ, expanded over the pairs a. -/
-private theorem mul_poincareSeries_eq_sum (y : New.G E ε → ℂ) :
+theorem mul_poincareSeries_eq_sum (y : New.G E ε → ℂ) :
     y g * X.poincareSeries φ g =
       ∑ a : S.Classes × S.BesselCoord, φ a * (y g * ∑' γ : V.Γ, X.cutBessel a (γ * g)) := by
   simp only [poincareSeries, Finset.mul_sum, mul_left_comm]
@@ -454,7 +544,7 @@ theorem integral_typeKernel_mul_besselFn (x : GInf E ε) (i : S.BesselCoord) :
   have h_homeo (z : GInf E ε) (v : NumberField.InfinitePlace E) :
       X.realHomeomorph (x * z) v = X.realHomeomorph x v * DiscreteSeries.frameEquiv.symm (z v) := by
     simp [realHomeomorph, mul_assoc]
-    rfl
+    all_goals rfl
   -- The integrand is a product over the places, and the kernel at `v` fixes the local function.
   let F (v : NumberField.InfinitePlace E) (z : USign ε) : ℂ := (l v).dsKernel z *
     (S.besselSystem v).besselFn .full (X.realHomeomorph x v * DiscreteSeries.frameEquiv.symm z)

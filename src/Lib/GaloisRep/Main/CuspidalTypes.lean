@@ -1,7 +1,52 @@
-import Lib.GaloisRep.Pseudocharacter.Pseudorepresentations
-import Lib.PadicHodge.Characters
-import Lib.PadicHodge.Limit.TraceLimit
-import Lib.Shimura.HeckeTower.HeckeData
+module
+
+public import Lib.Shimura.HeckeTower.HeckeData
+public import Lib.GaloisRep.Pseudocharacter.Pseudorepresentations
+public import Lib.PadicHodge.Characters
+public import Lib.PadicHodge.Limit.TraceLimit
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Tactic.Init
+public import Init.BinderNameHint
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Cuspidal types, multiplicity-free sums and the Hodge–Tate cocharacter

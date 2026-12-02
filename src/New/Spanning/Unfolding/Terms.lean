@@ -1,6 +1,70 @@
-import New.Spanning.RemainingTerms.Box
-import New.Spanning.RemainingTerms.SiegelLemma
-import New.Spanning.Unfolding.BesselLevelStructure
+module
+
+public import New.Spanning.RemainingTerms.Box
+public import New.Spanning.RemainingTerms.SiegelLemma
+public import New.Spanning.Unfolding.BesselLevelStructure
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Classes.RatCast
+public import Batteries.Logic
+public import Batteries.Util.ExtendedBinder
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Sum.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Module.Basic
+public import Init.Grind.Ordered.Linarith
+public import Init.Grind.Ordered.Ring
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Lean.Meta.Tactic.NormCast
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Unitary.Defs
+public import Lib.Adelic.Witt.WittTheorem
+public import Lib.DiscreteSeries.Bessel.Basic
+public import Lib.DiscreteSeries.Bruhat.FloorGroups
+public import Lib.General.Groups.BesselGroups
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.IntegralLattices
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+public import Lib.SiegelWeil.Mass
+public import Lib.Speed
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Order.Star.Int
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.Tactic.Qify
+public import Mathlib.Tactic.Zify
+
+@[expose] public section
 
 /-!
 # Near terms in the filling theorem: frames, cell ranks, nearness and integrality

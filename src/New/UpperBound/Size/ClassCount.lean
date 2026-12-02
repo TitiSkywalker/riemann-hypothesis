@@ -1,5 +1,40 @@
-import New.Spanning.RemainingTerms.Box
-import New.UpperBound.Size.ShortColumns
+module
+
+public import New.Spanning.RemainingTerms.Box
+public import New.UpperBound.Size.ShortColumns
+public import Aesop.BuiltinRules
+public import Batteries.Tactic.Init
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Bool
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Adeles.IdeleModulus
+public import Lib.Adelic.Adeles.SemilocalProducts
+public import Lib.Adelic.Adeles.StrongApproximation
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.Adelic.Reduction.FirstMinimumShortBases
+public import Lib.Adelic.Unitary.Defs
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.IntegralLattices
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+public import Lib.Speed
+
+@[expose] public section
 
 /-!
 # Explicit bound for the number of classes in the genus

@@ -1,7 +1,95 @@
-import Lib.GaloisRep.LocalGlobal.IwahoriCompatibility
-import Lib.GaloisRep.TaylorWiles
-import Lib.LocalGL.SphericalChainLemma
-import New.Congruences.FirstOrder.OnePrime
+module
+
+public import New.Congruences.FirstOrder.OnePrime
+public import Aesop.BuiltinRules
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Omega.Logic
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
+public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
+public import Lib.Adelic.Hecke.Basic
+public import Lib.Adelic.Hecke.ClassSums
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.Unitary.CongruenceLevels
+public import Lib.Adelic.Unitary.Defs
+public import Lib.ClassField.Local.ArtinMap
+public import Lib.ClassField.Places.DecompositionCompletion
+public import Lib.ClassField.Places.GaloisDefs
+public import Lib.ClassField.Places.ProfiniteGalois
+public import Lib.GLn.SchurModule.Basic
+public import Lib.GaloisRep.LocalGlobal.IwahoriCompatibility
+public import Lib.GaloisRep.LocalGlobal.LocalFormTypes
+public import Lib.GaloisRep.Main.AllRanks
+public import Lib.GaloisRep.Main.AttachedRepresentations
+public import Lib.GaloisRep.Main.Defs
+public import Lib.GaloisRep.Main.LocalConditions
+public import Lib.GaloisRep.TaylorWiles
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.Eigenvalues
+public import Lib.General.NumberTheory.FrobeniusOrbits
+public import Lib.LocalGL.Iwahori.ParahoricStructure
+public import Lib.LocalGL.Iwahori.QuadraticRelation
+public import Lib.LocalGL.Iwahori.SphericalExponents
+public import Lib.LocalGL.SphericalChainLemma
+public import Lib.PadicHodge.PeriodRings.AxTheorem
+public import Lib.Speed
+public import Lib.Weil.Construction.ThetaJets
+public import Lib.Weil.Construction.WeilData
+public import Lib.Weil.Unramified.SplitHecke
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Category.Grp.AB
+public import Mathlib.Algebra.Order.Floor.Defs
+public import Mathlib.Analysis.Complex.Order
+public import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Analysis.Normed.Group.Defs
+public import Mathlib.Analysis.Normed.Group.Ultra
+public import Mathlib.Analysis.Normed.Ring.Basic
+public import Mathlib.Analysis.RCLike.Basic
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.FieldTheory.KrullTopology
+public import Mathlib.NumberTheory.NumberField.CMField
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
+public import Mathlib.NumberTheory.Padics.Complex
+public import Mathlib.NumberTheory.Padics.PadicNumbers
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.RepresentationTheory.Rep.Basic
+public import Mathlib.Tactic.Bound
+public import Mathlib.Topology.Algebra.Group.TopologicalAbelianization
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Topology.Sheaves.Presheaf
+
+@[expose] public section
 
 /-!
 # Tied traces and the dictionary at one auxiliary place
@@ -378,7 +466,7 @@ lemma exists_indicator_isCongruent (hN : IsGalRepTwist N a)
   have A_apply (x : D.Eigensystem L) :
       A.1 x = 1 - ∏ y : Cong, (1 - (sepProd.1 y.1)⁻¹ * sepProd.1 x) := by
     simp [A]
-    rfl
+    all_goals rfl
   refine ⟨A, fun x hx ↦ ?_, fun x hx ↦ by simp [A_apply, h_zero x hx]⟩
   rw [A_apply, prod_eq_zero (mem_univ (⟨x, hx⟩ : Cong))
     (by simp [norm_pos_iff.1 (one_pos.trans_le (h_unit x hx))]), sub_zero]

@@ -1,4 +1,35 @@
-import Lib.General.Algebra.CohomologyBaseChange
+module
+
+public import Lib.General.Algebra.CohomologyBaseChange
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Tactic.Init
+public import Init.BinderNameHint
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Category.Grp.Ulift
+public import Mathlib.RingTheory.Regular.Category
+
+@[expose] public section
 
 /-!
 # Derived completeness, adic approximation of comparisons and completed base change
@@ -115,7 +146,7 @@ lemma IsDerivedComplete.congr (e : E ≃ₗ[W] X) (hE : IsDerivedComplete π E) 
 
 /-- The partial sums `t 0 = 0`, `t (j + 1) = t j + π ^ j • y j (t j)` of a series whose `j`-th term
 may depend on the partial sum before it. -/
-private def partialSums (π : W) (y : ℕ → X → X) : ℕ → X
+def partialSums (π : W) (y : ℕ → X → X) : ℕ → X
   | 0 => 0
   | j + 1 => partialSums π y j + π ^ j • y j (partialSums π y j)
 
@@ -360,7 +391,7 @@ lemma IsCompletionBijective.of_dvd_sub_of_pow_dvd {B' : Type*} [CommRing B'] [Al
 
 /-- Every element of the `p`-adic completion of `B` is congruent modulo `p` to the image of an
 element of `B`. -/
-private lemma exists_dvd_sub_algebraMap (y : PrincipalCompletion B p) :
+lemma exists_dvd_sub_algebraMap (y : PrincipalCompletion B p) :
     ∃ x : B, (p : PrincipalCompletion B p) ∣ y - algebraMap B (PrincipalCompletion B p) x := by
   obtain ⟨x, hx⟩ := exists_approx y 1
   -- the coercion of `x` into the completion is, by definition, the algebra map

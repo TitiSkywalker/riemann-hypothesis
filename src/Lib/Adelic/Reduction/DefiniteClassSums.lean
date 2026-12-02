@@ -1,5 +1,35 @@
-import Lib.Adelic.Reduction.FiniteVolume
-import Lib.Adelic.Reduction.FirstMinimumShortBases
+module
+
+public import Lib.Adelic.Reduction.FirstMinimumShortBases
+public import Lib.Adelic.Reduction.FiniteVolume
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Order.Lemmas
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Mahler's criterion for hermitian spaces and class sums for definite spaces
@@ -56,6 +86,7 @@ open Matrix NumberField QuotientGroup PiLp ConjAct
 open scoped Pointwise
 
 namespace New.Space
+open scoped Pointwise
 
 variable {E : Type*} [Field E] [CMType E]
   {n : Type*} [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : Space E n s)
@@ -206,6 +237,7 @@ The Haar measures of `New.Gf` (finite points) and `New.G` (all adelic points) ar
 -/
 
 namespace New
+open scoped Pointwise
 
 open MeasureTheory Measure Set DoubleCoset Subgroup HasFiniteType
 
@@ -245,6 +277,7 @@ instance : (volume : Measure (G E s)).IsMulRightInvariant := by
   apply_rules [prod.instIsMulRightInvariant, pi.isMulRightInvariant]
 
 namespace Space
+open scoped Pointwise
 
 /-- Unfolding on a space with all signs `1`: for `Φ` integrable on `G`, the sum
 `g ↦ ∑ γ ∈ Γ, Φ (γ g)` over the rational points `Γ = V.Γ`, written as an integral for the counting

@@ -1,5 +1,73 @@
-import Lib.Adelic.QuotientMeasure.UnfoldingInStages
-import Lib.Weil.DualPair.WeilAction
+module
+
+public import Lib.Adelic.QuotientMeasure.UnfoldingInStages
+public import Lib.Weil.DualPair.WeilAction
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Bool
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Basic
+public import Init.Data.Int.DivMod.Lemmas
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Int.Package
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Nat.Simproc
+public import Init.Data.Order.Lemmas
+public import Init.Data.Order.PackageFactories
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Sum.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Homo.Fin
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Ring.Int
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Omega.Logic
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Init.WF
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Integrals over the Bessel subgroup and the orbits surviving unipotent twists
@@ -66,7 +134,7 @@ variable {E ι X : Type} [Field E] [CMType E] [Fintype ι] [DecidableEq ι] [Fin
 strictly lower the level (its entry `(i, l)` vanishes unless `w i < w l`), and let `q : 𝔸 E → E`
 be any map. Then some `Z` is the identity on and below the diagonal blocks of `w`, and each entry
 of `Z` above them is `q` of the same entry of `(n - 1) * Z`. -/
-private lemma exists_matrix_eq_ite_of_sub_one_lowers (w : ι → ℤ) (q : 𝔸 E → E)
+lemma exists_matrix_eq_ite_of_sub_one_lowers (w : ι → ℤ) (q : 𝔸 E → E)
     {n : Matrix ι ι (𝔸 E)} (hn : ∀ i l : ι, ¬w i < w l → (n - 1) i l = 0) :
     ∃ Z : Matrix ι ι E, ∀ i k : ι,
       Z i k = if w k ≤ w i then (1 : Matrix ι ι E) i k else q (((n - 1) * Z.map toAdele) i k) := by
@@ -95,7 +163,7 @@ private lemma exists_matrix_eq_ite_of_sub_one_lowers (w : ι → ℤ) (q : 𝔸 
 each adele `a` into `A` (`toAdele (q a) + a ∈ A`), and let `n - 1` strictly lower the level `w`.
 Then some rational `r`, unitriangular for `w`, makes every entry of `n * r` equal to `0`, `1` or an
 element of `A`. -/
-private lemma exists_unitriangular_mul_map_mem_matrix (w : ι → ℤ) {A : Set (𝔸 E)} {q : 𝔸 E → E}
+lemma exists_unitriangular_mul_map_mem_matrix (w : ι → ℤ) {A : Set (𝔸 E)} {q : 𝔸 E → E}
     (hq : ∀ a : 𝔸 E, toAdele (q a) + a ∈ A) (n : Matrix ι ι (𝔸 E))
     (hn : ∀ i l : ι, ¬w i < w l → (n - 1) i l = 0) :
     ∃ r ∈ unitriangular w E,
@@ -270,7 +338,7 @@ instance isMulRightInvariant_haar_besselGroup : IsMulRightInvariant (G := Y.bess
 /-- The row of `n` over which the integral over the Bessel group is averaged: at `(j, x)` it is
 `Y.genericConst` times the entry of `n - 1`, in rational coordinates, in the row of the grade-1
 index `v j` and the column of the basis vector `x` of `X`. -/
-private noncomputable def besselRow {q : Type*} (v : q ↪ {l : ι // Y.gradeOf l = 1}) (n : G E ε)
+noncomputable def besselRow {q : Type*} (v : q ↪ {l : ι // Y.gradeOf l = 1}) (n : G E ε)
     (p : q × X) : 𝔸 E :=
   ↑Y.genericConst * (V.ratCoordMatrix n - 1) (v p.fst) (Y.indexEquiv (.inl p.snd))
 
@@ -278,7 +346,7 @@ omit [Fintype X] in
 /-- On the unipotent group the row adds: the row of `n * m` is the row of `n` plus that of `m`.
 The cross term `(n - 1) (m - 1)` raises grades by at least `2`, while the row has entries from
 grade `0` to grade `1`. -/
-private lemma besselRow_mul_of_mem_unipotent {q : Type*} (v : q ↪ {l : ι // Y.gradeOf l = 1})
+lemma besselRow_mul_of_mem_unipotent {q : Type*} (v : q ↪ {l : ι // Y.gradeOf l = 1})
     {n m : G E ε} (hn : n ∈ Y.unipotent) (hm : m ∈ Y.unipotent) :
     Y.besselRow v (n * m) = Y.besselRow v n + Y.besselRow v m := by
   funext p
@@ -298,7 +366,7 @@ private lemma besselRow_mul_of_mem_unipotent {q : Type*} (v : q ↪ {l : ι // Y
 /-- The Eichler map of `x`, the indicator of the grade-1 indices, and of `y`, which on each basis
 vector `x'` of `X` is `Y.genericConst⁻¹` times the sum of the conjugates `b̄ (j, x')` and vanishes
 on the string, has row `b`, whatever its last argument `ς`. -/
-private lemma besselRow_eq_of_ratCoordMatrix_eq_eichlerMap {q : Type*} [Fintype q]
+lemma besselRow_eq_of_ratCoordMatrix_eq_eichlerMap {q : Type*} [Fintype q]
     (v : q ↪ {l : ι // Y.gradeOf l = 1}) (b : q × X → 𝔸 E) (ς : 𝔸 E) {u : G E ε}
     (hu : V.ratCoordMatrix u = eichlerMap (V.J.map toAdele) (Pi.single 1 1 ∘ Y.gradeOf)
       (fun l : ι ↦ ∑ k : q × X,
@@ -331,7 +399,7 @@ private lemma besselRow_eq_of_ratCoordMatrix_eq_eichlerMap {q : Type*} [Fintype 
 group, indexed by the row vectors `b`, such that the row of `n * u b` is `b` plus the row of `n`
 for every unipotent `n`; `u b` is the Eichler map of
 `New.Grading.besselRow_eq_of_ratCoordMatrix_eq_eichlerMap`. -/
-private lemma exists_continuous_unipotent_besselRow_mul {q : Type*} [Fintype q]
+lemma exists_continuous_unipotent_besselRow_mul {q : Type*} [Fintype q]
     (v : q ↪ {l : ι // Y.gradeOf l = 1}) :
     ∃ u : (q × X → 𝔸 E) → G E ε, Continuous u ∧ (∀ b : q × X → 𝔸 E, u b ∈ Y.unipotent) ∧
       ∀ n : G E ε, n ∈ Y.unipotent → ∀ b : q × X → 𝔸 E,
@@ -366,7 +434,7 @@ private lemma exists_continuous_unipotent_besselRow_mul {q : Type*} [Fintype q]
 /-- Haar measure on the preimage `S` of the rational points of `U(X)` under a homomorphism `pr`
 from the Bessel group is right invariant, when `S` is closed and `pr` keeps rational points
 rational: the rational points of the Bessel group then lie in `S` and are cocompact in it. -/
-private lemma isMulRightInvariant_haar_comap_Gamma {pr : Y.besselGroup →* G E (1 : X → ℤˣ)}
+lemma isMulRightInvariant_haar_comap_Gamma {pr : Y.besselGroup →* G E (1 : X → ℤˣ)}
     [S_closed : IsClosed ((stdSpace E X).Γ.comap pr).carrier]
     (pr_rat : ∀ r : Y.besselGroup, (r : G E ε) ∈ Y.ratBessel → pr r ∈ (stdSpace E X).Γ) :
     (haar : Measure ((stdSpace E X).Γ.comap pr)).IsMulRightInvariant := by
@@ -385,7 +453,7 @@ omit [DecidableEq X] in
 /-- A continuous function `F` on the adelic vectors that is periodic under the rational vectors
 differs from its mean by a function of integral `0` modulo the rational vectors, also after a
 translation by any `c`. -/
-private lemma integral_add_sub_quotMean_eq_zero {q : Type*} [Fintype q] {F : (q × X → 𝔸 E) → ℂ}
+lemma integral_add_sub_quotMean_eq_zero {q : Type*} [Fintype q] {F : (q × X → 𝔸 E) → ℂ}
     (hF : IsContPeriodic (ratVectors E (q × X)) F) (c : q × X → 𝔸 E) :
     ∫ b : q × X → 𝔸 E, F (b + c) - quotMean (ratVectors E (q × X)) F
       ∂(ratVectors E (q × X)).quotMeasure = 0 := by
@@ -719,7 +787,7 @@ lemma hasDegreeGe_of_survives {w : Matrix ι' ι (𝔸 E)} (hw : Y.AgreesWithStr
 /-- Let the map `x` over `E` survive the unipotent twists (target weights `0`). Then `x` is
 injective on the span of the basis vectors of positive weight: its restriction to them has a left
 inverse. -/
-private lemma hasLeftInv_submatrix_of_survives {x : Matrix ι' ι E}
+lemma hasLeftInv_submatrix_of_survives {x : Matrix ι' ι E}
     (hx : Y.Survives Y' 0 (x.map toAdele)) :
     HasLeftInv (k := univ.filter fun a : ι ↦ 0 < Y.gradeOf a) (x.submatrix id (↑)) := by
   set A : Finset ι := univ.filter fun a : ι ↦ 0 < Y.gradeOf a with hA

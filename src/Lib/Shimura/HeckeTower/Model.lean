@@ -1,8 +1,53 @@
-import Lib.Shimura.AbelianScheme.IsogenyFlatness
-import Lib.Shimura.HeckeTower.HeckeData
-import Lib.Shimura.ThetaModuli.ThetaFamilyRigidity
-import Lib.Shimura.Uniformisation.LieExponential
-import Lib.Weil.Unramified.SplitHecke
+module
+
+public import Lib.Shimura.AbelianScheme.IsogenyFlatness
+public import Lib.Shimura.ThetaModuli.ThetaFamilyRigidity
+public import Lib.Shimura.Uniformisation.LieExponential
+public import Lib.Shimura.HeckeTower.HeckeData
+public import Lib.Weil.Unramified.SplitHecke
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Classes.RatCast
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Order
+public import Init.Data.List.Basic
+public import Init.Data.List.Lemmas
+public import Init.Data.List.Notation
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Order.Lemmas
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Properties of a Kuga–Sato tower, Hecke operators at split places, torsion counts and levels
@@ -354,7 +399,7 @@ lemma commute_scalar_GL (z : (𝔸f E)ˣ) (g : GL n (𝔸f E)) : Commute g (.sca
 
 /-- For a finite idele x of K₀ and z = `centralScalar x`, the scalar matrix of the conjugate of x,
 the matrix zᴴz is the scalar matrix of the norm of x to ℚ. -/
-private lemma conjTranspose_centralScalar_mul_centralScalar (x : (𝔸f (QuadField d₀))ˣ) :
+lemma conjTranspose_centralScalar_mul_centralScalar (x : (𝔸f (QuadField d₀))ˣ) :
     ((centralScalar (n := n) x : GL n (𝔸f E)) : Matrix n n (𝔸f E))ᴴ *
         (centralScalar (n := n) x : GL n (𝔸f E)) =
       finAdeleIncl ℚ E ((x.map (adeleNorm ℚ (QuadField d₀)) : (𝔸f ℚ)ˣ) : 𝔸f ℚ) • 1 := by
@@ -410,13 +455,13 @@ lemma evalAt_centralScalar_of_ne {w u : FinPlace E}
 
 /-- The matrix of the inverse of `centralScalar x` is the scalar matrix of the conjugate of
 `x⁻¹`. -/
-private lemma val_inv_centralScalar (x : (𝔸f (QuadField d₀))ˣ) :
+lemma val_inv_centralScalar (x : (𝔸f (QuadField d₀))ˣ) :
     (((centralScalar (n := n) x)⁻¹ : GL n (𝔸f E)) : Matrix n n (𝔸f E)) =
       diagonal fun _ : n ↦
         starRingEnd (𝔸f E) (finAdeleIncl (QuadField d₀) E ((x⁻¹ : (𝔸f (QuadField d₀))ˣ) : 𝔸f _)) :=
   rfl
 
-private lemma val_inv_conjAtSplit (g : GL n (LocField (w : FinPlace E))) :
+lemma val_inv_conjAtSplit (g : GL n (LocField (w : FinPlace E))) :
     (((conjAtSplit w g)⁻¹ : GL n (𝔸f E)) : Matrix n n (𝔸f E)) =
       ((singleGL (w : FinPlace E) g : Matrix n n (𝔸f E)) *
         star (singleGL (w : FinPlace E) g⁻¹ : Matrix n n (𝔸f E)))ᵀ :=

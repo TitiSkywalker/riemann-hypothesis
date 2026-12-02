@@ -1,4 +1,54 @@
-import New.UpperBound.Seesaw.EdgePairEvaluation
+module
+
+public import New.UpperBound.Seesaw.EdgePairEvaluation
+public import Aesop.BuiltinRules
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Order
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.AutomorphicForms.Basic
+public import Lib.Adelic.AutomorphicForms.RealConvolution
+public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
+public import Lib.Adelic.Hecke.Basic
+public import Lib.Adelic.Reduction.FiniteVolume
+public import Lib.Adelic.Unitary.CongruenceLevels
+public import Lib.Adelic.Unitary.Defs
+public import Lib.GLn.SchurModule.Basic
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.Measure.IdempotentKernel
+public import Lib.General.Measure.IntegralOperators
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.Speed
+public import Lib.Weil.Construction.WeilData
+public import Lib.Weil.Lift
+public import Lib.Weil.Periods.BesselIntegral
+public import Lib.Weil.Periods.Equivariant
+public import Lib.Weil.Periods.Grading
+public import Mathlib.Analysis.CStarAlgebra.Module.Constructions
+public import Mathlib.Analysis.CStarAlgebra.Module.Defs
+public import Mathlib.Topology.Separation.CompletelyRegular
+
+@[expose] public section
 
 /-!
 # The Poincaré map

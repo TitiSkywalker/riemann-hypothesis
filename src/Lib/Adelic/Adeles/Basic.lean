@@ -1,10 +1,106 @@
-import Lib.Speed
-import Mathlib
-import Lake.Build.Trace
-import Lean.Meta.Tactic.Grind.Arith.Simproc
-import Lean.Meta.Tactic.Grind.ForallProp
-import Lean.Meta.Tactic.Grind.MatchDiscrOnly
-import Lean.Meta.Tactic.Grind.SimpUtil
+module
+
+public import Lib.Speed
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Classes.RatCast
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Conv
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lake.Build.Trace
+public import Lean.Meta.Tactic.Grind.Arith.Simproc
+public import Lean.Meta.Tactic.Grind.ForallProp
+public import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+public import Lean.Meta.Tactic.Grind.SimpUtil
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.CharZero.Infinite
+public import Mathlib.Algebra.Group.Submonoid.Units
+public import Mathlib.Algebra.Star.Subsemiring
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.CategoryTheory.Category.Basic
+public import Mathlib.Data.Finsupp.Encodable
+public import Mathlib.FieldTheory.Galois.IsGaloisGroup
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.NumberTheory.NumberField.CMField
+public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+public import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
+public import Mathlib.NumberTheory.NumberField.Units.Basic
+public import Mathlib.NumberTheory.RamificationInertia.Valuation
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.RingTheory.DedekindDomain.Factorization
+public import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
+public import Mathlib.RingTheory.DedekindDomain.Ideal.Basic
+public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+public import Mathlib.RingTheory.Invariant.Basic
+public import Mathlib.RingTheory.IsGaloisGroup.Defs
+public import Mathlib.RingTheory.Localization.Submodule
+public import Mathlib.RingTheory.RamificationInertia.Ramification
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.RingTheory.Trace.Basic
+public import Mathlib.RingTheory.Trace.Defs
+public import Mathlib.RingTheory.Valuation.RankOne
+public import Mathlib.RingTheory.WittVector.IsPoly
+public import Mathlib.Tactic.Basify
+public import Mathlib.Tactic.ENatToNat
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Polynomial.Basic
+public import Mathlib.Tactic.ReduceModChar
+public import Mathlib.Tactic.Ring.Common
+public import Mathlib.Tactic.Widget.Calc
+public import Mathlib.Topology.Algebra.Group.SubmonoidClosure
+public import Mathlib.Topology.Algebra.RestrictedProduct.Basic
+public import Mathlib.Topology.Algebra.RestrictedProduct.TopologicalSpace
+public import Mathlib.Topology.Algebra.RestrictedProduct.Units
+public import Mathlib.Topology.Algebra.Valued.LocallyCompact
+public import Mathlib.Topology.Algebra.Valued.NormedValued
+public import Mathlib.Topology.Algebra.Valued.ValuedField
+public import Mathlib.Topology.Algebra.Valued.WithVal
+public import Mathlib.Topology.Algebra.WithZeroTopology
+public import Mathlib.Topology.Metrizable.Urysohn
+public import Mathlib.Topology.Separation.CompletelyRegular
+public import Mathlib.Topology.UniformSpace.Uniformizable
+
+@[expose] public section
 
 /-!
 # Finite adeles of number fields: topology, idempotents, functoriality and base change
@@ -64,6 +160,7 @@ open NumberField Ideal IsDedekindDomain Filter Valued IsCMField RestrictedProduc
 open scoped Classical
 
 namespace New
+open scoped Classical
 
 variable (E : Type*) [Field E]
 
@@ -518,6 +615,7 @@ end AdeleDefs
 -/
 
 namespace New
+open scoped Classical
 
 open NumberField IsDedekindDomain HeightOneSpectrum WithZero WithZeroTopology IsTopologicalAddGroup
   Valued integer RestrictedProduct Nat Set Fact IsRightUniformAddGroup IsIntegralClosure IsLocalRing
@@ -846,6 +944,7 @@ section AdeleIdempotent
 open NumberField RestrictedProduct Valued StarSubsemiring Ideal
 
 namespace New
+open scoped Classical
 
 variable {E : Type*} [Field E] [NumberField E] (S : Set (FinPlace E)) (x y : 𝔸f E) (w : FinPlace E)
 
@@ -1006,6 +1105,7 @@ section AdeleMap
 open NumberField
 
 namespace New
+open scoped Classical
 
 variable {K L M : Type*} [Field K] [NumberField K] [Field L] [Field M]
   [NumberField M] (g : L →+* M) (f : K →+* L)
@@ -1093,6 +1193,7 @@ section AdeleBaseChange
 open Algebra Module Basis IsTopologicalAddGroup IsRightUniformAddGroup
 
 namespace New
+open scoped Classical
 
 variable {K L : Type*} [Field K] [NumberField K] [Field L] [NumberField L]
 

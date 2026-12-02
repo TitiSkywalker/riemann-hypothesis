@@ -1,7 +1,37 @@
-import Lib.ClassField.HeckeCharacter.AlgebraicValues
-import Lib.ClassField.HeckeCharacter.SplitTameCharacters
-import Lib.PadicHodge.Characters
-import Lib.PadicHodge.Limit.CrystallineLimit
+module
+
+public import Lib.ClassField.HeckeCharacter.AlgebraicValues
+public import Lib.PadicHodge.Characters
+public import Lib.PadicHodge.Limit.CrystallineLimit
+public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Linear
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Base change of U(1) and Hecke characters, their L-functions and parallel twists
@@ -273,7 +303,7 @@ def scalarRep (μ : Gal(Ω/E) →* (PadicAlgCl ℓ)ˣ) : Gal(Ω/E) →* GL (Fin 
 decomposition group at `A`; `cyclotomicGp` is the cyclotomic character of its image `L.toGp g`),
 twisting the scalar representation of `μ` by the `d`-th power of the cyclotomic character is its
 Tate twist by `d`. -/
-private lemma decompRep_scalarRep_cyclotomicCharIn_pow_mul [PadicIso ℓ]
+lemma decompRep_scalarRep_cyclotomicCharIn_pow_mul [PadicIso ℓ]
     (μ : Gal(Ω/E) →* (PadicAlgCl ℓ)ˣ)
     (A : ClosurePlace) (d : ℕ) [L : PadicPlaceEmbedding E A ℓ] (g : decompGroup Gal(Ω/E) A)
     (x : Fin 1 → PadicAlgCl ℓ) :
@@ -284,7 +314,7 @@ private lemma decompRep_scalarRep_cyclotomicCharIn_pow_mul [PadicIso ℓ]
 
 /-- In a chart at `A` above `ℓ`, the scalar representation of `μ` is the Tate twist by `-d` of its
 twist by the `d`-th power of the cyclotomic character. -/
-private lemma decompRep_scalarRep_eq_cyclotomicCharIn_pow_mul [PadicIso ℓ]
+lemma decompRep_scalarRep_eq_cyclotomicCharIn_pow_mul [PadicIso ℓ]
     (μ : Gal(Ω/E) →* (PadicAlgCl ℓ)ˣ) (A : ClosurePlace) (d : ℕ) [L : PadicPlaceEmbedding E A ℓ]
     (g : decompGroup Gal(Ω/E) A) (x : Fin 1 → PadicAlgCl ℓ) :
     decompRep (scalarRep μ) A g x =

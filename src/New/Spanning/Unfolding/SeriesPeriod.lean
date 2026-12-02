@@ -1,8 +1,107 @@
-import Lib.Adelic.QuotientMeasure.MovingTheQuotient
-import Lib.Weil.Periods.RealAndFinitePoints
-import New.Spanning.Unfolding.BesselFormula
-import New.Spanning.Unfolding.FillingAdmissible
-import New.UpperBound.Objects.PoincareMap
+module
+
+public import New.Spanning.Unfolding.BesselFormula
+public import New.UpperBound.Objects.PoincareMap
+public import New.Spanning.Unfolding.FillingAdmissible
+public import Aesop.BuiltinRules
+public import Batteries.Data.Fin.Lemmas
+public import Batteries.Logic
+public import Batteries.Tactic.Congr
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Nat.Simproc
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Sum.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Config
+public import Init.Grind.Ext
+public import Init.Grind.Homo.Fin
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSemiringAdapter
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Envelope
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Nat
+public import Init.GrindInstances.Ring.Int
+public import Init.GrindInstances.Ring.Nat
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Lib.Adelic.Adeles.AdditiveCharacter
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Adeles.StrongApproximation
+public import Lib.Adelic.AutomorphicForms.Basic
+public import Lib.Adelic.AutomorphicForms.RealConvolution
+public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
+public import Lib.Adelic.Hecke.Basic
+public import Lib.Adelic.QuotientMeasure.MovingTheQuotient
+public import Lib.Adelic.Unitary.CongruenceLevels
+public import Lib.Adelic.Unitary.Defs
+public import Lib.Adelic.Unitary.GramMatrix
+public import Lib.DiscreteSeries.Bessel.Basic
+public import Lib.DiscreteSeries.Bessel.SchurBound
+public import Lib.DiscreteSeries.Bruhat.ComplexPlace
+public import Lib.DiscreteSeries.Bruhat.FloorGroups
+public import Lib.DiscreteSeries.FlenstedJensen.Defs
+public import Lib.DiscreteSeries.FlenstedJensen.PsiKTypes
+public import Lib.DiscreteSeries.Haar.CayleyChart
+public import Lib.DiscreteSeries.Haar.TotalMass
+public import Lib.GLn.SchurModule.Basic
+public import Lib.GLn.SchurModule.SchurOrthogonality
+public import Lib.General.Groups.BesselGroups
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.HermitianMatrices
+public import Lib.General.LinearAlgebra.IntegralLattices
+public import Lib.General.Measure.IdempotentKernel
+public import Lib.General.Measure.IntegralOperators
+public import Lib.General.Measure.QuadricDisintegration
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.Speed
+public import Lib.Weil.Construction.WeilData
+public import Lib.Weil.DualPair.FiniteAction
+public import Lib.Weil.Periods.BesselIntegral
+public import Lib.Weil.Periods.Equivariant
+public import Lib.Weil.Periods.Grading
+public import Lib.Weil.Periods.RealAndFinitePoints
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.CharP.Pi
+
+@[expose] public section
 
 /-!
 # The Poincaré map as a Poincaré series of the Bessel function

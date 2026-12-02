@@ -1,6 +1,64 @@
-import New.Determinant.AuxiliaryForms.DeepLevelVanishing
-import New.Determinant.AuxiliaryForms.GridFirstColumns
-import New.Determinant.Chain.ChainNorms
+module
+
+public import New.Determinant.AuxiliaryForms.DeepLevelVanishing
+public import New.Determinant.AuxiliaryForms.GridFirstColumns
+public import New.Determinant.Chain.ChainNorms
+public import Aesop.BuiltinRules
+public import Batteries.Tactic.Congr
+public import Batteries.Tactic.Init
+public import Init.BinderNameHint
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Bool
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Sum.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.AutomorphicForms.Basic
+public import Lib.Adelic.AutomorphicForms.Cuspidality
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.Adelic.AutomorphicForms.RealConvolution
+public import Lib.Adelic.Hecke.Basic
+public import Lib.Adelic.Reduction.FiniteVolume
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.Unitary.CongruenceLevels
+public import Lib.Adelic.Unitary.Defs
+public import Lib.ClassField.HeckeCharacter.Basic
+public import Lib.ClassField.HeckeCharacter.TameModulus
+public import Lib.General.Algebra.LevelModulus
+public import Lib.General.Analysis.GaussianIntegral
+public import Lib.General.Analysis.HolomorphicIntegrals
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.TensorChains
+public import Lib.Speed
+public import Lib.Weil.Construction.AdelicRepresentation
+public import Lib.Weil.Construction.HeisenbergModel
+public import Lib.Weil.DualPair.Defs
+public import Lib.Weil.DualPair.Flip
+public import Lib.Weil.DualPair.KernelLaws
+public import Lib.Weil.DualPair.ThetaLiftConvergence
+public import Lib.Weil.DualPair.WeilAction
+public import Lib.Weil.Fock.Basic
+public import Lib.Weil.Lift
+public import Lib.Weil.Seesaw
+public import Std.Data.DTreeMap.Internal.Balancing
+
+@[expose] public section
 
 /-!
 # The maps `Θ^♭` and `res^♭`, and the first path
@@ -313,7 +371,7 @@ lemma exists_forall_diagonalPeriodForm_ne_zero :
             (g₀, 1))) =
         diagonalPeriodForm 1 zero_le g₀ (conjForm D.gridKernel_zero_true_eq_star y) F := by
     simp [periodPairing]
-    rfl
+    all_goals rfl
   exact (h_period _).trans (h_zero φ hφ)
 
 variable {D} in

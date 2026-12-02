@@ -1,9 +1,55 @@
-import Lib.Shimura.AbelianScheme.IsogenyFlatness
-import Lib.Shimura.ArcExtension
-import Lib.Shimura.ThetaModuli.ThetaFamilyRigidity
-import Lib.Shimura.Uniformisation.AppellHumbert
-import Lib.Shimura.Uniformisation.BallModel
-import Lib.Shimura.Uniformisation.LieExponential
+module
+
+public import Lib.Shimura.AbelianScheme.IsogenyFlatness
+public import Lib.Shimura.ThetaModuli.ThetaFamilyRigidity
+public import Lib.Shimura.ArcExtension
+public import Lib.Shimura.Uniformisation.AppellHumbert
+public import Lib.Shimura.Uniformisation.LieExponential
+public import Lib.Shimura.Uniformisation.BallModel
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Classes.RatCast
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Tactic.Order.Preprocessing
+
+@[expose] public section
 
 /-!
 # Objects modelled on complex tori and their homomorphisms as rational matrices
@@ -411,7 +457,7 @@ noncomputable def fullStructure : y.FullLevelStructure where
 
 /-- The torsion point of a class under `New.ThetaObject.TorusModel.fullStructure` is the section at
 the period of its chosen rational lift `ratLift g`. -/
-private lemma fullStructure_torsionPoint_apply (s : AdelicTorsion E D.Index) :
+lemma fullStructure_torsionPoint_apply (s : AdelicTorsion E D.Index) :
     m.fullStructure.torsionPoint s = m.uniformisation.expMap (Y.periodPoint (ratLift g s)) :=
   rfl
 

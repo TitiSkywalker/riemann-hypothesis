@@ -1,4 +1,32 @@
-import Lib.Cohomology.Etale.BijectiveComparisons
+module
+
+public import Lib.Cohomology.Etale.BijectiveComparisons
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.GetElem
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Mathlib.RingTheory.Flat.Basic
+
+@[expose] public section
 
 /-!
 # Pointwise tensor product of functors, total Ext with Yoneda composition, external products
@@ -558,7 +586,7 @@ lemma Comparison.pull_cup {F : AbFunctor C} {a b n : ℕ} {A : Type _} [Category
     simp [hμ, H.push, mapExactFunctor_mapExactFunctor, H.map] at h_nat
     simp [x', y', cup, ← h_nat, H.push, mapExactFunctor_comp, mapExactFunctor_mapExactFunctor,
       mapExactFunctor_mk₀]
-    rfl -- restricting along `c.functor` commutes with `⊗` by definition
+    all_goals rfl -- restricting along `c.functor` commutes with `⊗` by definition
   -- Second step: `η` on a tensor product is `η` on each factor, so `cup_map` applies.
   have h_eta : 𝟙 _ ≫ (abTensor.map (whiskerRight η N)).app (Θ' ⋙ N') ≫
       (abTensor.obj _).map (whiskerRight η N') = whiskerRight η ((abTensor.obj N).obj N') :=

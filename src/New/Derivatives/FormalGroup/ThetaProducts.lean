@@ -1,7 +1,58 @@
-import New.Derivatives.Divisibility.NormalForm
-import New.Derivatives.FormalGroup.Exponent
-import New.Derivatives.FormalGroup.Resolution
-import New.Derivatives.Vacuum.TightFrames
+module
+
+public import New.Derivatives.Divisibility.NormalForm
+public import New.Derivatives.FormalGroup.Resolution
+public import New.Derivatives.FormalGroup.Exponent
+public import New.Derivatives.Vacuum.TightFrames
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Int.LemmasAux
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Coprime
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.CM.FormalGroup.FormalParameter
+public import Lib.CM.FormalGroup.IntegralParameter
+public import Lib.CM.FormalGroup.PrimeNotation
+public import Lib.CM.Integrality.LogTheta
+public import Lib.CM.Sigma.Basic
+public import Lib.CM.Sigma.ThetaSections
+public import Lib.ClassField.Places.ValuationSubrings
+public import Lib.Cohomology.Etale.Basic
+public import Lib.GLn.SchurModule.Basic
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.Algebra.IntegralPowerSeries
+public import Lib.General.Algebra.SeriesCongruences
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.Speed
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Order.Star.Real
+
+@[expose] public section
 
 /-!
 # The normal form of theta products at non-split primes

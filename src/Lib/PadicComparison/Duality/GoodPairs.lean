@@ -1,5 +1,38 @@
-import Lib.Cohomology.ProjectiveLine.TiltedLineFormula
-import Lib.PadicComparison.Duality.LineIntegration
+module
+
+public import Lib.PadicComparison.Duality.LineIntegration
+public import Lib.Cohomology.ProjectiveLine.TiltedLineFormula
+public import Aesop.BuiltinRules
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Conv
+public import Init.Core
+public import Init.Data.Fin.Basic
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Tactics
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Good pairs: excision, Thom retraction and Alexander duality for principal opens
@@ -365,7 +398,7 @@ def rootPairs :
 point of `Spec R[X]` with values in the same ring that agree on `R` (`hC`), with
 `ψ X = w (root P.f) + t` (`hX`) and `t ∈ m`. Then every `ψ p` is `w p + s * t` for some `s`
 that is congruent to `ψ p'` modulo `m`. -/
-private lemma exists_eq_add_mul_and_sub_derivative_mem {P : StandardEtalePair R} {c : TestOver A}
+lemma exists_eq_add_mul_and_sub_derivative_mem {P : StandardEtalePair R} {c : TestOver A}
     {t : c.obj} {m : Ideal c.obj} (w : AdjoinRoot P.f →ₐ[A] c.obj) (ψ : R[X] →ₐ[A] c.obj)
     (ht : t ∈ m) (hX : ψ X = w (root P.f) + t) (hC : ∀ r : R, w r = ψ (C r)) (p : R[X]) :
     ∃ s : c.obj, ψ p = w (AdjoinRoot.mk P.f p) + s * t ∧ s - ψ (derivative p) ∈ m := by
@@ -432,7 +465,7 @@ lemma exists_notMem_of_rootPairs {P : StandardEtalePair R} {c : TestOver A} {t :
 
 /-- For a standard étale pair `P = (f, g)` over `R`, the map from `rootPairs P` to `Y × ℙ¹`, where
 `Y = Spec (R[X] / f)[1 / g]`, that sends a pair `(y, x)` to `(y, (x - y : 1))`. -/
-private def rootPairsToProdLine :
+def rootPairsToProdLine :
     (rootPairs P).toFunctor ⟶
       (testUnitLocus (A := A) (AdjoinRoot.mk P.f P.g)).toFunctor ⊗
         projLineAlong (𝟭 (TestOver A)) where
@@ -445,7 +478,7 @@ private def rootPairsToProdLine :
 
 /-- The map `(y, x) ↦ (y, (x - y : 1))` from `rootPairs P` to `Y × ℙ¹` is injective on every test:
 `y` and `x - y` determine `x`. -/
-private lemma rootPairsToProdLine_app_injective (c : TestOver A) :
+lemma rootPairsToProdLine_app_injective (c : TestOver A) :
     Function.Injective ((rootPairsToProdLine P).app c) := by
   rintro ⟨⟨w, ψ, _⟩, _, hψ⟩ ⟨⟨w', χ, _⟩, _, hχ⟩ h
   obtain rfl : w = w' := congrArg Prod.fst h
@@ -458,7 +491,7 @@ private lemma rootPairsToProdLine_app_injective (c : TestOver A) :
 /-- For a standard étale pair `P = (f, g)` over `R`, locally every point `(y, q)` of `Y × ℙ¹`,
 `Y = Spec (R[X] / f)[1 / g]`, is the image `(y, (x - y : 1))` of a pair of `rootPairs P`, or lies in
 `offClosedFibre Y × ℙ¹` or in `Y × (ℙ¹ ∖ (0 : 1))`. -/
-private lemma isZariskiLocallyTop_range_rootPairsToProdLine_sup :
+lemma isZariskiLocallyTop_range_rootPairsToProdLine_sup :
     IsZariskiLocallyTop (ringOf (𝟭 (TestOver A)))
       (.range (rootPairsToProdLine P) ⊔
         ((offClosedFibre (testUnitLocus (A := A) (AdjoinRoot.mk P.f P.g)).toFunctor).preimage

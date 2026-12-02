@@ -1,5 +1,57 @@
-import Lib.SiegelWeil.Tower.FiniteTateIntegral
-import New.Determinant.Twist.FitTwists
+module
+
+public import New.Determinant.Twist.FitTwists
+public import Aesop.BuiltinRules
+public import Batteries.Classes.RatCast
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Lemmas
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Rat.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Init.TacticsExtra
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Adeles.StrongApproximation
+public import Lib.Adelic.AutomorphicForms.Basic
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.Adelic.Reduction.FiniteVolume
+public import Lib.Adelic.Unitary.CongruenceLevels
+public import Lib.Adelic.Unitary.Defs
+public import Lib.ClassField.Avatar.HeckeBaseChange
+public import Lib.ClassField.HeckeCharacter.Basic
+public import Lib.ClassField.HeckeL.EulerProduct
+public import Lib.GLn.SchurModule.Basic
+public import Lib.GLn.SchurModule.SchurOrthogonality
+public import Lib.GLn.SchurModule.WeylKernel
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.PadicComparison.Descent.TestCategory
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Lib.SiegelWeil.RallisInner.SharpData
+public import Lib.SiegelWeil.Tower.FiniteTateIntegral
+public import Lib.Speed
+public import Lib.Weil.Construction.WeilData
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # The algebraic part as a Hecke L-value, and products of L-values of twists

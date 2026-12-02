@@ -1,6 +1,51 @@
-import Lib.Cohomology.Hodge.DepthVanishing
-import Lib.General.Groups.CongruenceSubgroups
-import Lib.PadicComparison.HodgeTate.ExtCocycles
+module
+
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.PadicComparison.HodgeTate.ExtCocycles
+public import Lib.Cohomology.Hodge.DepthVanishing
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Conv
+public import Init.Core
+public import Init.Data.Bool
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.List.Basic
+public import Init.Data.List.Lemmas
+public import Init.Data.List.OfFn
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Tactics
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Grothendieck's symbol [dT/T], cut-out loci and Hodge classes of points
@@ -361,7 +406,7 @@ lemma smul_grothendieckSymbol_eq_fractionClass (hf : U ≤ unimodularLocus f)
   refine congrArg up (.trans ?_
     (congrArg (_ • ·) ((add_zero _).trans (exteriorMap_smul ..))).symm)
   simp [exteriorMap_iotaMulti, mul_smul, ← smul_comm a]
-  rfl
+  all_goals rfl
 
 /-- The fraction [x/f̄] vanishes when the coefficient of x lies in the ideal spanned by f̄. -/
 lemma fractionClass_smul_eq_zero (hf : U ≤ unimodularLocus f) {r : c.baseAlg}
@@ -503,7 +548,7 @@ lemma symbolClass_one :
   · -- the cocycle sends it to `det l • volumeForm v = l • ι m`
     refine congrArg up ?_
     simp [volumeForm]
-    rfl
+    all_goals rfl
 
 /-- The natural map 𝔸^d × 𝔸^1 → 𝔸^{d+1} appending a last coordinate. -/
 @[simp]

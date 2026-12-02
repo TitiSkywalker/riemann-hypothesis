@@ -1,7 +1,102 @@
-import Lib.General.Groups.IndexOfProduct
-import Lib.SiegelWeil.RallisInner.SharpData
-import New.OneLift.HeckeValues.CharacterLift
-import New.Spanning.Multiplicities.HeckeEigensystems
+module
+
+public import New.OneLift.HeckeValues.CharacterLift
+public import New.Spanning.Multiplicities.HeckeEigensystems
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Subtype.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Init.TacticsExtra
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Adeles.StrongApproximation
+public import Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
+public import Lib.Adelic.AutomorphicForms.Basic
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.Adelic.AutomorphicForms.RealConvolution
+public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
+public import Lib.Adelic.Hecke.Basic
+public import Lib.Adelic.Hecke.ClassSums
+public import Lib.Adelic.Reduction.FiniteVolume
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.Unitary.CongruenceLevels
+public import Lib.Adelic.Unitary.Defs
+public import Lib.ClassField.Avatar.HeckeBaseChange
+public import Lib.ClassField.HeckeCharacter.Basic
+public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+public import Lib.ClassField.HeckeCharacter.TameModulus
+public import Lib.ClassField.HeckeL.EulerProduct
+public import Lib.DiscreteSeries.FlenstedJensen.Defs
+public import Lib.GLn.Dual
+public import Lib.GLn.SchurModule.Basic
+public import Lib.GLn.SchurModule.SchurNorm
+public import Lib.GLn.SchurModule.SchurOrthogonality
+public import Lib.General.Algebra.LevelModulus
+public import Lib.General.Analysis.GaussianIntegral
+public import Lib.General.Combinatorics
+public import Lib.General.Groups.BesselGroups
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.Groups.IndexOfProduct
+public import Lib.General.LinearAlgebra.BlockEmbeddings
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.SiegelWeil.RallisInner.Doubling
+public import Lib.SiegelWeil.RallisInner.SharpData
+public import Lib.SiegelWeil.UnramifiedSeries.RallisSeries
+public import Lib.SiegelWeil.UnramifiedSeries.VacuumCoefficients
+public import Lib.Speed
+public import Lib.Weil.Construction.AdelicRepresentation
+public import Lib.Weil.Construction.HeisenbergModel
+public import Lib.Weil.Construction.ThetaJets
+public import Lib.Weil.Construction.VacuumProjections
+public import Lib.Weil.Construction.WeilData
+public import Lib.Weil.DualPair.Defs
+public import Lib.Weil.DualPair.KernelDecay
+public import Lib.Weil.DualPair.KernelLaws
+public import Lib.Weil.DualPair.ThetaLiftConvergence
+public import Lib.Weil.DualPair.WeilAction
+public import Lib.Weil.Fock.Basic
+public import Lib.Weil.Lift
+public import Lib.Weil.MixedModel.NamedData
+public import Lib.Weil.Unramified.HeckeTransfer
+public import Lib.Weil.Unramified.SplitHecke
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # The lift Θ_W, its adjoint and its norm

@@ -1,4 +1,51 @@
-import New.UpperBound.Seesaw.EdgePairEvaluation
+module
+
+public import New.UpperBound.Seesaw.EdgePairEvaluation
+public import Aesop.BuiltinRules
+public import Batteries.Tactic.Init
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Conv
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Order.Lemmas
+public import Init.Data.RArray
+public import Init.Data.Sum.Basic
+public import Init.Data.Sum.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.Unitary.Defs
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.IntegralLattices
+public import Lib.Speed
+public import Lib.Weil.Construction.FiniteMultiplier
+public import Lib.Weil.Construction.WeilData
+public import Lib.Weil.DualPair.Kronecker
+public import Lib.Weil.MixedModel.SchwartzBruhat
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.GroupWithZero.Action.Hom
+public import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexCohomology
+
+@[expose] public section
 
 /-!
 # The neighbour lattice of a pair of edges

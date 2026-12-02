@@ -1,4 +1,54 @@
-import Lib.Shimura.ThetaModuli.PELThetaTori
+module
+
+public import Lib.Shimura.ThetaModuli.PELThetaTori
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Batteries.Tactic.Congr
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.List.Basic
+public import Init.Data.List.Lemmas
+public import Init.Data.List.Notation
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Nat.Sqrt.Basic
+public import Init.Data.NeZero
+public import Init.Data.Option.Basic
+public import Init.Data.Option.Lemmas
+public import Init.Data.Order.Classes
+public import Init.Data.RArray
+public import Init.Data.Subtype.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSemiringAdapter
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Envelope
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.MetaTypes
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Riemann's theta relation and the reduction of theta functions at a valuation
@@ -321,7 +371,7 @@ lemma riemann_relation {p : K → 𝓞 E × 𝓞 E} (hp : IsRiemannTuple p D)
 /-- Let `θ_o(0)` have the largest valuation among the theta constants `θ_t(0)` (`ho`), and let that
 valuation be at most those of `θ_{s-u}(0)` and `θ_{-u}(0)` (`h_best`). Then each of `θ_u(0)`,
 `θ_{-u}(0)`, `θ_{s-u}(0)` has the largest valuation. -/
-private lemma valuation_thetaCoord_le_of_le_inf {s u o : D.dualTorsion}
+lemma valuation_thetaCoord_le_of_le_inf {s u o : D.dualTorsion}
     (ho : ∀ t : D.dualTorsion, v (x.thetaCoord t 0) ≤ v (x.thetaCoord o 0))
     (h_best : v (x.thetaCoord o 0) ≤ v (x.thetaCoord (s - u) 0) ⊓ v (x.thetaCoord (-u) 0)) :
     ∀ i ∈ [u, -u, s - u], ∀ t : D.dualTorsion, v (x.thetaCoord t 0) ≤ v (x.thetaCoord i 0) := by
@@ -347,7 +397,7 @@ maximise `min (v θ_{s-t}(0)) (v θ_{-t}(0))` over `t`, with maximum `best` (`hu
 torsion point `z` the product of the sizes (`New.ThetaTori.LatticeForm.sizeAt`) of `θ_s`,
 `θ_{r o - s}` and `θ_0 ^ (k + 1)`, times `top`, is at most `best ρ ^ r`. The proof applies Riemann's
 relation and the ultrametric inequality. Here `T = D.dualTorsion` and `B = x.automorphyForm`. -/
-private lemma mul_sizeAt_le_inf_mul_thetaNorm_pow [Fintype D.dualTorsion] {s o u : D.dualTorsion}
+lemma mul_sizeAt_le_inf_mul_thetaNorm_pow [Fintype D.dualTorsion] {s o u : D.dualTorsion}
     {k : ℕ} (hr_eq : D.paddedNorm = 2 + k + 1) (hv : v (Fintype.card D.dualTorsion) = 1)
     (ho : ∀ t : D.dualTorsion, v (x.thetaCoord t 0) ≤ v (x.thetaCoord o 0))
     (hu : ∀ t : D.dualTorsion, v (x.thetaCoord (s - t) 0) ⊓ v (x.thetaCoord (-t) 0) ≤
@@ -504,7 +554,7 @@ lemma surjective_map_homogeneous {σ A B : Type} [CommRing A] [CommRing B] {φ :
 function `f(θ)` has norm (`New.ThetaTori.LatticeForm.thetaNorm` at `v` for `r ^ j • B`) below
 `‖θ_c‖ ^ (r ^ j)`, the norm of `θ_c ^ (r ^ j)`. Here `r = D.paddedNorm` and
 `B = x.automorphyForm`. -/
-private def IsSmallForm (c : D.dualTorsion) (j : ℕ)
+def IsSmallForm (c : D.dualTorsion) (j : ℕ)
     (f : homogeneousSubmodule D.dualTorsion v.valuationSubring (D.paddedNorm ^ j)) : Prop :=
   (D.paddedNorm ^ j • x.automorphyForm).thetaNorm v
     (aeval x.thetaCoord (f : MvPolynomial D.dualTorsion v.valuationSubring)) <
@@ -514,7 +564,7 @@ private def IsSmallForm (c : D.dualTorsion) (j : ℕ)
 coefficients give exactly the norm ball of `θ_c ^ (r ^ j)`: the theta functions of `r ^ j • B` with
 norm at most that of `θ_c ^ (r ^ j)` (`h_good.pow j` is good reduction for `r ^ j • B`). Here
 `r = D.paddedNorm` and `B = x.automorphyForm`. -/
-private lemma range_aeval_thetaCoord_eq_normBall
+lemma range_aeval_thetaCoord_eq_normBall
     (h_good : HasGoodReduction x.automorphyForm x.multiplier v D.paddedNorm)
     (c : D.dualTorsion) (j : ℕ) :
     ((aeval x.thetaCoord).toLinearMap.domRestrict
@@ -529,7 +579,7 @@ points `a b` represent the dual lattice of `r ^ j • B` modulo `x.periodLattice
 `p b` be integral coordinates of the theta vector at `a b` (`hp`). Then a form `f` of degree
 `r ^ j` is small at `c` iff its reduction by `φ` vanishes at every point `φ ∘ p b`. Here
 `r = D.paddedNorm` and `B = x.automorphyForm`. -/
-private lemma isSmallForm_iff_forall_eval_map_eq_zero [Field k] {φ : v.valuationSubring →+* k}
+lemma isSmallForm_iff_forall_eval_map_eq_zero [Field k] {φ : v.valuationSubring →+* k}
     (hφ : Surjective φ) (h_good : HasGoodReduction x.automorphyForm x.multiplier v D.paddedNorm)
     (c : D.dualTorsion) (j : ℕ) {I : Type} {a : I → V} {p : I → D.dualTorsion → v.valuationSubring}
     (ha : ∀ u : (D.paddedNorm ^ j • x.automorphyForm).dualLattice, ∃ b : I,
@@ -564,7 +614,7 @@ private lemma isSmallForm_iff_forall_eval_map_eq_zero [Field k] {φ : v.valuatio
 `φ` onto a field and `q z` integral coordinates of the theta vector at every `z ∈ V` (`hq`), a
 form `f` of degree `r ^ j` is small at `c` iff its reduction vanishes at each point `φ ∘ q z`
 whose coordinate `c` is nonzero. Here `r = D.paddedNorm`. -/
-private lemma isSmallForm_iff_forall_eval_map_eq_zero_of_ne_zero [Field k]
+lemma isSmallForm_iff_forall_eval_map_eq_zero_of_ne_zero [Field k]
     {φ : v.valuationSubring →+* k} (hφ : Surjective φ)
     (h_good : HasGoodReduction x.automorphyForm x.multiplier v D.paddedNorm)
     {q : V → D.dualTorsion → v.valuationSubring}

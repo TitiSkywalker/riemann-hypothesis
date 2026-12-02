@@ -1,6 +1,54 @@
-import Lib.General.NumberTheory.SUnitsAndClassNumber
-import Lib.Shimura.GoodReduction.GaussSums
-import Lib.Shimura.ThetaModuli.PELThetaTori
+module
+
+public import Lib.General.NumberTheory.SUnitsAndClassNumber
+public import Lib.Shimura.ThetaModuli.PELThetaTori
+public import Lib.Shimura.GoodReduction.GaussSums
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Coprime
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Order.Classes
+public import Init.Data.RArray
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.TacticsExtra
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Analysis.Fourier.FiniteAbelian.Orthogonality
+public import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
+
+@[expose] public section
 
 /-!
 # Good reduction of theta tori from shift bounds on kernels of multiplications
@@ -146,17 +194,17 @@ lemma normShift_comp_inverse_eq (hd : star c = d) (w : V) (f : V → ℂ) :
 /-- The averaged pull-back along `c` and `d`: the operator sending `t : V → ℂ` to the sum, over the
 classes `z` of `d⁻¹ L / L` (with chosen representatives `z.out`), of the normalised translates of
 `t ∘ F c ∘ (F d)⁻¹` by `d z`. -/
-private noncomputable def averagedPullback (c d : R) [NeZero d] : (V → ℂ) →ₗ[ℂ] V → ℂ :=
+noncomputable def averagedPullback (c d : R) [NeZero d] : (V → ℂ) →ₗ[ℂ] V → ℂ :=
   (∑ z : h.MulKernel d, h.normShift (F d z.out)) ∘ₗ funLeft ℂ ℂ (F c ∘ (F d).inverse)
 
-private lemma averagedPullback_apply {c d : R} [NeZero d] (t : V → ℂ) :
+lemma averagedPullback_apply {c d : R} [NeZero d] (t : V → ℂ) :
     h.averagedPullback c d t =
       (∑ z : h.MulKernel d, h.normShift (F d z.out)) (t ∘ F c ∘ (F d).inverse) :=
   rfl
 
 /-- Let `d = star c`. The averaged pull-back of a theta function with the canonical multiplier is
 again one. -/
-private lemma averagedPullback_mem_thetaSpace (hd : star c = d) {t : V → ℂ}
+lemma averagedPullback_mem_thetaSpace (hd : star c = d) {t : V → ℂ}
     (ht : t ∈ B.thetaSpace h.multiplier) :
     h.averagedPullback c d t ∈ B.thetaSpace h.multiplier := by
   -- The pull-back `t ∘ F c ∘ (F d)⁻¹` is fixed by the normalised translations by `d L`, so a
@@ -178,7 +226,7 @@ private lemma averagedPullback_mem_thetaSpace (hd : star c = d) {t : V → ℂ}
 `a` in the dual lattice and a theta function `t` with the canonical multiplier, the averaged
 pull-back of the normalised translate of `t` by `a` is the normalised translate by `a` of the
 averaged pull-back of `t`. -/
-private lemma averagedPullback_normShift_of_mem_dualLattice (hd : star c = d)
+lemma averagedPullback_normShift_of_mem_dualLattice (hd : star c = d)
     (hc_dual : ∀ a ∈ B.dualLattice, F c a - a ∈ L) (hd_dual : ∀ a ∈ B.dualLattice, F d a - a ∈ L)
     {a : V} (ha : a ∈ B.dualLattice) {t : V → ℂ} (ht : t ∈ B.thetaSpace h.multiplier) :
     h.averagedPullback c d (h.normShift a t) = h.normShift a (h.averagedPullback c d t) := by
@@ -219,7 +267,7 @@ private lemma averagedPullback_normShift_of_mem_dualLattice (hd : star c = d)
 
 /-- Let `d = star c`, and let `c` and `d` act as the identity on the dual lattice modulo `L`. The
 averaged pull-back acts on the theta functions with the canonical multiplier as a scalar. -/
-private lemma exists_averagedPullback_eq_smul (hd : star c = d)
+lemma exists_averagedPullback_eq_smul (hd : star c = d)
     (hc_dual : ∀ a ∈ B.dualLattice, F c a - a ∈ L) (hd_dual : ∀ a ∈ B.dualLattice, F d a - a ∈ L) :
     ∃ μ : ℂ, ∀ t ∈ B.thetaSpace h.multiplier, h.averagedPullback c d t = μ • t := by
   -- Schur's lemma: on theta functions the operator commutes with the twisted translations by the
@@ -576,7 +624,7 @@ variable {w : torsionPoints L}
 omit [IsFullRankLattice L] in
 /-- The pull-back `c^* B` of `B` along the action of `c ≠ 0` (the form `B.pullForm (F c)`) is again
 a hermitian form for the action of `R`, with the same `β`. -/
-private lemma isHermitianAction_pullForm : IsHermitianAction L (B.pullForm (F c)) F β := by
+lemma isHermitianAction_pullForm : IsHermitianAction L (B.pullForm (F c)) F β := by
   grind [IsHermitianAction, pullForm_apply_apply, action_comm, riemannForm_def,
     (action_injective c).ne]
 
@@ -880,7 +928,7 @@ open NumberField IsLocalRing Valuation LinearMap Ideal IsPrime valuationSubring
 
 /-- The average `(x.automorphyForm + i^* x.automorphyForm) / 2` of the form of the theta torus `x`
 over multiplication by `i` has the same Riemann form as `x.automorphyForm`. -/
-private lemma New.ThetaTori.ThetaTorus.riemannForm_smul_add_pullForm {E : Type} [Field E]
+lemma New.ThetaTori.ThetaTorus.riemannForm_smul_add_pullForm {E : Type} [Field E]
     [CMBase E] {V : Type} [FinComplexSpace V] {D : PEL E} {g : GL D.Index (𝔸f E)}
     {ℓ : Matrix D.Index D.Index ℂ} (x : ThetaTorus D g ℓ V) :
     riemannForm ((2⁻¹ : ℂ) • (x.automorphyForm + x.automorphyForm.pullForm (Complex.I • 1))) =
@@ -892,7 +940,7 @@ private lemma New.ThetaTori.ThetaTorus.riemannForm_smul_add_pullForm {E : Type} 
 /-- The average `(x.automorphyForm + i^* x.automorphyForm) / 2` of the form of the theta torus `x`
 over multiplication by `i` is a hermitian form for the action `x.intAction` of `𝓞 E`, with
 `β = D.β`. -/
-private lemma New.ThetaTori.ThetaTorus.isHermitianAction_smul_add_pullForm {E : Type} [Field E]
+lemma New.ThetaTori.ThetaTorus.isHermitianAction_smul_add_pullForm {E : Type} [Field E]
     [CMBase E] {V : Type} [FinComplexSpace V] {D : PEL E} {g : GL D.Index (𝔸f E)}
     {ℓ : Matrix D.Index D.Index ℂ} (x : ThetaTorus D g ℓ V) :
     IsHermitianAction x.periodLattice ((2⁻¹ : ℂ) •

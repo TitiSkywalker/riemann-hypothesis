@@ -1,5 +1,59 @@
-import Lib.Adelic.Unitary.CongruenceLevels
-import Lib.LocalGL.Iwahori.ParahoricStructure
+module
+
+public import Lib.Adelic.Unitary.CongruenceLevels
+public import Lib.LocalGL.Iwahori.ParahoricStructure
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Lemmas
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.NeZero
+public import Init.Data.Order.Classes
+public import Init.Data.RArray
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Ring.Int
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.GroupTheory.GroupAction.Primitive
+public import Mathlib.LinearAlgebra.Matrix.Module
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.Projectivization.Action
+public import Mathlib.LinearAlgebra.Projectivization.Basic
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
+public import Mathlib.RingTheory.Etale.Weakly
+
+@[expose] public section
 
 /-!
 # Hecke operators of GL_n at a finite place and local criteria for principal level

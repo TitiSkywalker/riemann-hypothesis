@@ -1,6 +1,57 @@
-import Lib.ClassField.GaloisCohomology.TameSelmerCocycles
-import Lib.General.NumberTheory.PadicLimitsValuation
-import New.Congruences.Selmer.AuxiliaryPrimes
+module
+
+public import New.Congruences.Selmer.AuxiliaryPrimes
+public import Aesop.BuiltinRules
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Bool
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Function
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Coprime
+public import Init.Data.NeZero
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.ClassField.GaloisCohomology.TameSelmerCocycles
+public import Lib.ClassField.Global.CMSplittingCharacters
+public import Lib.ClassField.Local.ArtinMap
+public import Lib.ClassField.Places.DecompositionCompletion
+public import Lib.ClassField.Places.DecompositionCyclotomic
+public import Lib.ClassField.Places.GaloisDefs
+public import Lib.ClassField.Places.ProfiniteGalois
+public import Lib.Cohomology.Etale.Basic
+public import Lib.GaloisRep.Main.SelmerModules
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.Algebra.FittingIdealsAndLengths
+public import Lib.General.Groups.ProfiniteCharacters
+public import Lib.General.NumberTheory.CoefficientRings
+public import Lib.General.NumberTheory.PadicLimitsValuation
+public import Lib.Speed
+public import Mathlib.LinearAlgebra.Matrix.Module
+public import Mathlib.NumberTheory.Padics.Complex
+public import Mathlib.NumberTheory.Padics.PadicIntegers
+public import Mathlib.NumberTheory.Padics.PadicNumbers
+public import Mathlib.NumberTheory.Padics.RingHoms
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Topology.Algebra.Valued.NormedValued
+
+@[expose] public section
 
 /-!
 # Even classes and auxiliary places for Selmer cocycles

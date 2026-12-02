@@ -1,4 +1,59 @@
-import New.Reduction.Data.Magnitudes
+module
+
+public import New.Reduction.Data.Magnitudes
+public import Aesop.BuiltinRules
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Control.Lawful.Lemmas
+public import Init.Core
+public import Init.Data.Bool
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.List.Basic
+public import Init.Data.List.FinRange
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Coprime
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Gcd
+public import Init.Data.NeZero
+public import Init.Data.OfScientific.Basic
+public import Init.Data.Order.Lemmas
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ordered.Linarith
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Ring.OfScientific
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.MetaTypes
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Hecke.ClassSums
+public import Lib.ClassField.HeckeCharacter.Basic
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Lib.Speed
+public import Mathlib.Data.Pi.Interval
+
+@[expose] public section
 
 /-!
 # Chosen places, characters of given weight, finiteness of pairs and sizes of the different

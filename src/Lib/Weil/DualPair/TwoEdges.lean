@@ -1,6 +1,38 @@
-import Lib.General.LinearAlgebra.TensorChains
-import Lib.Weil.CompactLift.ThetaKernelDefs
-import Lib.Weil.DualPair.Flip
+module
+
+public import Lib.General.LinearAlgebra.TensorChains
+public import Lib.Weil.CompactLift.ThetaKernelDefs
+public import Lib.Weil.DualPair.Flip
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Sum.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Norm
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Two edges V → V′ → V″ joined into one datum of the pair (V′, V⁻ ⊕ V″)
@@ -95,7 +127,7 @@ abbrev liftWeilFin : Gf E ι × Gf E ι' →* Module.End ℂ ↥(V.hom V').finit
   pairWeilFinite V V' (rankTwist a ι) (rankTwist a ι')
 
 /-- `New.Seesaw.arrowProduct` applied: the product of the flip of f with f'. -/
-private lemma arrowProduct_apply :
+lemma arrowProduct_apply :
     arrowProduct f f' =
       (V'.hom (flipSum V V'')).boxProd (homSigns_sum_target signs_comp_refl) (V₂ := V'.hom V'')
         ((flipCoords star_normNegOne_mul_self rfl).map (V₁ := V.hom V') (V := V'.hom (flipSpace V))
@@ -104,13 +136,13 @@ private lemma arrowProduct_apply :
   rfl
 
 /-- The entries of a block matrix `fromRows A B` over the first block of rows are those of A. -/
-private lemma matrixToVec_fromRows_comp_inl {R m₁ m₂ k : Type*} (A : Matrix m₁ k R)
+lemma matrixToVec_fromRows_comp_inl {R m₁ m₂ k : Type*} (A : Matrix m₁ k R)
     (B : Matrix m₂ k R) :
     matrixToVec (fromRows A B) ∘ (Equiv.sumProdDistrib m₁ m₂ k).symm ∘ Sum.inl = matrixToVec A :=
   rfl
 
 /-- The entries of a block matrix `fromRows A B` over the second block of rows are those of B. -/
-private lemma matrixToVec_fromRows_comp_inr {R m₁ m₂ k : Type*} (A : Matrix m₁ k R)
+lemma matrixToVec_fromRows_comp_inr {R m₁ m₂ k : Type*} (A : Matrix m₁ k R)
     (B : Matrix m₂ k R) :
     matrixToVec (fromRows A B) ∘ (Equiv.sumProdDistrib m₁ m₂ k).symm ∘ Sum.inr = matrixToVec B :=
   rfl
@@ -154,7 +186,7 @@ lemma homHeisenbergOp_arrowProduct (w : Matrix ι' ι (𝔸 E)) (w' : Matrix ι'
     matrixToVec_fromRows_comp_inl, matrixToVec_fromRows_comp_inr, formAdjoint, map_J_inv, V'.map_J,
     ← mul_smul, flipCoords_apply, vecToMatrix_matrixToVec, -matrixToVec_smul]
 
-private lemma finVec_comp {m k : Type*} (x : m → 𝔸f E) (e : k → m) :
+lemma finVec_comp {m k : Type*} (x : m → 𝔸f E) (e : k → m) :
     finVec x ∘ e = finVec (x ∘ e) :=
   rfl
 
@@ -209,7 +241,7 @@ lemma arrowProduct_twistedPairWeil (g' : G E ε') (g'' : G E ε'') :
 
 /-- The point evaluations separate the finite part: a vector u of the finite part of the data on
 Hom(V, V′) with θ(ϱ(x) u) = 0 for every point x is zero. -/
-private lemma eq_zero_of_forall_theta_rho_eq_zero {u : (V.hom V').finitePart}
+lemma eq_zero_of_forall_theta_rho_eq_zero {u : (V.hom V').finitePart}
     (h : ∀ x : ι' × ι → 𝔸 E, (V.hom V').θ ((V.hom V').ϱ x u) = 0) : u = 0 :=
   -- `θ (ϱ x f)` is the value `f x` (`theta_rho`), and data are determined by their values.
   Subtype.ext ((V.hom V').data_ext fun x ↦ by simpa [theta_rho] using h x)

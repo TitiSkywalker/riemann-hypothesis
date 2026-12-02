@@ -1,4 +1,49 @@
-import New.Spanning.Frames.BesselVector
+module
+
+public import New.Spanning.Frames.BesselVector
+public import Aesop.BuiltinRules
+public import Batteries.Tactic.Init
+public import Init.BinderNameHint
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Simproc
+public import Init.Data.Order.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Init.TacticsExtra
+public import Lib.Adelic.Adeles.LocalFactors
+public import Lib.DiscreteSeries.Bruhat.FloorGroups
+public import Lib.DiscreteSeries.Bruhat.FloorMeasures
+public import Lib.General.Groups.BesselGroups
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.IntegralLattices
+public import Lib.General.Measure.IdempotentKernel
+public import Lib.General.Measure.QuadricDisintegration
+public import Lib.General.Topology
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.SiegelWeil.OneVector.FinitePlaceDensity
+public import Lib.Speed
+
+@[expose] public section
 
 /-!
 # Scaled orbital integrals of the finite Bessel vector on the floor group

@@ -1,6 +1,48 @@
-import Lib.ClassField.HeckeL.EulerProduct
-import Lib.ClassField.HeckeL.IdelicThetaSum
-import Lib.General.Analysis.HolomorphicIntegrals
+module
+
+public import Lib.General.Analysis.HolomorphicIntegrals
+public import Lib.ClassField.HeckeL.EulerProduct
+public import Lib.ClassField.HeckeL.IdelicThetaSum
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Tactic.Init
+public import Batteries.Tactic.PermuteGoals
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Analysis.Complex.HalfPlane
+
+@[expose] public section
 
 /-!
 # Analyticity at 1 of L-functions of nontrivial Hecke characters
@@ -105,7 +147,7 @@ open Real HeightOneSpectrum Set in
 at integral ideles with the same components at `S`, and let `χ` take the value `heckeCoeff ψ S w` at
 each prime `w`. Then multiplying an integral `x` by the uniformiser at `w` (keeping it integral)
 multiplies `f x * ψ x * |x| ^ s` by `χ w * w.q ^ (-s)`. -/
-private lemma mul_finIdeleAbs_rpow_locIdele_uniformizer_mul {S : Set (FinPlace K)} {f : (𝔸f K)ˣ → ℂ}
+lemma mul_finIdeleAbs_rpow_locIdele_uniformizer_mul {S : Set (FinPlace K)} {f : (𝔸f K)ˣ → ℂ}
     (h_supp : ∀ x : (𝔸f K)ˣ, f x ≠ 0 →
       (∀ w : FinPlace K, w ∉ S → v (x.val w) ≤ 1) ∧ ∀ w : FinPlace K, w ∈ S → v (x.val w) = 1)
     (h_local : ∀ x y : (𝔸f K)ˣ, x.val ∈ Ô K → y.val ∈ Ô K →
@@ -144,7 +186,7 @@ private lemma mul_finIdeleAbs_rpow_locIdele_uniformizer_mul {S : Set (FinPlace K
 open HeightOneSpectrum FractionalIdeal in
 /-- A nonzero fractional ideal `J` of `𝓞 K` whose exponent `count K w J` is nonnegative at every
 prime `w` is an integral ideal. -/
-private lemma exists_eq_coeIdeal_of_count_nonneg {J : FractionalIdeal (nonZeroDivisors (𝓞 K)) K}
+lemma exists_eq_coeIdeal_of_count_nonneg {J : FractionalIdeal (nonZeroDivisors (𝓞 K)) K}
     (hJ : J ≠ 0) (h_count : ∀ w : FinPlace K, 0 ≤ count K w J) :
     ∃ I : Ideal (𝓞 K), J = I := by
   -- `J` is the product of the powers `w ^ count K w J`, all with natural exponents.
@@ -163,7 +205,7 @@ set of finite places and `x` an idele that is integral at each `w ∉ S` and a u
 Then the fractional ideal `d x` is an ideal of `𝓞 K`. Here `a.val w` is the component of `a` in the
 completion of `K` at `w`, and the valuation `Valued.v` is multiplicative: `≤ 1` means integral and
 `= 1` means a unit. -/
-private lemma exists_divisor_eq_coeIdeal_of_supp {K : Type*} [Field K] [NumberField K]
+lemma exists_divisor_eq_coeIdeal_of_supp {K : Type*} [Field K] [NumberField K]
     {d : (𝔸f K)ˣ →* (FractionalIdeal (nonZeroDivisors (𝓞 K)) K)ˣ}
     (hd_count : ∀ (a : (𝔸f K)ˣ) (w : FinPlace K),
       Valued.v (a.val w) ≤ 1 ↔ 0 ≤ FractionalIdeal.count K w (d a).val)
@@ -187,10 +229,10 @@ variable [PlaceEmbedding K] {n : InfinitePlace K → ℤ} {S : Set (FinPlace K)}
 
 attribute [local fun_prop] Continuous.rpow_const
 
-private lemma isOpen_ker (hψ : IsHeckeOfType ψ n) : ψ.ker.IsOpen := hψ.left
+lemma isOpen_ker (hψ : IsHeckeOfType ψ n) : ψ.ker.IsOpen := hψ.left
 
 /-- The defining identity of `IsHeckeOfType ψ n` at `x ∈ Kˣ`. -/
-private lemma apply_principalIdele_mul_prod_eq_one (hψ : IsHeckeOfType ψ n) (x : Kˣ) :
+lemma apply_principalIdele_mul_prod_eq_one (hψ : IsHeckeOfType ψ n) (x : Kˣ) :
     (ψ (principalIdele x) : ℂ) * ∏ w : InfinitePlace K, (Φ w x.val / ‖Φ w x‖) ^ n w = 1 :=
   hψ.right x
 
@@ -532,7 +574,7 @@ open NumberField.mixedEmbedding (mixedSpace)
 
 /-- Let `v` be a valuation and `a`, `x` elements with `1 < v a` and `v a * v (x - 1) ≤ 1`. Then
 `v x = 1`, because the second hypothesis forces `v (x - 1) < 1`. -/
-private theorem _root_.Valuation.map_eq_one_of_one_lt_of_mul_map_sub_one_le {R Γ₀ : Type*}
+theorem _root_.Valuation.map_eq_one_of_one_lt_of_mul_map_sub_one_le {R Γ₀ : Type*}
     [Ring R] [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation R Γ₀) {a x : R} (ha : 1 < v a)
     (h_mul : v a * v (x - 1) ≤ 1) : v x = 1 := by
   have h_sub : v (x - 1) < v 1 := by
@@ -543,7 +585,7 @@ private theorem _root_.Valuation.map_eq_one_of_one_lt_of_mul_map_sub_one_le {R �
 
 /-- Let `v` be a valuation and `a`, `x` elements with `v a ≤ 1` and `v x ≤ 1`. Then
 `v a * v (x - 1) ≤ 1`. -/
-private theorem _root_.Valuation.mul_map_sub_one_le_one_of_map_le_one {R Γ₀ : Type*} [Ring R]
+theorem _root_.Valuation.mul_map_sub_one_le_one_of_map_le_one {R Γ₀ : Type*} [Ring R]
     [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation R Γ₀) {a x : R} (ha : v a ≤ 1)
     (hx : v x ≤ 1) : v a * v (x - 1) ≤ 1 :=
   mul_le_one' ha (v.map_sub_le hx (map_one v).le)
@@ -651,7 +693,7 @@ open Units Real ZetaIntegral in
 integrands at infinity and at the finite places integrable. Then `X g * X a` times the theta sum
 `∑' γ, adelicTent ρ d (γ * g * a)` times `|a| ^ s` is integrable on the idele classes, and its
 integral is the integral at infinity times the integral `I` at the finite places. -/
-private lemma integral_tsum_adelicTent_eq_integral_mul [DiscreteTopology (principalIdeles K)]
+lemma integral_tsum_adelicTent_eq_integral_mul [DiscreteTopology (principalIdeles K)]
     {X : (mixedSpace K)ˣ × (𝔸f K)ˣ →* ℂ} (hX_principal : ∀ γ : principalIdeles K, X γ = 1)
     (hX_split : ∀ (t : (mixedSpace K)ˣ) (x : (𝔸f K)ˣ), X (t, x) = X (t, 1) * ψ x)
     {ρ s : ℝ} {d : (𝔸f K)ˣ} {I : ℂ}
@@ -686,7 +728,7 @@ private lemma integral_tsum_adelicTent_eq_integral_mul [DiscreteTopology (princi
 /-- Finite integral of a difference, for a Mellin-type integrand. Let `N > 0` and suppose that
 `|θ₁ a - θ₂ a| ≤ C * N a ^ δ * (|φ₁ a| + |φ₂ a|)` for all `a`, and that `u * φ₁ * N ^ (σ + δ)` and
 `u * φ₂ * N ^ (σ + δ)` are integrable. Then `u * (θ₁ - θ₂) * N ^ σ` has finite integral. -/
-private theorem _root_.MeasureTheory.hasFiniteIntegral_mul_sub_mul_rpow_of_abs_sub_le
+theorem _root_.MeasureTheory.hasFiniteIntegral_mul_sub_mul_rpow_of_abs_sub_le
     {G : Type*} [MeasurableSpace G] {μ : Measure G} {N : G → ℝ} (hN_pos : ∀ a : G, 0 < N a)
     {u : G → ℂ} {θ₁ θ₂ φ₁ φ₂ : G → ℝ} {C δ σ : ℝ}
     (h₁ : Integrable (fun a : G ↦ u a * φ₁ a * (N a ^ (σ + δ) : ℝ)) μ)
@@ -708,7 +750,7 @@ private theorem _root_.MeasureTheory.hasFiniteIntegral_mul_sub_mul_rpow_of_abs_s
 /-- Comparison through a common approximation. Suppose that for every `l > 0` some number `i` is
 within `C * l ^ δ * |φ b|` of `θ b` for all `b` with `N b = l`. If `0 < N a` and `N b = N a`, then
 `|θ a - θ b| ≤ C * N a ^ δ * (|φ a| + |φ b|)`. -/
-private theorem _root_.abs_sub_le_mul_rpow_of_forall_exists_abs_sub_le {G : Type*}
+theorem _root_.abs_sub_le_mul_rpow_of_forall_exists_abs_sub_le {G : Type*}
     {N θ φ : G → ℝ} {C δ : ℝ}
     (h_approx : ∀ l > (0 : ℝ), ∃ i : ℝ, ∀ b : G, N b = l → |i - θ b| ≤ C * l ^ δ * |φ b|)
     {a b : G} (ha_pos : 0 < N a) (h_eq : N b = N a) :

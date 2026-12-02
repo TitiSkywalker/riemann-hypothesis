@@ -1,7 +1,58 @@
-import Lib.Adelic.AutomorphicForms.HeckeEigenforms
-import Lib.Adelic.Landherr
-import Lib.GaloisRep.BaseChange.GlobalRoot
-import Lib.Shimura.TraceFormula.DefiniteTrace
+module
+
+public import Lib.Adelic.Landherr
+public import Lib.GaloisRep.BaseChange.GlobalRoot
+public import Lib.Shimura.TraceFormula.DefiniteTrace
+public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
+public import Aesop.BuiltinRules
+public import Batteries.Classes.RatCast
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.List.Basic
+public import Init.Data.List.Lemmas
+public import Init.Data.List.OfFn
+public import Init.Data.List.Range
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Homo.Extra
+public import Init.Grind.Homo.Fin
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Twisted trace identity for a step E'/E of CM fields of prime degree
@@ -129,7 +180,7 @@ variable {E n : Type} [Field E] [New.CMType E] [Fintype n] [DecidableEq n]
 automorphism of the finite adelic group with continuous inverse, `τ` an automorphism of the
 rational unitary group with `V.embFin (τ γ) = σ (V.embFin γ)`, and `s` a linear map of the
 coefficient space with `s * ρ γ = ρ (τ γ) * s` for `ρ = V.weightRep κ.fst κ.snd`. -/
-private lemma New.Space.compLeft_comp_funLeft_mem_forms (σ : Gf E n ≃* Gf E n)
+lemma New.Space.compLeft_comp_funLeft_mem_forms (σ : Gf E n ≃* Gf E n)
     (hσ_cont : Continuous σ.symm) (τ : U V.J ≃* U V.J)
     (hτ : ∀ γ : U V.J, V.embFin (τ γ) = σ (V.embFin γ))
     (s : (WeylIndex n κ.fst → ℂ) →ₗ[ℂ] WeylIndex n κ.fst → ℂ)
@@ -150,7 +201,7 @@ private lemma New.Space.compLeft_comp_funLeft_mem_forms (σ : Gf E n ≃* Gf E n
 
 /-- The twist `ψ ↦ s ∘ ψ ∘ σ⁻¹` of forms of weight `κ` (a map of `V.forms κ` by `h_forms`) maps
 forms fixed by `L` to forms fixed by `L`, when the automorphism `σ` maps `L` onto itself. -/
-private lemma New.Space.restrict_compLeft_comp_funLeft_mem_levelSpace {L : Subgroup (Gf E n)}
+lemma New.Space.restrict_compLeft_comp_funLeft_mem_levelSpace {L : Subgroup (Gf E n)}
     (σ : Gf E n ≃* Gf E n) (hσ : L.comap σ = L)
     (s : (WeylIndex n κ.fst → ℂ) →ₗ[ℂ] WeylIndex n κ.fst → ℂ)
     (h_forms : ∀ x ∈ V.forms κ,
@@ -173,7 +224,7 @@ rational points `V.Γf`, and let `S g h` be finite sets with `#(S g h) = #(class
 and `h` lie in one double coset (`Γ g J = Γ h J`), and `0` otherwise. Then for every `x` the sum
 over the double cosets `i` in `Γ \ G / L` of `#(S x i.out) / #(classAut V.Γf L i.out)` is the
 index `[J : L]`. -/
-private lemma New.Space.sum_inv_card_classAut_mul_card_eq_relIndex {L J : Subgroup (Gf E n)}
+lemma New.Space.sum_inv_card_classAut_mul_card_eq_relIndex {L J : Subgroup (Gf E n)}
     [HasFiniteType V.Γf L] [HasFiniteType V.Γf J] (hJ : L ≤ J)
     (S : Gf E n → Gf E n → Finset (U V.J))
     (h_card : ∀ g h : Gf E n, #(S g h) =
@@ -200,7 +251,7 @@ private lemma New.Space.sum_inv_card_classAut_mul_card_eq_relIndex {L J : Subgro
 are equivariant for `ρ = V.weightRep κ.fst κ.snd` (`ψ (V.embFin γ * g) = ρ γ (ψ g)`) and right
 invariant under the open subgroup `L`. The factor `Submodule.pi ∅ ⊥` (no vanishing condition) is
 the form in which `New.trace_eq_weighted_sum` takes this space. -/
-private lemma New.Space.range_domRestrict_levelSpace_eq_coindV_inf {L : Subgroup (Gf E n)}
+lemma New.Space.range_domRestrict_levelSpace_eq_coindV_inf {L : Subgroup (Gf E n)}
     (hL_open : L.IsOpen) :
     LinearMap.range ((V.forms κ).subtype.domRestrict (levelSpace (V.formTranslation κ) L)) =
       (V.weightRep κ.fst κ.snd).coindV V.embFin ⊓ Submodule.pi (∅ : Set (Gf E n)) ⊥ ⊓
@@ -415,7 +466,7 @@ lemma New.exists_trace_mul_weightRep_eq_of_twistedNorm_eq [DecidableEq n] (hσ :
       -- Use `ih` for `ω δ` and `M * G 0 (ω δ)`; by definition `G l (ω δ) = G (l + 1) δ`.
       simp [h_norm, ← (consEquiv fun _ : Fin (m + 2) ↦ _).sum_comp, ← mul_assoc, mul_apply, sum_mul,
         Fintype.sum_prod_type_right, prod_univ_succ, ih]
-      rfl
+      all_goals rfl
   -- `s` permutes the basis by rotating the index `Fin (k + 1)`.
   refine ⟨(submatrix 1 (A.trans ((finRotate _).piCongrLeft' _)) A).toLin',
     fun (δ : U (1 : Matrix n n E')) ↦ ?_, fun δ γ h_norm_eq ↦ ?_⟩
@@ -475,7 +526,7 @@ unitary `δ` over `E'`, when `σ` fixes `P`: for some rational `z₀` and adelic
 `x = z₀ * σ b * z` is invertible at `e ν` for every rational `ν` of characteristic polynomial `P`,
 and every root quotient `r` of `x` at `e ν` (`r * x(e ν)ᴴ = x(e ν)`) is one of `b` (`e` the
 inclusion of rational into adelic points). -/
-private lemma New.exists_isUnit_aeval_and_isRootQuotient_le {E E' n : Type} [Field E] [CMType E]
+lemma New.exists_isUnit_aeval_and_isRootQuotient_le {E E' n : Type} [Field E] [CMType E]
     [Field E'] [Algebra E E'] [Fintype n] [DecidableEq n] {σ : Gal(E'/E)} (hσ : σ ≠ 1)
     {μ : (𝔸f E)ˣ →* ℂˣ} [CMTypeOver E E'] [IsStep (E := E) E' μ] {δ : U (1 : Matrix n n E')}
     (h_fixed : σ • (δ : Matrix n n E').charpoly = (δ : Matrix n n E').charpoly)
@@ -587,7 +638,7 @@ over `E'`, `e` the inclusion of rational into finite adelic points. The maps `j`
 injective, the three maps are compatible with `σ` and with base change, Galois descent holds for
 adelic and for rational points, and a rational cocycle of twisted norm one that splits adelically
 splits (Hasse principle). -/
-private structure New.IsBaseChangeMaps (σ : Gal(E'/E))
+structure New.IsBaseChangeMaps (σ : Gal(E'/E))
     (j : U (1 : Matrix n n E) →* U (1 : Matrix n n E'))
     (ω : U (1 : Matrix n n E') →* U (1 : Matrix n n E')) (e : U (1 : Matrix n n E') →* Gf E' n) :
     Prop where
@@ -612,7 +663,7 @@ private structure New.IsBaseChangeMaps (σ : Gal(E'/E))
 polynomial occurs in the matching condition, with a rational root quotient `A ν` and an adelic one
 `B ν`. The fields: twisted invariance of `φ` under `K`, goodness at non-zero terms, compatibility
 with conjugation, the twisted norm through `A ν` and `B ν`, and matching of values and of `K`. -/
-private structure New.IsMatchingRoots (σ : Gal(E'/E)) (K : Subgroup (Gf E' n)) (f : Gf E n → ℂ)
+structure New.IsMatchingRoots (σ : Gal(E'/E)) (K : Subgroup (Gf E' n)) (f : Gf E n → ℂ)
     (φ : U (1 : Matrix n n (𝔸f E')) → ℂ) (j : U (1 : Matrix n n E) →* U (1 : Matrix n n E'))
     (ω : U (1 : Matrix n n E') →* U (1 : Matrix n n E')) (e : U (1 : Matrix n n E') →* Gf E' n)
     (Good : U (1 : Matrix n n E') → Prop) (A : U (1 : Matrix n n E') → U (1 : Matrix n n E'))
@@ -646,7 +697,7 @@ variable {σ : Gal(E'/E)} {j : U (1 : Matrix n n E) →* U (1 : Matrix n n E')}
 
 /-- If `δ * ω ν = ν * δ` for the action `ω` of `σ` on rational points over `E'`, then the
 characteristic polynomial of `ν` is fixed by `σ`. -/
-private lemma New.smul_charpoly_eq_of_semiconjBy {ν δ : U (1 : Matrix n n E')}
+lemma New.smul_charpoly_eq_of_semiconjBy {ν δ : U (1 : Matrix n n E')}
     (hν : SemiconjBy δ (U.mapEnd (map_star_CM σ) ν) ν) :
     σ • (ν : Matrix n n E').charpoly = (ν : Matrix n n E').charpoly := by
   -- `ω ν` is conjugate to `ν` by `δ`, and its matrix is that of `ν` with `σ` on the entries.
@@ -658,7 +709,7 @@ private lemma New.smul_charpoly_eq_of_semiconjBy {ν δ : U (1 : Matrix n n E')}
 /-- The maps of `New.twisted_trace_identity` satisfy `IsBaseChangeMaps` for `σ ≠ 1` over a step
 `E'/E`: base change `j` of rational points, the action `ω` of `σ` on rational points over `E'`, and
 the inclusion `e` of rational into finite adelic points. -/
-private lemma New.isBaseChangeMaps (μ : (𝔸f E)ˣ →* ℂˣ) [IsStep (E := E) E' μ] (hσ : σ ≠ 1) :
+lemma New.isBaseChangeMaps (μ : (𝔸f E)ˣ →* ℂˣ) [IsStep (E := E) E' μ] (hσ : σ ≠ 1) :
     let j : U (1 : Matrix n n E) →* U (1 : Matrix n n E') :=
       U.map (algebraMap E E') (map_star_CM (algebraMap E E')) (map_one (algebraMap E E').mapMatrix)
     let ω : U (1 : Matrix n n E') →* U (1 : Matrix n n E') := U.mapEnd (map_star_CM σ)
@@ -698,14 +749,14 @@ private lemma New.isBaseChangeMaps (μ : (𝔸f E)ˣ →* ℂˣ) [IsStep (E := E
 
 /-- The twisted norm for `galoisGf σ` of a twisted conjugate `x⁻¹ * e δ * σ x` of a rational point
 `δ` over `E'` is the conjugate by `x` of `e` applied to the twisted norm of `δ` for `ω`. -/
-private lemma New.IsBaseChangeMaps.twistedNorm_conj [IsGalois E E']
+lemma New.IsBaseChangeMaps.twistedNorm_conj [IsGalois E E']
     (H : New.IsBaseChangeMaps σ j ω e) (x : Gf E' n) (δ : U (1 : Matrix n n E')) :
     twistedNorm (galoisGf σ) (finrank E E') (x⁻¹ * e δ * galoisGf σ x) =
       x⁻¹ * e (twistedNorm ω (finrank E E') δ) * x := by
   rw [map_twistedNorm e H.map_apply_eq_galoisGf, twistedNorm_inv_mul_mul_galoisGf]
 
 /-- A rational point `δ` over `E'` and its twisted norm `ν` for `ω` satisfy `δ * ω ν = ν * δ`. -/
-private lemma New.IsBaseChangeMaps.semiconjBy_twistedNorm [IsGalois E E']
+lemma New.IsBaseChangeMaps.semiconjBy_twistedNorm [IsGalois E E']
     (H : New.IsBaseChangeMaps σ j ω e) (δ : U (1 : Matrix n n E')) :
     SemiconjBy δ (ω (twistedNorm ω (finrank E E') δ)) (twistedNorm ω (finrank E E') δ) := by
   apply H.e_injective
@@ -718,13 +769,13 @@ private lemma New.IsBaseChangeMaps.semiconjBy_twistedNorm [IsGalois E E']
 
 /-- `(A ν)⁻¹` commutes with a good `ν`: take `g = ν' = ν` in
 `IsMatchingRoots.good_and_conj_of_semiconjBy`. -/
-private lemma New.IsMatchingRoots.commute_inv (R : New.IsMatchingRoots σ K f φ j ω e Good A B)
+lemma New.IsMatchingRoots.commute_inv (R : New.IsMatchingRoots σ K f φ j ω e Good A B)
     {ν : U (1 : Matrix n n E')} (h_good : Good ν) : Commute (A ν)⁻¹ ν := by
   obtain ⟨-, hA, -⟩ := R.good_and_conj_of_semiconjBy ν h_good rfl
   exact Commute.inv_left (mul_eq_of_eq_mul_inv hA)
 
 /-- For a good base change `j γ`, `(A (j γ))⁻¹ * ω (j γ) = j γ * (A (j γ))⁻¹` (`ω` fixes `j γ`). -/
-private lemma New.IsMatchingRoots.semiconjBy_inv (R : New.IsMatchingRoots σ K f φ j ω e Good A B)
+lemma New.IsMatchingRoots.semiconjBy_inv (R : New.IsMatchingRoots σ K f φ j ω e Good A B)
     (H : New.IsBaseChangeMaps σ j ω e) {γ : U (1 : Matrix n n E)} (h_good : Good (j γ)) :
     SemiconjBy (A (j γ))⁻¹ (ω (j γ)) (j γ) := by
   rw [H.map_apply_eq_self]
@@ -732,13 +783,13 @@ private lemma New.IsMatchingRoots.semiconjBy_inv (R : New.IsMatchingRoots σ K f
 
 /-- `B ν` commutes with `e ν` for a good `ν`: take `g = ν' = ν` in
 `IsMatchingRoots.good_and_conj_of_semiconjBy`. -/
-private lemma New.IsMatchingRoots.commute_map (R : New.IsMatchingRoots σ K f φ j ω e Good A B)
+lemma New.IsMatchingRoots.commute_map (R : New.IsMatchingRoots σ K f φ j ω e Good A B)
     {ν : U (1 : Matrix n n E')} (h_good : Good ν) : Commute (B ν) (e ν) := by
   obtain ⟨-, -, hB⟩ := R.good_and_conj_of_semiconjBy ν h_good rfl
   exact mul_eq_of_eq_mul_inv hB
 
 /-- For a good base change `j γ`, the twisted norm of `(A (j γ))⁻¹` is `j γ`. -/
-private lemma New.IsMatchingRoots.twistedNorm_inv (R : New.IsMatchingRoots σ K f φ j ω e Good A B)
+lemma New.IsMatchingRoots.twistedNorm_inv (R : New.IsMatchingRoots σ K f φ j ω e Good A B)
     (H : New.IsBaseChangeMaps σ j ω e) {γ : U (1 : Matrix n n E)} (h_good : Good (j γ)) :
     twistedNorm ω (finrank E E') (A (j γ))⁻¹ = j γ := by
   apply H.e_injective
@@ -747,7 +798,7 @@ private lemma New.IsMatchingRoots.twistedNorm_inv (R : New.IsMatchingRoots σ K 
 
 /-- For a good base change `j γ` and `x` over `E`, the value of `f` at `x⁻¹ * γ * x` is the value of
 `φ` at the twisted conjugate of `e (A (j γ))⁻¹` by `y = (B (j γ))⁻¹ * baseChangeGf x`. -/
-private lemma New.IsMatchingRoots.apply_inv_mul_embFin_mul_eq [IsGalois E E']
+lemma New.IsMatchingRoots.apply_inv_mul_embFin_mul_eq [IsGalois E E']
     (R : New.IsMatchingRoots σ K f φ j ω e Good A B) (H : New.IsBaseChangeMaps σ j ω e)
     (x : Gf E n) (γ : U (1 : Matrix n n E)) (h_good : Good (j γ)) :
     f (x⁻¹ * (stdSpace E n).embFin γ * x) =
@@ -773,7 +824,7 @@ private lemma New.IsMatchingRoots.apply_inv_mul_embFin_mul_eq [IsGalois E E']
 rational into finite adelic unitary points over `E'`, `ω` the action of `σ` on rational points
 and `j` base change from `E` (`IsBaseChangeMaps`), there are a class `Good` of rational points and
 root quotients `A`, `B` with the properties of `IsMatchingRoots`. -/
-private lemma New.exists_isMatchingRoots (hσ : σ ≠ 1) {μ : (𝔸f E)ˣ →* ℂˣ} [IsStep (E := E) E' μ]
+lemma New.exists_isMatchingRoots (hσ : σ ≠ 1) {μ : (𝔸f E)ˣ →* ℂˣ} [IsStep (E := E) E' μ]
     (h_pair : IsMatchingPair (adeleMap_star σ) (finrank E E') 1 (kerCompNorm E' μ) baseChangeGf K f
       φ) :
     let e : U (1 : Matrix n n E') →* Gf E' n :=
@@ -854,7 +905,7 @@ for every pair `p` over `E`, `J` takes the moves from `p` to `z` bijectively ont
 `(x, δ)` to `m p` (onto `∅` if `j p.2` is not good). A move over `E'` from `(x₀, γ)` to `(x₁, γ₁)`
 is a rational `a` with `x₁⁻¹ * a * x₀ ∈ K` and `a⁻¹ * γ₁ * τ a = γ`; `hK_split` says that every
 `s ∈ K` of twisted norm one splits in `K`. -/
-private lemma New.IsMatchingRoots.exists_bijOn_of_ne_zero [IsGalois E E']
+lemma New.IsMatchingRoots.exists_bijOn_of_ne_zero [IsGalois E E']
     (hK_split : ∀ s ∈ K,
       twistedNorm (galoisGf σ) (finrank E E') s = 1 → ∃ t ∈ K, galoisGf σ t = s⁻¹ * t)
     (H : New.IsBaseChangeMaps σ j ω e) (R : New.IsMatchingRoots σ K f φ j ω e Good A B)

@@ -1,5 +1,50 @@
-import Lib.Cohomology.Etale.RelativeChains
-import Lib.General.Algebra.PerfectAlgebras
+module
+
+public import Lib.Cohomology.Etale.RelativeChains
+public import Lib.General.Algebra.PerfectAlgebras
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Batteries.Tactic.PermuteGoals
+public import Init.BinderNameHint
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.ULift
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Category.Grp.Ulift
+public import Mathlib.Algebra.Group.Pi.Units
+public import Mathlib.Algebra.Order.PUnit
+public import Mathlib.CategoryTheory.Limits.Types.Pushouts
+public import Mathlib.RingTheory.Flat.Equalizer
+public import Mathlib.RingTheory.RingHom.FaithfullyFlat
+
+@[expose] public section
 
 /-!
 # Almost coefficients, v-descent for perfect algebras and acyclicity of tilt points
@@ -281,24 +326,24 @@ def tensorPush :
       (by aesop)
 
 /-- The coefficient map of a composite of natural maps is the composite of the coefficient maps. -/
-private lemma coeffMap_comp {Ψ Θ : C ⥤ ModuleCat S} (β : Φ ⟶ Ψ) (β' : Ψ ⟶ Θ) :
+lemma coeffMap_comp {Ψ Θ : C ⥤ ModuleCat S} (β : Φ ⟶ Ψ) (β' : Ψ ⟶ Θ) :
     coeffMap (β ≫ β') = coeffMap β ≫ coeffMap β' :=
   rfl
 
-private lemma coeffMap_id : coeffMap (𝟙 Φ) = 𝟙 (moduleCoeff Φ) :=
+lemma coeffMap_id : coeffMap (𝟙 Φ) = 𝟙 (moduleCoeff Φ) :=
   rfl
 
 /-- For a functor Φ to S-modules, the natural map M ⊗ Φ → M' ⊗ Φ induced by an S-linear map
 f: M → M'. -/
-private def tensorCoeffMap (Φ : C ⥤ ModuleCat S) (f : M →ₗ[S] M') :
+def tensorCoeffMap (Φ : C ⥤ ModuleCat S) (f : M →ₗ[S] M') :
     Φ ⋙ tensorWith S M ⟶ Φ ⋙ tensorWith S M' :=
   Φ.whiskerLeft ((curriedTensor (ModuleCat S)).map (↟f))
 
-private lemma tensorCoeffMap_comp :
+lemma tensorCoeffMap_comp :
     tensorCoeffMap Φ (g ∘ₗ f) = tensorCoeffMap Φ f ≫ tensorCoeffMap Φ g :=
   congrArg Φ.whiskerLeft ((curriedTensor (ModuleCat S)).map_comp (↟f) (↟g))
 
-private lemma tensorCoeffMap_id :
+lemma tensorCoeffMap_id :
     tensorCoeffMap Φ (LinearMap.id : M →ₗ[S] M) = 𝟙 (Φ ⋙ tensorWith S M) :=
   congrArg Φ.whiskerLeft ((curriedTensor (ModuleCat S)).map_id (ModuleCat.of S M))
 
@@ -424,7 +469,7 @@ variable {N} {z : H (relFreeAbOfHom φ) (moduleCoeff (perfectAlmostCoeff N ⋙ t
 non-empty chain of relations on a, each t in c of the form f, g ↦ ψ_t(f) ∣ ψ_t(g) for a map
 ψ_t: a → B_t of perfect S-algebras whose push-forward keeps z nonzero. Then some map χ: a → L of
 perfect S-algebras keeps z nonzero, and every relation in c implies χ(f) ∣ χ(g). -/
-private lemma exists_tensorPush_ne_zero_of_isChain {c : Set (a.obj → a.obj → Prop)}
+lemma exists_tensorPush_ne_zero_of_isChain {c : Set (a.obj → a.obj → Prop)}
     (hc_chain : IsChain (· ≤ ·) c) (hc_nonempty : c.Nonempty) {B : c → PerfectAlg S}
     {ψ : ∀ t : c, a.obj →ₐ[S] (B t).obj} (h_ne : ∀ t : c, tensorPush (ψ t).toLinearMap z ≠ 0)
     (h_eq : ∀ t : c, (t : a.obj → a.obj → Prop) = fun f g : a.obj ↦ ψ t f ∣ ψ t g) :
@@ -732,7 +777,7 @@ a b-algebra through y; `structureMap` is the map from b, seen as a b-algebra ove
 Suppose that for every n and every perfect b-algebra E the relative cohomology H^n(ℤ[h_b]/ℤ[im
 h_{b'}], D ↦ E ⊗_b D ⊗ N ⊗ 𝔪) of this map of b-algebras vanishes. Then h_{b'} → h_b is a cover
 (`New.Variety.IsCover`) for the coefficients D ↦ D ⊗ N ⊗ 𝔪 on perfect O^♭-algebras. -/
-private lemma isCover_reprMap_of_forall_subsingleton {b b' : PerfectAlg OFlat} (y : b ⟶ b')
+lemma isCover_reprMap_of_forall_subsingleton {b b' : PerfectAlg OFlat} (y : b ⟶ b')
     (h_van : ∀ (n : ℕ) (E : PerfectAlg b.obj),
       Subsingleton
         (H (relFreeAbOfHom (⟨structureMap⟩ : perfectAlgAlong (𝟙 b) ⟶ perfectAlgAlong y))
@@ -868,7 +913,7 @@ abbrev IsAcyclicOnPerfect (F : AbFunctor (CommAlg OFlat)) : Prop :=
 in tilts of p-adic tests, such that the points of b' in tilts of tests are acyclic for the
 coefficients D ↦ D ⊗ N ⊗ 𝔪. The proof takes b' to be the tilt of one test through which all points
 of b factor, or the zero ring if b has no point. -/
-private lemma exists_isPointwiseSurjective_and_isAcyclicAt (b : PerfectAlg OFlat) :
+lemma exists_isPointwiseSurjective_and_isAcyclicAt (b : PerfectAlg OFlat) :
     ∃ (b' : PerfectAlg OFlat) (y : b ⟶ b'),
       IsPointwiseSurjective (perfectTilt.whiskerLeft (reprMap y)) ∧
       IsAcyclicAt perfectTilt (ι _ ⋙ moduleCoeff (almostCoeff N)) b' := by

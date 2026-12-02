@@ -1,5 +1,62 @@
-import Lib.Shimura.ThetaModuli.PELThetaTori
-import Lib.Shimura.Transfer.MarkedPairs
+module
+
+public import Lib.Shimura.ThetaModuli.PELThetaTori
+public import Lib.Shimura.Transfer.MarkedPairs
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Classes.RatCast
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.List.Basic
+public import Init.Data.List.OfFn
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Module.Basic
+public import Init.Grind.Norm
+public import Init.Grind.Ordered.Linarith
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Lean.Meta.Tactic.NormCast
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Order.Ring.Opposite
+public import Mathlib.Topology.Algebra.Algebra.Rat
+
+@[expose] public section
 
 /-!
 # Period signatures, analytic families of theta tori and the ball chart of moduli points
@@ -174,7 +231,7 @@ attribute [local fun_prop] analyticAt_fst analyticAt_snd ContinuousLinearMap.ana
 
 /-- Let `c b • φ b` be a family of functions whose value at `(b, z)` is analytic in `(b, z)` at
 `(b₀, w)` and nonzero there. Then `c b` is a unit for all `b` near `b₀`. -/
-private lemma eventually_isUnit_of_analyticAt_of_apply_ne_zero {c : BallBase D.Index → ℂ}
+lemma eventually_isUnit_of_analyticAt_of_apply_ne_zero {c : BallBase D.Index → ℂ}
     {φ : BallBase D.Index → BallFibre E D.Index → ℂ} {b₀ : BallBase D.Index}
     {w : BallFibre E D.Index}
     (h_an : AnalyticAt ℂ (fun p : BallBase D.Index × BallFibre E D.Index ↦ (c p.1 • φ p.1) p.2)
@@ -184,7 +241,7 @@ private lemma eventually_isUnit_of_analyticAt_of_apply_ne_zero {c : BallBase D.I
   -- The value at `w` is continuous in `b`, so it stays nonzero near `b₀`.
   have h_near : ∀ᶠ b : BallBase D.Index in nhds b₀, (c b • φ b) w ≠ 0 :=
     h_an.curry_left.continuousAt.eventually_ne h_ne
-  exact h_near.mono fun b hb ↦ (left_ne_zero_of_smul hb).isUnit
+  exact h_near.mono fun b hb ↦ (left_ne_zero_of_smul (A := ℂ) (b := φ b w) hb).isUnit
 
 /-- Let f be an analytic family of theta tori, b₀ in its domain, and θ_t(b, ·) (t ∈ T) the theta
 coordinates of the member b, functions on V. There is a function c of b such that
@@ -386,7 +443,7 @@ map (w, p) ↦ 2π Im Φ_v(ξ) · F_v(w, p), ℝ-linear in w ∈ (E ⊗ ℝ)ⁿ 
 where F_{v₀}(w, p) = (e(w̄_{v₀}))₁ p₁₁ − (e⁻¹(p₁ − p₁₁ (1, 0)))ᵀ H w_{v₀}, p₁ ∈ ℂ × ℂ^(n−1) being
 the first component of p and p₁₁ its first coordinate, and F_v(w, p) = w̄_vᵀ Φ_v(β) p₂(v) for v ≠
 v₀. -/
-private def ballFormAt (e : (D.Index → ℂ) ≃L[ℂ] ℂ × BallBase D.Index)
+def ballFormAt (e : (D.Index → ℂ) ≃L[ℂ] ℂ × BallBase D.Index)
     (H : Matrix D.Index D.Index ℂ) (β : Matrix D.Index D.Index E)
     (v : NumberField.InfinitePlace E) :
     RealVectors E D.Index →ₗ[ℝ] BallFibre E D.Index →ₗ[ℂ] ℂ := by
@@ -404,7 +461,7 @@ private def ballFormAt (e : (D.Index → ℂ) ≃L[ℂ] ℂ × BallBase D.Index)
 2π Im Φ_v(ξ) times, at v = v₀, s_y H(x, z) + s_z H(x, y) − H(z̄, y), where y and z stand for
 y_{v₀} and z_{v₀}, x = e⁻¹(1, b), s_y = (e(ȳ_{v₀}))₁ and H(a, c) = aᵀ H c; and times
 ȳ_vᵀ Φ_v(β) z_v at v ≠ v₀. -/
-private lemma ballFormAt_ballPeriod (e : (D.Index → ℂ) ≃L[ℂ] ℂ × BallBase D.Index)
+lemma ballFormAt_ballPeriod (e : (D.Index → ℂ) ≃L[ℂ] ℂ × BallBase D.Index)
     (H : Matrix D.Index D.Index ℂ) (β : Matrix D.Index D.Index E) (b : BallBase D.Index)
     (v : NumberField.InfinitePlace E) (y z : RealVectors E D.Index) :
     ballFormAt e H β v y (ballPeriod E e H (1, b) z) = 2 * π * (Φ v D.ξ).im *
@@ -513,7 +570,7 @@ lemma _root_.Set.Nonempty.exists_retraction {α : Type*} {S : Set α} (hS : S.No
 
 /-- A real linear map `P` from (E ⊗ ℝ)ⁿ to the fibre `New.Variety.BallFibre` is injective if a form
 `A` has Re A(w, P w) > 0 for every w ≠ 0. -/
-private lemma injective_of_re_pos {P : RealVectors E D.Index →ₗ[ℝ] BallFibre E D.Index}
+lemma injective_of_re_pos {P : RealVectors E D.Index →ₗ[ℝ] BallFibre E D.Index}
     {A : RealVectors E D.Index →L[ℝ] BallFibre E D.Index →L[ℂ] ℂ}
     (hA : ∀ w ≠ 0, 0 < (A w (P w)).re) : Function.Injective P := by
   refine (injective_iff_map_eq_zero P).2 fun w hw ↦ by_contra fun hw_ne ↦ ?_
@@ -521,7 +578,7 @@ private lemma injective_of_re_pos {P : RealVectors E D.Index →ₗ[ℝ] BallFib
 
 /-- If a form `A` has Re A(w, P w) > 0 for every w ≠ 0 and the real isomorphism `Q` agrees with
 `P`, then the form B = A ∘ Q⁻¹ on the fibre has Re B(u, u) > 0 for every u ≠ 0. -/
-private lemma re_comp_symm_apply_self_pos {P : RealVectors E D.Index →ₗ[ℝ] BallFibre E D.Index}
+lemma re_comp_symm_apply_self_pos {P : RealVectors E D.Index →ₗ[ℝ] BallFibre E D.Index}
     {Q : RealVectors E D.Index ≃L[ℝ] BallFibre E D.Index}
     (hQ : ∀ w : RealVectors E D.Index, Q w = P w)
     {A : RealVectors E D.Index →L[ℝ] BallFibre E D.Index →L[ℂ] ℂ}
@@ -532,7 +589,7 @@ private lemma re_comp_symm_apply_self_pos {P : RealVectors E D.Index →ₗ[ℝ]
 
 /-- The period b ↦ `ballPeriod E e H (1, b) w` is affine in b; its derivative is v ↦
 `ballPeriod E e H (0, v) w`. -/
-private lemma hasFDerivAt_ballPeriod (e : (D.Index → ℂ) ≃L[ℂ] ℂ × BallBase D.Index)
+lemma hasFDerivAt_ballPeriod (e : (D.Index → ℂ) ≃L[ℂ] ℂ × BallBase D.Index)
     (H : Matrix D.Index D.Index ℂ) (w : RealVectors E D.Index) (b : BallBase D.Index) :
     HasFDerivAt (fun b' : BallBase D.Index ↦ ballPeriod E e H (1, b') w)
       (((ballPeriod E e H).flip w).toContinuousLinearMap ∘L .inr ℂ ℂ (BallBase D.Index)) b :=
@@ -550,7 +607,7 @@ lemma finrank_realVectors_eq_finrank_ballFibre :
 /-- Let x = e⁻¹(1, b) have xᵀHx̄ ≠ 0, and let the real isomorphism `Q` agree with
 `New.Variety.ballPeriod` at (1, b). Then `Q` is a period map (`New.Variety.IsPeriodMap`) for the
 reflection `New.Variety.formReflection` for H in x̄. -/
-private lemma isPeriodMap_formReflection_of_apply_eq_ballPeriod
+lemma isPeriodMap_formReflection_of_apply_eq_ballPeriod
     (e : (D.Index → ℂ) ≃L[ℂ] ℂ × BallBase D.Index) {H : Matrix D.Index D.Index ℂ}
     {b : BallBase D.Index} (hx : e.symm (1, b) ⬝ᵥ H *ᵥ star (e.symm (1, b)) ≠ 0)
     {Q : RealVectors E D.Index ≃L[ℝ] BallFibre E D.Index}
@@ -807,7 +864,7 @@ lemma AnalyticFamily.exists_ballPoint_eq {ν : ℕ} (f : AnalyticFamily D)
 z on periods, for z in GL_n(E) with eigenvalue μ at v₀, the block `N` of its entrywise conjugate in
 the ball chart and a in E: multiplication by Φ_{v₀}(a)μ, by the conjugate of Φ_{v₀}(a) times `N`,
 and by Φ_v(a)Φ_v(z) at each place v ≠ v₀. -/
-private def fibreEnd (μ : ℂ) (N : Matrix (Fin (card D.Index - 1)) (Fin (card D.Index - 1)) ℂ)
+def fibreEnd (μ : ℂ) (N : Matrix (Fin (card D.Index - 1)) (Fin (card D.Index - 1)) ℂ)
     (z : GL D.Index E) (a : E) : Module.End ℂ (BallFibre E D.Index) :=
   ((mulLeft ℂ (Φ v₀ a * μ)).prodMap (star (Φ v₀ a) • N).toLin').prodMap
     (piMap fun v : {v // v ≠ v₀} ↦ (Φ v.val a • z.val.map (Φ v.val)).toLin')
@@ -815,7 +872,7 @@ private def fibreEnd (μ : ℂ) (N : Matrix (Fin (card D.Index - 1)) (Fin (card 
 /-- The linear map on the coordinates (b, (z_i)_i) of points near the base point of a ball family
 that an isomorphism z with eigenvalue μ and block `N` induces: (μ̄)⁻¹N on b, and
 `New.Variety.fibreEnd` at α i on z_i. -/
-private def ballEnd {ν : ℕ} (μ : ℂ)
+def ballEnd {ν : ℕ} (μ : ℂ)
     (N : Matrix (Fin (card D.Index - 1)) (Fin (card D.Index - 1)) ℂ) (z : GL D.Index E)
     (α : Fin ν → NumberField.RingOfIntegers E) :
     Module.End ℂ (BallBase D.Index × (Fin ν → BallFibre E D.Index)) :=
@@ -825,7 +882,7 @@ private def ballEnd {ν : ℕ} (μ : ℂ)
 factors 1 − tλ over the eigenvalues λ of its blocks: (μ̄)⁻¹ times the roots of `N`; and for each i,
 Φ_{v₀}(α i)μ, the conjugate of Φ_{v₀}(α i) times the roots of `N`, and Φ_v(α i) times the roots of
 the characteristic polynomial of z at each place v ≠ v₀. -/
-private lemma det_one_sub_smul_ballEnd {ν : ℕ} (μ : ℂ)
+lemma det_one_sub_smul_ballEnd {ν : ℕ} (μ : ℂ)
     (N : Matrix (Fin (card D.Index - 1)) (Fin (card D.Index - 1)) ℂ) (z : GL D.Index E)
     (α : Fin ν → NumberField.RingOfIntegers E) (t : ℂ) :
     LinearMap.det (1 - t • ballEnd μ N z α) =
@@ -848,7 +905,7 @@ private lemma det_one_sub_smul_ballEnd {ν : ℕ} (μ : ℂ)
 characteristic polynomial P of z, let every root r of P under Φ_{v₀} have r·r̄ = μ·μ̄, and let the
 roots of `N` be those of P under the conjugate of Φ_{v₀} with one copy of μ̄ removed. Then the
 polynomial p = `New.Variety.localTerm` α P j satisfies p(t) = p(0)·det(1 − t·`ballEnd μ N z α`). -/
-private lemma eval_localTerm_eq_mul_det {ν : ℕ} {z : GL D.Index E} {j : D.Index}
+lemma eval_localTerm_eq_mul_det {ν : ℕ} {z : GL D.Index E} {j : D.Index}
     {α : Fin ν → NumberField.RingOfIntegers E} {μ : ℂ}
     {N : Matrix (Fin (card D.Index - 1)) (Fin (card D.Index - 1)) ℂ}
     (hz : z.val.charpoly.Separable) (hμ : μ = numberedRoots (Φ v₀) z.val.charpoly j) (hμ_ne : μ ≠ 0)

@@ -1,6 +1,49 @@
-import New.Derivatives.FormalGroup.Resolution
-import New.Derivatives.Vacuum.IntegralVacuum
-import New.UpperBound.Seesaw.AdmissibleCombinations
+module
+
+public import New.Derivatives.FormalGroup.Resolution
+public import New.UpperBound.Seesaw.AdmissibleCombinations
+public import New.Derivatives.Vacuum.IntegralVacuum
+public import Aesop.BuiltinRules
+public import Init.BinderPredicates
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
+public import Lib.Adelic.Unitary.Defs
+public import Lib.CM.FormalGroup.IntegralParameter
+public import Lib.CM.Integrality.IsogenyIntegrality
+public import Lib.CM.Integrality.LogTheta
+public import Lib.CM.Sigma.Basic
+public import Lib.CM.Sigma.ThetaSections
+public import Lib.GLn.SchurModule.Basic
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.Algebra.IntegralPowerSeries
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.IntegralLattices
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.General.NumberTheory.PadicLimitsValuation
+public import Lib.PadicComparison.Descent.TestCategory
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Lib.Speed
+public import Lib.Weil.Construction.AdelicRepresentation
+public import Lib.Weil.Construction.FiniteMultiplier
+public import Lib.Weil.Construction.VacuumProjections
+
+@[expose] public section
 
 /-!
 # Integrality of jets of theta products and stability of standard data

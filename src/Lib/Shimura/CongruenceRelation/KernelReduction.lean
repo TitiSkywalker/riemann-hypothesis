@@ -1,4 +1,38 @@
-import Lib.Shimura.HeckeTower.Model
+module
+
+public import Lib.Shimura.HeckeTower.Model
+public import Aesop.BuiltinRules
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Reduction of isogeny kernels: Cartier density, the tangent line and torsion sections
@@ -605,7 +639,7 @@ lemma exists_dvd_pow_card_of_sections {O S B J : Type*} [CommRing O] [CommRing S
 `θ i`, and let `υ` carry each torsion vector whose section the isogeny `ψ` kills into `κ`. If
 `υ • u` is the point `z'` given by `γ : S → B`, `ψ u` vanishes along `G`, and `F` vanishes at every
 `θ i`, then `G (γ F) = 0`. -/
-private lemma map_eq_zero_of_vanishesAlong_of_sections {J : Type} {κ : J → AdelicTorsion E D.Index}
+lemma map_eq_zero_of_vanishesAlong_of_sections {J : Type} {κ : J → AdelicTorsion E D.Index}
     {S : CommAlgCat V} {ι : specOver V S ⟶ y.groupScheme} [IsClosedImmersion ι.left]
     {θ : J → S →ₐ[V] V}
     (hθ : ∀ i : J, Spec.map (ofHom (θ i)) ≫ ι.left = (e.torsionPoint (κ i)).left)
@@ -641,7 +675,7 @@ private lemma map_eq_zero_of_vanishesAlong_of_sections {J : Type} {κ : J → Ad
 /-- A torsion section of `y.groupScheme` that `d` kills factors through any
 `ι : Spec S → y.groupScheme` through which every point killed by `d` factors: it is given by a
 `V`-point `θ` of `Spec S`. -/
-private lemma exists_spec_map_comp_eq_torsionPoint_of_smul_eq_zero {S : CommAlgCat V}
+lemma exists_spec_map_comp_eq_torsionPoint_of_smul_eq_zero {S : CommAlgCat V}
     {ι : specOver V S ⟶ y.groupScheme} {d : 𝓞 E}
     (ι_lift : ∀ ⦃W : Over (Spec (.of V))⦄ (w : W ⟶ y.groupScheme),
       w ≫ (d • 𝟙 y.groupScheme) = 0 → ∃ u : W ⟶ specOver V S, u ≫ ι = w)
@@ -657,7 +691,7 @@ points `θ i` of `Spec S`, `S` finite over `V`, let `T` have nonzero derivative 
 tangent vector at the `k`-point `o`, and let `γ : S → B` give `z'`, invert the elements nonzero at
 `o` and send `θ i T - T` to `t` for each `θ i` through `o`. If `ψ` kills each `e.torsionPoint (κ i)`
 and `G` kills `t ^ N`, `N` the number of `θ i` through `o`, then `ψ (ι z')` vanishes along `G`. -/
-private lemma vanishesAlong_of_map_pow_card_eq_zero [Algebra V k] {J : Type} [Finite J]
+lemma vanishesAlong_of_map_pow_card_eq_zero [Algebra V k] {J : Type} [Finite J]
     {κ : J → AdelicTorsion E D.Index} {S : CommAlgCat V} [Module.Finite V S]
     {ι : specOver V S ⟶ y.groupScheme} [IsClosedImmersion ι.left] {θ : J → S →ₐ[V] V}
     (hθ : ∀ i : J, Spec.map (ofHom (θ i)) ≫ ι.left = (e.torsionPoint (κ i)).left)
@@ -764,7 +798,7 @@ lemma exists_isLocalEquation_pow_sectionCount (e : y.FullLevelStructure)
 /-- Reduction of torsion sections. Let `x` over `k` be the pull-back of `y` over `V` along `φ`
 (`ho`), and let `e` be a full structure on `y`. A `w`-torsion vector `s`, for `w = ker x.baseHom`,
 goes to the `w`-torsion `k`-point of `x` that corresponds to the section `e.torsionPoint s`. -/
-private noncomputable def torsionReduction (e : y.FullLevelStructure)
+noncomputable def torsionReduction (e : y.FullLevelStructure)
     (ho : x.IsPullbackAlong (specMap φ) y) :
     torsionBySet (𝓞 E) (AdelicTorsion E D.Index) (ker x.baseHom) →+ placeTorsion x k :=
   .mk' (fun s ↦ ⟨ho.isGroupBaseChange.pointEquiv.symm
@@ -776,7 +810,7 @@ private noncomputable def torsionReduction (e : y.FullLevelStructure)
 /-- The reduction of the torsion vector `s` is the point `w` exactly when the section
 `e.torsionPoint s` is, read over `k` via `φ`, the point of `y.groupScheme` that
 `ho.isGroupBaseChange.pointEquiv` matches with the `k`-point `w` of `x.groupScheme`. -/
-private lemma torsionReduction_eq_iff (e : y.FullLevelStructure)
+lemma torsionReduction_eq_iff (e : y.FullLevelStructure)
     (ho : x.IsPullbackAlong (specMap φ) y)
     (s : torsionBySet (𝓞 E) (AdelicTorsion E D.Index) (ker x.baseHom)) (w : placeTorsion x k) :
     torsionReduction e ho s = w ↔
@@ -788,7 +822,7 @@ open Pointwise in
 /-- Let `c` and `t` be elements of `𝓞 E` with `t w ⊆ (c)`, for `w = ker x.baseHom`. If the full
 structure `e` sends the torsion vector `s` to a section that `c` kills, then `t • s` is
 `w`-torsion. -/
-private lemma smul_mem_torsionBySet_of_comp_smul_eq_zero (e : y.FullLevelStructure) {c t : 𝓞 E}
+lemma smul_mem_torsionBySet_of_comp_smul_eq_zero (e : y.FullLevelStructure) {c t : 𝓞 E}
     (h_dvd : t • ker x.baseHom ≤ Ideal.span {c}) {s : AdelicTorsion E D.Index}
     (hs : e.torsionPoint s ≫ (c • 𝟙 y.groupScheme) = 0) :
     t • s ∈ torsionBySet (𝓞 E) (AdelicTorsion E D.Index) (ker x.baseHom) := by

@@ -1,7 +1,40 @@
-import Lib.Adelic.TraceFormula.ChangingSigns
-import Lib.Adelic.TraceFormula.ReduciblePolynomials
-import Lib.Weil.Construction.AdelicRepresentation
-import Lib.Weil.Periods.Grading
+module
+
+public import Lib.Weil.Construction.AdelicRepresentation
+public import Lib.Adelic.TraceFormula.ChangingSigns
+public import Lib.Weil.Periods.Grading
+public import Lib.Adelic.TraceFormula.ReduciblePolynomials
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Batteries.Tactic.Congr
+public import Batteries.Tactic.Init
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Order.Lemmas
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Analysis.InnerProductSpace.Trace
+
+@[expose] public section
 
 /-!
 # Kernels of levels as forms, and unfolding of orbital integrals
@@ -101,6 +134,7 @@ open NumberField Measure Matrix Polynomial Module Subgroup Complex MulAction New
 open scoped Norms.L2Operator InnerProductSpace ComplexOrder
 
 namespace New
+open scoped Norms.L2Operator InnerProductSpace ComplexOrder
 
 variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
 
@@ -137,6 +171,7 @@ def signedClasses (R : E[X]) (ε : InfinitePlace E → n → ℤˣ) : Set (Frame
     y.1.charpoly = R ∧ HasSignType ε 1 y {1} x ∧ frameClass (x, y) = c}
 
 namespace Space
+open scoped Norms.L2Operator InnerProductSpace ComplexOrder
 
 variable {s : n → ℤˣ} (V : Space E n s) {B : ℕ} {k e : GInf E s → ℂ}
 

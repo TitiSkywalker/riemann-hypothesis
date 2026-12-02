@@ -1,4 +1,54 @@
-import Lib.ClassField.Places.DecompositionCyclotomic
+module
+
+public import Lib.ClassField.Places.DecompositionCyclotomic
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Lemmas
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.AC
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ordered.Linarith
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Ring.IsFormallyReal
+public import Mathlib.GroupTheory.FiniteAbelian.Basic
+public import Mathlib.GroupTheory.IndexNSmul
+public import Mathlib.GroupTheory.Nilpotent
+public import Mathlib.LinearAlgebra.Dimension.Torsion.Basic
+public import Mathlib.LinearAlgebra.Eigenspace.Zero
+public import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
+public import Mathlib.RingTheory.TotallySplit
+public import Mathlib.Tactic.FieldSimp.Lemmas
+
+@[expose] public section
 
 /-!
 # Coker/ker indices and Tate's index formula for cyclic actions of prime order
@@ -219,7 +269,7 @@ omit [AddCommGroup V] [Fact l.Prime] in
 permuted as `Δ` permutes `Z`. For integral matrices `T g`, the sum of the Kronecker products of
 the transposed matrices of `ρ g⁻¹` with `T g` then has the same characteristic polynomial as the
 same sum for the permutation representation on `ℤ[Z]`. -/
-private lemma charpoly_sum_kronecker_eq_of_perm {ι κ L : Type} [Fintype ι] [DecidableEq ι]
+lemma charpoly_sum_kronecker_eq_of_perm {ι κ L : Type} [Fintype ι] [DecidableEq ι]
     [Fintype κ] [DecidableEq κ] [Fintype Z] [DecidableEq Z] [AddCommGroup L] (b : Basis ι ℤ L)
     (ρ : Representation ℤ Δ L) (γ : Basis Z ℝ (L →ₗ[ℤ] ℝ))
     (hγ : ∀ (g : Δ) (z : Z), (ρ g⁻¹).lcomp ℝ ℝ (γ z) = γ (g • z)) (T : Δ → Matrix κ κ ℤ) :

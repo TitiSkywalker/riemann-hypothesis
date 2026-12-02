@@ -1,6 +1,99 @@
-import Lib.Weil.CompactLift.DefiniteThetaLift
-import New.Determinant.Norms.VectorKernel
-import New.UpperBound.Kernels.JetConjugatesAndBounds
+module
+
+public import New.Determinant.Norms.VectorKernel
+public import New.UpperBound.Kernels.JetConjugatesAndBounds
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Prod
+public import Init.Data.Rat.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Sum.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
+public import Lib.Adelic.AutomorphicForms.Basic
+public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
+public import Lib.Adelic.Hecke.Basic
+public import Lib.Adelic.Hecke.ClassSums
+public import Lib.Adelic.Reduction.DefiniteClassSums
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.Unitary.CongruenceLevels
+public import Lib.Adelic.Unitary.Defs
+public import Lib.CM.ConjugateCurve
+public import Lib.CM.Sigma.Basic
+public import Lib.ClassField.HeckeCharacter.Basic
+public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+public import Lib.ClassField.HeckeCharacter.SplittingCharacters
+public import Lib.ClassField.Places.Ideles
+public import Lib.DiscreteSeries.FlenstedJensen.Defs
+public import Lib.GLn.Dual
+public import Lib.GLn.SchurModule.Basic
+public import Lib.GLn.SchurModule.GramMatrix
+public import Lib.GLn.SchurModule.SchurMatrix
+public import Lib.GLn.SchurModule.SchurOrthogonality
+public import Lib.GLn.SchurModule.WeylKernel
+public import Lib.General.Algebra.IntegralPowerSeries
+public import Lib.General.Algebra.LevelModulus
+public import Lib.General.Analysis.GaussianIntegral
+public import Lib.General.Analysis.HolomorphicIntegrals
+public import Lib.General.Combinatorics
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.BlockEmbeddings
+public import Lib.General.Measure.IdempotentKernel
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Lib.Speed
+public import Lib.Weil.CompactLift.DefiniteThetaLift
+public import Lib.Weil.CompactLift.ThetaKernelDefs
+public import Lib.Weil.Construction.AdelicRepresentation
+public import Lib.Weil.Construction.FiniteMultiplier
+public import Lib.Weil.Construction.HeisenbergModel
+public import Lib.Weil.Construction.ThetaJets
+public import Lib.Weil.Construction.VacuumProjections
+public import Lib.Weil.Construction.WeilData
+public import Lib.Weil.DualPair.Defs
+public import Lib.Weil.DualPair.FiniteAction
+public import Lib.Weil.DualPair.GaloisLaw
+public import Lib.Weil.DualPair.WeilAction
+public import Lib.Weil.Fock.Basic
+public import Lib.Weil.Lift
+public import Lib.Weil.MixedModel.NamedData
+public import Lib.Weil.MixedModel.SchwartzBruhat
+public import Lib.Weil.Unramified.HeckeGL
+public import Lib.Weil.Unramified.HeckeTransfer
+public import Lib.Weil.Unramified.SplitHecke
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # The lift of a character from U(1): kernel, descent and Galois conjugates
@@ -353,7 +446,7 @@ lemma fockPoly_eq_schurCoeffPoly (X : LValueData E n)
     funext fun _ ↦ by simp [mulVec, vecMul, dotProduct, weylGram_isSymm.apply, mul_comm]
   rw [h_one, dotProduct_comm, h_gram]
   simp [detPow, h_minor]
-  rfl
+  all_goals rfl
 
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.univ in

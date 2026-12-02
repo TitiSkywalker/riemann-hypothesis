@@ -1,5 +1,67 @@
-import Lib.LocalGL.Iwahori.QuadraticRelation
-import Lib.Weil.Unramified.HeckeGL
+module
+
+public import Lib.LocalGL.Iwahori.QuadraticRelation
+public import Lib.Weil.Unramified.HeckeGL
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Batteries.Tactic.Congr
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Fin.Package
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.List.Basic
+public import Init.Data.List.OfFn
+public import Init.Data.List.TakeDrop
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Simproc
+public import Init.Data.NeZero
+public import Init.Data.Order.Classes
+public import Init.Data.Order.Lemmas
+public import Init.Data.Order.PackageFactories
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.GetElem
+public import Init.Grind.AC
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Homo.Fin
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Ring.Int
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.TacticsExtra
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Iwahori degrees, partial Hecke sums and Satake's formula
@@ -85,7 +147,7 @@ lemma mul_apply_sub_mul_apply_of_unitriangular {u : GL (Fin N) (LocField w)}
 /-- Let `t` be a torus element and `x` be fixed by `K = proIwahori`. If the `r c * t`, for `c` in a
 finite type `C` and `r c ∈ K`, represent each coset of `K t K / K` exactly once, then the operator
 of the double coset `K t K` sends `x` to `#C` times the mean over `K` of `ρ t x`. -/
-private lemma heckeFun_iwahoriDoubleCoset_eq_card_smul [IsSmoothRep ρ] {t : Fin N → (LocField w)ˣ}
+lemma heckeFun_iwahoriDoubleCoset_eq_card_smul [IsSmoothRep ρ] {t : Fin N → (LocField w)ˣ}
     {C : Type*} [Fintype C] {r : C → GL (Fin N) (LocField w)} (hr_mem : ∀ c : C, r c ∈ proIwahori)
     (h_unique : ∀ k ∈ proIwahori, ∃! c : C, (k * diagGL t)⁻¹ * (r c * diagGL t) ∈ proIwahori)
     (hx : x ∈ levelSpace ρ proIwahori) :
@@ -120,27 +182,27 @@ private lemma heckeFun_iwahoriDoubleCoset_eq_card_smul [IsSmoothRep ρ] {t : Fin
         simp [Nat.cast_smul_eq_nsmul]
 
 /-- For dominant `t` and `i ≤ j`, the quotient `t i / t j` is integral. -/
-private lemma coe_div_mem_integer_of_mem_dominantTorus {t : Fin N → (LocField w)ˣ}
+lemma coe_div_mem_integer_of_mem_dominantTorus {t : Fin N → (LocField w)ˣ}
     (ht : t ∈ dominantTorus) {i j : Fin N} (hij : i ≤ j) : (t i / t j).val ∈ 𝒪[LocField w] := by
   simp [v.mem_integer_iff, ht hij, div_le_one_of_le₀]
 
 /-- For dominant `t`, the families `c` of classes `c (i, j)` in `𝒪 / (t i / t j)`, over the pairs
 `i < j`. -/
-private abbrev UnitriangularClasses (t : Fin N → (LocField w)ˣ) (ht : t ∈ dominantTorus) : Type _ :=
+abbrev UnitriangularClasses (t : Fin N → (LocField w)ˣ) (ht : t ∈ dominantTorus) : Type _ :=
   ∀ p : {p : Fin N × Fin N // p.fst < p.snd}, 𝒪[LocField w] ⧸
     span {(⟨(t p.val.fst / t p.val.snd).val,
       coe_div_mem_integer_of_mem_dominantTorus ht p.property.le⟩ : 𝒪[LocField w])}
 
 /-- The upper unitriangular integral matrix whose entries above the diagonal are representatives of
 the classes `c`. -/
-private def unitriangularOfClasses {t : Fin N → (LocField w)ˣ} {ht : t ∈ dominantTorus}
+def unitriangularOfClasses {t : Fin N → (LocField w)ˣ} {ht : t ∈ dominantTorus}
     (c : UnitriangularClasses t ht) : Matrix (Fin N) (Fin N) (LocField w) :=
   of fun i j ↦ (if h : i < j then (c ⟨(i, j), h⟩).out else diagonal 1 i j : 𝒪[LocField w]).val
 
 /-- Let `t` be dominant, and let `r c ∈ K = proIwahori` have the matrix `unitriangularOfClasses c`
 for each family `c` of classes. Then for each `k ∈ K` exactly one `c` has `(k t)⁻¹ (r c t) ∈ K`: the
 cosets `r c * t * K` are those of the double coset `K t K`, each once. -/
-private lemma existsUnique_inv_mul_mem_proIwahori {t : Fin N → (LocField w)ˣ}
+lemma existsUnique_inv_mul_mem_proIwahori {t : Fin N → (LocField w)ˣ}
     (ht : t ∈ dominantTorus) [Finite (UnitriangularClasses t ht)]
     {r : UnitriangularClasses t ht → GL (Fin N) (LocField w)}
     (hr_mem : ∀ c : UnitriangularClasses t ht, r c ∈ proIwahori)
@@ -450,7 +512,7 @@ lemma partialHecke_zero_right {x : V} (hx : x ∈ levelSpace ρ (localIntGL (Fin
 ideal. Then the sum over these `u` of the indicator of `partialCosets (r + 1) j` at
 `((n u)⁻¹ * b)⁻¹ * g` is `q ^ j` times the indicator of `partialCosets r (j + 1)` minus that of
 `partialCosets (r + 1) (j + 1)`, at `g`. -/
-private lemma sum_echelonRows_indicator_partialCosets_eq (hϖ : v ϖ.val = exp (-1)) (r : Fin N)
+lemma sum_echelonRows_indicator_partialCosets_eq (hϖ : v ϖ.val = exp (-1)) (r : Fin N)
     {n : (Fin N → ResField w) → GL (Fin N) (LocField w)}
     (hn_mem : ∀ u : Fin N → ResField w, n u ∈ proIwahori)
     (hn_row : ∀ u ∈ echelonRows r, (n u).val.map residueOrZero r = u)

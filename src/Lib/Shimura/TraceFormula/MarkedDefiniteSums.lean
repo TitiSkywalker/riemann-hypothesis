@@ -1,7 +1,39 @@
-import Lib.General.Combinatorics
-import Lib.General.LinearAlgebra.IdempotentRadical
-import Lib.Shimura.HeckeTower.Model
-import Lib.Shimura.Transfer.MarkedPairs
+module
+
+public import Lib.General.Combinatorics
+public import Lib.General.LinearAlgebra.IdempotentRadical
+public import Lib.Shimura.HeckeTower.Model
+public import Lib.Shimura.Transfer.MarkedPairs
+public import Aesop.BuiltinRules
+public import Batteries.Classes.RatCast
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Polynomial.Eval.Irreducible
+
+@[expose] public section
 
 /-!
 # For a function with a cuspidal type at one place, marked and definite orbit sums agree

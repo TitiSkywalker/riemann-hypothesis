@@ -1,5 +1,52 @@
-import Lib.General.Algebra.MultivariatePolynomials
-import Lib.PadicComparison.Descent.TestCategory
+module
+
+public import Lib.General.Algebra.MultivariatePolynomials
+public import Lib.PadicComparison.Descent.TestCategory
+public import Aesop.BuiltinRules
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Linear
+public import Init.Data.Int.Order
+public import Init.Data.Int.Package
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Order.PackageFactories
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.GrindInstances.Ring.Int
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Data.Finset.Functor
+public import Mathlib.GroupTheory.Nilpotent
+public import Mathlib.Order.Filter.AtTopBot.Interval
+public import Mathlib.Tactic.Algebra.Lemmas
+
+@[expose] public section
 
 /-!
 # Mayer–Vietoris for two charts of a line modulo an ideal
@@ -59,7 +106,7 @@ lemma eventually_mem_span_closure (f : ι → D) (z : D) (hz : z ∈ span A (ran
 
 /-- If `t` is the unit `τ` in `D = B[1 / t]`, then for every `x ∈ D` and all large enough integers
 `j`, the element `τ ^ j * x` is the image of an element of `B`. -/
-private lemma eventually_zpow_mul_mem_range (τ : Dˣ) (hτ : (t : D) = τ) (x : D) :
+lemma eventually_zpow_mul_mem_range (τ : Dˣ) (hτ : (t : D) = τ) (x : D) :
     ∀ᶠ j : ℤ in atTop, IsInteger B (((τ ^ j : Dˣ) : D) * x) := by
   -- Some `x * t ^ n` is an `a ∈ B`; for `j = n + m` take `a * t ^ m`.
   obtain ⟨n, a, ha⟩ : ∃ (n : ℕ) (a : B), x * algebraMap B D t ^ n = algebraMap B D a :=
@@ -72,7 +119,7 @@ private lemma eventually_zpow_mul_mem_range (τ : Dˣ) (hτ : (t : D) = τ) (x :
 
 /-- For a unit `τ` of `D`, every element of the algebra `A[τ, τ⁻¹]` is an `A`-combination of
 integer powers of `τ`. -/
-private lemma mem_span_range_zpowers_of_mem_adjoin (τ : Dˣ) {x : D}
+lemma mem_span_range_zpowers_of_mem_adjoin (τ : Dˣ) {x : D}
     (hx : x ∈ A[(τ : D), ((τ⁻¹ : Dˣ) : D)]) :
     x ∈ span A (range ((Units.coeHom D).comp (zpowersHom Dˣ τ))) := by
   let F : Multiplicative ℤ →* D := (Units.coeHom D).comp (zpowersHom Dˣ τ)
@@ -85,7 +132,7 @@ private lemma mem_span_range_zpowers_of_mem_adjoin (τ : Dˣ) {x : D}
 /-- If `D` is integral over a subalgebra `L` and `G ⊆ D` is finite, then there is a finite `S ⊆ D`
 such that `1`, the elements of `G` and the products of two elements of `S` lie in the `L`-span
 of `S`. -/
-private lemma exists_finset_subset_span_of_isIntegral (L : Subalgebra A D)
+lemma exists_finset_subset_span_of_isIntegral (L : Subalgebra A D)
     (hD : ∀ x : D, IsIntegral L x) (G : Set D) [Finite G] :
     ∃ S : Finset D, insert 1 G ∪ S * S ⊆ ↑(span L (S : Set D)) := by
   classical
@@ -98,7 +145,7 @@ private lemma exists_finset_subset_span_of_isIntegral (L : Subalgebra A D)
 /-- Let `M a b` be submodules of an `S`-algebra `R`, indexed by pairs of integers, with
 `M a b * M c d ≤ M (a + c - k) (b + d + k)` for all `a, b, c, d`, and `1 ∈ M (-k) k`. Then every
 power of `M (-k) k` lies in some `M i j`. -/
-private lemma exists_pow_le_of_mul_le {S R : Type} [CommRing S] [CommRing R] [Algebra S R]
+lemma exists_pow_le_of_mul_le {S R : Type} [CommRing S] [CommRing R] [Algebra S R]
     (M : ℤ → ℤ → Submodule S R) (k : ℤ) (h_one : (1 : R) ∈ M (-k) k)
     (h_mul : ∀ a b c d : ℤ, M a b * M c d ≤ M (a + c + -k) (b + d + k)) (n : ℕ) :
     ∃ i j : ℤ, M (-k) k ^ n ≤ M i j := by
@@ -112,7 +159,7 @@ omit [Algebra B D] [Algebra C D] [IsScalarTower A B D] [IsScalarTower A C D] in
 /-- Let `F` be a Noetherian `R`-submodule of `D`, for a subring `R` of `A`, let `φ : B × C → D` be
 `A`-linear and `ϖ ∈ A`. Then for some `k`, every `z ∈ F` with `ϖ ^ (k + 1) z` in the image of `φ`
 has `ϖ ^ k z` in the image of `φ`. -/
-private lemma exists_pow_smul_mem_range_of_pow_succ_smul_mem_range (R : Subring A)
+lemma exists_pow_smul_mem_range_of_pow_succ_smul_mem_range (R : Subring A)
     (F : Submodule R D) [IsNoetherian R F] (φ : B × C →ₗ[A] D) (ϖ : A) :
     ∃ k : ℕ, ∀ z : F, ϖ ^ (k + 1) • z.val ∈ φ.range.restrictScalars R →
       ϖ ^ k • z.val ∈ φ.range.restrictScalars R := by
@@ -125,7 +172,7 @@ private lemma exists_pow_smul_mem_range_of_pow_succ_smul_mem_range (R : Subring 
     exact ⟨ϖ • v, by simp [hv, pow_succ', mul_smul]⟩
   exact ⟨k, not_lt_iff_le_imp_ge.mp h_not_lt h_mono⟩
 
-private lemma Icc_subset_Icc_union_Icc_union_Icc (i j k : ℤ) :
+lemma Icc_subset_Icc_union_Icc_union_Icc (i j k : ℤ) :
     Icc i j ⊆ Icc k j ∪ Icc i (-k) ∪ Icc (-k) k := by
   grind
 /-- Let `D = B[1 / t] = C[1 / s]` with `t * s = 1` (`hts`) be integral over `A[t, s]` (`hD`), and
@@ -370,7 +417,7 @@ lemma exists_pow_eq_mul_of_local (hts : (t * s : D) = 1)
 
 /-- Let `ℓ` be a unit of `A` and `ζ ∈ A` a root of the `ℓ`-th cyclotomic polynomial. Then the image
 of `ζ` under any ring map `ψ` from `A` to a domain is a primitive `ℓ`-th root of unity. -/
-private lemma isPrimitiveRoot_map_of_isRoot_cyclotomic {ℓ : ℕ} (hℓ : IsUnit (ℓ : A)) {ζ : A}
+lemma isPrimitiveRoot_map_of_isRoot_cyclotomic {ℓ : ℕ} (hℓ : IsUnit (ℓ : A)) {ζ : A}
     (hζ : (cyclotomic ℓ A).IsRoot ζ) {S : Type} [CommRing S] [IsDomain S] (ψ : A →+* S) :
     IsPrimitiveRoot (ψ ζ) ℓ := by
   have h_neZero : NeZero (ℓ : S) := ⟨by simpa using (hℓ.map ψ).ne_zero⟩
@@ -380,7 +427,7 @@ private lemma isPrimitiveRoot_map_of_isRoot_cyclotomic {ℓ : ℕ} (hℓ : IsUni
 /-- Logarithms of roots of unity on a spectrum. Let `ℓ` be a unit of `A` and `ζ ∈ A` a root of the
 `ℓ`-th cyclotomic polynomial. If `y ^ ℓ = 1` in an `A`-algebra `S`, then there is a locally constant
 `e : Spec S → ℕ` such that `y - ζ ^ e p` lies in each prime `p` of `S`. -/
-private lemma exists_locallyConstant_sub_pow_mem_of_pow_eq_one {ℓ : ℕ} [NeZero ℓ]
+lemma exists_locallyConstant_sub_pow_mem_of_pow_eq_one {ℓ : ℕ} [NeZero ℓ]
     (hℓ : IsUnit (ℓ : A)) {ζ : A} (hζ : (cyclotomic ℓ A).IsRoot ζ) {S : Type} [CommRing S]
     [Algebra A S] {y : S} (hy : y ^ ℓ = 1) :
     ∃ e : LocallyConstant (PrimeSpectrum S) ℕ, ∀ p : PrimeSpectrum S,
@@ -488,7 +535,7 @@ omit [Away s D] in
 in `B` and `s - 1 = 1 / (a - 1)` in `C`, let no element of the ideal `I` be a unit in `D`, and let
 `a (a - 1) ∈ I` or `ε + r ε ^ 2 = 1` be solvable in `A` for every `r ∈ I`. If `w ^ ℓ - 1 = ϖ G` in
 `D` with `ϖ ∈ I`, then `w ^ ℓ = (1 + ϖ e) (1 + ϖ f)` in `D` for some `e ∈ B` and `f ∈ C`. -/
-private lemma exists_pow_eq_mul_of_away {a : A} (ha : algebraMap A B a * (1 - t) = 1)
+lemma exists_pow_eq_mul_of_away {a : A} (ha : algebraMap A B a * (1 - t) = 1)
     (ha_sub : (algebraMap A C a - 1) * (s - 1) = 1) [Away a B] (h_case : IsLineChartCase I a)
     (h_no_unit : ¬∃ i ∈ I, IsUnit (algebraMap A D i)) {ℓ : ℕ} {w G : D} {ϖ : A} (hϖ : ϖ ∈ I)
     (hG : w ^ ℓ - 1 = algebraMap A D ϖ * G) :

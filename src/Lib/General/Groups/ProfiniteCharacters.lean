@@ -1,5 +1,48 @@
-import Lib.ClassField.Places.GaloisDefs
-import Lib.General.Topology
+module
+
+public import Lib.ClassField.Places.GaloisDefs
+public import Lib.General.Topology
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Classes.RatCast
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.NeZero
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Category.Grp.Injective
+public import Mathlib.Algebra.Module.CharacterModule
+public import Mathlib.Algebra.Module.Injective
+public import Mathlib.Analysis.Complex.Circle
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.GroupTheory.FiniteAbelian.Basic
+public import Mathlib.GroupTheory.FiniteAbelian.Duality
+public import Mathlib.Tactic.ENatToNat
+public import Mathlib.Topology.Instances.ZMod
+
+@[expose] public section
 
 /-!
 # ℚ/ℤ, characters of profinite groups, and extension of homomorphisms

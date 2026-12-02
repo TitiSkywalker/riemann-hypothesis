@@ -1,12 +1,32 @@
-import Lib.Adelic.Adeles.LocalFactors
-import Lib.General.NumberTheory.ImaginaryQuadraticField
-import Lib.Shimura.ComplexTheta.AppellHumbertData
-import Lib.Adelic.Unitary.CongruenceLevels
-import Lib.ClassField.Places.TameInertia
-import Lib.General.Analysis.FiniteFourier
-import Lib.Weil.Construction.WeilData
-import Lib.PadicHodge.Crystalline.HodgeTateJumps
-import Lib.PadicHodge.Crystalline.Regularity
+module
+
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.Adelic.Adeles.LocalFactors
+public import Lib.PadicHodge.Crystalline.HodgeTateJumps
+public import Lib.PadicHodge.Crystalline.Regularity
+public import Aesop.BuiltinRules
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Local conditions on ℓ-adic Galois representations and their passage to retracts
@@ -232,7 +252,7 @@ section LocalTransfer
 open Matrix Topology New.Period
 
 /-- If `P' * P = 1`, then `P *ᵥ x = 0` only for `x = 0`. -/
-private lemma Matrix.eq_zero_of_mulVec_eq_zero_of_mul_eq_one {R m m' : Type*} [CommRing R]
+lemma Matrix.eq_zero_of_mulVec_eq_zero_of_mul_eq_one {R m m' : Type*} [CommRing R]
     [Fintype m] [DecidableEq m] [Fintype m'] {P : Matrix m' m R} {P' : Matrix m m' R}
     (hP : P' * P = 1) {x : m → R} (hx : P *ᵥ x = 0) : x = 0 := by
   rw [← one_mulVec x, ← hP, ← mulVec_mulVec, hx, mulVec_zero]
@@ -250,7 +270,7 @@ variable {ℓ : ℕ} [ThePrime ℓ] {E E' m m' : Type} [Fintype m] [DecidableEq 
 /-- Let `φ : Gal(Ω/E') → Gal(Ω/E)` be conjugation by the automorphism `c` of `Ω`, that is
 `φ g (c x) = c (g x)`. Then `φ g` lies in the decomposition group of `A` exactly when `g` lies in
 that of `A.comap c`. -/
-private lemma apply_mem_decompGroup_iff
+lemma apply_mem_decompGroup_iff
     (hφ : ∀ (g : Gal(Ω/E')) (x : Ω), φ g (c x) = c (g x)) (g : Gal(Ω/E')) :
     φ g ∈ decompGroup Gal(Ω/E) A ↔ g ∈ decompGroup Gal(Ω/E') (A.comap c.toRingHom) := by
   -- Both are read on `c x`, `x ∈ Ω`, as `c` is onto.
@@ -259,7 +279,7 @@ private lemma apply_mem_decompGroup_iff
 
 /-- For `φ` conjugation by `c` as in `New.GaloisRep.apply_mem_decompGroup_iff`: if `φ g` lies in
 the inertia group of `A`, then `g` lies in that of `A.comap c`. -/
-private lemma mem_inertiaGroup_comap_of_apply_mem_inertiaGroup
+lemma mem_inertiaGroup_comap_of_apply_mem_inertiaGroup
     (hφ : ∀ (g : Gal(Ω/E')) (x : Ω), φ g (c x) = c (g x)) {g : Gal(Ω/E')}
     (hg : φ g ∈ inertiaGroup Gal(Ω/E) A) : g ∈ inertiaGroup Gal(Ω/E') (A.comap c.toRingHom) := by
   obtain ⟨hg_dec, hg_small⟩ : φ g ∈ decompGroup Gal(Ω/E) A ∧
@@ -274,14 +294,14 @@ private lemma mem_inertiaGroup_comap_of_apply_mem_inertiaGroup
 
 /-- For `φ` conjugation by `c`, the map `g ↦ φ g` from the decomposition group of `A.comap c` in
 `Gal(Ω/E')` to that of `A` in `Gal(Ω/E)`. -/
-private noncomputable def decompComap (hφ : ∀ (g : Gal(Ω/E')) (x : Ω), φ g (c x) = c (g x)) :
+noncomputable def decompComap (hφ : ∀ (g : Gal(Ω/E')) (x : Ω), φ g (c x) = c (g x)) :
     decompGroup Gal(Ω/E') (A.comap c.toRingHom) →* decompGroup Gal(Ω/E) A :=
   φ.restrict fun g hg ↦ (apply_mem_decompGroup_iff c hφ g).mpr hg
 
 /-- Let `L` be a local datum at `A`, with embedding `e` and map `j` of decomposition groups, and
 `φ` conjugation by `c`. Then `e ∘ c` induces `A.comap c`, with map `j ∘ decompComap c hφ` of
 decomposition groups. -/
-private lemma PadicPlaceEmbedding.inducesPlace_comp (L : PadicPlaceEmbedding E A ℓ)
+lemma PadicPlaceEmbedding.inducesPlace_comp (L : PadicPlaceEmbedding E A ℓ)
     (hφ : ∀ (g : Gal(Ω/E')) (x : Ω), φ g (c x) = c (g x)) :
     InducesPlace E' (A.comap c.toRingHom) (L.e.comp c.toRingHom)
       (L.toGp.comp (decompComap c hφ)) := by
@@ -301,7 +321,7 @@ private lemma PadicPlaceEmbedding.inducesPlace_comp (L : PadicPlaceEmbedding E A
 
 /-- The map `j ∘ decompComap c hφ` of decomposition groups that goes with the embedding `e ∘ c`
 (`L` has embedding `e` and map `j`) is an open embedding. -/
-private lemma PadicPlaceEmbedding.isOpenEmbedding_comp
+lemma PadicPlaceEmbedding.isOpenEmbedding_comp
     (L : PadicPlaceEmbedding E A ℓ) (hφ : ∀ (g : Gal(Ω/E')) (x : Ω), φ g (c x) = c (g x)) :
     IsOpenEmbedding (L.toGp.comp (decompComap c hφ)) := by
   obtain ⟨-, h_open, -⟩ := L.inducesPlace_comp c hφ
@@ -309,7 +329,7 @@ private lemma PadicPlaceEmbedding.isOpenEmbedding_comp
 
 /-- The local datum at `A.comap c` given by a local datum `L` at `A` (embedding `e`, map `j`) and
 conjugation `φ` by `c`: the embedding `e ∘ c` and the map `j ∘ decompComap c hφ`. -/
-private noncomputable abbrev PadicPlaceEmbedding.comap (L : PadicPlaceEmbedding E A ℓ)
+noncomputable abbrev PadicPlaceEmbedding.comap (L : PadicPlaceEmbedding E A ℓ)
     (hφ : ∀ (g : Gal(Ω/E')) (x : Ω), φ g (c x) = c (g x)) :
     PadicPlaceEmbedding E' (A.comap c.toRingHom) ℓ :=
   { toGp := L.toGp.comp (decompComap c hφ),
@@ -319,7 +339,7 @@ private noncomputable abbrev PadicPlaceEmbedding.comap (L : PadicPlaceEmbedding 
 
 /-- The map `decompComap c hφ` carries the filter of elements near `1` (along `L.comap c hφ`) to
 that along `L`. -/
-private lemma PadicPlaceEmbedding.map_nearOne_comap (L : PadicPlaceEmbedding E A ℓ)
+lemma PadicPlaceEmbedding.map_nearOne_comap (L : PadicPlaceEmbedding E A ℓ)
     (hφ : ∀ (g : Gal(Ω/E')) (x : Ω), φ g (c x) = c (g x)) :
     (nearOne (decompGroup Gal(Ω/E') (A.comap c.toRingHom)) (𝒥 := (L.comap c hφ).toOverGp)).map
         (decompComap c hφ) = nearOne (decompGroup Gal(Ω/E) A) := by
@@ -329,7 +349,7 @@ private lemma PadicPlaceEmbedding.map_nearOne_comap (L : PadicPlaceEmbedding E A
 /-- Let `r' g * P = P * r (φ g)` for `g` in `S`. Then multiplication by `P` carries
 `decompRep (r ∘ φ) B` to `decompRep r' B` at the elements of `S` in the decomposition group of
 `B`. -/
-private lemma toLin'_decompRep_comp_of_mem
+lemma toLin'_decompRep_comp_of_mem
     (h_comm : ∀ g ∈ S, (r' g).val * P = P * (r (φ g)).val) {B : ClosurePlace}
     (g : decompGroup Gal(Ω/E') B) (hg : (g : Gal(Ω/E')) ∈ S) (x : m → PadicAlgCl ℓ) :
     P.toLin'.restrictScalars ℤ_[ℓ] (decompRep (r.comp φ) B g x) =
@@ -338,7 +358,7 @@ private lemma toLin'_decompRep_comp_of_mem
 
 /-- With `P` and `S` as in `New.GaloisRep.toLin'_decompRep_comp_of_mem` and `S` a neighbourhood of
 `1`: the same holds at the elements near `1` along the local datum `L.comap c hφ`. -/
-private lemma PadicPlaceEmbedding.eventually_toLin'_decompRep
+lemma PadicPlaceEmbedding.eventually_toLin'_decompRep
     (L : PadicPlaceEmbedding E A ℓ) (hφ : ∀ (g : Gal(Ω/E')) (x : Ω), φ g (c x) = c (g x))
     (hS : S ∈ 𝓝 1) (h_comm : ∀ g ∈ S, (r' g).val * P = P * (r (φ g)).val) :
     ∀ᶠ g in nearOne (decompGroup Gal(Ω/E') (A.comap c.toRingHom)) (𝒥 := (L.comap c hφ).toOverGp),
@@ -351,7 +371,7 @@ private lemma PadicPlaceEmbedding.eventually_toLin'_decompRep
 /-- Let `P' * P = 1` and `r' g * P = P * r (φ g)` on a neighbourhood `S` of `1`. If `r'` is
 potentially crystalline on the decomposition group of `A.comap c` along `L.comap c hφ`, then `r`
 is potentially crystalline on that of `A` along `L`. -/
-private lemma PadicPlaceEmbedding.isPotentiallyCrystalline_decompRep_of_comap
+lemma PadicPlaceEmbedding.isPotentiallyCrystalline_decompRep_of_comap
     (L : PadicPlaceEmbedding E A ℓ) (hφ : ∀ (g : Gal(Ω/E')) (x : Ω), φ g (c x) = c (g x))
     (hS : S ∈ 𝓝 1) (h_comm : ∀ g ∈ S, (r' g).val * P = P * (r (φ g)).val) (hP : P' * P = 1)
     (h_r' : IsPotentiallyCrystalline (𝒥 := (L.comap c hφ).toOverGp)
@@ -370,7 +390,7 @@ private lemma PadicPlaceEmbedding.isPotentiallyCrystalline_decompRep_of_comap
 the decomposition group of `A.comap c`. If `Q` kills the Weil pair `(j' s, k)` on `r'` along
 `L.comap c hφ` (map `j'`), then `Q` kills the Weil pair `(j (φ s), k)` on `r` along `L`
 (map `j`). -/
-private lemma PadicPlaceEmbedding.isKilledBy_decompRep_of_comap
+lemma PadicPlaceEmbedding.isKilledBy_decompRep_of_comap
     (L : PadicPlaceEmbedding E A ℓ) (hφ : ∀ (g : Gal(Ω/E')) (x : Ω), φ g (c x) = c (g x))
     (hS : S ∈ 𝓝 1) (h_comm : ∀ g ∈ S, (r' g).val * P = P * (r (φ g)).val) (hP : P' * P = 1)
     {s : decompGroup Gal(Ω/E') (A.comap c.toRingHom)} (hs : (s : Gal(Ω/E')) ∈ S) {k : ℕ}
@@ -400,7 +420,7 @@ private lemma PadicPlaceEmbedding.isKilledBy_decompRep_of_comap
 /-- With `P`, `P'` and `S` as in `isPotentiallyCrystalline_decompRep_of_comap`, and also
 `P * P' = 1`: the multiplicity of the Hodge–Tate jump `u` at `γ` is the same for `r'` along
 `L.comap c hφ` and for `r` along `L`. -/
-private lemma PadicPlaceEmbedding.jump_decompRep_comap
+lemma PadicPlaceEmbedding.jump_decompRep_comap
     (L : PadicPlaceEmbedding E A ℓ) (hφ : ∀ (g : Gal(Ω/E')) (x : Ω), φ g (c x) = c (g x))
     (hS : S ∈ 𝓝 1) (h_comm : ∀ g ∈ S, (r' g).val * P = P * (r (φ g)).val) (hP : P' * P = 1)
     (hP' : P * P' = 1) (γ : PadicAlgCl ℓ →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) (u : ℤ) :
@@ -425,7 +445,7 @@ private lemma PadicPlaceEmbedding.jump_decompRep_comap
 
 omit [ThePrime ℓ] in
 /-- If `ℓ` is a unit at `A`, it is a unit at `A.comap c`, for an automorphism `c` of `Ω`. -/
-private lemma valuation_comap_eq_one (hℓ : A.valuation ℓ = 1) :
+lemma valuation_comap_eq_one (hℓ : A.valuation ℓ = 1) :
     (A.comap (c : Ω →+* Ω)).valuation ℓ = 1 := by
   simpa [isEquiv_comap.eq_one_iff_eq_one] using hℓ
 

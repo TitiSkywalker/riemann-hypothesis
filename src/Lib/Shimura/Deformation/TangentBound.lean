@@ -1,5 +1,36 @@
-import Lib.General.Geometry.SerreTheorem
-import Lib.Shimura.Deformation.TangentCount
+module
+
+public import Lib.General.Geometry.SerreTheorem
+public import Lib.Shimura.Deformation.TangentCount
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Drinfeld lifting over k[ε] and a bound on the tangent space of the moduli scheme
@@ -611,7 +642,7 @@ with their conditions modulo `𝔭`, the `logarithm` of `New.ThetaObject.exists_
 square-zero kernel) with its properties, lifts `liftPoint y` of points of `x₀.groupScheme`
 (`exists_point_lift`), and the fact that `logarithm (generator • Z)` does not depend on the lift `Z`
 of a `𝔭`-torsion point. -/
-private structure TangentBoundData where
+structure TangentBoundData where
   /-- An element of `𝔭` that generates it locally. -/
   generator : 𝓞 E
   /-- `generator` lies in `𝔭`. -/
@@ -678,7 +709,7 @@ private structure TangentBoundData where
 the pull-back of `x` along `(a, φ) ↦ a + φ(l) ε` is constant (`h_const`). If for every `𝔭`-torsion
 point `y` (`𝔭 = ker x₀.baseHom`) with values in a finite local `k`-algebra the logarithm of
 `S.generator • S.liftPoint y` has second component `0` at `l`, then `l = 0`. -/
-private lemma eq_zero_of_forall_snd_logarithm_eq_zero [IsAlgClosed k] [Fact (ringChar k).Prime]
+lemma eq_zero_of_forall_snd_logarithm_eq_zero [IsAlgClosed k] [Fact (ringChar k).Prime]
     (h_rig : x₀.HasSpanningCoords)
     (hρ : x.baseHom = (algebraMap k (TrivSqZeroExt k (M →ₗ[k] k))).comp x₀.baseHom)
     (S : TangentBoundData hp) {l : M}

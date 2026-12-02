@@ -1,4 +1,49 @@
-import Lib.Shimura.GoodReduction.TorsionSizes
+module
+
+public import Lib.Shimura.GoodReduction.TorsionSizes
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Batteries.Tactic.Trans
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Nat.Sqrt.Basic
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Algebra.Epi
+public import Mathlib.GroupTheory.Schreier
+public import Mathlib.LinearAlgebra.Span.TensorProduct
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.RingTheory.PicardGroup
+
+@[expose] public section
 
 /-!
 # Orthogonality of theta translates and balls of integral theta functions
@@ -57,7 +102,7 @@ this section are for Appell–Humbert data (`New.IsAppellHumbert`) with positive
 
 /-- If `u * a * b = 1`, then the weighted product `d * (u * (b * x / q * (a * y)))` equals
 `q⁻¹ * (d * (x * y))`. -/
-private lemma mul_mul_div_mul_eq_inv_mul_of_mul_mul_eq_one {u a b : ℂ} (h : u * a * b = 1)
+lemma mul_mul_div_mul_eq_inv_mul_of_mul_mul_eq_one {u a b : ℂ} (h : u * a * b = 1)
     (d x y q : ℂ) : d * (u * (b * x / q * (a * y))) = q⁻¹ * (d * (x * y)) := by
   linear_combination q⁻¹ * d * x * y * h
 
@@ -129,7 +174,7 @@ lemma IsAppellHumbert.sum_shift_mul_shift (T : Type*) [Fintype T] (a : T → B.d
 omit hB in
 /-- If a natural number `N` that is a unit of the ring `O` kills the dual lattice modulo `L`, then
 the order of the dual lattice modulo `L` is a unit of `O`. -/
-private lemma IsAppellHumbert.isUnit_natCard_dualLattice_quotient_of_nsmul_mem
+lemma IsAppellHumbert.isUnit_natCard_dualLattice_quotient_of_nsmul_mem
     (hB : IsAppellHumbert B χ) {O : Type*} [CommRing O] {N : ℕ} (hN : IsUnit (N : O))
     (hN_kills : ∀ a ∈ B.dualLattice, N • a ∈ L) :
     IsUnit (Nat.card (B.dualLattice ⧸ (L.submoduleOf B.dualLattice).toAddSubgroup) : O) := by

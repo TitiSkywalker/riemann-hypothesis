@@ -1,5 +1,50 @@
-import New.OneLift.ComparisonOperator.ExchangeData
-import New.UpperBound.Seesaw.EdgePairEvaluation
+module
+
+public import New.OneLift.ComparisonOperator.ExchangeData
+public import New.UpperBound.Seesaw.EdgePairEvaluation
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.AC
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Int.OfNat
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.GrindInstances.Ring.Int
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Adeles.StrongApproximation
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.Unitary.CongruenceLevels
+public import Lib.Adelic.Unitary.Defs
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+public import Lib.Speed
+public import Lib.Weil.Construction.WeilData
+public import Lib.Weil.Periods.Grading
+
+@[expose] public section
 
 /-!
 # Valuations of the chosen ideles, and lattices and levels at the chosen places

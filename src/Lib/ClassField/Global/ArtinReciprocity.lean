@@ -1,5 +1,57 @@
-import Lib.Adelic.Adeles.LocalFactors
-import Lib.ClassField.Global.AlbertBrauerHasseNoether
+module
+
+public import Lib.ClassField.Global.AlbertBrauerHasseNoether
+public import Lib.Adelic.Adeles.LocalFactors
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Classes.RatCast
+public import Batteries.Tactic.Init
+public import Init.BinderNameHint
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Coprime
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Dvd
+public import Init.Data.Nat.Gcd
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Rat.Basic
+public import Init.Data.Rat.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lean.Meta.Tactic.NormCast
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.GroupTheory.CosetCover
+public import Mathlib.RingTheory.Fintype
+
+@[expose] public section
 
 /-!
 # Artin's reciprocity law and the sign law
@@ -432,7 +484,7 @@ lemma abelianLift_artinAt_eq_of_cyclicClass_eq {ξ χ : QZChar Γ} {x y : Kˣ}
 
 /-- The characters `χ : Γ → ℚ/ℤ` that satisfy the reciprocity law over `K`: `χ` kills the Artin
 symbol of the finite idele of every `y ∈ Kˣ`. -/
-private noncomputable def reciprocityChars (K : Type) [Field K] [EmbeddedNumberField K]
+noncomputable def reciprocityChars (K : Type) [Field K] [EmbeddedNumberField K]
     [IsProGalois Γ K Ω] : AddSubgroup (QZChar Γ) :=
   ⨅ y : Kˣ, AddMonoidHom.ker
     (.mk' (fun χ : QZChar Γ ↦ (abelianLift χ (artinMap Γ (principalIdele y))).toAdd)
@@ -440,7 +492,7 @@ private noncomputable def reciprocityChars (K : Type) [Field K] [EmbeddedNumberF
 
 /-- For `g : Γ` and `n l : ℕ`, the characters `χ` for which `n • χ g` has order prime to `l`: some
 `a` prime to `l` has `a • n • χ g = 0`. -/
-private noncomputable def QZChar.coprimeOrderSubgroup (g : Γ) (n l : ℕ) : AddSubgroup (QZChar Γ) :=
+noncomputable def QZChar.coprimeOrderSubgroup (g : Γ) (n l : ℕ) : AddSubgroup (QZChar Γ) :=
   let primeToL : Submonoid ℕ :=
     { carrier := l.Coprime, mul_mem' := .mul_right, one_mem' := l.gcd_one_right }
   (Submodule.torsion' ℤ QZ primeToL).toAddSubgroup.comap

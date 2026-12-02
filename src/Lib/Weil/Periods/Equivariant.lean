@@ -1,5 +1,39 @@
-import Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
-import Lib.Weil.Periods.Grading
+module
+
+public import Lib.Weil.Periods.Grading
+public import Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
+public import Aesop.BuiltinRules
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Lemmas
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Order
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # The character `ψ_U` and the function `𝒲_φ`
@@ -313,7 +347,7 @@ lemma sourceFn_inclX (a : G E (1 : X → ℤˣ)) :
 
 omit [WeilData E] in
 /-- The algebraic form `algFormRep κ e a φ` is the right translate `g ↦ φ (g a)`. -/
-private lemma algFormRep_apply (a g : Gf E X) (φ : AlgForm (E := E) X κ e) :
+lemma algFormRep_apply (a g : Gf E X) (φ : AlgForm (E := E) X κ e) :
     (algFormRep κ e a φ : Gf E X → WeylIndex X κ → ℂ) g =
       (φ : Gf E X → WeylIndex X κ → ℂ) (g * a) := rfl
 

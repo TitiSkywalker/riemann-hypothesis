@@ -1,10 +1,83 @@
-import Lib.Speed
-import Mathlib
-import Lake.Build.Trace
-import Lean.Meta.Tactic.Grind.Arith.Simproc
-import Lean.Meta.Tactic.Grind.ForallProp
-import Lean.Meta.Tactic.Grind.MatchDiscrOnly
-import Lean.Meta.Tactic.Grind.SimpUtil
+module
+
+public import Lib.Speed
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Classes.RatCast
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.AC
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.GrindInstances.Ring.Rat
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Lake.Build.Trace
+public import Lean.Meta.Tactic.Grind.Arith.Simproc
+public import Lean.Meta.Tactic.Grind.ForallProp
+public import Lean.Meta.Tactic.Grind.MatchDiscrOnly
+public import Lean.Meta.Tactic.Grind.SimpUtil
+public import Lean.Meta.Tactic.NormCast
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Algebra.Order.Star.Int
+public import Mathlib.Algebra.Order.ToIntervalMod
+public import Mathlib.Algebra.Pointwise.Stabilizer
+public import Mathlib.FieldTheory.Galois.IsGaloisGroup
+public import Mathlib.GroupTheory.Divisible
+public import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.NumberTheory.Padics.PadicIntegers
+public import Mathlib.RepresentationTheory.Intertwining
+public import Mathlib.RepresentationTheory.Invariants
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+public import Mathlib.RingTheory.Ideal.Quotient.ChineseRemainder
+public import Mathlib.RingTheory.Invariant.Defs
+public import Mathlib.RingTheory.IsGaloisGroup.Defs
+public import Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.RingTheory.WittVector.IsPoly
+public import Mathlib.Tactic.Basify
+public import Mathlib.Tactic.FunProp.Elab
+public import Mathlib.Tactic.Linarith.Frontend
+public import Mathlib.Tactic.Linarith.Lemmas
+public import Mathlib.Tactic.Linter.Style
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Polynomial.Basic
+public import Mathlib.Tactic.Qify
+public import Mathlib.Tactic.ReduceModChar
+public import Mathlib.Tactic.Ring.Common
+public import Mathlib.Tactic.Set
+public import Mathlib.Tactic.Widget.Calc
+public import Mathlib.Topology.Algebra.Group.TopologicalAbelianization
+public import Mathlib.Topology.Instances.AddCircle.Defs
+
+@[expose] public section
 
 /-!
 # Vocabulary of Galois theory: places, decomposition, Frobenius elements and inertia
@@ -320,7 +393,6 @@ variable {R G M H N : Type*} [CommRing R] [Group G] [TopologicalSpace G] [AddCom
   [Module R M] [TopologicalSpace M] [DiscreteTopology M] (ρ : Representation R G M)
   [Group H] [TopologicalSpace H] [AddCommGroup N] [Module R N] [TopologicalSpace N]
   [DiscreteTopology N] {ρ' : Representation R H N} (φ : H →ₜ* G) (u : M →ₗ[R] N)
-  (h : ∀ (g : H) (m : M), u (ρ (φ g) m) = ρ' g (u m) := by bound)
 
 /-- On a discrete module, scalar multiplication by each constant of `R` is continuous. -/
 instance (priority := 100) : ContinuousConstSMul R M := ⟨by fun_prop⟩
@@ -374,7 +446,7 @@ variable {ρ}
 /-- For a continuous homomorphism `φ : H →ₜ* G` and an `R`-linear `u : M → N` with
 `u (ρ (φ g) m) = ρ' g (u m)` (the hypothesis `h`, proved by `bound` when it is not
 given), the additive map `f ↦ u ∘ f ∘ φ` from continuous 1-cocycles of `ρ` to those of `ρ'`. -/
-abbrev pairMapZ1 : Z1 ρ →+ Z1 ρ' where
+abbrev pairMapZ1 (h : ∀ (g : H) (m : M), u (ρ (φ g) m) = ρ' g (u m) := by bound) : Z1 ρ →+ Z1 ρ' where
   toFun f := ⟨fun g ↦ u (f.1 (φ.1 g)), f.2.imp (by continuity) (by aesop)⟩
   map_zero' := by bound
   map_add' := by bound
@@ -383,7 +455,7 @@ abbrev pairMapZ1 : Z1 ρ →+ Z1 ρ' where
 `R`-linear `u : M → N` with `u (ρ (φ g) m) = ρ' g (u m)` (the hypothesis `h`, proved by
 `bound` when it is not given): the class of `f` goes to the class of
 `(g, g') ↦ u (f (φ g, φ g'))`. -/
-def pairMapH2 : H2 ρ →ₗ[R] H2 ρ' :=
+def pairMapH2 (h : ∀ (g : H) (m : M), u (ρ (φ g) m) = ρ' g (u m) := by bound) : H2 ρ →ₗ[R] H2 ρ' :=
   mapQ (comap (Z2 ρ).subtype (B2 ρ)) (comap (Z2 ρ').subtype (B2 ρ'))
     { toFun f :=
         ⟨fun p ↦ u (f.1 (p.map φ φ)), by have := f.2.1; fun_prop, fun g g' g'' ↦ by simp [f.2.2, h]⟩
@@ -543,6 +615,7 @@ open NumberField Units
 open scoped Classical
 
 namespace New
+open scoped Classical
 
 variable {Γ K Ω : Type*} [Group Γ] [Field K] [Field Ω] [Algebra K Ω] [MulSemiringAction Γ Ω]
   (A : ValuationSubring Ω) [TopologicalSpace Γ]
@@ -609,6 +682,7 @@ def DiscreteUnits.ofBase [SMulCommClass Γ K Ω] :
 end New
 
 namespace New
+open scoped Classical
 
 variable (Γ K : Type*) {Ω : Type*} [Group Γ] [Field K] [Field Ω] [Algebra K Ω]
   [MulSemiringAction Γ Ω] (A : ValuationSubring Ω) [TopologicalSpace Γ]
@@ -768,6 +842,7 @@ def New.subgroupIncl (U : Subgroup G) : U →ₜ* G := ContinuousMonoidHom.mk U.
 end DiscreteModule
 
 namespace New.DiscreteModule
+open scoped Classical
 
 attribute [instance] addCommGroup moduleR topologicalSpace discrete
 
@@ -836,7 +911,7 @@ lemma IsShortExact.restrictAlong (h_exact : IsShortExact ι π) :
 restricted action. -/
 abbrev submodule : DiscreteModule R Γ := of (A.ρ.subrepresentation W h)
 
-private lemma discreteTopology_quotient : DiscreteTopology (A.V ⧸ W) :=
+lemma discreteTopology_quotient : DiscreteTopology (A.V ⧸ W) :=
   discreteTopology_iff_forall_isOpen.mpr fun s ↦
     (W.isOpenQuotientMap_mkQ.isQuotientMap.isOpen_preimage (s := s)).mp (isOpen_discrete _)
 
@@ -860,6 +935,7 @@ lemma isShortExact_submodule (W : Submodule R A.V)
 end New.DiscreteModule
 
 namespace New.DiscreteModule
+open scoped Classical
 
 /-! ### Functions on a finite quotient `Γ ⧸ U` -/
 
@@ -906,6 +982,7 @@ section CocycleCounts
 open Function Set AddSubgroup
 
 namespace New.DiscreteModule
+open scoped Classical
 
 variable {R Γ : Type} [CommRing R] [Group Γ] [TopologicalSpace Γ]
   {M N P : DiscreteModule R Γ} (ι : M.Hom N) {π : N.Hom P}
@@ -941,7 +1018,7 @@ lemma IsShortExact.card_eq_card_mul_card {ι : M.Hom N} (h : M.IsShortExact ι �
 
 /-- For an injective equivariant map `ι : M → N`, a function `f : Γ → M` is a continuous 1-cocycle
 as soon as `ι ∘ f` is one. -/
-private lemma mem_Z1_of_injective_of_comp_mem_Z1 (hι : Injective ι) (f : Γ → M)
+lemma mem_Z1_of_injective_of_comp_mem_Z1 (hι : Injective ι) (f : Γ → M)
     (hf : ⇑ι ∘ f ∈ New.Z1 N.ρ) : f ∈ New.Z1 M.ρ := by
   obtain ⟨hf_cont, hf_cocycle⟩ : Continuous (⇑ι ∘ f) ∧
       ∀ g g' : Γ, ι (f (g * g')) = ι (f g) + N.ρ g (ι (f g')) := hf

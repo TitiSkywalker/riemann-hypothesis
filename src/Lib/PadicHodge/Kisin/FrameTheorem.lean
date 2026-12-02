@@ -1,6 +1,40 @@
-import Lib.PadicHodge.Kisin.Modules
-import Lib.PadicHodge.Kisin.PeriodMatrixFrame
-import Lib.PadicHodge.RadiusLemma
+module
+
+public import Lib.PadicHodge.Kisin.PeriodMatrixFrame
+public import Lib.PadicHodge.RadiusLemma
+public import Lib.PadicHodge.Kisin.Modules
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Control.Lawful.Lemmas
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Option.Basic
+public import Init.Data.Option.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # The frame theorem for Kisin modules and stability under normalising Galois elements
@@ -160,22 +194,22 @@ The proof of `frame_theorem` reads everything off a frame of `L` (`Frame`): the 
 
 /-- The vector `∑ i, t i • (1 ⊗ e i)` of `L.ainfLattice` with coordinates `t` in the basis
 `e = finBasis ℤ_[p] L.Carrier`. -/
-private noncomputable def latticeVec (L : JumpLattice O) :
+noncomputable def latticeVec (L : JumpLattice O) :
     (Fin (finrank ℤ_[p] L.Carrier) → Ainf) →ₗ[Ainf] L.Ambient :=
   Fintype.linearCombination Ainf (DiagTensor.mk 1 ∘ finBasis ℤ_[p] L.Carrier)
 
-private lemma ainfLattice_eq_range_latticeVec : L.ainfLattice = (latticeVec L).range := by
+lemma ainfLattice_eq_range_latticeVec : L.ainfLattice = (latticeVec L).range := by
   simp [ainfLattice_eq_span_basis, latticeVec]
 
 /-- The ring map `Bmax → BdR` that applies `φ ^ m` and then maps to `BdR`. -/
-private noncomputable def frobPowToBdR (m : ℕ) : Bmax →+* BdR :=
+noncomputable def frobPowToBdR (m : ℕ) : Bmax →+* BdR :=
   (algebraMap Bmax BdR).comp (toRingHom FrobGal Bmax (.ofAdd m, 1))
 
 /-- A frame of the lattice `L`, with `a = L.jumpBound`: a period matrix `U` made from an invertible
 matrix `M` (`New.Lift.Chart.IsPeriodMatrixOf`), the matrices `Q`, `Q'`, `Z`, `Y`, `B` of
 `New.Lift.Chart.IsPeriodMatrix.exists_frame`, and vectors `n i` such that `τ ^ a • n i` is the
 vector of `L.ainfLattice` with coordinates the column `i` of `Q`. -/
-private structure Frame (L : JumpLattice O) where
+structure Frame (L : JumpLattice O) where
   /-- An invertible matrix over `Bmax` with invariant columns. -/
   M : GL (Fin (finrank ℤ_[p] L.Carrier)) Bmax
   /-- The period matrix, over `BPlus`. -/
@@ -216,7 +250,7 @@ private structure Frame (L : JumpLattice O) where
   tau_pow_smul_n (i : Fin (finrank ℤ_[p] L.Carrier)) : tau ^ L.jumpBound • n i = latticeVec L (Qᵀ i)
 
 /-- Every lattice has a frame. -/
-private lemma nonempty_frame : Nonempty (Frame L) := by
+lemma nonempty_frame : Nonempty (Frame L) := by
   -- The period matrix comes from the crystalline basis, the frame from
   -- `New.Lift.Chart.IsPeriodMatrix.exists_frame`, and `n i` from the fact that `τ ^ a` acts
   -- bijectively on `W(C♭) ⊗ L`, as `p` does not divide `τ`.
@@ -236,13 +270,13 @@ private lemma nonempty_frame : Nonempty (Frame L) := by
 namespace Frame
 
 /-- The combination `F.comb m t = ∑ i, t i • φ ^ m • F.n i`. -/
-private noncomputable def comb (F : Frame L) (m : ℕ) :
+noncomputable def comb (F : Frame L) (m : ℕ) :
     (Fin (finrank ℤ_[p] L.Carrier) → Ainf) →ₗ[Ainf] L.Ambient :=
   Fintype.linearCombination Ainf ((fun x : L.Ambient ↦ φ • x)^[m] ∘ F.n)
 
 /-- `(φ ^ m τ ^ a) • F.comb m t`, with `a = L.jumpBound`, is the vector of `L.ainfLattice` with
 coordinates `φ ^ m Q * t`. -/
-private lemma smul_comb_eq_latticeVec (F : Frame L) (m : ℕ)
+lemma smul_comb_eq_latticeVec (F : Frame L) (m : ℕ)
     (t : Fin (finrank ℤ_[p] L.Carrier) → Ainf) :
     (φ ^ m • tau ^ L.jumpBound) • F.comb m t =
       latticeVec L (F.Q.map (fun r : Ainf ↦ φ ^ m • r) *ᵥ t) := by
@@ -256,7 +290,7 @@ private lemma smul_comb_eq_latticeVec (F : Frame L) (m : ℕ)
 
 /-- `τ ^ a • ∑ i, t i • F.n i`, with `a = L.jumpBound`, is the vector of `L.ainfLattice` with
 coordinates `Q * t`. -/
-private lemma tau_pow_smul_sum_eq_latticeVec (F : Frame L)
+lemma tau_pow_smul_sum_eq_latticeVec (F : Frame L)
     (t : Fin (finrank ℤ_[p] L.Carrier) → Ainf) :
     tau ^ L.jumpBound • ∑ i : Fin (finrank ℤ_[p] L.Carrier), t i • F.n i =
       latticeVec L (F.Q *ᵥ t) := by
@@ -265,7 +299,7 @@ private lemma tau_pow_smul_sum_eq_latticeVec (F : Frame L)
 /-- A form `μ` lies in `L.forms` if and only if, for any `m`, its coordinates
 `basisValues μ ᵥ* φ ^ m M` in the frame are fixed by every `g ∈ Γ'`. The reason is that the
 columns of `M` are invariant. -/
-private lemma mem_forms_iff (F : Frame L) (m : ℕ) {μ : L.Functional} :
+lemma mem_forms_iff (F : Frame L) (m : ℕ) {μ : L.Functional} :
     μ ∈ L.forms ↔ ∀ (g : k.subgroup) (ν : Fin (finrank ℤ_[p] L.Carrier)),
       (basisValues μ ᵥ* (frobPowToBdR m).mapMatrix F.M) ν =
         (toGp g.val • basisValues μ ᵥ* (frobPowToBdR m).mapMatrix F.M) ν := by
@@ -283,7 +317,7 @@ private lemma mem_forms_iff (F : Frame L) (m : ℕ) {μ : L.Functional} :
 
 /-- For a form `μ ∈ L.forms`, each coordinate `(basisValues μ ᵥ* φ ^ m M) ν` lies in `hodgeFil 0`
 and in the field `valueField 0`, being fixed by `Γ'`. -/
-private lemma coord_mem_hodgeFil_zero_and_mem_valueField (F : Frame L) (m : ℕ) {μ : L.Functional}
+lemma coord_mem_hodgeFil_zero_and_mem_valueField (F : Frame L) (m : ℕ) {μ : L.Functional}
     (hμ : μ ∈ L.forms) (ν : Fin (finrank ℤ_[p] L.Carrier)) :
     (basisValues μ ᵥ* (frobPowToBdR m).mapMatrix F.M) ν ∈ hodgeFil 0 ∧
       (basisValues μ ᵥ* (frobPowToBdR m).mapMatrix F.M) ν ∈ valueField 0 :=
@@ -292,7 +326,7 @@ private lemma coord_mem_hodgeFil_zero_and_mem_valueField (F : Frame L) (m : ℕ)
 /-- The values of a form on `F.comb m t` in terms of the frame: with `a = L.jumpBound`,
 `φ ^ m E ^ a • μ (F.comb m t)` is the product of the coordinates `basisValues μ ᵥ* φ ^ m M` with
 `φ ^ m Z * t`. -/
-private lemma frobE_pow_smul_apply_comb (F : Frame L) (μ : L.Functional) (m : ℕ)
+lemma frobE_pow_smul_apply_comb (F : Frame L) (μ : L.Functional) (m : ℕ)
     (t : Fin (finrank ℤ_[p] L.Carrier) → Ainf) :
     (k.frobE m).val ^ L.jumpBound • μ (F.comb m t) =
       basisValues μ ᵥ* (frobPowToBdR m).mapMatrix F.M ⬝ᵥ
@@ -320,7 +354,7 @@ private lemma frobE_pow_smul_apply_comb (F : Frame L) (μ : L.Functional) (m : �
 
 /-- The case `t = Pi.single i 1` of `frobE_pow_smul_apply_comb`: the value of a form on
 `φ ^ m • F.n i`. -/
-private lemma frobE_pow_mul_apply_smul_n (F : Frame L) (μ : L.Functional) (m : ℕ)
+lemma frobE_pow_mul_apply_smul_n (F : Frame L) (μ : L.Functional) (m : ℕ)
     (i : Fin (finrank ℤ_[p] L.Carrier)) :
     algebraMap Ainf BdR (k.frobE m).val ^ L.jumpBound * μ (φ ^ m • F.n i) =
       ∑ ν : Fin (finrank ℤ_[p] L.Carrier), (basisValues μ ᵥ* (frobPowToBdR m).mapMatrix F.M) ν *
@@ -329,7 +363,7 @@ private lemma frobE_pow_mul_apply_smul_n (F : Frame L) (μ : L.Functional) (m : 
     F.frobE_pow_smul_apply_comb μ m (Pi.single i 1)
 
 /-- The frame vectors `F.n i` lie in `L.kisinAinf`. -/
-private lemma n_mem_kisinAinf (F : Frame L) (i : Fin (finrank ℤ_[p] L.Carrier)) :
+lemma n_mem_kisinAinf (F : Frame L) (i : Fin (finrank ℤ_[p] L.Carrier)) :
     F.n i ∈ L.kisinAinf := by
   have h_lat : tau ^ L.jumpBound • F.n i ∈ L.ainfLattice := by
     simp [F.tau_pow_smul_n, ainfLattice_eq_range_latticeVec]
@@ -345,7 +379,7 @@ private lemma n_mem_kisinAinf (F : Frame L) (i : Fin (finrank ℤ_[p] L.Carrier)
 
 /-- Each vector `φ ^ l • F.n i` lies in `L.valueFieldPoints (L.frobKisinAinf l)`: all forms in
 `L.forms` take values in the field `valueField 0` on it. -/
-private lemma phi_pow_smul_n_mem_valueFieldPoints (F : Frame L) (l : ℕ)
+lemma phi_pow_smul_n_mem_valueFieldPoints (F : Frame L) (l : ℕ)
     (i : Fin (finrank ℤ_[p] L.Carrier)) :
     φ ^ l • F.n i ∈ L.valueFieldPoints (L.frobKisinAinf l) := by
   refine ⟨by simp [frobKisinAinf, F.n_mem_kisinAinf], fun μ hμ ↦ ?_⟩
@@ -368,7 +402,7 @@ private lemma phi_pow_smul_n_mem_valueFieldPoints (F : Frame L) (l : ℕ)
 `φ ^ m E ^ (a + a)` with `a = L.jumpBound`. Let `W` be a `BPlus`-submodule of `BdR`. If
 `μ (F.comb m t) ∈ W` for every crystalline form `μ`, then `φ ^ m E ^ (a + a) * t i` maps into `W`
 for every `i`. -/
-private lemma phiInvToBdR_frobE_pow_mul_mem_of_forall_crysForms (F : Frame L) (m : ℕ)
+lemma phiInvToBdR_frobE_pow_mul_mem_of_forall_crysForms (F : Frame L) (m : ℕ)
     (W : Submodule BPlus BdR) (t : Fin (finrank ℤ_[p] L.Carrier) → Ainf)
     (hW : ∀ μ ∈ L.crysForms, μ (F.comb m t) ∈ W) (i : Fin (finrank ℤ_[p] L.Carrier)) :
     phiInvToBdR 0 (k.frobE m ^ (L.jumpBound + L.jumpBound) * t i) ∈ W := by
@@ -406,7 +440,7 @@ private lemma phiInvToBdR_frobE_pow_mul_mem_of_forall_crysForms (F : Frame L) (m
 
 /-- For `x ∈ L.ainfLattice` and `a = L.jumpBound`, `τ ^ a • x` is a combination `F.comb 0 t` of
 the `F.n i`. -/
-private lemma exists_comb_eq_tau_pow_smul_of_mem_ainfLattice (F : Frame L) {x : L.Ambient}
+lemma exists_comb_eq_tau_pow_smul_of_mem_ainfLattice (F : Frame L) {x : L.Ambient}
     (hx : x ∈ L.ainfLattice) :
     ∃ t : Fin (finrank ℤ_[p] L.Carrier) → Ainf, F.comb 0 t = tau ^ L.jumpBound • x := by
   -- With `x = Σ α i (1 ⊗ e i)`, take `t = Q' * α` and use `Q * Q' = τ ^ (a + a)`.
@@ -417,7 +451,7 @@ private lemma exists_comb_eq_tau_pow_smul_of_mem_ainfLattice (F : Frame L) {x : 
 
 /-- Clause (a) of `frame_theorem`: an `S`-linear map `f : Ainf → S` carries a linear relation among
 vectors of `L.valueFieldPoints L.fracSpan` to the relation with coefficients `f (c i)`. -/
-private lemma sum_map_smul_eq_zero_of_sum_smul_eq_zero (F : Frame L) (f : Ainf →ₗ[k.S] k.S)
+lemma sum_map_smul_eq_zero_of_sum_smul_eq_zero (F : Frame L) (f : Ainf →ₗ[k.S] k.S)
     {ι : Type} [Fintype ι] (v : ι → L.Ambient) (c : ι → Ainf)
     (hv : ∀ i : ι, v i ∈ L.valueFieldPoints L.fracSpan) (hc : ∑ i : ι, c i • v i = 0) :
     ∑ i : ι, f (c i) • v i = 0 := by
@@ -443,7 +477,7 @@ private lemma sum_map_smul_eq_zero_of_sum_smul_eq_zero (F : Frame L) (f : Ainf �
 
 /-- If `w` divides every coefficient `t i`, then `F.comb 0 t` is `w` times a combination of the
 `F.n i`. -/
-private lemma exists_smul_comb_eq_of_dvd (F : Frame L) (w : Ainf)
+lemma exists_smul_comb_eq_of_dvd (F : Frame L) (w : Ainf)
     (t : Fin (finrank ℤ_[p] L.Carrier) → Ainf) (hw : ∀ i : Fin (finrank ℤ_[p] L.Carrier), w ∣ t i) :
     ∃ u : Fin (finrank ℤ_[p] L.Carrier) → Ainf, w • F.comb 0 u = F.comb 0 t := by
   obtain ⟨u, rfl⟩ : (fun _ : Fin (finrank ℤ_[p] L.Carrier) ↦ w) ∣ t := pi_dvd_iff.mpr hw
@@ -451,13 +485,13 @@ private lemma exists_smul_comb_eq_of_dvd (F : Frame L) (w : Ainf)
 
 /-- Applying `φ ^ m` to `F.comb 0 t` gives the combination of the `φ ^ m • F.n i` with the
 coefficients `φ ^ m • t i`. -/
-private lemma comb_phi_pow_smul (F : Frame L) (m : ℕ) (t : Fin (finrank ℤ_[p] L.Carrier) → Ainf) :
+lemma comb_phi_pow_smul (F : Frame L) (m : ℕ) (t : Fin (finrank ℤ_[p] L.Carrier) → Ainf) :
     F.comb m (fun i : Fin (finrank ℤ_[p] L.Carrier) ↦ φ ^ m • t i) = φ ^ m • F.comb 0 t := by
   simp [comb, smul_iterate, smul_sum, Fintype.linearCombination_apply, frobGroup_smul_smul]
 
 /-- The test for `τ`: if every crystalline form sends `φ ^ (m + 1) • F.comb 0 t` into `hodgeFil 1`,
 for every `m`, then `τ` divides every coefficient `t i`. -/
-private lemma tau_dvd_of_forall_crysForms (F : Frame L) (t : Fin (finrank ℤ_[p] L.Carrier) → Ainf)
+lemma tau_dvd_of_forall_crysForms (F : Frame L) (t : Fin (finrank ℤ_[p] L.Carrier) → Ainf)
     (ht : ∀ m : ℕ, ∀ μ ∈ L.crysForms, μ (φ ^ (m + 1) • F.comb 0 t) ∈ hodgeFil 1)
     (i : Fin (finrank ℤ_[p] L.Carrier)) : tau ∣ t i := by
   -- By `tau_dvd_of_theta_frobEnd` it suffices that `E` divides every `φ ^ (m + 1) (t i)`. The
@@ -481,7 +515,7 @@ private lemma tau_dvd_of_forall_crysForms (F : Frame L) (t : Fin (finrank ℤ_[p
 
 /-- Let `x ∈ L.kisinAinf`. If `τ ^ N • x` is a combination `F.comb 0 t` of the `F.n i`, then so is
 `x`: the powers of `τ` are removed one at a time by the test for `τ`. -/
-private lemma exists_comb_eq_of_exists_comb_eq_tau_pow_smul (F : Frame L) {x : L.Ambient}
+lemma exists_comb_eq_of_exists_comb_eq_tau_pow_smul (F : Frame L) {x : L.Ambient}
     (hx : x ∈ L.kisinAinf) (N : ℕ) :
     (∃ t : Fin (finrank ℤ_[p] L.Carrier) → Ainf, F.comb 0 t = tau ^ N • x) →
       ∃ t : Fin (finrank ℤ_[p] L.Carrier) → Ainf, F.comb 0 t = x := by
@@ -502,7 +536,7 @@ private lemma exists_comb_eq_of_exists_comb_eq_tau_pow_smul (F : Frame L) {x : L
     simpa [ht] using F.exists_smul_comb_eq_of_dvd tau t (F.tau_dvd_of_forall_crysForms t h_fil)
 
 /-- The frame vectors `F.n i` span `L.kisinAinf` over `Ainf`. -/
-private lemma span_n_eq_kisinAinf (F : Frame L) : span Ainf (Set.range F.n) = L.kisinAinf := by
+lemma span_n_eq_kisinAinf (F : Frame L) : span Ainf (Set.range F.n) = L.kisinAinf := by
   refine L.kisinAinf.span_eq_of_le (range_subset_iff.mpr F.n_mem_kisinAinf) fun x hx ↦ ?_
   -- Some `τ ^ N • x` lies in `L.ainfLattice`; then `τ ^ (a + N) • x` is a combination of the
   -- `F.n i`.
@@ -514,7 +548,7 @@ private lemma span_n_eq_kisinAinf (F : Frame L) : span Ainf (Set.range F.n) = L.
     F.exists_comb_eq_of_exists_comb_eq_tau_pow_smul hx (L.jumpBound + N) h_comb
 
 /-- The vectors `φ ^ l • F.n i` span `L.valueFieldPoints (L.frobKisinAinf l)` over `S`. -/
-private lemma span_phi_pow_smul_n_eq_valueFieldPoints (F : Frame L) (l : ℕ) :
+lemma span_phi_pow_smul_n_eq_valueFieldPoints (F : Frame L) (l : ℕ) :
     span k.S (Set.range fun i : Fin (finrank ℤ_[p] L.Carrier) ↦ φ ^ l • F.n i) =
       L.valueFieldPoints (L.frobKisinAinf l) := by
   refine (valueFieldPoints _).span_eq_of_le
@@ -540,24 +574,24 @@ private lemma span_phi_pow_smul_n_eq_valueFieldPoints (F : Frame L) (l : ℕ) :
 
 /-- The vectors `F.n i` are linearly independent over `Ainf`: crystalline forms detect the
 coefficients. -/
-private lemma linearIndependent_n (F : Frame L) : LinearIndependent Ainf F.n := by
+lemma linearIndependent_n (F : Frame L) : LinearIndependent Ainf F.n := by
   refine Fintype.linearIndependent_iff.mpr fun t ht i ↦ ?_
   have h_kill : ∀ μ ∈ L.crysForms, μ (F.comb 0 t) ∈ (⊥ : Submodule BPlus BdR) := by
     simp [comb, ht, Fintype.linearCombination_apply]
   simpa using F.phiInvToBdR_frobE_pow_mul_mem_of_forall_crysForms 0 ⊥ t h_kill i
 
-private lemma comb_zero_apply (F : Frame L) (t : Fin (finrank ℤ_[p] L.Carrier) → Ainf) :
+lemma comb_zero_apply (F : Frame L) (t : Fin (finrank ℤ_[p] L.Carrier) → Ainf) :
     F.comb 0 t = ∑ i : Fin (finrank ℤ_[p] L.Carrier), t i • F.n i := by
   simp [comb, Fintype.linearCombination_apply]
 
 /-- The frame vectors `F.n i` span the Kisin module over `S`. -/
-private lemma span_n_eq_kisinModule (F : Frame L) : span k.S (Set.range F.n) = L.kisinModule := by
+lemma span_n_eq_kisinModule (F : Frame L) : span k.S (Set.range F.n) = L.kisinModule := by
   simpa [frobKisinAinf_zero] using F.span_phi_pow_smul_n_eq_valueFieldPoints 0
 
 /-- Clause (b) of `frame_theorem`. Let `3 e ≤ p ^ l` and `e A ≤ p ^ l δ`. Then `p ^ (4 δ)` times a
 vector `x` of `L.valueFieldPoints (L.frobKisinAinf l)` lies in the `S`-span of the vectors `y`
 of that module with `g • μ y - μ y ∈ hodgeFil A` for all `μ ∈ L.forms` and all `g ∈ Γ'`. -/
-private lemma pow_smul_mem_span_of_mem_valueFieldPoints (F : Frame L) {l A δ : ℕ}
+lemma pow_smul_mem_span_of_mem_valueFieldPoints (F : Frame L) {l A δ : ℕ}
     (hl : 3 * k.e ≤ p ^ l) (hA : k.e * A ≤ p ^ l * δ) {x : L.Ambient}
     (hx : x ∈ L.valueFieldPoints (L.frobKisinAinf l)) :
     p ^ (4 * δ) • x ∈ span k.S
@@ -600,7 +634,7 @@ private lemma pow_smul_mem_span_of_mem_valueFieldPoints (F : Frame L) {l A δ : 
 
 /-- Clause (d) of `frame_theorem`: for a crystalline form `μ` and `y` in the Kisin module,
 `E ^ a • μ y` with `a = L.jumpBound` is the image of an element of `k.bicommutant`. -/
-private lemma exists_mem_bicommutant_of_mem_kisinModule (F : Frame L) {μ : L.Functional}
+lemma exists_mem_bicommutant_of_mem_kisinModule (F : Frame L) {μ : L.Functional}
     (hμ_crys : μ ∈ L.crysForms) {y : L.Ambient} (hy : y ∈ L.kisinModule) :
     ∃ s ∈ k.bicommutant, k.E.val ^ L.jumpBound • μ y = algebraMap BPlus BdR s := by
   -- The coordinates of `μ` are fixed elements of `Bmax`, so they come from `k.bicommutant`.
@@ -624,7 +658,7 @@ private lemma exists_mem_bicommutant_of_mem_kisinModule (F : Frame L) {μ : L.Fu
 /-- Clause (e) of `frame_theorem`. Suppose `d` divides `r` whenever `d` divides `E ^ m r` in
 `BPlus`. If every crystalline form `μ` has `E ^ n • μ x` in `BPlus ∙ d`, then `x ∈ L.kisinAinf` lies
 in `d • L.kisinAinf`. -/
-private lemma mem_smul_kisinAinf_of_forall_crysForms (F : Frame L) (d : Ainf)
+lemma mem_smul_kisinAinf_of_forall_crysForms (F : Frame L) (d : Ainf)
     (hd : ∀ {m : ℕ} {r : Ainf}, ainfToBPlus d ∣ ainfToBPlus (k.E.val ^ m * r) → d ∣ r)
     {x : L.Ambient} (hx : x ∈ L.kisinAinf) {n : ℕ}
     (h_forms : ∀ μ ∈ L.crysForms, k.E.val ^ n • μ x ∈ BPlus ∙ algebraMap Ainf BdR d) :
@@ -650,14 +684,14 @@ private lemma mem_smul_kisinAinf_of_forall_crysForms (F : Frame L) (d : Ainf)
 
 /-- Clause (f) of `frame_theorem`: `τ ^ a`, with `a = L.jumpBound`, carries `L.kisinAinf` into
 `L.ainfLattice`. -/
-private lemma tau_pow_smul_mem_ainfLattice_of_mem_kisinAinf (F : Frame L) {x : L.Ambient}
+lemma tau_pow_smul_mem_ainfLattice_of_mem_kisinAinf (F : Frame L) {x : L.Ambient}
     (hx : x ∈ L.kisinAinf) : tau ^ L.jumpBound • x ∈ L.ainfLattice := by
   obtain ⟨t, rfl⟩ := (mem_span_range_iff_exists_fun Ainf).mp (F.span_n_eq_kisinAinf.ge hx)
   simp [F.tau_pow_smul_sum_eq_latticeVec, ainfLattice_eq_range_latticeVec]
 
 /-- Clause (g) of `frame_theorem`: `τ ^ a`, with `a = L.jumpBound`, carries `L.ainfLattice` into
 `L.kisinAinf`. -/
-private lemma tau_pow_smul_mem_kisinAinf_of_mem_ainfLattice (F : Frame L) {x : L.Ambient}
+lemma tau_pow_smul_mem_kisinAinf_of_mem_ainfLattice (F : Frame L) {x : L.Ambient}
     (hx : x ∈ L.ainfLattice) : tau ^ L.jumpBound • x ∈ L.kisinAinf := by
   obtain ⟨t, ht⟩ := F.exists_comb_eq_tau_pow_smul_of_mem_ainfLattice hx
   rw [← ht, ← F.span_n_eq_kisinAinf, F.comb_zero_apply]
@@ -665,7 +699,7 @@ private lemma tau_pow_smul_mem_kisinAinf_of_mem_ainfLattice (F : Frame L) {x : L
 
 /-- Clause (h) of `frame_theorem`: `E ^ a • φ`, with `a = L.jumpBound` and `E` the unit
 `k.frobEUnit 0` of `W(C♭)`, maps the Kisin module into itself. -/
-private lemma frobEUnit_pow_smul_phi_smul_mem_kisinModule (F : Frame L) {x : L.Ambient}
+lemma frobEUnit_pow_smul_phi_smul_mem_kisinModule (F : Frame L) {x : L.Ambient}
     (hx : x ∈ L.kisinModule) : k.frobEUnit 0 ^ L.jumpBound • φ • x ∈ L.kisinModule := by
   -- We have `φ τ = E * τ * v` and `φ Q = v ^ a • (Q * B)`; cancel `τ ^ a` and `v ^ a`.
   obtain ⟨c, rfl⟩ := (mem_span_range_iff_exists_fun k.S).mp (F.span_n_eq_kisinModule.ge hx)
@@ -802,12 +836,12 @@ lemma exists_span_eq_kisinModule_linearIndependent :
       LinearIndependent Ainf v :=
   frame_theorem.exists_span_eq_kisinModule_linearIndependent
 
-private lemma mem_kisinAinf_of_mem_kisinModule {x : L.Ambient} (hx : x ∈ L.kisinModule) :
+lemma mem_kisinAinf_of_mem_kisinModule {x : L.Ambient} (hx : x ∈ L.kisinModule) :
     x ∈ L.kisinAinf :=
   hx.left
 
 /-- Some power of `tau` multiplies a vector of `kisinAinf` into `ainfLattice`. -/
-private lemma mem_saturateBy_of_mem_kisinAinf {x : L.Ambient} (hx : x ∈ L.kisinAinf) :
+lemma mem_saturateBy_of_mem_kisinAinf {x : L.Ambient} (hx : x ∈ L.kisinAinf) :
     x ∈ saturateBy (Submonoid.powers tau) L.ainfLattice :=
   hx.left
 

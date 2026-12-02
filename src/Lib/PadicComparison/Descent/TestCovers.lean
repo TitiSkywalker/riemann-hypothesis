@@ -1,6 +1,39 @@
-import Lib.Cohomology.Etale.FilteredLimits
-import Lib.General.Algebra.CohomologyBaseChange
-import Lib.General.Geometry.EtaleCharts
+module
+
+public import Lib.Cohomology.Etale.FilteredLimits
+public import Lib.General.Algebra.CohomologyBaseChange
+public import Lib.General.Geometry.EtaleCharts
+public import Aesop.BuiltinRules
+public import Batteries.Tactic.PermuteGoals
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Regular.Pi
+public import Mathlib.Data.List.Intervals
+
+@[expose] public section
 
 /-!
 # p-adic tests: tilts, Fontaine's map, covers by tests and flat base change

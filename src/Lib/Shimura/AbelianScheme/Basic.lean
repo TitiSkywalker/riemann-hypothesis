@@ -1,4 +1,36 @@
-import Lib.General.Geometry.LineBundles
+module
+
+public import Lib.General.Geometry.LineBundles
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Order.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Norm
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.Tactic.Basic
+public import Mathlib.Tactic.Linter.Style
+public import Mathlib.Tactic.Widget.Calc
+
+@[expose] public section
 
 /-!
 # Abelian schemes: base change, finite kernels and constant functions
@@ -212,7 +244,7 @@ end AbelianScheme
 open CategoryTheory in
 /-- For `b : X ⟶ Y` in a category, a commuting square `(Over.map b).map u ≫ p = p ≫ v` of morphisms
 over `Y` gives the square `u.left ≫ p.left = p.left ≫ v.left` of the underlying morphisms. -/
-private lemma CategoryTheory.Over.left_comp_left_eq_of_map_comp_eq {C : Type*} [Category C]
+lemma CategoryTheory.Over.left_comp_left_eq_of_map_comp_eq {C : Type*} [Category C]
     {X Y : C} {b : X ⟶ Y} {U : Over X} {V : Over Y} {p : (Over.map b).obj U ⟶ V} {u : U ⟶ U}
     {v : V ⟶ V} (h_comm : (Over.map b).map u ≫ p = p ≫ v) : u.left ≫ p.left = p.left ≫ v.left := congrArg CommaMorphism.left h_comm
 

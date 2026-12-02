@@ -1,6 +1,52 @@
-import Lib.General.NumberTheory.ImaginaryQuadraticField
-import Lib.Shimura.Uniformisation.AdelicFrames
-import Lib.Weil.Unramified.HeckeGL
+module
+
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.Shimura.Uniformisation.AdelicFrames
+public import Lib.Weil.Unramified.HeckeGL
+public import Aesop.BuiltinRules
+public import Batteries.Classes.RatCast
+public import Init.BinderNameHint
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Lemmas
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Order
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Gcd
+public import Init.Data.Order.Lemmas
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Init.TacticsExtra
+public import Lean.Meta.Tactic.NormCast
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Analysis.Matrix.Order
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
+public import Mathlib.Order.Northcott
+public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Norm
+
+@[expose] public section
 
 /-!
 # Hecke elements in group rings, marked triples, local terms and neat levels
@@ -706,7 +752,7 @@ variable {E : Type} [Field.{0} E] [NumberField E] {x : GL n (𝔸f E)} {y : GL n
 omit [Nonempty n] Ψ in
 /-- If `x⁻¹ y x` is congruent to `1` modulo the ideal `J` of `Ô E`, and `J` meets `𝓞 E` inside the
 ideal `I`, then the trace of `y - 1` is an algebraic integer `t` that lies in `I`. -/
-private lemma exists_eq_trace_sub_one_mem_of_mem_congruenceGL {I : Ideal (𝓞 E)} {J : Ideal (Ô E)}
+lemma exists_eq_trace_sub_one_mem_of_mem_congruenceGL {I : Ideal (𝓞 E)} {J : Ideal (Ô E)}
     (h_cong : x⁻¹ * toFinGL y * x ∈
       congruenceGL (Submodule.map (Algebra.linearMap (Ô E) (𝔸f E)) J) id)
     (hJI : under (𝓞 E) J ≤ I) :
@@ -725,7 +771,7 @@ private lemma exists_eq_trace_sub_one_mem_of_mem_congruenceGL {I : Ideal (𝓞 E
 omit [Nonempty n] in
 /-- If every complex eigenvalue `r` of `y` at the infinite place `v` has `r * star r = 1`, then the
 image of the trace of `y - 1` under `Φ v` has modulus at most `2 * card n`. -/
-private lemma norm_trace_sub_one_le_of_mul_star_eq_one (v : InfinitePlace E)
+lemma norm_trace_sub_one_le_of_mul_star_eq_one (v : InfinitePlace E)
     (h_root : ∀ r ∈ (y.val.charpoly.map (Φ v)).roots, r * star r = 1) :
     ‖Φ v (y.val - 1).trace‖ ≤ 2 * card n := by
   have h_unit (r : ℂ) (hr : r ∈ (y.val.charpoly.map (Φ v)).roots) : ‖r‖ ≤ 1 := by
@@ -743,7 +789,7 @@ variable {E : Type} [Field.{0} E] [NumberField E] [IsCMField E] {x : GL n (𝔸f
 omit Ψ in
 /-- An algebraic integer `t` of `E` whose images under all the embeddings `Φ v` have modulus at
 most `B` has norm at most `B ^ [E : ℚ]` in absolute value. -/
-private lemma abs_norm_le_pow_finrank_of_forall_norm_le {E : Type} [Field.{0} E] [CMType E]
+lemma abs_norm_le_pow_finrank_of_forall_norm_le {E : Type} [Field.{0} E] [CMType E]
     {t : 𝓞 E} {B : ℝ} (h_le : ∀ v : InfinitePlace E, ‖Φ v (t : E)‖ ≤ B) :
     |(Algebra.norm ℤ t : ℝ)| ≤ B ^ finrank ℚ E := by
   -- `|N t| = ∏ v, ‖Φ v t‖ ^ 2`, and `[E : ℚ]` is twice the number of places `v`.
@@ -759,7 +805,7 @@ omit [Nonempty n] Ψ in
 /-- Let `x⁻¹ y x` be congruent to `1` modulo the ideal `J` of `Ô E`, where `J` meets `𝓞 E` inside an
 ideal `I` of norm above `(2 * card n) ^ [E : ℚ]`. If the images of the trace of `y - 1` under all
 the embeddings `Φ v` have modulus at most `2 * card n`, then the trace of `y` is `card n`. -/
-private lemma trace_eq_card_of_mem_congruenceGL {E : Type} [Field.{0} E] [CMType E]
+lemma trace_eq_card_of_mem_congruenceGL {E : Type} [Field.{0} E] [CMType E]
     {x : GL n (𝔸f E)} {y : GL n E} {I : Ideal (𝓞 E)} {J : Ideal (Ô E)}
     (h_cong : x⁻¹ * toFinGL y * x ∈
       congruenceGL (Submodule.map (Algebra.linearMap (Ô E) (𝔸f E)) J) id)
@@ -781,7 +827,7 @@ omit [Nonempty n] Ψ in
 /-- Let `β` be positive definite at the infinite place `w`. If `y` preserves `β` (`yᴴ β y = β`) and
 the trace of `y` is `card n`, then `y = 1`: the positive definite form `A ↦ tr (β⁻¹ Aᴴ β A)` at
 `w` takes the value `n - n - n + n = 0` at `A = y - 1`. -/
-private lemma eq_one_of_conjTranspose_mul_mul_eq_of_trace_eq {E : Type} [Field.{0} E] [CMType E]
+lemma eq_one_of_conjTranspose_mul_mul_eq_of_trace_eq {E : Type} [Field.{0} E] [CMType E]
     {y : GL n E} {β : Matrix n n E} (w : InfinitePlace E)
     (h_pos : (β.map (Φ w)).PosDef) (h_form : y.valᴴ * β * y.val = β)
     (h_trace : y.val.trace = card n) :

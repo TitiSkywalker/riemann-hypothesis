@@ -1,4 +1,42 @@
-import Lib.Cohomology.TorsionTheories
+module
+
+public import Lib.Cohomology.TorsionTheories
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Order.Ring.Opposite
+
+@[expose] public section
 
 /-!
 # Tate module, Kummer sequence and the first Chern class of O(1) on the projective line
@@ -171,7 +209,7 @@ variable {C C' : Type _} [Category C] [Category C'] {ℓ : ℕ} {A : Type} [Comm
 
 /-- For t in the Tate module at c, the value t(1/ℓ) is an ℓ-th root of unity of the ring g(c):
 ℓ • t(1/ℓ) = t(1), which is the unit 1 (written 0, as the group of units is written additively). -/
-private lemma tateModule_apply_inv_mem_rootsOfUnity {c : C} (t : tateModule g c) :
+lemma tateModule_apply_inv_mem_rootsOfUnity {c : C} (t : tateModule g c) :
     (t.val (1 / ℓ)).down ∈ rootsOfUnity ℓ ((ringOf g).obj c) := by
   have h_pow : ℓ • t.val (1 / ℓ) = 0 := by
     calc ℓ • t.val (1 / ℓ) = (ℓ • t.val.comp (.mulRight (ℓ : ℚ)⁻¹)) 1 := by simp
@@ -181,14 +219,14 @@ private lemma tateModule_apply_inv_mem_rootsOfUnity {c : C} (t : tateModule g c)
 
 /-- For a ring map ψ from g(c) to K, the additive map t ↦ ψ(t(1/ℓ)) from the Tate module at c to
 the ℓ-th roots of unity of K, written additively. -/
-private def tateRoot {c : C} {K : Type} [CommRing K] (ψ : (ringOf g).obj c →+* K) :
+def tateRoot {c : C} {K : Type} [CommRing K] (ψ : (ringOf g).obj c →+* K) :
     tateModule g c →+ Additive (rootsOfUnity ℓ K) :=
   (restrictRootsOfUnity ψ ℓ).toAdditive.comp
     (.mk' (fun t ↦ ⟨(t.val (1 / ℓ)).down, tateModule_apply_inv_mem_rootsOfUnity t⟩) fun _ _ ↦ rfl)
 
 /-- For a ring map ψ from g(c) to a domain K, the image ψ(ε(1/ℓ)) of the section
 ε = `New.Variety.tateGen` is a primitive ℓ-th root of unity. -/
-private lemma isPrimitiveRoot_tateRoot_tateGen {c : C} {K : Type} [CommRing K] [IsDomain K]
+lemma isPrimitiveRoot_tateRoot_tateGen {c : C} {K : Type} [CommRing K] [IsDomain K]
     (ψ : (ringOf g).obj c →+* K) :
     IsPrimitiveRoot (tateRoot ψ (tateGen g c (.of ⟨⟩))).val ℓ := by
   -- ψ(ε(1/ℓ)) is the image of a root of the ℓ-th cyclotomic polynomial, and ℓ ≠ 0 in K
@@ -708,12 +746,12 @@ def cocycle : Cocycle (freeAb (projLineAlong g)) (ringOf g ⋙ Gm) where
 
 /-- The determinant `a v' - v a'` of the rows `(a, v)` and `(a', v')` of two points `p`, `p'` of the
 projective line. -/
-private def rowDet (p p' : projLine B) : B :=
+def rowDet (p p' : projLine B) : B :=
   (unimodularRow p).fst * (unimodularRow p').snd - (unimodularRow p).snd * (unimodularRow p').fst
 
 /-- A ring map `f` sends the determinant of the rows of `p` and `p'` to the value of `rowUnit f` at
 `p + p'` times the determinant of the rows of the image points. -/
-private lemma map_rowDet (p p' : projLine B) :
+lemma map_rowDet (p p' : projLine B) :
     f (rowDet p p') = (rowUnit f (.of p + .of p')).down.toMul.val *
       rowDet (projLine.map f p) (projLine.map f p') := by
   have h_fst (r : projLine B) : f (unimodularRow r).fst =
@@ -901,7 +939,7 @@ lemma exists_etaClass_supported_diagonal (q q' : (projLineAlong g).sections) :
   exact ⟨ξ, by rw [pullbackAlong_of, pullbackAlong_of, hξ]⟩
 
 /-- `mapThenComp Φ u x` is `Φ x` followed by `u`. -/
-private lemma mapThenComp_eq_comp_map {E E' : Type 1} [Category E] [Category E']
+lemma mapThenComp_eq_comp_map {E E' : Type 1} [Category E] [Category E']
     (Φ : AbFunctor E ⥤ AbFunctor E') [IsExactFunctor Φ] {N F : AbFunctor E} {K : AbFunctor E'}
     (u : TotalH (Φ.obj F) K) (x : TotalH N F) :
     mapThenComp Φ u x = comp (map Φ x) u :=
@@ -987,7 +1025,7 @@ lemma etaAt_naturality (b : freeAb (onePointFunctor C) ⟶ freeAb (projLineAlong
 
 /-- Pulling `M.mulClass ζ y` back along `x ↦ x ⊗ σ` equals pulling `M.mulClass (σ^* ζ) y` back along
 `x ↦ x ⊗ 1`, where `σ^* ζ` is `ζ` pulled back along `σ`. -/
-private lemma pullbackAlong_tensorPoint_mulClass {S : AbFunctor C} [HasFlatValues S]
+lemma pullbackAlong_tensorPoint_mulClass {S : AbFunctor C} [HasFlatValues S]
     {Q : AbFunctor C} (σ : freeAb (onePointFunctor C) ⟶ Q) (ζ : TotalH Q (tateModule g))
     (y : TotalH S M.functor) :
     pullbackAlong (tensorPoint σ S) (M.mulClass ζ y) =

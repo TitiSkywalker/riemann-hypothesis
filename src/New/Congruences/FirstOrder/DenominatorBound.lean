@@ -1,8 +1,113 @@
-import New.Congruences.FirstOrder.AuxiliaryPrimeTie
-import New.Congruences.FirstOrder.HeckeStrings
-import New.Congruences.FirstOrder.RibetElement
-import New.Congruences.FirstOrder.TrianglePrimes
-import New.Congruences.GaloisRepresentations.BaseLevelOfLabel
+module
+
+public import New.Congruences.FirstOrder.TrianglePrimes
+public import New.Congruences.FirstOrder.AuxiliaryPrimeTie
+public import New.Congruences.FirstOrder.HeckeStrings
+public import New.Congruences.GaloisRepresentations.BaseLevelOfLabel
+public import New.Congruences.FirstOrder.RibetElement
+public import Aesop.BuiltinRules
+public import Batteries.Tactic.Init
+public import Batteries.Tactic.PermuteGoals
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Coprime
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.OfScientific.Basic
+public import Init.Data.Order.Lemmas
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Config
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ordered.Linarith
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Ring.OfScientific
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Ring.Int
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Init.TacticsExtra
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Adeles.LocalFactors
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
+public import Lib.Adelic.Hecke.Basic
+public import Lib.Adelic.Hecke.ClassSums
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.Unitary.CongruenceLevels
+public import Lib.Adelic.Unitary.Defs
+public import Lib.ClassField.Avatar.HeckeBaseChange
+public import Lib.ClassField.Global.CMSplittingCharacters
+public import Lib.ClassField.HeckeCharacter.Basic
+public import Lib.ClassField.Local.ArtinMap
+public import Lib.ClassField.Places.DecompositionCompletion
+public import Lib.ClassField.Places.DecompositionCyclotomic
+public import Lib.ClassField.Places.GaloisDefs
+public import Lib.ClassField.Places.Ideles
+public import Lib.ClassField.Places.ProfiniteGalois
+public import Lib.ClassField.Places.ValuationSubrings
+public import Lib.Cohomology.Etale.Basic
+public import Lib.Cyclotomic.Kolyvagin.DerivativeCocycles
+public import Lib.DiscreteSeries.FlenstedJensen.Defs
+public import Lib.GLn.SchurModule.Basic
+public import Lib.GaloisRep.Main.AllRanks
+public import Lib.GaloisRep.Main.AttachedRepresentations
+public import Lib.GaloisRep.Main.Defs
+public import Lib.GaloisRep.Main.LocalConditions
+public import Lib.GaloisRep.Main.SelmerModules
+public import Lib.GaloisRep.Main.ThetaLift
+public import Lib.GaloisRep.Pseudocharacter.SemisimpleRepresentations
+public import Lib.GaloisRep.TaylorWiles
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.Combinatorics
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.Eigenvalues
+public import Lib.General.NumberTheory.CoefficientRings
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.General.NumberTheory.PadicLimitsValuation
+public import Lib.General.Topology
+public import Lib.LocalGL.Green.LabelCharacters
+public import Lib.LocalGL.SphericalChainLemma
+public import Lib.PadicComparison.Descent.TestCategory
+public import Lib.PadicComparison.ToricTower
+public import Lib.PadicHodge.Characters
+public import Lib.PadicHodge.PeriodRings.AxTheorem
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Lib.Speed
+public import Lib.Weil.Construction.ThetaJets
+public import Lib.Weil.DualPair.Defs
+public import Lib.Weil.Unramified.HeckeTransfer
+public import Lib.Weil.Unramified.SplitHecke
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Analysis.InnerProductSpace.Semisimple
+
+@[expose] public section
 
 /-!
 # The bound for denominators

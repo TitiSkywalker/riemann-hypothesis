@@ -1,5 +1,33 @@
-import Lib.ClassField.Places.DecompositionCompletion
-import Lib.PadicHodge.PeriodRings.DeRhamPeriods
+module
+
+public import Lib.ClassField.Places.DecompositionCompletion
+public import Lib.PadicHodge.PeriodRings.DeRhamPeriods
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Crystalline and potentially crystalline representations and admissibility
@@ -517,7 +545,7 @@ lemma exists_tate_twist_unit (c : ℤ)
 
 /-- `tensorAction` for the pair `(1, g)` of `FrobGal` is `tensorAction` for `g`: `φ ^ 0` is the
 identity. -/
-private lemma tensorAction_mk_one (g : Gp p) (f : End R T) :
+lemma tensorAction_mk_one (g : Gp p) (f : End R T) :
     tensorAction Bmax ((1, g) : FrobGal) f = tensorAction Bmax g f := rfl
 
 /-- Let `ρ` be a representation of `Γ` on `T`, where `Γ` maps to Gal(ℚ̄_p/ℚ_p) by `j`. Say `ρ` is

@@ -1,5 +1,32 @@
-import Lib.Cohomology.Hodge.DepthVanishing
-import Lib.Cohomology.LerayHirsch
+module
+
+public import Lib.Cohomology.LerayHirsch
+public import Lib.Cohomology.Hodge.DepthVanishing
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Prod
+public import Init.Data.Sum.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Künneth formula: Hodge classes on X × X are sums of external products
@@ -45,7 +72,7 @@ open CategoryTheory MonoidalCategory TensorProduct Abelian Function Finsupp AddS
 /-- Coordinates for the classes on the functor represented by a test `a`: they all have degree `0`
 and are the forms on `a` (`New.Variety.TotalH.sectionEquiv`), here written in the basis
 `a.formBasis` of the forms, reindexed by `g` and with its vectors multiplied by the signs `η`. -/
-private noncomputable def formCoord {k : Type} [Field k] (a : HodgeTest k) {I : Type}
+noncomputable def formCoord {k : Type} [Field k] (a : HodgeTest k) {I : Type}
     (g : Finset a.Index ≃ I) (η : I → ℤˣ) :
     (I →₀ a.baseAlg) ≃+ TotalH (freeAb (reprBy a)) hodgeCoeff :=
   a.formBasis.reindex g
@@ -57,7 +84,7 @@ indexed by `b`, of families of elements of the ring `A'` of `c'` indexed by subs
 of `c'`, to families of elements of `A' ⊗ A` indexed by pairs of subsets: each vector of `b` is
 expanded in the basis `c.formBasis` of the forms on `c`, over the ring `A` of `c`, indexed by
 subsets of the index set of `c`. -/
-private noncomputable def formTensor {k : Type} [Field k] (c c' : HodgeTest k) {J : Type}
+noncomputable def formTensor {k : Type} [Field k] (c c' : HodgeTest k) {J : Type}
     [DecidableEq J] (b : Basis J k (_root_.ExteriorAlgebra c.baseAlg (c.Index → c.baseAlg))) :
     (J →₀ Finset c'.Index →₀ c'.baseAlg) ≃ₗ[k]
       Finset c'.Index × Finset c.Index →₀ c'.baseAlg ⊗[k] c.baseAlg :=
@@ -68,7 +95,7 @@ private noncomputable def formTensor {k : Type} [Field k] (c c' : HodgeTest k) {
 tests, `x` a form on `c'` and `y` a form on `c`, read as classes of degree `0` on the represented
 functors (`sectionEquiv`). The product of these classes, pulled back to `ℤ[h_p]` along the point
 `(l, q)` of `h_c' × h_c`, is the class of the product of the images of `x` and `y` on `p`. -/
-private lemma pullbackAlong_cross_sectionEquiv {k : Type} [Field k] {c c' p : HodgeTest k}
+lemma pullbackAlong_cross_sectionEquiv {k : Type} [Field k] {c c' p : HodgeTest k}
     (l : c' ⟶ p) (q : c ⟶ p) (x : _root_.ExteriorAlgebra c'.baseAlg (c'.Index → c'.baseAlg))
     (y : _root_.ExteriorAlgebra c.baseAlg (c.Index → c.baseAlg)) :
     pullbackAlong
@@ -173,7 +200,7 @@ lemma exists_basis_forms_lerayHirsch {k : Type} [Field k] (c : HodgeTest k) :
       mapRange.addEquiv (formCoord c' 1 1) (curryAddEquiv (single ((i, T), S) r)) =
         single (i, T) (sectionEquiv hodgeCoeff c' ⟨r • c'.formBasis S⟩) := by
     simp [formCoord, groupSMul, -map_smul]
-    rfl
+    all_goals rfl
   have h_index : p.formBasis.reindex sumEquiv.toEquiv (S, T) = p.formBasis (S.disjSum T) :=
     Basis.reindex_apply _ _ _
   have h_target :
@@ -181,7 +208,7 @@ lemma exists_basis_forms_lerayHirsch {k : Type} [Field k] (c : HodgeTest k) :
           (formTensor c c' b (curryAddEquiv (single ((i, T), S) r))) =
         sectionEquiv hodgeCoeff p ⟨r ⊗ₜ[k] i.val • ε S T • p.formBasis (S.disjSum T)⟩ := by
     simp [formCoord, formTensor, b, groupSMul, h_index]
-    rfl
+    all_goals rfl
   -- The product of the two forms, both carried to `p`, is the form on the right.
   have h_scalar : l.fst r * q.fst i.val = r ⊗ₜ[k] i.val := (tmul_mul_tmul ..).trans (by simp)
   rw [Function.comp_apply, h_source, h_target, lerayHirsch_single, ← h_scalar, ← hε,
@@ -194,7 +221,7 @@ lemma exists_basis_forms_lerayHirsch {k : Type} [Field k] (c : HodgeTest k) :
 pairing for which `ρ` on the second factor has the same effect as `ρ` on the first. Then the product
 of a class `x` on `N` with `g = f ≫ ρ` is the product of `x` pushed along `ρ` with `f`. The left
 side is written through the functor `N ⊗ –` and the right side through `– ⊗ M`. -/
-private lemma cross_comp_eq_comp_cross {C : Type 1} [Category C] {M N F : AbFunctor C}
+lemma cross_comp_eq_comp_cross {C : Type 1} [Category C] {M N F : AbFunctor C}
     [HasFlatValues M] [HasFlatValues N] [HasFlatValues F] (μ : abTensor F F ⟶ F) (ρ : F ⟶ F)
     (h_balanced : (abTensor F).map ρ ≫ μ = (abTensor.flip F).map ρ ≫ μ) {f g : M ⟶ F}
     (h_factor : g = f ≫ ρ) {a : ℕ} (x : H N F a) :
@@ -226,7 +253,7 @@ private lemma cross_comp_eq_comp_cross {C : Type 1} [Category C] {M N F : AbFunc
 that lies in every closed class (`New.Variety.IsClosedClass`) containing the represented functors
 (`h_devissage`), and let `θ` be the products with a basis of the classes of each degree on `N`.
 Then the Leray–Hirsch map of `θ` for `Φ = N ⊗ –` is bijective at every represented functor. -/
-private lemma bijective_lerayHirsch_reprBy {k : Type} [Field k] [CharZero k]
+lemma bijective_lerayHirsch_reprBy {k : Type} [Field k] [CharZero k]
     {N : AbFunctor (HodgeTest k)} [HasFlatValues N]
     (h_devissage : ∀ {P : AbFunctor (HodgeTest k) → Prop}, IsClosedClass P →
       (∀ c : HodgeTest k, P (freeAb (reprBy c))) → P N)
@@ -256,10 +283,10 @@ private lemma bijective_lerayHirsch_reprBy {k : Type} [Field k] [CharZero k]
   have h_forms : forms (single (⟨a, x⟩, j) r) =
       single ⟨a, x⟩ (sectionEquiv hodgeCoeff c ⟨r • b j⟩) := by
     simp [I, forms]
-    rfl
+    all_goals rfl
   have h_classes : classes (single (⟨a, x⟩, j) r) = single j (r • x.val.toTotalH) := by
     simp [I, classes, DFinsupp.basis]
-    rfl
+    all_goals rfl
   -- The scalar `r` acts on the coefficients by `ρ`; move it out of the class of `r • b j` ...
   let ρ : hodgeCoeff (k := k) ⟶ hodgeCoeff := (CoeffAction.act r).asHom
   have h_scalar :
@@ -356,7 +383,7 @@ lemma kunneth {k : Type} [Field k] [CharZero k] {X : CommAlg k ⥤ Type 1} {d n 
     obtain rfl | hn := eq_or_ne n (b + a)
     · refine ⟨_, subset_closure ⟨a, b, rfl, x, y, rfl⟩, h_cross.trans ?_⟩
       simp [lerayHirsch_single, comp_of, H.map, x', y']
-      rfl
+      all_goals rfl
     · -- A product of degree `b + a ≠ n` has no part in degree `n`.
       simp [lerayHirsch_single, comp_of, DirectSum.of_eq_of_ne, hn]
 

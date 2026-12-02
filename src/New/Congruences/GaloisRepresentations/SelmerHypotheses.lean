@@ -1,8 +1,101 @@
-import Lib.GaloisRep.LocalGlobal.LabelCompatibility
-import Lib.GaloisRep.Main.DivisibleSelmerModules
-import New.Congruences.LocalLoss.Basic
-import New.OneLift.TestedForms
-import New.UpperBound.Objects.Rows
+module
+
+public import New.OneLift.TestedForms
+public import New.Congruences.LocalLoss.Basic
+public import New.UpperBound.Objects.Rows
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Basic
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.List.Basic
+public import Init.Data.List.FinRange
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Adeles.LocalFactors
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
+public import Lib.Adelic.Hecke.Basic
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.Unitary.CongruenceLevels
+public import Lib.Adelic.Unitary.Defs
+public import Lib.ClassField.Avatar.HeckeBaseChange
+public import Lib.ClassField.Avatar.LocalGlobalCompatibility
+public import Lib.ClassField.Global.CMSplittingCharacters
+public import Lib.ClassField.HeckeCharacter.AlgebraicValues
+public import Lib.ClassField.HeckeCharacter.Basic
+public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+public import Lib.ClassField.HeckeL.ContinuationAtOne
+public import Lib.ClassField.HeckeL.EulerProduct
+public import Lib.ClassField.Local.ArtinMap
+public import Lib.ClassField.Places.DecompositionCompletion
+public import Lib.ClassField.Places.DecompositionCyclotomic
+public import Lib.ClassField.Places.GaloisDefs
+public import Lib.ClassField.Places.Ideles
+public import Lib.ClassField.Places.ProfiniteGalois
+public import Lib.ClassField.Places.ValuationSubrings
+public import Lib.DiscreteSeries.FlenstedJensen.Defs
+public import Lib.GLn.SchurModule.Basic
+public import Lib.GaloisRep.LocalGlobal.LabelCompatibility
+public import Lib.GaloisRep.Main.AttachedRepresentations
+public import Lib.GaloisRep.Main.Defs
+public import Lib.GaloisRep.Main.DivisibleSelmerModules
+public import Lib.GaloisRep.Main.LocalConditions
+public import Lib.GaloisRep.Main.QuadraticStep
+public import Lib.GaloisRep.Main.SelmerModules
+public import Lib.GaloisRep.Pseudocharacter.SemisimpleRepresentations
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.Algebra.FittingIdealsAndLengths
+public import Lib.General.Geometry.GaloisCovers
+public import Lib.General.Groups.CharacterTheory
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.MatrixPolynomials
+public import Lib.General.NumberTheory.CoefficientRings
+public import Lib.General.NumberTheory.FrobeniusOrbits
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.General.NumberTheory.PadicLimitsValuation
+public import Lib.LocalGL.Green.LabelCharacters
+public import Lib.LocalGL.Green.TauFunctions
+public import Lib.PadicHodge.Characters
+public import Lib.PadicHodge.PeriodRings.AxTheorem
+public import Lib.Speed
+public import Lib.Weil.Construction.WeilData
+public import Lib.Weil.DualPair.Defs
+public import Lib.Weil.Unramified.HeckeTransfer
+public import Lib.Weil.Unramified.SplitHecke
+public import Mathlib.Topology.Algebra.Group.TopologicalAbelianization
+
+@[expose] public section
 
 /-!
 # Bad places, ℓ-adic avatars and hypotheses on conjugate self-dual representations

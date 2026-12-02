@@ -1,7 +1,44 @@
-import Lib.General.Analysis.HolomorphicIntegrals
-import Lib.Shimura.AbelianScheme.Pairings
-import Lib.Adelic.Unitary.Defs
-import Lib.Shimura.Uniformisation.HolomorphicFamilies
+module
+
+public import Lib.Adelic.Unitary.Defs
+public import Lib.General.Analysis.HolomorphicIntegrals
+public import Lib.Shimura.AbelianScheme.Pairings
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Init.WF
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Order.Floor.Semifield
+public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+
+@[expose] public section
 
 /-!
 # Existence in Appell–Humbert: projective embeddings are given by theta functions
@@ -129,7 +166,7 @@ lemma New.exists_extension_double {V : Type*} [NormedAddCommGroup V] [NormedSpac
 have no zero, with `c 0 = 1` and `x ↦ c x * Φ (2a) (2x) / Φ a x ^ 4` analytic at `a`.
 Then the doubling equation `σ (2z) = σ z ^ 4 * exp (q z z) * c z` holds for some bilinear form `q`
 and some `σ` without zero such that `σ * Φ z` is analytic at `z`. -/
-private lemma New.exists_analyticAt_mul_double_eq {V : Type*} [NormedAddCommGroup V]
+lemma New.exists_analyticAt_mul_double_eq {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℂ V] {Φ : V → V → ℂ} {c : V → ℂ} (Φ_zero : Φ 0 0 = 1)
     (Φ_ne : ∀ z : V, ∀ᶠ w : V in nhds z, Φ z w ≠ 0)
     (Φ_an : ∀ z : V, AnalyticAt ℂ (fun w : V ↦ Φ 0 w / Φ z w) z)
@@ -182,7 +219,7 @@ private lemma New.exists_analyticAt_mul_double_eq {V : Type*} [NormedAddCommGrou
 
 /-- Let `W` be entire on `V × V` without zero, and let `y ↦ W (2x, 2y) / W (x, y) ^ 4` be periodic
 for the lattice `L`. Then the logarithmic derivative of `W` in the second variable is linear. -/
-private lemma New.exists_linear_logDeriv_of_periodic {V : Type} [FinComplexSpace V]
+lemma New.exists_linear_logDeriv_of_periodic {V : Type} [FinComplexSpace V]
     {L : Submodule ℤ V} [IsFullRankLattice L] {W : V × V → ℂ} (W_ne : ∀ u : V × V, W u ≠ 0)
     (W_an : ∀ u : V × V, AnalyticAt ℂ W u)
     (h_per : ∀ x y : V, ∀ l ∈ L,
@@ -231,7 +268,7 @@ private lemma New.exists_linear_logDeriv_of_periodic {V : Type} [FinComplexSpace
 /-- Let `W` have no zero and a linear logarithmic derivative `T` in the second variable. A function
 `g` without zero, differentiable at `0`, with
 `g (x + y) * g (x - y) * W (l + x, y) = g x ^ 2 * W (x, y)` has constant logarithmic derivative. -/
-private lemma New.exists_const_logDeriv {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
+lemma New.exists_const_logDeriv {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
     {W : V × V → ℂ} {T : V × V →L[ℂ] V →L[ℂ] ℂ} {g : V → ℂ} {l : V} (W_ne : ∀ u : V × V, W u ≠ 0)
     (hT : ∀ x y : V, HasFDerivAt (fun z : V ↦ W (x, z)) (W (x, y) • T (x, y)) y)
     (g_ne : ∀ z : V, g z ≠ 0) (g_diff : DifferentiableAt ℂ g 0)
@@ -261,7 +298,7 @@ private lemma New.exists_const_logDeriv {V : Type*} [NormedAddCommGroup V] [Norm
 /-- Let `σ` have no zero, satisfy `σ (2l) = σ l ^ 4 * exp (q l l)` on `L` for a bilinear form `q`,
 and have the factor of automorphy `exp (B l z) * σ l / σ 0`, with `Re B` symmetric. Then `B` and
 `l ↦ σ l / σ 0 / exp (B l l / 2)` are Appell–Humbert data. -/
-private lemma New.isAppellHumbert_of_double_eq {V : Type*} [FinComplexSpace V] {L : Submodule ℤ V}
+lemma New.isAppellHumbert_of_double_eq {V : Type*} [FinComplexSpace V] {L : Submodule ℤ V}
     {σ : V → ℂ} {q : V →L[ℂ] V →L[ℂ] ℂ} {B : RealComplexForm V} (σ_ne : ∀ z : V, σ z ≠ 0)
     (σ_double : ∀ l ∈ L, σ (l + l) = σ l ^ 4 * exp (q l l))
     (σ_add : ∀ l ∈ L, ∀ z : V, σ (z + l) = σ z * exp (B l z) * σ l / σ 0)
@@ -302,7 +339,7 @@ private lemma New.isAppellHumbert_of_double_eq {V : Type*} [FinComplexSpace V] {
 
 /-- If theta functions of type (B, χ) are homogeneous coordinates of a projective embedding of a
 uniformised group, then the Riemann form of B is positive. -/
-private lemma New.Uniformisation.isPosRiemann_of_hasThetaCoords
+lemma New.Uniformisation.isPosRiemann_of_hasThetaCoords
     {A : Over (AlgebraicGeometry.Spec (CommRingCat.of ℂ))} [AddObj A] {ι V : Type} [Finite ι]
     [FinComplexSpace V] (u : Uniformisation (O := ℂ) A V) {N : LineBundle A.left ι}
     (hN : IsProjEmbedding (ι := ι) N A.hom) {B : ThetaTori.LatticeForm u.lattice} {χ : V → ℂ}
@@ -325,7 +362,7 @@ zero near `z` and `(Φ (e 0) / Φ (e z)) ∘ e` analytic at `z`. Let `C` have no
 and let `C (e x) (e y)`, times `Φ` at `x - y` and `x + y` over `Φ²` at `x` and `y`, be analytic at
 each `(a, b)`. Then some `σ` without zero, with `σ * Φ (e z) ∘ e` analytic at `z`, has a factor
 of automorphy given by Appell–Humbert data. -/
-private lemma New.exists_isAppellHumbert_of_analyticAt {V : Type} [FinComplexSpace V]
+lemma New.exists_isAppellHumbert_of_analyticAt {V : Type} [FinComplexSpace V]
     {L : Submodule ℤ V} [IsFullRankLattice L] {G : Type*} [AddGroup G] {e : V →+ G}
     (hL : ∀ l ∈ L, e l = 0) {Φ C : G → G → ℂ} (Φ_self : ∀ x : G, Φ x x = 1)
     (Φ_ne : ∀ z : V, ∀ᶠ w : V in nhds z, Φ (e z) (e w) ≠ 0)

@@ -1,8 +1,65 @@
-import New.Reduction.IntegralTargetForms
-import New.Spanning.SecondMoment.SpanningTheorem
-import New.UpperBound.Divisibility.LocalDivisibility
-import New.UpperBound.Seesaw.SeesawIdentity
-import New.UpperBound.Size.ArchimedeanSize
+module
+
+public import New.UpperBound.Seesaw.SeesawIdentity
+public import New.UpperBound.Size.ArchimedeanSize
+public import New.UpperBound.Divisibility.LocalDivisibility
+public import New.Reduction.IntegralTargetForms
+public import New.Spanning.SecondMoment.SpanningTheorem
+public import Aesop.BuiltinRules
+public import Batteries.Classes.RatCast
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Coprime
+public import Init.Data.NeZero
+public import Init.Data.OfScientific.Basic
+public import Init.Data.Order.Classes
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Config
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Linarith
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Ring.OfScientific
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Lean.Meta.Tactic.NormCast
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.AutomorphicForms.Basic
+public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
+public import Lib.Adelic.Hecke.Basic
+public import Lib.Adelic.Hecke.ClassSums
+public import Lib.Adelic.Reduction.DefiniteClassSums
+public import Lib.Adelic.Unitary.CongruenceLevels
+public import Lib.Adelic.Unitary.Defs
+public import Lib.GLn.SchurModule.Basic
+public import Lib.GLn.SchurModule.GramMatrix
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.Speed
+
+@[expose] public section
 
 /-!
 # Theorem A (short forms) and Theorem B (enough forms)

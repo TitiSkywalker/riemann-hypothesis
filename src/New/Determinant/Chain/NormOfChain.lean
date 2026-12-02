@@ -1,5 +1,63 @@
-import New.Determinant.Chain.ChainNorms
-import New.Spanning.Multiplicities.EqualMultiplicities
+module
+
+public import New.Spanning.Multiplicities.EqualMultiplicities
+public import New.Determinant.Chain.ChainNorms
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.List.Basic
+public import Init.Data.List.Lemmas
+public import Init.Data.List.Nat.Range
+public import Init.Data.List.Range
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Init.TacticsExtra
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.AutomorphicForms.Basic
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.Adelic.Hecke.ClassSums
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.Unitary.Defs
+public import Lib.ClassField.HeckeCharacter.Basic
+public import Lib.DiscreteSeries.FlenstedJensen.Defs
+public import Lib.GLn.SchurModule.Basic
+public import Lib.GLn.SchurModule.SchurOrthogonality
+public import Lib.General.Groups.BesselGroups
+public import Lib.General.Groups.CharacterTheory
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.LocalGL.Green.LabelCharacters
+public import Lib.PadicComparison.Descent.TestCategory
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Lib.SiegelWeil.RallisInner.Doubling
+public import Lib.Speed
+public import Lib.Weil.DualPair.Defs
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Analysis.InnerProductSpace.NormDet
+
+@[expose] public section
 
 /-!
 # The volume of ι on the target forms as a product of volumes of theta lifts

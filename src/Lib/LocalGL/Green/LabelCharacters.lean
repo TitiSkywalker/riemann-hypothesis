@@ -1,5 +1,63 @@
-import Lib.General.Geometry.GaloisCovers
-import Lib.LocalGL.Shintani.CosetDescent
+module
+
+public import Lib.LocalGL.Shintani.CosetDescent
+public import Lib.General.Geometry.GaloisCovers
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Conv
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Dvd
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Nat.Simproc
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.RArray
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Ring.Int
+public import Init.GrindInstances.Ring.Nat
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
+
+@[expose] public section
 
 /-!
 # Label characters Ξ_c: orthonormality, central idempotents and twisting by χ∘det
@@ -46,7 +104,7 @@ Known; see `Lib.LocalGL.Green.TauFunctions` for sources.
 -/
 
 /-- For `v ≠ 0`, the map `u ↦ u vᵀ` from vectors to matrices is injective. -/
-private lemma Matrix.vecMulVec_left_injective_of_ne_zero {m p R : Type*} [Field R] {v : p → R}
+lemma Matrix.vecMulVec_left_injective_of_ne_zero {m p R : Type*} [Field R] {v : p → R}
     (hv : v ≠ 0) : Function.Injective fun u : m → R ↦ Matrix.vecMulVec u v := by
   intro u u' h_eq
   obtain ⟨j, hj⟩ : ∃ j : p, v j ≠ 0 := Function.ne_iff.mp hv
@@ -55,7 +113,7 @@ private lemma Matrix.vecMulVec_left_injective_of_ne_zero {m p R : Type*} [Field 
 
 /-- For a linear map `g` from a field `R` to itself, `g 1` (its determinant) is minus the
 constant coefficient of its characteristic polynomial. -/
-private lemma LinearMap.apply_one_eq_neg_charpoly_coeff_zero {R : Type*} [Field R]
+lemma LinearMap.apply_one_eq_neg_charpoly_coeff_zero {R : Type*} [Field R]
     (g : Module.End R R) : g 1 = -(LinearMap.charpoly g).coeff 0 := by
   simp [← LinearMap.det_ring, LinearMap.det_eq_sign_charpoly_coeff]
 

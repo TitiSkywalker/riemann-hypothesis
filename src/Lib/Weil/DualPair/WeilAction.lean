@@ -1,11 +1,34 @@
-import Lib.Adelic.AutomorphicForms.Basic
-import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
-import Lib.GaloisRep.Main.SelmerModules
-import Lib.Cyclotomic.Voronoi
-import Lib.General.Algebra.FittingIdealsAndLengths
-import Lib.Weil.Fock.OscillatorPair
-import Lib.Weil.MixedModel.ThetaInvariance
-import Lib.Weil.Periods.Grading
+module
+
+public import Lib.Weil.Fock.OscillatorPair
+public import Lib.GaloisRep.Main.SelmerModules
+public import Lib.Adelic.AutomorphicForms.Basic
+public import Lib.Weil.Periods.Grading
+public import Lib.Weil.MixedModel.ThetaInvariance
+public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.ByCases
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Prod
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Laws of the Weil action of a pair: translations, real points, levels, rational maps
@@ -109,7 +132,7 @@ lemma star_matrixToVec_dotProduct_matrixToVec [Semiring R] [StarRing R] [Fintype
   simp only [dotProduct, trace, diag_apply, mul_apply, conjTranspose_apply, Pi.star_apply]
   exact Fintype.sum_prod_type_right _
 
-private lemma matrixToVec_eq_vec_transpose (M : Matrix m' m R) : matrixToVec M = vec Mᵀ := rfl
+lemma matrixToVec_eq_vec_transpose (M : Matrix m' m R) : matrixToVec M = vec Mᵀ := rfl
 
 /-- On vectors indexed by pairs, `A ⊗ₖ Bᵀ` is the map `x ↦ A x B`. -/
 @[local simp]
@@ -357,7 +380,7 @@ lemma continuous_realPairWeil :
 
 /-- The principal minor of `y` on the indices of sign `σ` is the determinant of the diagonal block
 of `y` for `σ` in the partition of the indices by sign. -/
-private lemma principalMinor_eq_det_toSquareBlock {ι : Type} [Fintype ι] [DecidableEq ι]
+lemma principalMinor_eq_det_toSquareBlock {ι : Type} [Fintype ι] [DecidableEq ι]
     (y : Matrix ι ι ℂ) (ε : ι → ℤˣ) (σ : ℤˣ) :
     principalMinor y (ε · = σ) = (y.toSquareBlock ε σ).det := rfl
 
@@ -442,7 +465,7 @@ lemma Fock.realWeil_polyVector_of_mem_blockDiagAlg {ι : Type} [Fintype ι] [Dec
 
 /-- The Kronecker product of matrices that are block diagonal for the signs `s'` and `s` is block
 diagonal for the product signs `New.homSigns s s'`. -/
-private lemma kronecker_mem_blockDiagAlg {A : Matrix n' n' ℂ} {B : Matrix n n ℂ}
+lemma kronecker_mem_blockDiagAlg {A : Matrix n' n' ℂ} {B : Matrix n n ℂ}
     (hA : A ∈ blockDiagAlg s') (hB : B ∈ blockDiagAlg s) :
     A ⊗ₖ B ∈ blockDiagAlg (homSigns s s') := by
   refine mem_blockDiagAlg.2 fun ⟨a, b⟩ ⟨i, j⟩ h_sign ↦ ?_

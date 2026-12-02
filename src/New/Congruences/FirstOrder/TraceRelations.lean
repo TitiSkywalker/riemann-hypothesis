@@ -1,9 +1,84 @@
-import Lib.Cyclotomic.OddSha
-import New.Congruences.FirstOrder.TateTwistCocycles
-import New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels
-import New.Congruences.LocalLoss.CrystallineDefect
-import New.Congruences.LocalLoss.LocalLattices
-import New.Congruences.LocalLoss.TateDualBound
+module
+
+public import New.Congruences.FirstOrder.TateTwistCocycles
+public import New.Congruences.LocalLoss.CrystallineDefect
+public import New.Congruences.LocalLoss.TateDualBound
+public import New.Congruences.LocalLoss.LocalLattices
+public import New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Bool
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.OfScientific.Basic
+public import Init.Data.Option.Basic
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Config
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Ordered.Linarith
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Ring.OfScientific
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.ClassField.GaloisCohomology.TameSelmerCocycles
+public import Lib.ClassField.Global.CMSplittingCharacters
+public import Lib.ClassField.Local.ArtinMap
+public import Lib.ClassField.LocalDuality.CrystallineDuality
+public import Lib.ClassField.Places.DecompositionCompletion
+public import Lib.ClassField.Places.GaloisDefs
+public import Lib.ClassField.Places.ProfiniteGalois
+public import Lib.ClassField.Places.ValuationSubrings
+public import Lib.Cohomology.Etale.Basic
+public import Lib.Cyclotomic.OddSha
+public import Lib.GaloisRep.Main.LocalConditions
+public import Lib.GaloisRep.Main.SelmerModules
+public import Lib.GaloisRep.Pseudocharacter.SemisimpleRepresentations
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.Algebra.FittingIdealsAndLengths
+public import Lib.General.LinearAlgebra.MatrixPolynomials
+public import Lib.General.NumberTheory.CoefficientRings
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.General.NumberTheory.PadicLimitsValuation
+public import Lib.General.Topology
+public import Lib.PadicHodge.Characters
+public import Lib.PadicHodge.Crystalline.Basic
+public import Lib.PadicHodge.Crystalline.HodgeTateJumps
+public import Lib.PadicHodge.PeriodRings.AxTheorem
+public import Lib.Speed
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Topology.Algebra.Module.Compact
+
+@[expose] public section
 
 /-!
 # Constants, trace relations, lattices and local defects for Ribet's method
@@ -388,11 +463,11 @@ lemma blockDiagonal'_summandRep (T : AbsGal D →* Matrix r r O) (g : AbsGal D) 
   refine (reindex _ _).symm_apply_eq.1 ?_
   ext1 (_ | _) (_ | _)
   · simp [blockDiagonal', summandCoordIndexEquiv]
-    rfl
+    all_goals rfl
   · simp [blockDiagonal', summandCoordIndexEquiv]
   · simp [blockDiagonal', summandCoordIndexEquiv]
   · simp [blockDiagonal', summandCoordIndexEquiv, diagonal]
-    rfl
+    all_goals rfl
 
 /-- Let the trace form be non-degenerate on the span of the image of `R'` (`IsTraceNondeg`). Let
 `R'` have the trace of the twisted main summand `ψ R` plus the characters `O(-e)`, `e < t`, and let

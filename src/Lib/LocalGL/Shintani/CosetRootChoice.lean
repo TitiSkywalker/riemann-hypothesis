@@ -1,5 +1,40 @@
-import Lib.GaloisRep.Hilbert90.TameActions
-import Lib.General.Groups.CharacterTheory
+module
+
+public import Lib.General.Groups.CharacterTheory
+public import Lib.GaloisRep.Hilbert90.TameActions
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.GroupTheory.SemidirectProduct
+
+@[expose] public section
 
 /-!
 # Root choices in a coset, induction, and extension of invariant characters
@@ -243,7 +278,7 @@ variable [Finite Γ] in
 instance : Finite (G ⋊[α] Γ) := .of_equiv _ equivProd.symm
 
 omit [Finite G] in
-private lemma equivProd_symm_mk_one (g : G) : (equivProd.symm (g, 1) : G ⋊[α] Γ) = inl g := rfl
+lemma equivProd_symm_mk_one (g : G) : (equivProd.symm (g, 1) : G ⋊[α] Γ) = inl g := rfl
 
 open scoped Classical in
 /-- On a semidirect product `G ⋊ Γ`, take the function equal to `u` on `G` and to `w` off `G`. Its
@@ -345,26 +380,26 @@ lemma IsRootChoice.apply_emb_eq_one (R : IsRootChoice π σ j r) (γ : G) : π (
   rw [← R.pow_orderOf γ, map_pow, R.map_apply, pow_orderOf_eq_one]
 
 /-- For a choice of roots `r`, the image of `j` in the kernel of `π`. -/
-private abbrev IsRootChoice.rangeInKer (R : IsRootChoice π σ j r) : Subgroup π.ker :=
+abbrev IsRootChoice.rangeInKer (R : IsRootChoice π σ j r) : Subgroup π.ker :=
   (j.codRestrict π.ker R.apply_emb_eq_one).range
 
 /-- For a choice of roots `r`, the map `(x, γ) ↦ x r(γ) x⁻¹` from `(ker π ⧸ j(G)) × G` to the coset
 of `σ`, with `x` the chosen representative of its class. -/
-private noncomputable def IsRootChoice.conjRoot (R : IsRootChoice π σ j r)
+noncomputable def IsRootChoice.conjRoot (R : IsRootChoice π σ j r)
     (z : (π.ker ⧸ R.rangeInKer) × G) : π ⁻¹' {σ} :=
   ⟨(z.fst.out : E) * r z.snd * (z.fst.out : E)⁻¹, by
     simp [π.mem_ker.mp z.fst.out.property, R.map_apply]⟩
 
 omit [Finite E] [Finite G] in
 /-- For a choice of roots, the coset of `σ` has as many elements as the kernel of `π`. -/
-private lemma IsRootChoice.card_preimage_eq (R : IsRootChoice π σ j r) :
+lemma IsRootChoice.card_preimage_eq (R : IsRootChoice π σ j r) :
     Nat.card (π ⁻¹' {σ}) = Nat.card π.ker := by
   rw [← R.map_apply 1]
   exact Nat.card_congr (π.fiberEquivKer _)
 
 /-- For a choice of roots, `IsRootChoice.conjRoot` is a bijection onto the coset of `σ`: it is
 injective by `IsRootChoice.mem_range_of_conj`, and both sides have `|ker π|` elements. -/
-private lemma IsRootChoice.bijective_conjRoot (R : IsRootChoice π σ j r) :
+lemma IsRootChoice.bijective_conjRoot (R : IsRootChoice π σ j r) :
     Bijective R.conjRoot := by
   have h_ker (x : π.ker) : π x = 1 := π.mem_ker.mp x.property
   have h_inj : Injective R.conjRoot := by
@@ -457,7 +492,7 @@ lemma IsRootChoice.descendsOnCoset_comp (R : IsRootChoice π σ j r)
 omit [Finite G] in
 /-- For a choice of roots `r`, the number of elements of the kernel of `π` that conjugate `r δ` to
 `r γ` is the number of `v : G` with `δ = v⁻¹ * γ * v`. -/
-private lemma IsRootChoice.conjCount_root (R : IsRootChoice π σ j r) [Fintype G] [DecidableEq G]
+lemma IsRootChoice.conjCount_root (R : IsRootChoice π σ j r) [Fintype G] [DecidableEq G]
     (γ δ : G) :
     conjCount π (r γ) (r δ) = ∑ v : G, if δ = (MulAut.conj v)⁻¹ • γ then 1 else 0 := by
   classical

@@ -1,6 +1,62 @@
-import Lib.General.LinearAlgebra.MatrixPolynomials
-import Lib.General.NumberTheory.FrobeniusOrbits
-import Lib.LocalGL.Green.HallAlgebra
+module
+
+public import Lib.General.NumberTheory.FrobeniusOrbits
+public import Lib.LocalGL.Green.HallAlgebra
+public import Lib.General.LinearAlgebra.MatrixPolynomials
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Batteries.Tactic.PermuteGoals
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.AC
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Subtype.Basic
+public import Init.Data.Subtype.Order
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.AC
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
+public import Mathlib.LinearAlgebra.Eigenspace.Zero
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+public import Mathlib.LinearAlgebra.Semisimple
+public import Mathlib.RingTheory.Artinian.Instances
+
+@[expose] public section
 
 /-!
 # Cuspidal class functions on GL_n over a finite field: μ, supports, values, inner products
@@ -446,7 +502,7 @@ lemma card_GL_eq_prod {n R : Type*} [Fintype n] [DecidableEq n] [Field R] :
 open Classical in
 /-- Let `g` be an endomorphism of a finite space `V` and `U ≠ V` a `g`-stable subspace. The sum of
 μ at the classes of `g` on `V/W`, over the `g`-stable subspaces `W ⊇ U`, is `0`. -/
-private lemma sum_moebius_endOnQuot_eq_zero_of_ne_top [Finite V] {g : Module.End k V}
+lemma sum_moebius_endOnQuot_eq_zero_of_ne_top [Finite V] {g : Module.End k V}
     (U : StableSubspace g) (hU : (U : Submodule k V) ≠ ⊤) :
     ∑ W : StableSubspace g with (U : Submodule k V) ≤ W.1,
       moebius (simClassOf W.endOnQuot) = 0 := by
@@ -557,7 +613,7 @@ lemma moebius_simClassOf_lsmul :
 /-- Let F = k[z] have Q elements and let V be an F-space of dimension d. At multiplication by z
 on V, C_η takes the value −N′(1) times the sum of η over the roots in K of the minimal polynomial
 of z, where N = ∏_{0≤i<d} (X − Q^i). -/
-private lemma greenCuspidal_simClassOf_lsmul (η : K → ℂ) :
+lemma greenCuspidal_simClassOf_lsmul (η : K → ℂ) :
     greenCuspidal k η (simClassOf (lsmul k k V z.gen)) =
       -(((minpoly k z.gen).aroots K).map η).sum *
         (nodal (range (finrank F V)) fun i : ℕ ↦ ((Nat.card F ^ i : ℕ) : ℂ)).derivative.eval 1 :=

@@ -1,4 +1,42 @@
-import Lib.GaloisRep.BaseChange.CommutingHeckeFamilies
+module
+
+public import Lib.GaloisRep.BaseChange.CommutingHeckeFamilies
+public import Aesop.BuiltinRules
+public import Batteries.Tactic.Init
+public import Batteries.Util.ExtendedBinder
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.List.Basic
+public import Init.Data.List.Lemmas
+public import Init.Data.List.Nat.Range
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Prod
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Hecke-stable matching pairs for a step E'/E at split matched places
@@ -233,7 +271,7 @@ structure IsHeckeStableMatching (σ : Gal(E'/E)) (μ : (𝔸f E)ˣ →* ℂˣ) (
 
 variable (E) in
 /-- The unordered pair made of the place of `E` below `u` and its conjugate. -/
-private noncomputable def belowPair (u : FinPlace E') : Sym2 (FinPlace E) :=
+noncomputable def belowPair (u : FinPlace E') : Sym2 (FinPlace E) :=
   s(u.below E, star (u.below E))
 
 omit [CMType E'] in

@@ -1,4 +1,31 @@
-import Lib.GLn.SchurModule.SchurOrthogonality
+module
+
+public import Lib.GLn.SchurModule.SchurOrthogonality
+public import Aesop.BuiltinRules
+public import Batteries.Tactic.Congr
+public import Init.Coe
+public import Init.Conv
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Irreducibility under U(n)^Φ, polarisation and averaging of determinant polynomials

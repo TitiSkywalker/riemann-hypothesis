@@ -1,5 +1,52 @@
-import Lib.ClassField.Places.LocalFields
-import Lib.PadicHodge.PeriodRings.AxTheorem
+module
+
+public import Lib.PadicHodge.PeriodRings.AxTheorem
+public import Lib.ClassField.Places.LocalFields
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Classes.RatCast
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Lemmas
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Rat.Lemmas
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.AC
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Linarith
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.TacticsExtra
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.GroupWithZero.Action.Hom
+public import Mathlib.Algebra.Order.Star.Rat
+public import Mathlib.Analysis.Normed.Algebra.Basic
+public import Mathlib.Topology.Algebra.Ring.Compact
+
+@[expose] public section
 
 /-!
 # Decomposition groups of places above p as Galois groups of local fields in ℚ̄_p
@@ -69,12 +116,12 @@ lemma valuation_comap_intQpBar_lt_one : ((intQpBar p).comap ι) p < 1 := by
 
 /-- The valuation ring that `ℚ̄_p` induces on `ℚ_p` is `ℤ_p`: both consist of the elements of norm
 at most `1`. -/
-private lemma toSubring_valRingBelow_intQpBar :
+lemma toSubring_valRingBelow_intQpBar :
     (valRingBelow ℚ_[p] (intQpBar p)).toSubring = subring p := by
   aesop
 
 /-- The valuation ring that `ℚ̄_p` induces on `ℚ_p`, identified with `ℤ_p`. -/
-private noncomputable def valRingBelowEquivPadicInt : valRingBelow ℚ_[p] (intQpBar p) ≃+* ℤ_[p] :=
+noncomputable def valRingBelowEquivPadicInt : valRingBelow ℚ_[p] (intQpBar p) ≃+* ℤ_[p] :=
   .subringCongr toSubring_valRingBelow_intQpBar
 
 /-- The residue field of `ℚ_p` for the valuation ring that `ℚ̄_p` induces on it (which is `ℤ_p`) has

@@ -1,4 +1,41 @@
-import Lib.PadicComparison.Primitive.PeriodCoefficients
+module
+
+public import Lib.PadicComparison.Primitive.PeriodCoefficients
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Batteries.Tactic.Congr
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Bool
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Simproc
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Algebra.Subalgebra.Unitization
+public import Mathlib.RingTheory.LocalRing.Pullback
+
+@[expose] public section
 
 /-!
 # The Hodge–Tate maps λ_h on pairs (S, M): construction, properties and restriction
@@ -222,7 +259,7 @@ def pairAlg : HodgeTatePair ⥤ CommAlg k where
     · -- in the first component, `thickeningOver.mulMu` is additive and natural
       change _ = thickeningOver.map _ (_ + _) + _
       simp [← map_mulMu, add_assoc]
-      rfl
+      all_goals rfl
     · simp
       rfl
 
@@ -414,7 +451,7 @@ def restrictToPairs {n : ℕ} : H (genericOver ⋙ N) genericCoeff n →ₗ[k] P
     -- both scalar actions are composition with the action of `t` on the coefficients
     simp [smul_eq_comp, of_comp_homClass, Comparison.pull, H.map, H.push, Functor.mapExtAddHom,
       H.smul_eq_push, Ext.mapExactFunctor_comp, Ext.mapExactFunctor_mk₀]
-    rfl
+    all_goals rfl
 
 /-- `restrictToPairs` is natural in `N`: for `α : N' ⟶ N`, restricting the pull-back of `x` along
 `α` gives `PairH.map α` of the restriction of `x`. -/
@@ -468,7 +505,7 @@ lemma hodgeTateMap_scale {q h : ℕ} (t : k) (x : HodgeH N q) :
     mapExactFunctor_naturality ((Functor.whiskeringLeft ..).map _) x :)]
   simp [hodgeTateMap, comp_assoc_of_eq, of_comp_homClass, Comparison.pull, H.map, H.push,
     Functor.mapExtAddHom, Ext.mapExactFunctor_comp, Ext.mapExactFunctor_mk₀]
-  rfl
+  all_goals rfl
 
 /-- For functors `M`, `L` on pairs (`M` with flat values) and `y` in the total cohomology of `L`
 with coefficients `scalarCoeff` (`(S, M) ↦ T`), the `k`-linear map `x ↦ x × y` to the total

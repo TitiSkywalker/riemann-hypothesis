@@ -1,5 +1,74 @@
-import Lib.General.Groups.BesselGroups
-import Lib.General.Groups.CharacterTheory
+module
+
+public import Lib.General.Groups.BesselGroups
+public import Lib.General.Groups.CharacterTheory
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Batteries.Tactic.Congr
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Order.Classes
+public import Init.Data.Order.Lemmas
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Subtype.Basic
+public import Init.Data.Subtype.Order
+public import Init.Data.Sum.Basic
+public import Init.Data.Sum.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Linarith
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSemiringAdapter
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Envelope
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Nat
+public import Init.GrindInstances.Ring.Nat
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Module.PID
+public import Mathlib.Algebra.Polynomial.Module.FiniteDimensional
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.Tactic.ClearExcept
+public import Mathlib.Tactic.FunProp.Elab
+public import Mathlib.Tactic.NthRewrite
+public import Mathlib.Tactic.SimpIntro
+
+@[expose] public section
 
 /-!
 # Hall algebra of class functions: induction product, Mackey formula, Frobenius reciprocity
@@ -400,6 +469,7 @@ lemma simClassOf_eq_dualMap : simClassOf g = simClassOf g.dualMap := by
   refine simClassOf_eq_of_equiv D ?_
   simp [D, toDual, LinearMap.ext_iff, E, ← AEval'.X_smul_of]
 
+set_option backward.proofsInPublic true in
 open scoped Classical in
 /-- For finite `k`, the induction product makes the class functions a commutative ring. -/
 instance : CommRing (Hall k) := by
@@ -425,7 +495,7 @@ instance : CommRing (Hall k) := by
       rintro ⟨⟨x⟩⟩
       tauto
     simp [submoduleComap, ker_restrict]
-    rfl
+    all_goals rfl
   · -- Commutativity. Replace `g` by its transpose on the right. Taking annihilators matches the
     -- stable subspaces of `g` and of its transpose, and exchanges restriction and quotient up to
     -- transposition.
@@ -596,7 +666,7 @@ lemma exists_restrict_eq_and_mapQ_eq {A : Submodule k V} {B : Submodule k W} (α
 subspaces of `a` and `b` of the mean, over the maps `B → A` and `W ⧸ B → V ⧸ A`, of `F` at the block
 map `blockTriangularEnd` on `B × A` of the restrictions `endOnSub` of `a`, `b`, times `H` at the
 block map on the quotients of the induced maps `endOnQuot`. -/
-private lemma sum_blockAverage_mul_blockAverage_eq :
+lemma sum_blockAverage_mul_blockAverage_eq :
     ∑ A : StableSubspace a,
         (F.blockAverage (simClassOf A.endOnSub) * H.blockAverage (simClassOf A.endOnQuot))
           (simClassOf b) =

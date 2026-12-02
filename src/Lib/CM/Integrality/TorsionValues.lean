@@ -1,5 +1,33 @@
-import Lib.CM.GoodReduction
-import Lib.CM.Integrality.Doubling
+module
+
+public import Lib.CM.GoodReduction
+public import Lib.CM.Integrality.Doubling
+public import Aesop.BuiltinRules
+public import Batteries.Tactic.Init
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Int.LemmasAux
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Init.TacticsExtra
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Integrality of values of sections at torsion points
@@ -85,6 +113,7 @@ open Complex ComplexConjugate
 open scoped Real
 
 namespace New.CMLattice
+open scoped Real
 variable {d : ℕ} (C : CMLattice d)
 
 /-- `u` lies in `ℚ Λ`, that is, it represents a torsion point of `ℂ / Λ`. -/

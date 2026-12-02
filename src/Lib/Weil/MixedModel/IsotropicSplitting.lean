@@ -1,5 +1,50 @@
-import Lib.General.LinearAlgebra.Eigenvalues
-import Lib.Weil.Construction.AdelicRepresentation
+module
+
+public import Lib.General.LinearAlgebra.Eigenvalues
+public import Lib.Weil.Construction.AdelicRepresentation
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Conv
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Sum.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Hyperbolic space and splittings of a hermitian space along isotropic subspaces
@@ -268,13 +313,13 @@ lemma Space.gram_at_point_eq_map {a b : Type*} (A : Matrix n a E) (B : Matrix n 
 
 /-- A Gram matrix `Aᴴ J B` of `V`, mapped to the adeles, in the right-bracketed form of a product
 of the mapped factors. -/
-private lemma Space.map_conjTranspose_mul_map_J_mul_map {a b : Type*} (A : Matrix n a E)
+lemma Space.map_conjTranspose_mul_map_J_mul_map {a b : Type*} (A : Matrix n a E)
     (B : Matrix n b E) :
     Aᴴ.map toAdele * (V.J.map toAdele * B.map toAdele) = (Aᴴ * V.J * B).map toAdele := by
   simp [Matrix.mul_assoc]
 
 /-- `Space.map_conjTranspose_mul_map_J_mul_map` followed by a further factor `X`. -/
-private lemma Space.map_conjTranspose_mul_map_J_mul_map_mul {a b c : Type*} [Fintype b]
+lemma Space.map_conjTranspose_mul_map_J_mul_map_mul {a b c : Type*} [Fintype b]
     (A : Matrix n a E) (B : Matrix n b E) (X : Matrix b c (𝔸 E)) :
     Aᴴ.map toAdele * (V.J.map toAdele * (B.map toAdele * X)) = (Aᴴ * V.J * B).map toAdele * X := by
   simp [Matrix.mul_assoc]
@@ -758,7 +803,7 @@ lemma radicalElement_zero_mul (b' : Matrix p p (𝔸 E)) :
 omit [WeilData E] in
 /-- Two adelic `n × n` matrices are equal when they agree on each of the three adelic frames `k`,
 `i` and `l` of a splitting. -/
-private lemma eq_of_mul_kAdelic_of_mul_iAdelic_of_mul_lAdelic {M N : Matrix n n (𝔸 E)}
+lemma eq_of_mul_kAdelic_of_mul_iAdelic_of_mul_lAdelic {M N : Matrix n n (𝔸 E)}
     (h_k : M * D.kAdelic = N * D.kAdelic) (h_i : M * D.iAdelic = N * D.iAdelic)
     (h_l : M * D.lAdelic = N * D.lAdelic) : M = N := by
   -- Multiply both by `1`, written as `k kCoord + i iCoord + l lCoord`.

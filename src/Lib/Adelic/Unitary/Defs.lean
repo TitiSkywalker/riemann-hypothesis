@@ -1,6 +1,35 @@
-import Lib.Adelic.Adeles.AdditiveCharacter
-import Lib.Adelic.Hecke.Basic
-import Lib.General.Topology
+module
+
+public import Lib.Adelic.Hecke.Basic
+public import Lib.General.Topology
+public import Lib.Adelic.Adeles.AdditiveCharacter
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Combinatorics.SimpleGraph.Basic
+public import Mathlib.GroupTheory.IsPerfect
+public import Mathlib.Tactic.FunProp.Elab
+
+@[expose] public section
 
 /-!
 # Adelic unitary groups over a CM field: levels, hermitian spaces, lattices and mass

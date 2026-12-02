@@ -1,5 +1,50 @@
-import Lib.Shimura.GoodReduction.TorsionSizes
-import Lib.Shimura.Uniformisation.HolomorphicFamilies
+module
+
+public import Lib.Shimura.GoodReduction.TorsionSizes
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Batteries.Util.ExtendedBinder
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Conv
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.List.Basic
+public import Init.Data.List.FinRange
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.LinearAlgebra.Matrix.Module
+public import Mathlib.NumberTheory.SumFourSquares
+
+@[expose] public section
 
 /-!
 # Hermitian tori with multiplications, Gauss sums and unfolding of the Poincaré kernel
@@ -344,7 +389,7 @@ lemma isContPeriodic_poincareSeries [IsFullRankLattice L] (a : R) (w : V) :
 
 /-- For hermitian data `h` and `κ = c - star c`, let `α = star β * κ - c`. On `κ⁻¹ L` the number
 `exp (B x (F (κ * α) x))` depends only on the class of `x` modulo `L`. -/
-private lemma exp_mul_sub_eq_of_sub_mem {c κ : R} (hκ : κ = c - star c) (x : h.divLattice κ)
+lemma exp_mul_sub_eq_of_sub_mem {c κ : R} (hκ : κ = c - star c) (x : h.divLattice κ)
     (y : V) (hxy : (x : V) - y ∈ L) :
     exp (B x (F (κ * (star β * κ - c)) x)) = exp (B y (F (κ * (star β * κ - c)) y)) := by
   -- the two exponents differ by `B u v - B v u` for two lattice vectors `u`, `v`
@@ -362,7 +407,7 @@ seal Finset.sum in
 kernel `K(c̄ x, c x)` is the sum over `l ∈ L` of the Gauss sums
 `∑ z, exp (B z (F (κ α) z)) * exp (B w (F (κ c) w))`, `w = l + x + z`, over representatives `z` of
 `κ⁻¹ L / L`. -/
-private lemma hasSum_poincareSeries_mulKernel {c κ : R} [NeZero κ] (hκ : κ = c - star c) (x : V) :
+lemma hasSum_poincareSeries_mulKernel {c κ : R} [NeZero κ] (hκ : κ = c - star c) (x : V) :
     HasSum (fun l : L ↦ ∑ z : h.MulKernel κ,
         exp (B z.out (F (κ * (star β * κ - c)) z.out)) *
           exp (B ((l : V) + x + z.out) (F (κ * c) ((l : V) + x + z.out))))

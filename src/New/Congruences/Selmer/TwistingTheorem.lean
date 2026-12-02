@@ -1,8 +1,75 @@
-import Lib.General.NumberTheory.LargeResidueField
-import New.Congruences.FirstOrder.EvenClasses
-import New.Congruences.Selmer.GeneralTheorem
-import New.Congruences.Selmer.LValueSystems
-import New.Congruences.Selmer.MainSummands
+module
+
+public import New.Congruences.FirstOrder.EvenClasses
+public import New.Congruences.Selmer.GeneralTheorem
+public import New.Congruences.Selmer.MainSummands
+public import New.Congruences.Selmer.LValueSystems
+public import Aesop.BuiltinRules
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.OfScientific.Basic
+public import Init.Data.Order.Lemmas
+public import Init.Data.RArray
+public import Init.Data.Subtype.Order
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Config
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Ordered.Linarith
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Ring.OfScientific
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Notation
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Init.TacticsExtra
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.ClassField.Avatar.HeckeBaseChange
+public import Lib.ClassField.GaloisCohomology.TameSelmerCocycles
+public import Lib.ClassField.Global.ArtinMap
+public import Lib.ClassField.Global.CMSplittingCharacters
+public import Lib.ClassField.Global.NormTheorems
+public import Lib.ClassField.HeckeCharacter.Basic
+public import Lib.ClassField.HeckeL.EulerProduct
+public import Lib.ClassField.Local.ArtinMap
+public import Lib.ClassField.Places.DecompositionCompletion
+public import Lib.ClassField.Places.GaloisDefs
+public import Lib.ClassField.Places.Ideles
+public import Lib.ClassField.Places.ProfiniteGalois
+public import Lib.ClassField.Places.ValuationSubrings
+public import Lib.Cohomology.Etale.Basic
+public import Lib.GaloisRep.Main.DivisibleSelmerModules
+public import Lib.GaloisRep.Main.LocalConditions
+public import Lib.GaloisRep.Main.SelmerModules
+public import Lib.GaloisRep.Pseudocharacter.SemisimpleRepresentations
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.Algebra.BlockFittingBound
+public import Lib.General.Algebra.FittingIdealsAndLengths
+public import Lib.General.NumberTheory.CoefficientInclusion
+public import Lib.General.NumberTheory.CoefficientRings
+public import Lib.General.NumberTheory.LargeResidueField
+public import Lib.General.NumberTheory.PadicLimitsValuation
+public import Lib.PadicHodge.BlochKato
+public import Lib.PadicHodge.Crystalline.Basic
+public import Lib.PadicHodge.PeriodRings.AxTheorem
+public import Lib.Speed
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # The twisting theorem

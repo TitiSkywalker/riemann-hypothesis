@@ -1,5 +1,37 @@
-import Lib.LocalGL.Iwahori.QuadraticRelation
-import Lib.Shimura.HeckeTower.Model
+module
+
+public import Lib.LocalGL.Iwahori.QuadraticRelation
+public import Lib.Shimura.HeckeTower.Model
+public import Aesop.BuiltinRules
+public import Batteries.Classes.RatCast
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Test vectors, and the regular Hecke element that does not kill them
@@ -311,7 +343,7 @@ lemma exists_iwahori_hecke_element (π : Representation ℂ (GL (Fin a) (𝔸f E
 
 /-- An element of the Hecke algebra of level `𝔑` sends vectors of level `𝔑` to vectors of level
 `𝔑`. -/
-private lemma asAlgebraHom_mem_levelSpace_of_mem_levelSpace
+lemma asAlgebraHom_mem_levelSpace_of_mem_levelSpace
     {π : Representation ℂ (GL (Fin a) (𝔸f E)) W} (f : heckeAlgebra (Fin a) ℂ 𝔑) {x : W}
     (hx : x ∈ levelSpace π (levelGU (Fin a) 𝔑)) :
     π.asAlgebraHom f.val x ∈ levelSpace π (levelGU (Fin a) 𝔑) :=

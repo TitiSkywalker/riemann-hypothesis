@@ -1,5 +1,23 @@
-import Lib.Adelic.Hecke.Basic
-import Lake.Build.Trace
+module
+
+public import Lib.Adelic.Hecke.Basic
+public import Aesop.BuiltinRules
+public import Init.BinderPredicates
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Lake.Build.Trace
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # The elements of a group algebra that keep a level

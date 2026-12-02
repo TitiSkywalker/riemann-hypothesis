@@ -1,6 +1,58 @@
-import Lib.ClassField.Places.ProfiniteGalois
-import Lib.General.Algebra.AbsIntegrallyClosed
-import Lib.General.Algebra.AdicCompletion
+module
+
+public import Lib.General.Algebra.AbsIntegrallyClosed
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.ClassField.Places.ProfiniteGalois
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Init.ByCases
+public import Init.Classical
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Dvd
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Nat.Log2
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.TacticsExtra
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
+public import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+public import Mathlib.Algebra.Ring.IsFormallyReal
+public import Mathlib.Data.Finset.Slice
+public import Mathlib.RingTheory.AdicCompletion.Topology
+public import Mathlib.RingTheory.Perfection
+public import Mathlib.RingTheory.Perfectoid.FontaineTheta
+public import Mathlib.RingTheory.Perfectoid.Untilt
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Eval
+public import Mathlib.RingTheory.Teichmuller
+public import Mathlib.RingTheory.WittVector.Teichmuller
+public import Mathlib.RingTheory.WittVector.TeichmullerSeries
+public import Mathlib.Tactic.FieldSimp.Lemmas
+public import Mathlib.Tactic.NthRewrite
+public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
+
+@[expose] public section
 
 /-!
 # Tilting, Fontaine's θ, the ring O_C and Ax's theorem on Galois invariants in ℂ_p
@@ -377,13 +429,13 @@ lemma pow_le_norm_aeval {K L : Type*} [Field K] [IsAlgClosed K] [NormedField L] 
 Let `x ∈ ℂ_p` be fixed by a subgroup `J` of `G_p`, and let every point of `ℚ̄_p` fixed by `J` be
 at distance at least `ε` from `x`. Then every point of a `J`-stable set with at most `2 ^ k`
 elements is at distance at least `axRadius ε k` from `x` (`axRadius_le_norm_sub_of_mem`). -/
-private def axRadius (ε : ℝ) (k : ℕ) : ℝ := ε / 16 * 2 ^ ((2 * k + 4) / 2 ^ k : ℝ)
+def axRadius (ε : ℝ) (k : ℕ) : ℝ := ε / 16 * 2 ^ ((2 * k + 4) / 2 ^ k : ℝ)
 
-private lemma axRadius_zero (ε : ℝ) : axRadius ε 0 = ε := by norm_num [axRadius]
+lemma axRadius_zero (ε : ℝ) : axRadius ε 0 = ε := by norm_num [axRadius]
 
 /-- The radii satisfy `axRadius ε (k + 1) ^ 2 ^ k = (2 ^ (k + 1))⁻¹ * axRadius ε k ^ 2 ^ k`: both
 sides are `(ε / 16) ^ 2 ^ k * 2 ^ (k + 3)`. -/
-private lemma axRadius_succ_pow (ε : ℝ) (k : ℕ) :
+lemma axRadius_succ_pow (ε : ℝ) (k : ℕ) :
     axRadius ε (k + 1) ^ 2 ^ k = (2 ^ (k + 1))⁻¹ * axRadius ε k ^ 2 ^ k := by
   have h_succ : axRadius ε (k + 1) ^ 2 ^ k = (ε / 16) ^ 2 ^ k * 2 ^ (k + 3) := by
     rw [axRadius, mul_pow, ← rpow_mul_natCast zero_le_two, ← rpow_natCast 2 (k + 3)]
@@ -396,14 +448,14 @@ private lemma axRadius_succ_pow (ε : ℝ) (k : ℕ) :
   rw [h_succ, h_k]
   field
 
-private lemma div_le_axRadius {ε : ℝ} (hε : 0 < ε) (k : ℕ) : ε / 16 ≤ axRadius ε k :=
+lemma div_le_axRadius {ε : ℝ} (hε : 0 < ε) (k : ℕ) : ε / 16 ≤ axRadius ε k :=
   le_mul_of_one_le_right (by positivity) (one_le_rpow one_le_two (by positivity))
 
-private lemma axRadius_nonneg {ε : ℝ} (hε : 0 < ε) (k : ℕ) : 0 ≤ axRadius ε k :=
+lemma axRadius_nonneg {ε : ℝ} (hε : 0 < ε) (k : ℕ) : 0 ≤ axRadius ε k :=
   le_trans (by positivity) (div_le_axRadius hε k)
 
 /-- A positive integer `n ≤ m` has `p`-adic norm at least `1 / m`. -/
-private lemma inv_le_norm_natCast_padic {n m : ℕ} (hn_pos : 0 < n) (h_le : n ≤ m) :
+lemma inv_le_norm_natCast_padic {n m : ℕ} (hn_pos : 0 < n) (h_le : n ≤ m) :
     (m : ℝ)⁻¹ ≤ ‖(n : ℚ_[p])‖ := by
   -- `‖n‖ = p ^ (-v_p(n))`, and `p ^ v_p(n)` divides `n`
   have h_pow_le : (p : ℝ) ^ padicValNat p n ≤ m :=
@@ -416,7 +468,7 @@ private lemma inv_le_norm_natCast_padic {n m : ℕ} (hn_pos : 0 < n) (h_le : n �
 elements is at distance at least `axRadius ε k` from `x`, then every point `z` of a `J`-stable
 multiset `S` with at most `2 ^ (k + 1)` distinct elements is at distance at least
 `axRadius ε (k + 1)` from `x`. -/
-private lemma axRadius_succ_le_norm_sub_of_mem [DecidableEq (PadicAlgCl p)]
+lemma axRadius_succ_le_norm_sub_of_mem [DecidableEq (PadicAlgCl p)]
     {J : Subgroup (Gp p)} {x : ℂ_[p]} (hx : ∀ g ∈ J, g • x = x) {ε : ℝ} (hε : 0 < ε) {k : ℕ}
     (ih : ∀ S : Multiset (PadicAlgCl p), #S.toFinset ≤ 2 ^ k →
       (∀ g ∈ J, ∀ z : PadicAlgCl p, z ∈ S ↔ g z ∈ S) → ∀ z ∈ S, axRadius ε k ≤ ‖x - z‖)
@@ -474,7 +526,7 @@ private lemma axRadius_succ_le_norm_sub_of_mem [DecidableEq (PadicAlgCl p)]
 `ε > 0`, and let every point of `ℚ̄_p` fixed by `J` be at distance at least `ε` from `x`. Then every
 point of a `J`-stable multiset `S` of points of `ℚ̄_p` with at most `2 ^ k` distinct elements is at
 distance at least `axRadius ε k` from `x`. -/
-private lemma axRadius_le_norm_sub_of_mem [DecidableEq (PadicAlgCl p)] {J : Subgroup (Gp p)}
+lemma axRadius_le_norm_sub_of_mem [DecidableEq (PadicAlgCl p)] {J : Subgroup (Gp p)}
     {x : ℂ_[p]} (hx : ∀ g ∈ J, g • x = x) {ε : ℝ} (hε : 0 < ε)
     (h_far : ∀ y : PadicAlgCl p, (∀ g ∈ J, g y = y) → ε ≤ ‖x - y‖) (k : ℕ)
     (S : Multiset (PadicAlgCl p)) (card_S : #S.toFinset ≤ 2 ^ k)

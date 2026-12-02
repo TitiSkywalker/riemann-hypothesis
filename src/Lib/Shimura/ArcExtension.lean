@@ -1,7 +1,49 @@
-import Lib.General.Geometry.GeometricPoints
-import Lib.Shimura.ThetaGroup
-import Lib.Shimura.ThetaNormality.NormalGeneration
-import Lib.Shimura.Uniformisation.HolomorphicFamilies
+module
+
+public import Lib.General.Geometry.GeometricPoints
+public import Lib.Shimura.ThetaGroup
+public import Lib.Shimura.ThetaNormality.NormalGeneration
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderNameHint
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Control.Lawful.Lemmas
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Tactic.ClearExcept
+
+@[expose] public section
 
 /-!
 # Uniformisations over an arc: theta coordinates, Weil pairing and extension of maps
@@ -61,27 +103,27 @@ open CategoryTheory AlgebraicGeometry
 variable {X : Scheme.{0}} {ι : Type} {L : LineBundle X ι} {R : Type} [CommRing R]
   [X.Over (Spec ⟨R⟩)]
 
-private lemma _root_.New.LineBundle.H0.isSection_val (r : L.H0 R) : L.IsSection r.val :=
+lemma _root_.New.LineBundle.H0.isSection_val (r : L.H0 R) : L.IsSection r.val :=
   r.prop.left
 
-private lemma _root_.New.LineBundle.H0.isRegularOn_val (r : L.H0 R) (i : ι) :
+lemma _root_.New.LineBundle.H0.isRegularOn_val (r : L.H0 R) (i : ι) :
     (r.val i).IsRegularOn (L.opens i) :=
   (LineBundle.H0.isSection_val r).left i
 
 /-- At a point that lands in the charts `i` and `j`, the components of a global section `r`
 differ by the transition function: `r i = g_ij · r j`. -/
-private lemma _root_.New.LineBundle.H0.val_eq_transition_mul (r : L.H0 R) (i j : ι)
+lemma _root_.New.LineBundle.H0.val_eq_transition_mul (r : L.H0 R) (i j : ι)
     (A : CommRingCat) (t : Spec A ⟶ X) (hi : LandsIn t (L.opens i)) (hj : LandsIn t (L.opens j)) :
     r.val i A t = L.transition i j A t * r.val j A t :=
   (LineBundle.H0.isSection_val r).right i j A t hi hj
 
 /-- A component `r.val i` of a global section vanishes at the points outside the chart `i`. -/
-private lemma _root_.New.LineBundle.H0.val_eq_zero_of_not_landsIn (r : L.H0 R) (i : ι)
+lemma _root_.New.LineBundle.H0.val_eq_zero_of_not_landsIn (r : L.H0 R) (i : ι)
     (A : CommRingCat) (t : Spec A ⟶ X) (h_out : ¬LandsIn t (L.opens i)) : r.val i A t = 0 :=
   r.prop.right i A t h_out
 
 /-- A frame of `L` is a unit at every point that lands in the chart `i`. -/
-private lemma _root_.New.LineBundle.IsFrame.isUnit_apply {s : ι → PointFn X} (hs : L.IsFrame s)
+lemma _root_.New.LineBundle.IsFrame.isUnit_apply {s : ι → PointFn X} (hs : L.IsFrame s)
     (i : ι) (A : CommRingCat) (t : Spec A ⟶ X) (ht : LandsIn t (L.opens i)) : IsUnit (s i A t) :=
   hs.right i A t ht
 
@@ -136,11 +178,11 @@ variable {L : LineBundle A.left κ} {χ : V → ℂ} {θ : V → κ → ℂ} {Λ
   {B : ThetaTori.LatticeForm Λ}
 
 /-- For theta coordinates `θ` of `L` along `s`, a chart in which `θ z` does not vanish. -/
-private noncomputable def thetaChart (h : HasThetaCoords Λ (atGeneric s) L B χ θ) (z : V) : κ :=
+noncomputable def thetaChart (h : HasThetaCoords Λ (atGeneric s) L B χ θ) (z : V) : κ :=
   (h.hasFieldCoords z).exists_ne_zero.choose
 
 /-- The theta function `θ z` does not vanish in the chart `thetaChart h z`. -/
-private lemma apply_thetaChart_ne_zero (h : HasThetaCoords Λ (atGeneric s) L B χ θ) (z : V) :
+lemma apply_thetaChart_ne_zero (h : HasThetaCoords Λ (atGeneric s) L B χ θ) (z : V) :
     θ z (thetaChart h z) ≠ 0 :=
   (h.hasFieldCoords z).exists_ne_zero.choose_spec
 
@@ -400,7 +442,7 @@ include h hs' hn h_tors_lift hM
 omit h hs' hn hM [IsPosRiemann B] [Finite ι] in
 /-- The lift of a translation by a point of the dual lattice preserves the module of all
 sections. -/
-private lemma exists_isTranslationLift_top_of_dualLattice :
+lemma exists_isTranslationLift_top_of_dualLattice :
     ∀ a ∈ B.dualLattice, ∃ Φ : Module.End O ↥(N.H0 O),
       IsTranslationLift N (u.expMap a) Φ ∧
         (⊤ : Submodule O (N.H0 O)) ≤ (⊤ : Submodule O (N.H0 O)).comap Φ :=
@@ -409,7 +451,7 @@ private lemma exists_isTranslationLift_top_of_dualLattice :
 omit h hn h_tors_lift hM [IsProper A'.hom] in
 /-- If `n • z₀` lies in the lattice `u.lattice`, which `s'` kills, then the translation of `A'` by
 `s' z₀` followed by `ν`, multiplication by `n`, is `ν`. -/
-private lemma translation_comp_eq_of_nsmul_mem {ν : A'.left ⟶ A'.left}
+lemma translation_comp_eq_of_nsmul_mem {ν : A'.left ⟶ A'.left}
     (hν_def : (n • 𝟙 A').left = ν) {z₀ : V} (h_mem : n • z₀ ∈ u.lattice) :
     (translation (s' z₀)).left ≫ ν = ν := by
   simp [← hν_def, ← comp_nsmul _, ← map_nsmul, hs' _ h_mem, ← comp_left, comp_nsmul]
@@ -417,14 +459,14 @@ private lemma translation_comp_eq_of_nsmul_mem {ν : A'.left ⟶ A'.left}
 omit h hs' hn h_tors_lift hM [IsProper A'.hom] in
 /-- The translation of `A'` by `s' z₀` moves the complex point `atGeneric s' x` to
 `atGeneric s' (x + z₀)`. -/
-private lemma atGeneric_comp_translation (x z₀ : V) :
+lemma atGeneric_comp_translation (x z₀ : V) :
     atGeneric s' x ≫ (translation (s' z₀)).left = atGeneric s' (x + z₀) := by
   simp [atGeneric, ← comp_left, comp_add]
 
 omit h hs' hn h_tors_lift hM [IsProper A'.hom] in
 /-- If the homomorphism `π : A' ⟶ A` sends `s' z` to `u.expMap z`, it carries the translation of
 `A'` by `s' z₀` to the translation of `A` by `u.expMap z₀`. -/
-private lemma comp_translation_eq_translation_comp (π : A' ⟶ A) [IsAdditive π]
+lemma comp_translation_eq_translation_comp (π : A' ⟶ A) [IsAdditive π]
     (h_lift : ∀ z : V, s' z ≫ π = u.expMap z) (z₀ : V) :
     π.left ≫ (translation (u.expMap z₀)).left = (translation (s' z₀)).left ≫ π.left := by
   simp [h_lift, ← comp_left, comp_add, add_comp]

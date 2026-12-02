@@ -1,4 +1,33 @@
-import Lib.Weil.Construction.VacuumProjections
+module
+
+public import Lib.Weil.Construction.VacuumProjections
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Prod
+public import Init.Data.Sum.Basic
+public import Init.Data.Sum.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Products of data along a splitting of coordinates, and changes of coordinates
@@ -330,7 +359,7 @@ lemma vacuumFn_apply : ∀ x : n → 𝔸 E, vacuumFn (D.φ x) = vacuumFn x := b
 
 /-- In the coordinates `adelicSum`, the vector with real part `0` and finite part `z` is
 `finVec z`. -/
-private lemma adelicSum_equiv_zero_fst {m : Type*} [Fintype m] [DecidableEq m] (r : m → ℤˣ)
+lemma adelicSum_equiv_zero_fst {m : Type*} [Fintype m] [DecidableEq m] (r : m → ℤˣ)
     (z : m → 𝔸f E) : (adelicSum E r).equiv (0, z) = finVec z := by
   aesop (add simp adelicSum)
 

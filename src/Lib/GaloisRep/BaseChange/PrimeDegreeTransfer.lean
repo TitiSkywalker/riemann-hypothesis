@@ -1,6 +1,36 @@
-import Lib.GaloisRep.BaseChange.CongruenceLevelMatching
-import Lib.GaloisRep.BaseChange.StepMatchingPairs
-import Lib.GaloisRep.BaseChange.TwistedTraceIdentity
+module
+
+public import Lib.GaloisRep.BaseChange.StepMatchingPairs
+public import Lib.GaloisRep.BaseChange.CongruenceLevelMatching
+public import Lib.GaloisRep.BaseChange.TwistedTraceIdentity
+public import Aesop.BuiltinRules
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Base change in prime degree for definite U(n): a weak base change eigenform
@@ -397,7 +427,7 @@ lemma trace_restrict_heckeFamily_ne_zero_of_hasNonzeroTraceAround {W A : Type*}
 
 /-- A form is fixed by `K` under the translation of forms iff its underlying function is fixed by
 `K` under right translation of functions. -/
-private lemma mem_levelSpace_formTranslation_iff {κ : Weight E} {K : Subgroup (Gf E n)}
+lemma mem_levelSpace_formTranslation_iff {κ : Weight E} {K : Subgroup (Gf E n)}
     {f : (stdSpace E n).forms κ} :
     f ∈ levelSpace ((stdSpace E n).formTranslation κ) K ↔
       f.val ∈ levelSpace (rightRegular ℂ (Gf E n) (WeylIndex n κ.1 → ℂ)) K := by simp
@@ -437,7 +467,7 @@ lemma isWeakBaseChange_of_forall_heckeSplit_eq_smul [hμ : IsStep (E := E) E' μ
 /-- Let `m` be a base change level below the stabiliser of the form `f` (`New.IsBaseChangeLevel`).
 For a place `w` that is unramified in the step and at which `f` is spherical, each `m u` with `u`
 above `w` or `w̄` is the maximal compact subgroup `localIntGL n u`. -/
-private lemma IsBaseChangeLevel.eq_localIntGL_of_mem_sphericalAt {σ : Gal(E'/E)} {κ : Weight E}
+lemma IsBaseChangeLevel.eq_localIntGL_of_mem_sphericalAt {σ : Gal(E'/E)} {κ : Weight E}
     {f : (stdSpace E n).forms κ} {m : (u : FinPlace E') → Subgroup (GL n (LocField u))}
     (hm : IsBaseChangeLevel σ μ (rightStabilizer f.val) m) {w : FinPlace E}
     (hw_unram : IsStepUnramifiedAt E' μ w)
@@ -451,7 +481,7 @@ private lemma IsBaseChangeLevel.eq_localIntGL_of_mem_sphericalAt {σ : Gal(E'/E)
 `E`. The level `𝓛` is `L₁` intersected with the maximal level above the split matched places of
 `X` and with a subgroup `C` for the remaining places, and `𝓛 ≤ K₁ ≤ New.stdLevel E' n`; matching
 pairs above `Z` have level `K`. -/
-private structure IsTransferLevel (σ : Gal(E'/E)) (μ : (𝔸f E)ˣ →* ℂˣ) {κ : Weight E}
+structure IsTransferLevel (σ : Gal(E'/E)) (μ : (𝔸f E)ˣ →* ℂˣ) {κ : Weight E}
     (f : (stdSpace E n).forms κ) (Z X : Set (FinPlace E)) (K L₁ K₁ C 𝓛 : Subgroup (Gf E' n)) :
     Prop where
   /-- `K₁` consists of integral elements. -/
@@ -505,7 +535,7 @@ private structure IsTransferLevel (σ : Gal(E'/E)) (μ : (𝔸f E)ˣ →* ℂˣ)
 Let `L₁` be an open `σ`-stable subgroup over `E'` that contains the elements trivial above
 `Z ∪ Z̄`, and let `K ⊇ L₁` consist of elements integral above `Z ∪ Z̄`, with `σ`-cocycles that
 split above `Z ∪ Z̄`. Then there is a level `𝓛` with the properties of `IsTransferLevel`. -/
-private lemma exists_isTransferLevel [hμ : IsStep (E := E) E' μ]
+lemma exists_isTransferLevel [hμ : IsStep (E := E) E' μ]
     {σ : Gal(E'/E)} (hσ : σ ≠ 1) {κ : Weight E}
     (f : (stdSpace E n).forms κ) {Z : Set (FinPlace E)} {K L₁ : Subgroup (Gf E' n)}
     (h_off : trivialOn n (placesAbove E' Z) ≤ L₁) (hL₁_open : L₁.IsOpen)
@@ -591,27 +621,27 @@ variable {σ : Gal(E'/E)} {κ : Weight E} {f : (stdSpace E n).forms κ} {Z X : S
   {K L₁ K₁ C 𝓛 : Subgroup (Gf E' n)}
 
 /-- A place of `E'` above a place of `X` is split. -/
-private lemma IsTransferLevel.isSplit_of_below_mem
+lemma IsTransferLevel.isSplit_of_below_mem
     (h_level : IsTransferLevel σ μ f Z X K L₁ K₁ C 𝓛) {u : FinPlace E'} (hu : u.below E ∈ X) :
     u.IsSplit := by
   refine ne_of_apply_ne (FinPlace.below E) ?_
   simpa only [below_star] using h_level.isSplit (u.below E) hu
 
 /-- At a place of `E'` above a place of `X`, `𝓛` contains the maximal compact subgroup. -/
-private lemma IsTransferLevel.maxCompactAt_le_of_below_mem
+lemma IsTransferLevel.maxCompactAt_le_of_below_mem
     (h_level : IsTransferLevel σ μ f Z X K L₁ K₁ C 𝓛) {u : FinPlace E'} (hu : u.below E ∈ X) :
     maxCompactAt n u ≤ 𝓛 := by
   exact h_level.kf_inf_supportedOn_le (u.below E) hu (by simp [placesAbove])
 
 /-- The elements over `E` supported at a place of `X` and its conjugate map into `C`. -/
-private lemma IsTransferLevel.supportedOn_le_comap
+lemma IsTransferLevel.supportedOn_le_comap
     (h_level : IsTransferLevel σ μ f Z X K L₁ K₁ C 𝓛) {w : FinPlace E} (hw : w ∈ X) :
     supportedOn n {w} ≤ C.comap baseChangeGf := by
   exact fun g hg ↦ h_level.supportedOn_placesAbove_le
     (baseChangeGf_mem_supportedOn (supportedOn_mono (singleton_subset_iff.mpr hw) hg))
 
 /-- The elements supported at a place of `E'` above `X` and at its conjugate lie in `C`. -/
-private lemma IsTransferLevel.supportedOn_le_of_below_mem
+lemma IsTransferLevel.supportedOn_le_of_below_mem
     (h_level : IsTransferLevel σ μ f Z X K L₁ K₁ C 𝓛) {u : FinPlace E'} (hu : u.below E ∈ X) :
     supportedOn n {u} ≤ C := by
   exact (supportedOn_mono (by simp [placesAbove, hu])).trans h_level.supportedOn_placesAbove_le
@@ -620,7 +650,7 @@ private lemma IsTransferLevel.supportedOn_le_of_below_mem
 `F j` be `L`-bi-invariant functions with commuting operators. At the pull-back of `𝓛` to `E`, the
 operators of the `F j` and the spherical operators at the places of `X` form a commuting family
 with a relation to functions, as in `New.exists_isHeckeFunctionRelation`. -/
-private lemma IsTransferLevel.exists_isCommutingHeckeFamily_comap
+lemma IsTransferLevel.exists_isCommutingHeckeFamily_comap
     (h_level : IsTransferLevel σ μ f Z X K L₁ K₁ C 𝓛) {W G J : Type*} [AddCommGroup W]
     [Module ℂ W] (π : Representation ℂ (Gf E n) W) [Group G] {a : G →* Gf E n} {r : Gf E n →* G}
     {L : Subgroup G} {F : J → G → ℂ} (ha : IsLocalRetraction a r Z)
@@ -653,7 +683,7 @@ end TransferLevel
 `g` into that of `σ g`. Let all places above `w` be split with `L` maximal there, and let `A u` be
 the `i`-th spherical operator at `u` on the `L`-fixed vectors. If `Θ u = Θ v` whenever
 `t * A u = A v * t`, then `Θ` takes the same value at all places above `w`. -/
-private lemma apply_eq_of_twist_heckeSplit [IsGalois E E'] [Fact (finrank E E').Prime]
+lemma apply_eq_of_twist_heckeSplit [IsGalois E E'] [Fact (finrank E E').Prime]
     {σ : Gal(E'/E)} (hσ : σ ≠ 1) {W : Type*} [AddCommGroup W] [Module ℂ W]
     {π : Representation ℂ (Gf E' n) W} {L : Subgroup (Gf E' n)} {t : End ℂ W}
     (t_twist : ∀ (g : Gf E' n) (x : W), t (π g x) = π (galoisGf σ g) (t x))
@@ -696,7 +726,7 @@ operators of the `F j` commute, and so do those of the `F' j`) and a level `𝓛
 `IsTransferLevel`. There is a form `g ≠ 0` over `E'` fixed by `𝓛` and `L'`: a `θ`-eigenvector of the
 `F' (o i)` in the image of `F' j₀`, a spherical eigenvector at split places off `Z ∪ Z̄` where `𝓛`
 is maximal, and with the eigenvalues of `f` at `w` at every split place above a place `w ∈ X`. -/
-private lemma exists_eigenvector_of_isTransferLevel [hμ : IsStep (E := E) E' μ]
+lemma exists_eigenvector_of_isTransferLevel [hμ : IsStep (E := E) E' μ]
     {σ : Gal(E'/E)} (hσ : σ ≠ 1) {κ : Weight E}
     (f : (stdSpace E n).forms κ) {Z X : Set (FinPlace E)} {K K₁ C 𝓛 : Subgroup (Gf E' n)}
     {G G' : Type*} [Group G] [Group G'] {a : G →* Gf E n} {a' : G' →* Gf E' n}

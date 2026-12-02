@@ -1,7 +1,41 @@
-import Lib.ClassField.Global.ExistenceTheorem
-import Lib.GaloisRep.Main.LocalConditions
-import Lib.GaloisRep.Main.Defs
-import Lib.General.NumberTheory.PadicLimitsValuation
+module
+
+public import Lib.General.NumberTheory.PadicLimitsValuation
+public import Lib.ClassField.Global.ExistenceTheorem
+public import Lib.GaloisRep.Main.LocalConditions
+public import Lib.GaloisRep.Main.Defs
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Tactic.Init
+public import Init.BinderNameHint
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # p-adic avatars of Hecke characters and local conditions for twists and characters
@@ -493,12 +527,12 @@ noncomputable instance : MulSemiringAction FrobGal (Ainf ⊗[ℤ_[p]] T) :=
     (map (MulSemiringAction.toAlgHom ℤ_[p] _ m) (.id _ T)).map_mul⟩
 
 /-- The operator `φ - 1` of `A_inf`, tensored with `T`, is `φ - 1` on `A_inf ⊗ T`. -/
-private lemma rTensor_frobenius_sub_id_apply (z : Ainf ⊗[ℤ_[p]] T) :
+lemma rTensor_frobenius_sub_id_apply (z : Ainf ⊗[ℤ_[p]] T) :
     (DistribSMul.toLinearMap ℤ_[p] Ainf ((ofAdd 1, 1) : FrobGal) - .id).rTensor T z =
       ((ofAdd 1, 1) : FrobGal) • z - z := by aesop
 
 /-- The map `φ - 1` is onto on `A_inf ⊗ T`, with `φ` the Frobenius of `A_inf`. -/
-private lemma exists_frobenius_smul_sub_eq (v : Ainf ⊗[ℤ_[p]] T) :
+lemma exists_frobenius_smul_sub_eq (v : Ainf ⊗[ℤ_[p]] T) :
     ∃ x : Ainf ⊗[ℤ_[p]] T, ((ofAdd 1, 1) : FrobGal) • x - x = v := by
   -- On `A_inf` itself this is `exists_frobEnd_sub_xi_pow_mul_eq`; tensor with `T`.
   let d : Ainf →ₗ[ℤ_[p]] Ainf := DistribSMul.toLinearMap ℤ_[p] Ainf ((ofAdd 1, 1) : FrobGal) - .id
@@ -508,7 +542,7 @@ private lemma exists_frobenius_smul_sub_eq (v : Ainf ⊗[ℤ_[p]] T) :
   simpa only [d, rTensor_frobenius_sub_id_apply] using d.rTensor_surjective T d_surj v
 
 /-- For a flat `ℤ_p`-algebra `T`, an element of `A_inf ⊗ T` fixed by the Frobenius lies in `T`. -/
-private lemma exists_one_tmul_eq_of_frobenius_smul_eq [Flat ℤ_[p] T] {z : Ainf ⊗[ℤ_[p]] T}
+lemma exists_one_tmul_eq_of_frobenius_smul_eq [Flat ℤ_[p] T] {z : Ainf ⊗[ℤ_[p]] T}
     (hz : ((ofAdd 1, 1) : FrobGal) • z = z) : ∃ o : T, 1 ⊗ₜ o = z := by
   -- The kernel of `φ - 1` on `A_inf` is `ℤ_p`, and tensoring with `T` keeps exactness.
   let d : Ainf →ₗ[ℤ_[p]] Ainf := DistribSMul.toLinearMap ℤ_[p] Ainf ((ofAdd 1, 1) : FrobGal) - .id
@@ -522,7 +556,7 @@ private lemma exists_one_tmul_eq_of_frobenius_smul_eq [Flat ℤ_[p] T] {z : Ainf
 
 /-- For a Weil pair `(s, k)`, the action of `φ ^ k s` on `A_inf ⊗ T` disappears after reducing the
 Witt coordinates of `A_inf` to the residue field by `toWittResidue`. -/
-private lemma map_toWittResidue_smul_of_isWeilPair {s : Gp p} {k : ℕ} (hs : IsWeilPair s k)
+lemma map_toWittResidue_smul_of_isWeilPair {s : Gp p} {k : ℕ} (hs : IsWeilPair s k)
     (z : Ainf ⊗[ℤ_[p]] T) :
     map toWittResidue (.id ℤ_[p] T) (((ofAdd k, s) : FrobGal) • z) =
       map toWittResidue (.id ℤ_[p] T) z := by
@@ -531,7 +565,7 @@ private lemma map_toWittResidue_smul_of_isWeilPair {s : Gp p} {k : ℕ} (hs : Is
   | add z₁ z₂ h₁ h₂ => simp [h₁, h₂]
 
 /-- If `1 - a` is nilpotent modulo `p`, then `A_inf ⊗ T` has a unit `y` with `(1 ⊗ a) φ y = y`. -/
-private lemma exists_isUnit_mul_frobenius_smul_eq [Free ℤ_[p] T] [Module.Finite ℤ_[p] T] (a : T)
+lemma exists_isUnit_mul_frobenius_smul_eq [Free ℤ_[p] T] [Module.Finite ℤ_[p] T] (a : T)
     (h_nilp : ∃ e : ℕ, ↑p ∣ (1 - a) ^ e) :
     ∃ y : Ainf ⊗[ℤ_[p]] T, IsUnit y ∧ 1 ⊗ₜ a * ((ofAdd 1, 1) : FrobGal) • y = y := by
   -- With `α = 1 ⊗ a`, solve `α φ x - x = 1` by successive approximation and put
@@ -638,7 +672,7 @@ lemma exists_root_near_one {b : PadicAlgCl p} {f : ℕ} (hf : f ≠ 0) (hb : ‖
 /-- If `toGp` is an open embedding, a continuous character `ν` that is trivial on inertia near `1`
 is, on the preimage of some open subgroup of `G_p`, trivial on inertia (the `g` for which
 `(toGp g, 0)` is a Weil pair) and at distance less than `1` from `1`. -/
-private lemma exists_openSubgroup_trivial_on_inertia_and_norm_sub_lt_one [TopologicalSpace Γ]
+lemma exists_openSubgroup_trivial_on_inertia_and_norm_sub_lt_one [TopologicalSpace Γ]
     (h_emb : IsOpenEmbedding 𝒥.toGp) (hν : Continuous ν)
     (hν_inertia : ∀ᶠ g : Γ in 𝓝 1, IsWeilPair (toGp g) 0 → ν g = 1) :
     ∃ U : OpenSubgroup (Gp p), ∀ g : Γ, toGp g ∈ U →
@@ -653,7 +687,7 @@ private lemma exists_openSubgroup_trivial_on_inertia_and_norm_sub_lt_one [Topolo
 /-- Let `toGp` be an open embedding and `U` an open subgroup of `G_p`. The preimage of `U` contains
 an arithmetic Frobenius `φ` for some `p ^ f` with `f ≠ 0`, and the `φ ^ k * i` with `i` in inertia
 are dense in it: a closed set that contains them contains the whole preimage. -/
-private lemma exists_isFrob_and_dense [TopologicalSpace Γ]
+lemma exists_isFrob_and_dense [TopologicalSpace Γ]
     (h_emb : IsOpenEmbedding 𝒥.toGp) (U : OpenSubgroup (Gp p)) :
     ∃ (f : ℕ) (φ : Γ), f ≠ 0 ∧ toGp φ ∈ U ∧ IsFrob (intQpBar p) (p ^ f) (toGp φ) ∧
       ∀ S : Set Γ, IsClosed S →
@@ -737,7 +771,7 @@ lemma exists_period_of_character [TopologicalSpace Γ]
   simpa [ho, Θ, (hy.map _).ne_zero, ← map_inv₀, coe_eq] using h_apply
 
 /-- For a unit `z` of `Bmax ⊗ T`, the elements `(1 ⊗ x) * z` span `Bmax ⊗ T` over `Bmax`. -/
-private lemma span_range_one_tmul_mul_eq_top {z : Bmax ⊗[ℤ_[p]] T} (hz : IsUnit z) :
+lemma span_range_one_tmul_mul_eq_top {z : Bmax ⊗[ℤ_[p]] T} (hz : IsUnit z) :
     Submodule.span Bmax (Set.range fun x : T ↦ 1 ⊗ₜ x * z) = ⊤ := by
   refine Submodule.eq_top_iff'.2 fun w ↦ ?_
   obtain ⟨v, rfl⟩ : ∃ v : Bmax ⊗[ℤ_[p]] T, v * z = w := hz.unit.mulRight_bijective.2 w
@@ -754,7 +788,7 @@ omit [Algebra ℤ_[p] T] [IsScalarTower ℤ_[p] (PadicAlgCl p) T] in
 /-- Let `ρ` act on the `ℚ̄_p`-algebra `T` by the scalars `ν g`, and let `y` be a unit of
 `A_inf ⊗ O` that `toGp g` multiplies by `ν g⁻¹` for `g` near `1`. Then `ρ` has the jumps of the
 trivial representation on `T`. -/
-private lemma jump_eq_jump_one_of_period {ρ : Γ →* End (PadicAlgCl p) T}
+lemma jump_eq_jump_one_of_period {ρ : Γ →* End (PadicAlgCl p) T}
     (hρ : ∀ (g : Γ) (x : T), ρ g x = (ν g).val • x) {O : CoeffRing p}
     {y : Ainf ⊗[ℤ_[p]] O.val} (hy : IsUnit y)
     (h_near : ∀ᶠ g : Γ in nearOne Γ,
@@ -780,14 +814,14 @@ private lemma jump_eq_jump_one_of_period {ρ : Γ →* End (PadicAlgCl p) T}
 
 variable (T) in
 /-- The map `A_inf ⊗ O → Bmax ⊗ T` induced by `A_inf → Bmax` and `O ⊆ ℚ̄_p → T`. -/
-private noncomputable def toBmaxTensor (O : CoeffRing p) :
+noncomputable def toBmaxTensor (O : CoeffRing p) :
     Ainf ⊗[ℤ_[p]] O.val →ₐ[ℤ_[p]] Bmax ⊗[ℤ_[p]] T :=
   map (toAlgHom ℤ_[p] Ainf Bmax) ((toAlgHom ℤ_[p] (PadicAlgCl p) T).comp O.val.val)
 
 omit [OverGp Γ p] in
 /-- Let `ρ` act on `T` by the scalars `ν g`. Then `m ⊗ ρ g` sends `(1 ⊗ x) * z` to `ν h` times
 `(1 ⊗ ρ (h⁻¹ * g) x) * (m • z)`, where `z` and `m • z` are mapped to `Bmax ⊗ T`. -/
-private lemma tensorAction_one_tmul_mul_toBmaxTensor {ρ : Γ →* End (PadicAlgCl p) T}
+lemma tensorAction_one_tmul_mul_toBmaxTensor {ρ : Γ →* End (PadicAlgCl p) T}
     (hρ : ∀ (g : Γ) (x : T), ρ g x = (ν g).val • x) {O : CoeffRing p} (m : FrobGal) (h g : Γ)
     (x : T) (z : Ainf ⊗[ℤ_[p]] O.val) :
     tensorAction Bmax m (ρ g) (1 ⊗ₜ x * toBmaxTensor T O z) =
@@ -797,7 +831,7 @@ private lemma tensorAction_one_tmul_mul_toBmaxTensor {ρ : Γ →* End (PadicAlg
 
 /-- Let `ρ` act on `T` by the scalars `ν g`, and let `toGp g` multiply `y ∈ A_inf ⊗ O` by `ν g⁻¹`
 for `g` near `1`. Then the elements `(1 ⊗ x) * y` of `Bmax ⊗ T` are fixed by all `g` near `1`. -/
-private lemma one_tmul_mul_toBmaxTensor_mem_dpcris {ρ : Γ →* End (PadicAlgCl p) T}
+lemma one_tmul_mul_toBmaxTensor_mem_dpcris {ρ : Γ →* End (PadicAlgCl p) T}
     (hρ : ∀ (g : Γ) (x : T), ρ g x = (ν g).val • x) {O : CoeffRing p} {y : Ainf ⊗[ℤ_[p]] O.val}
     (h_near : ∀ᶠ g : Γ in nearOne Γ,
       ∃ o : O.val, toGp g • y = 1 ⊗ₜ o * y ∧ o.val = (ν g⁻¹).val) (x : T) :
@@ -888,14 +922,14 @@ lemma eventually_eq_one_of_finite_image_inertia (hμ : Continuous μ)
   exact hs ⟨Set.mem_image_of_mem μ hs_inertia, h_ne⟩
 
 /-- The map of a chart L at A from the decomposition group to Gal(ℚ̄_ℓ/ℚ_ℓ) is an open embedding. -/
-private lemma isOpenEmbedding_toGp (L : PadicPlaceEmbedding E A ℓ) :
+lemma isOpenEmbedding_toGp (L : PadicPlaceEmbedding E A ℓ) :
     Topology.IsOpenEmbedding L.toGp := by
   obtain ⟨-, h_open, -⟩ := L.inducesPlace
   exact h_open
 
 /-- The form of `eventually_eq_one_of_finite_image_inertia` along a chart L at A: the character is
 trivial at the s near 1 in the decomposition group for which (`L.toGp s`, 0) is a Weil pair. -/
-private lemma eventually_eq_one_of_isWeilPair_zero [L : PadicPlaceEmbedding E A ℓ]
+lemma eventually_eq_one_of_isWeilPair_zero [L : PadicPlaceEmbedding E A ℓ]
     (hμ : Continuous μ) (hfin : (μ '' inertiaGroup Gal(Ω/E) A).Finite) :
     ∀ᶠ s : decompGroup Gal(Ω/E) A in nhds 1,
       IsWeilPair (L.toGp s) 0 → μ.domRestrict (decompGroup Gal(Ω/E) A) s = 1 :=

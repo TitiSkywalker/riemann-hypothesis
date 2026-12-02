@@ -1,5 +1,39 @@
-import Lib.General.Analysis.MeanValueAndTaylor
-import Lib.Weil.Fock.WeightedNorms
+module
+
+public import Lib.General.Analysis.MeanValueAndTaylor
+public import Lib.Weil.Fock.WeightedNorms
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Batteries.Tactic.Congr
+public import Init.BinderPredicates
+public import Init.Coe
+public import Init.Conv
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
+public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
+
+@[expose] public section
 
 /-!
 # Mixed Schrödinger–Fock models and rapid sections with prescribed values
@@ -151,7 +185,7 @@ variable {ι ι' : Type} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableE
 
 /-- The coherent state at `a`, the translate of the vacuum by `a`, takes at `w` the value of the
 bicharacter at `(a, w)` times the vacuum at `w - a`, both exponentials. -/
-private lemma realHeisenbergOp_vacVector_apply {ι' : Type} [Fintype ι'] [DecidableEq ι']
+lemma realHeisenbergOp_vacVector_apply {ι' : Type} [Fintype ι'] [DecidableEq ι']
     {ε' : ι' → ℤˣ} (a w : ι' → ℂ) :
     (realHeisenbergOp a vacVector : fockSpace ε') w =
       cexp ((star w ⬝ᵥ signMatrix ε' *ᵥ a - star a ⬝ᵥ signMatrix ε' *ᵥ w) / 2) *
@@ -322,7 +356,7 @@ lemma lintegral_fockMoment_realHeisenbergOp_fourier_ne_top {d : EuclideanSpace �
 
 /-- At `(x + x, -π i b)`, the bicharacter of the positive signature is the Fourier character: both
 are `exp (π i ∑ₖ (xₖ b̄ₖ + x̄ₖ bₖ))`. -/
-private lemma realHeisenberg_β_eq_fourierChar (x : p → ℂ) (b : EuclideanSpace ℂ p) :
+lemma realHeisenberg_β_eq_fourierChar (x : p → ℂ) (b : EuclideanSpace ℂ p) :
     ((realHeisenberg 1).β (x + x) ((-↑π * Complex.I) • b.ofLp) : ℂ) =
       (fourierChar (inner ℝ b (.toLp 2 x)) : ℂ) := by
   simp [realHeisenberg, PiLp.inner_apply, dotProduct, mul_sum,
@@ -405,7 +439,7 @@ lemma MixedModel.exists_isSchwartzVector_slice_eq {τ : (p → ℂ) → ℂ} (h�
   -- `slice_vac`.
   simp [G, d, A, ← integral_smul, weilRep, Rep.integrated_apply, h_slice_heisOp_I, h.slice_vac,
     smul_smul, ← mulVec_mulVec, mul_assoc, Complex.exp_neg, mul_left_comm]
-  rfl
+  all_goals rfl
 
 end RapidSections
 

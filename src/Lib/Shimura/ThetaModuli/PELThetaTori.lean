@@ -1,6 +1,58 @@
-import Lib.Shimura.ThetaModuli.FlatClosure
-import Lib.Shimura.ThetaNormality.NormalGeneration
-import Lib.Shimura.Uniformisation.AdelicFrames
+module
+
+public import Lib.Shimura.Uniformisation.AdelicFrames
+public import Lib.Shimura.ThetaModuli.FlatClosure
+public import Lib.Shimura.ThetaNormality.NormalGeneration
+public import Aesop.BuiltinRules
+public import Batteries.Classes.RatCast
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Basic
+public import Init.Data.Int.DivMod.Bootstrap
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Order
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Norm
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.TacticsExtra
+public import Lean.Meta.Tactic.NormCast
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # PEL data, the adelic Riemann form and theta coordinates of polarised period maps
@@ -228,6 +280,7 @@ namespace New.Variety
 
 variable {E : Type} [Field E] [CMBase E] (D : PEL E)
 
+set_option backward.proofsInPublic true in
 /-- For a matrix β over E, the real bilinear form (y, z) ↦ Σ_v 2 Re(Φ_v(ξ)·z_vᴴ Φ_v(β) y_v) on
 (E ⊗ ℝ)ⁿ, with ξ from the datum D: a map
 `RealVectors E D.Index →ₗ[ℝ] RealVectors E D.Index →ₗ[ℝ] ℝ`. -/
@@ -293,7 +346,7 @@ lemma polarisationForm_toRealVectors (y z : D.Index → E) :
       Algebra.trace ℚ E (D.ξ * star z ⬝ᵥ β *ᵥ y) := by
   simp [polarisationForm, trace_eq_sum_Φ, mulVec, dotProduct]
 
-private lemma frameCoords_eq_mulVec (y : D.Index → E) :
+lemma frameCoords_eq_mulVec (y : D.Index → E) :
     frameCoords g y = (g⁻¹).val *ᵥ (algebraMap E (𝔸f E) ∘ y) :=
   rfl
 
@@ -521,7 +574,7 @@ lemma nsmul_mem_latticeOver {m : ℕ} (hm : m ≠ 0) :
 
 /-- The lattice over `S`, as an additive subgroup, is the image under `x.realEquiv ∘ toRealVectors`
 of the rational vectors whose class lies in `S`. -/
-private lemma toAddSubgroup_latticeOver :
+lemma toAddSubgroup_latticeOver :
     (x.latticeOver S).toAddSubgroup =
       (S.comap (frameTorsionClass g : (D.Index → E) →+ AdelicTorsion E D.Index)).map
         ((x.realEquiv : RealVectors E D.Index →+ V).comp toRealVectors) :=

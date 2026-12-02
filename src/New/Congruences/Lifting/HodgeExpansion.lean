@@ -1,5 +1,94 @@
-import Lib.General.LinearAlgebra.MatrixNormBounds
-import New.Congruences.Lifting.ExponentLattices
+module
+
+public import New.Congruences.Lifting.ExponentLattices
+public import Aesop.BuiltinRules
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Lemmas
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Int.Package
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Simproc
+public import Init.Data.NeZero
+public import Init.Data.Option.Basic
+public import Init.Data.Option.Lemmas
+public import Init.Data.Order.Lemmas
+public import Init.Data.Order.PackageFactories
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Ring.Int
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Lean.Meta.Tactic.NormCast
+public import Lib.ClassField.LocalDuality.CrystallineDuality
+public import Lib.ClassField.Places.GaloisDefs
+public import Lib.Cohomology.Etale.Basic
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.Algebra.FittingIdealsAndLengths
+public import Lib.General.LinearAlgebra.MatrixNormBounds
+public import Lib.General.NumberTheory.CoefficientRings
+public import Lib.PadicComparison.Descent.TestCategory
+public import Lib.PadicHodge.ArtinSchreierSequence
+public import Lib.PadicHodge.BlochKato
+public import Lib.PadicHodge.Crystalline.Basic
+public import Lib.PadicHodge.Crystalline.HodgeTateJumps
+public import Lib.PadicHodge.Kisin.Charts
+public import Lib.PadicHodge.Kisin.FrameTheorem
+public import Lib.PadicHodge.Kisin.KummerChartDeRham
+public import Lib.PadicHodge.Kisin.KummerChartExistence
+public import Lib.PadicHodge.Kisin.Modules
+public import Lib.PadicHodge.PeriodRings.Ainf
+public import Lib.PadicHodge.PeriodRings.AxTheorem
+public import Lib.PadicHodge.PeriodRings.CrystallineRings
+public import Lib.PadicHodge.PeriodRings.DeRhamPeriods
+public import Lib.PadicHodge.TateSen
+public import Lib.Speed
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Group.Pi.Units
+public import Mathlib.Algebra.Module.StablyFree.Basic
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Algebra.Order.Star.Basic
+public import Mathlib.Algebra.Order.Star.Int
+public import Mathlib.RingTheory.Bialgebra.Basic
+public import Mathlib.RingTheory.Coalgebra.IsFrobenius
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.PicardGroup
+public import Mathlib.Tactic.Linarith.Frontend
+public import Mathlib.Tactic.Linarith.Lemmas
+public import Mathlib.Tactic.Linter.Style
+public import Mathlib.Tactic.Monotonicity.Lemmas
+public import Mathlib.Tactic.Zify
+
+@[expose] public section
 
 /-!
 # Exponents of lattice elements in a Hodge basis and the length of one step on a line

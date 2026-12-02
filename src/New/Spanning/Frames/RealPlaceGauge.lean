@@ -1,14 +1,107 @@
-import Lib.General.NumberTheory.ImaginaryQuadraticField
-import Lib.Shimura.ComplexTheta.AppellHumbertData
-import Lib.General.Analysis.FourierTransforms
-import Lib.General.Analysis.HolomorphicIntegrals
-import Lib.General.NumberTheory.EmbeddingsAndDifferent
-import Lib.DiscreteSeries.Bessel.FrameFibre
-import Lib.DiscreteSeries.Bruhat.FloorFibre
-import Lib.DiscreteSeries.Bruhat.SphereFibres
-import New.Spanning.Bessel.Basic
-import New.Spanning.Frames.Correlations
-import New.Spanning.Frames.TwoGauges
+module
+
+public import New.Spanning.Bessel.Basic
+public import New.Spanning.Frames.TwoGauges
+public import New.Spanning.Frames.Correlations
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Classes.RatCast
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Int.Package
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Nat.Simproc
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Order.PackageFactories
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Sum.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Homo.Fin
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ordered.Linarith
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Ring.Int
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Init.TacticsExtra
+public import Lean.Meta.Tactic.NormCast
+public import Lib.Adelic.Adeles.AdditiveCharacter
+public import Lib.Adelic.Witt.WittTheorem
+public import Lib.DiscreteSeries.Bessel.Basic
+public import Lib.DiscreteSeries.Bessel.FrameFibre
+public import Lib.DiscreteSeries.Bessel.UnipotentHaarMeasure
+public import Lib.DiscreteSeries.Bruhat.ComplexPlace
+public import Lib.DiscreteSeries.Bruhat.FloorFibre
+public import Lib.DiscreteSeries.Bruhat.FloorGroups
+public import Lib.DiscreteSeries.Bruhat.FloorMeasures
+public import Lib.DiscreteSeries.Bruhat.SphereFibres
+public import Lib.DiscreteSeries.FlenstedJensen.RightDerivatives
+public import Lib.DiscreteSeries.Haar.CayleyChart
+public import Lib.DiscreteSeries.Haar.GramFibre
+public import Lib.DiscreteSeries.Haar.GramPolar
+public import Lib.DiscreteSeries.Haar.TotalMass
+public import Lib.General.Analysis.FourierTransforms
+public import Lib.General.Analysis.GaussianIntegral
+public import Lib.General.Analysis.HolomorphicIntegrals
+public import Lib.General.Groups.BesselGroups
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.HermitianMatrices
+public import Lib.General.LinearAlgebra.IntegralLattices
+public import Lib.General.Measure.FibreMeasure
+public import Lib.General.Measure.HaarNormalisation
+public import Lib.General.Measure.IdempotentKernel
+public import Lib.General.Measure.QuadricDisintegration
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.Speed
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.Tactic.CancelDenoms.Core
+public import Mathlib.Tactic.Qify
+public import Mathlib.Tactic.Rify
+
+@[expose] public section
 
 /-!
 # Floor measures at the complex place: Haar measure, place datum and gauge
@@ -1069,8 +1162,7 @@ def RealPlaceSizes.gauge (hρ : ρ ≤ L := by rfl) : Gauge hF.complexData := by
       levelUnit_mem_ofSize := by simpa using by linarith
       hasMatrixSize_basisMatrix := ?basis
       traceOne_div_mem_ofSize := ?trace
-      hasMatrixSize_boxSet := by
-              simp +contextual [HasMatrixSize, (norm_apply_le_l2_opNorm ..).trans, hρ.trans']
+      hasMatrixSize_boxSet := ?hasMatrixSize_boxSet
       mem_vecsOfSize_of_mem_closePairs := fun ω₁ ω₂ h_close ↦ ?close
       exists_unit_smul_mem_closePairs i _ :=
         ⟨(Units.mk0 ((L : ℂ) ^ (i + 2)) (by simpa using by linarith))⁻¹,
@@ -1081,6 +1173,8 @@ def RealPlaceSizes.gauge (hρ : ρ ≤ L := by rfl) : Gauge hF.complexData := by
       two_mul_blockRank_le := by simp [hk, PlaceData.blockRank]
       exists_blockKernel := ?block
       exists_commonBound x _ y _ := hF.exists_isCommonBound hρ (fun _ ↦ rfl) x y }
+  case hasMatrixSize_boxSet =>
+    simp +contextual [HasMatrixSize, (norm_apply_le_l2_opNorm ..).trans, hρ.trans']
   case block =>
     -- the spheres of ℂ² have mass at most `4 π² L ^ (2 j)` in size `j`
     obtain ⟨l, h_finite, h_dis, h_mass⟩ :=
@@ -1105,8 +1199,9 @@ def RealPlaceSizes.gauge (hρ : ρ ≤ L := by rfl) : Gauge hF.complexData := by
     simp
     bound
   case le =>
-    simp (disch := positivity)
-    bound [sq_nonneg (L - 1)]
+    exact by
+      simp (disch := positivity)
+      bound [sq_nonneg (L - 1)]
   case basis =>
     simp [HasMatrixSize, apply_ite, complexBasis, Pi.single_apply, Matrix.one_apply]
     grind [norm_add_le, norm_one, norm_I]
@@ -1120,13 +1215,15 @@ def RealPlaceSizes.gauge (hρ : ρ ≤ L := by rfl) : Gauge hF.complexData := by
     · simpa using (h_entry k).1.trans (by linarith)
     · simpa using (norm_sub_le_of_le (h_entry k).1 (h_entry k).2).trans (by linarith)
   case md =>
-    simp (disch := positivity) [← ofReal_norm, pow_right_comm]
-    bound
+    exact by
+      simp (disch := positivity) [← ofReal_norm, pow_right_comm]
+      bound
   case vol =>
-    simp (disch := positivity) [← mem_closedBall_zero_iff, -mem_closedBall]
-    grw [pi_le_four, h4]
-    ring_nf
-    bound
+    exact by
+      simp (disch := positivity) [← mem_closedBall_zero_iff, -mem_closedBall]
+      grw [pi_le_four, h4]
+      ring_nf
+      bound
 
 /-! ### Lengths and the depth at the complex place -/
 

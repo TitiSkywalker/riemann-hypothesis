@@ -1,19 +1,100 @@
-import Lib.GaloisRep.BaseChange.CommutingHeckeFamilies
-import Lib.GaloisRep.Main.SelmerModules
-import Lib.PadicComparison.HodgeTate.GenericFibre
-import Lib.Shimura.Uniformisation.HolomorphicFamilies
-import Statements
-import Lib.Adelic.Adeles.LocalFactors
-import Lib.ClassField.Global.AlbertBrauerHasseNoether
-import Lib.Cyclotomic.Voronoi
-import Lib.GLn.SchurModule.Basic
-import Lib.General.Algebra.FittingIdealsAndLengths
-import Lib.General.Geometry.ProjectiveSpace
-import Lib.PadicComparison.Completion
-import Lib.PadicComparison.Descent.TestCovers
-import Lib.Shimura.AbelianScheme.TangentCoordinates
-import Lib.Shimura.HeckeTower.HeckeData
-import Lib.Weil.Unramified.SplitHecke
+module
+
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Init.Classical
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Grind.Cases
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ordered.Linarith
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Notation
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lib.Adelic.Adeles.LocalFactors
+public import Lib.Analytic.ZeroSymmetry
+public import Lib.ClassField.Global.AlbertBrauerHasseNoether
+public import Lib.Cyclotomic.Voronoi
+public import Lib.GLn.SchurModule.Basic
+public import Lib.GaloisRep.BaseChange.CommutingHeckeFamilies
+public import Lib.GaloisRep.Main.SelmerModules
+public import Lib.General.Algebra.FittingIdealsAndLengths
+public import Lib.General.Geometry.ProjectiveSpace
+public import Lib.PadicComparison.Completion
+public import Lib.PadicComparison.Descent.TestCovers
+public import Lib.PadicComparison.HodgeTate.GenericFibre
+public import Lib.Shimura.AbelianScheme.TangentCoordinates
+public import Lib.Shimura.HeckeTower.HeckeData
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Lib.Weil.Unramified.SplitHecke
+public import Statements
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.CharP.Basic
+public import Mathlib.Algebra.CharP.Defs
+public import Mathlib.Algebra.Field.Basic
+public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Algebra.Group.Basic
+public import Mathlib.Algebra.Group.Defs
+public import Mathlib.Algebra.Group.DivInvMonoid
+public import Mathlib.Algebra.Group.Monoid
+public import Mathlib.Algebra.Group.Semigroup
+public import Mathlib.Algebra.GroupWithZero.Basic
+public import Mathlib.Algebra.GroupWithZero.Defs
+public import Mathlib.Algebra.GroupWithZero.Nat
+public import Mathlib.Algebra.GroupWithZero.Units.Basic
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.Order.Floor.Defs
+public import Mathlib.Algebra.Order.Monoid.Defs
+public import Mathlib.Algebra.Order.Ring.Defs
+public import Mathlib.Algebra.Order.ZeroLEOne
+public import Mathlib.Algebra.Ring.Defs
+public import Mathlib.Algebra.Ring.Nat
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Basic
+public import Mathlib.Data.Int.Cast.Defs
+public import Mathlib.Data.Nat.Cast.Defs
+public import Mathlib.Data.Nat.Init
+public import Mathlib.Data.ZMod.Defs
+public import Mathlib.NumberTheory.DirichletCharacter.Basic
+public import Mathlib.NumberTheory.LSeries.DirichletContinuation
+public import Mathlib.NumberTheory.LSeries.RiemannZeta
+public import Mathlib.NumberTheory.MulChar.Basic
+public import Mathlib.Order.Basic
+public import Mathlib.Order.Defs.Lattice
+public import Mathlib.Order.Defs.LinearOrder
+public import Mathlib.Order.Defs.PartialOrder
+public import Mathlib.Order.Lattice
+public import Mathlib.Tactic.Attr.Core
+public import Mathlib.Tactic.CancelDenoms.Core
+public import Mathlib.Tactic.Lemma
+public import Mathlib.Tactic.Linarith.Frontend
+public import Mathlib.Tactic.Linarith.Lemmas
+public import Mathlib.Tactic.NormNum.Basic
+public import Mathlib.Tactic.NormNum.Core
+public import Mathlib.Tactic.NormNum.Ineq
+public import Mathlib.Tactic.NormNum.Inv
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring.Basic
+public import Mathlib.Tactic.Ring.Common
+public import Mathlib.Tactic.ToAdditive
+public import Mathlib.Tactic.ToDual
+
+@[expose] public section
 
 /-!
 # From non-vanishing in Re s > 1/2 to zeros on the critical line

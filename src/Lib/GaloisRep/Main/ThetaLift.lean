@@ -1,5 +1,52 @@
-import Lib.SiegelWeil.RallisInner.SharpData
-import Lib.Weil.CompactLift.DefiniteThetaLift
+module
+
+public import Lib.Weil.CompactLift.DefiniteThetaLift
+public import Lib.SiegelWeil.RallisInner.SharpData
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Ring.Int
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Theta lift of an algebraic form to a larger definite unitary group and its Hecke polynomials
@@ -77,7 +124,7 @@ open Matrix Algebra Valued G Gf Polynomial AutChar Set Filter
 of `U(1)` of weight `c`. Then an integral `g` such that `z * D i j` is integral for
 `D = g⁻¹ - 1` lies in `H` and fixes, under the Weil representation, the vacuum translated by
 `z • x`. -/
-private lemma mem_inf_stabilizer_of_integral {m : Type} [Fintype m] [DecidableEq m]
+lemma mem_inf_stabilizer_of_integral {m : Type} [Fintype m] [DecidableEq m]
     {H : Subgroup (Gf E n)} {b : AutChar E} {c : InfinitePlace E → ℤ} (hb : b.HasWeight c 1)
     {x : Matrix m n (𝔸f E)} (hx_int : ∀ (i : m) (j : n), x i j ∈ Ô E) (hx_iso : xᴴ * x = 0)
     {B : Finset (FinPlace E)} (hB_off : stdLevel E n ⊓ trivialOn n (B : Set (FinPlace E)) ≤ H)
@@ -123,7 +170,7 @@ omit [WeilData E] in
 off `{w | 1 < v (z w)}`), and let `D = g⁻¹ - 1`. If for an integral matrix `u` every entry
 `z * D p j + ∑ k, u p k * D k j` is integral, then every entry of `D` is integral: at a place `w`,
 a largest entry of a column of `D` that is not integral would force `z` to be integral at `w`. -/
-private lemma mem_Ô_of_mul_add_sum_mem_Ô {z : 𝔸f E} {g : Gf E n}
+lemma mem_Ô_of_mul_add_sum_mem_Ô {z : 𝔸f E} {g : Gf E n}
     (hg : g ∈ localLevel n {w : FinPlace E | 1 < v (z w)}ᶜ) {D : Matrix n n (𝔸f E)}
     (hD_def : D = g⁻¹.val.val - 1) {u : n → n → 𝔸f E} (hu : ∀ p k : n, u p k ∈ Ô E)
     (h_int : ∀ p j : n, z * D p j + ∑ k : n, u p k * D k j ∈ Ô E) (i j : n) : D i j ∈ Ô E := by
@@ -149,7 +196,7 @@ private lemma mem_Ô_of_mul_add_sum_mem_Ô {z : 𝔸f E} {g : Gf E n}
 the finite adele `z` is integral, and let `D = g⁻¹ - 1`. Unless `g` is integral with every
 entry `z * D i j` integral, the Weil matrix coefficient at `g` of `F`, the vacuum translated by
 `z • x`, is `0`. -/
-private lemma weilMatrixCoeff_finHeisenbergOp_eq_zero {m : Type} [Fintype m] [DecidableEq m]
+lemma weilMatrixCoeff_finHeisenbergOp_eq_zero {m : Type} [Fintype m] [DecidableEq m]
     {b : AutChar E} {x : Matrix m n (𝔸f E)} {ρ : n ↪ m} (hρ : ∀ i : n, x (ρ i) = Pi.single i 1)
     {z : 𝔸f E} {g : Gf E n} (hg : g ∈ localLevel n {w : FinPlace E | 1 < v (z w)}ᶜ)
     {F : 𝒮 ((stdSpace E n).hom (stdSpace E m))}
@@ -274,7 +321,7 @@ satisfy `R' X = R (μ * X) * qPochhammer w.q s (ν * X)` (`qPochhammer w.q s Y` 
 `l < s` of factors linear in `q_w ^ l * Y`), where `R` is built from `t` and `R'` from `t'`, and let
 `μ * a = 1` and `θ l = q_w ^ l * ν * a` for `l < s`. Then the second Hecke polynomial, with its
 roots multiplied by `a`, is the first one times `∏ l < s, (X - θ l)`. -/
-private lemma scaleRoots_heckePoly_eq (w : FinPlace E) {s : ℕ} {t t' : ℕ → ℂ} {μ ν a : ℂ}
+lemma scaleRoots_heckePoly_eq (w : FinPlace E) {s : ℕ} {t t' : ℕ → ℂ} {μ ν a : ℂ}
     (θ : Fin s → ℂ)
     (h_deg : (heckePoly w.q (card (Fin (card n + s))) t').natDegree = card (Fin (card n + s)))
     (h_eigval : ∀ X : ℂ, heckePolyEval (Fin (card n + s)) w t' X =
@@ -300,7 +347,7 @@ omit [WeilData E] [DecidableEq n] in
 and `0` above. Then in rank `card n` the weight `(κ, e)` is also `(κ', c + κ' (card n))`, so a
 parameter `l` of `(κ, e)` in rank `card n` and a parameter `l'` of `(κ', 0)` in rank `card n + s`
 correspond. -/
-private lemma paramsCorrespond_of_isHCParam {κ κ' : InfinitePlace E → ℕ → ℕ}
+lemma paramsCorrespond_of_isHCParam {κ κ' : InfinitePlace E → ℕ → ℕ}
     {e c : InfinitePlace E → ℤ} {s : ℕ} (hc : c ≤ e)
     (hκ : κ' = fun (v : InfinitePlace E) (h : ℕ) ↦
       if h < card n then κ v h else if h = card n then (e v - c v).toNat else 0)
@@ -327,7 +374,7 @@ omit [DecidableEq n] in
 `b.frobValue (Fin (card n + s)) w` (scalars at `w` built from powers of `√q_w` and values at a
 uniformiser) and multiplied by the value at `w` of the algebraic Hecke character
 `hb.toAlgebraic s s`, is `1`. Here `b` is a character of `U(1)` of weight `c`. -/
-private lemma frobValue_div_mul_heckeCoeff_eq_one {b : AutChar E} {c : InfinitePlace E → ℤ}
+lemma frobValue_div_mul_heckeCoeff_eq_one {b : AutChar E} {c : InfinitePlace E → ℤ}
     (hb : b.HasWeight c 1) (s : ℕ) (w : FinPlace E) :
     w.q ^ s * frobValue 1 n w / b.frobValue (Fin (card n + s)) w *
       heckeCoeff (hb.toAlgebraic s s).val.fst ∅ w = 1 := by
@@ -340,7 +387,7 @@ omit [DecidableEq n] in
 /-- For `l < s`, the value at `w` of the algebraic Hecke character `hb.toAlgebraic (card n + s)
 (s - l)` is `q_w ^ l * frobValue 1 n w` times that of `hb.toAlgebraic s s`. Here `b` is a character
 of `U(1)` of weight `c`. -/
-private lemma heckeCoeff_toAlgebraic_eq {b : AutChar E} {c : InfinitePlace E → ℤ}
+lemma heckeCoeff_toAlgebraic_eq {b : AutChar E} {c : InfinitePlace E → ℤ}
     (hb : b.HasWeight c 1) {s : ℕ} (w : FinPlace E) (l : Fin s) :
     heckeCoeff (hb.toAlgebraic (card n + s) (s - l)).val.fst ∅ w =
       w.q ^ (l : ℕ) * frobValue 1 n w * heckeCoeff (hb.toAlgebraic s s).val.fst ∅ w := by
@@ -352,7 +399,7 @@ a character of `U(1)` of weight `c`, `v` an edge from type `l` to type `l'` (`Is
 for `b` and a level `J` (`IsSharp`), and `2 * card n < card n + s`. If the algebraic form of `y`
 is not zero and is fixed by `J`, then the algebraic form of the lift of `y` by `v ⊗ Ψ` is not
 zero. -/
-private lemma toAlgForm_formLift_ne_zero {κ κ' : InfinitePlace E → ℕ → ℕ}
+lemma toAlgForm_formLift_ne_zero {κ κ' : InfinitePlace E → ℕ → ℕ}
     {e c : InfinitePlace E → ℤ} {s : ℕ} {b : AutChar E} (hb : b.HasWeight c 1)
     {l : InfinitePlace E → n → ℤ} {l' : InfinitePlace E → Fin (card n + s) → ℤ}
     (hl : IsHCParam (n := n) κ e l) (hl' : IsHCParam (n := Fin (card n + s)) κ' 0 l')
@@ -384,7 +431,7 @@ omit [DecidableEq n] in
 at `w` (`HasHeckePolyAt`), and `Q` with its roots multiplied by the value at `w` of
 `hb.toAlgebraic s s` is `heckePoly w.q (card n) t` times `∏ l < s, (X - θ l)`, where `θ l` is the
 value at `w` of `hb.toAlgebraic (card n + s) (s - l)`. -/
-private lemma exists_hasHeckePolyAt_scaleRoots_eq {κ' : InfinitePlace E → ℕ → ℕ} {s : ℕ}
+lemma exists_hasHeckePolyAt_scaleRoots_eq {κ' : InfinitePlace E → ℕ → ℕ} {s : ℕ}
     {b : AutChar E} {c : InfinitePlace E → ℤ} (hb : b.HasWeight c 1) {w : FinPlace E}
     (hw : star w ≠ w) {t : ℕ → ℂ}
     {F : Gf E (Fin (card n + s)) → WeylIndex (Fin (card n + s)) κ' → ℂ} (hF_ne : F ≠ 0)

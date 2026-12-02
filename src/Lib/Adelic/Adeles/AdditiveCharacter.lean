@@ -1,6 +1,48 @@
-import Lib.Adelic.Adeles.Basic
-import Lib.General.Measure.IdempotentKernel
-import Lib.General.Groups.CongruenceSubgroups
+module
+
+public import Lib.Adelic.Adeles.Basic
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.Measure.IdempotentKernel
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Classes.RatCast
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.AC
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Analysis.Complex.Circle
+public import Mathlib.Analysis.Normed.Field.UnitBall
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Dynamics.FixedPoints.Topology
+public import Mathlib.Tactic.FieldSimp.Lemmas
+
+@[expose] public section
 
 /-!
 # The additive character, Haar measures and the rational lattice in the adeles
@@ -237,6 +279,7 @@ open NumberField MeasureTheory InfinitePlace IsTotallyComplex Metric Matrix Quot
 open scoped Pointwise
 
 namespace New
+open scoped Pointwise
 
 /-- A complex embedding `φ` is the chosen embedding `Φ` of its place or the conjugate of it. -/
 lemma Φ_mk_eq_or_star_eq {E : Type*} [Field E] [PlaceEmbedding E] (φ : E →+* ℂ) :

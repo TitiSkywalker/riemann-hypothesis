@@ -1,9 +1,42 @@
-import Lib.Adelic.Adeles.Basic
-import Lib.General.Measure.IdempotentKernel
-import Lib.General.Groups.CongruenceSubgroups
-import Lib.Cohomology.Hodge.DiagonalClass
-import Lib.Cohomology.Hodge.Kunneth
-import Lib.General.Algebra.MultivariatePolynomials
+module
+
+public import Lib.Adelic.Adeles.Basic
+public import Lib.General.Measure.IdempotentKernel
+public import Lib.General.Algebra.MultivariatePolynomials
+public import Lib.Cohomology.Hodge.Kunneth
+public import Lib.Cohomology.Hodge.DiagonalClass
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Batteries.Tactic.Congr
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Reduced coincidences and the fixed point formula in Hodge cohomology
@@ -503,7 +536,7 @@ omit [CharZero k] in
 /-- Carrying a chart expression along a map of algebras. Let `A` be a chart of `X` and `v` a map
 from `W` to `X`. If `χ` expresses the point `v y` in the coordinates of `A`, then `χ` followed by
 `α : B ⟶ C` expresses the point `v (α y)`. -/
-private lemma map_comp_map_point_eq_app_map_of_map_point_eq {E : Type} [Field E] [Algebra k E]
+lemma map_comp_map_point_eq_app_map_of_map_point_eq {E : Type} [Field E] [Algebra k E]
     {W : CommAlg E ⥤ Type 1} {A : EtaleChart d X} {v : W ⟶ restrictAlg k E ⋙ X} {B C : CommAlg E}
     {χ : A.coordRing ⟶ (restrictAlg k E).obj B} {y : W.obj B}
     (h_map : X.map χ A.point = v.app B y) (α : B ⟶ C) :
@@ -516,7 +549,7 @@ omit [CharZero k] in
 of `u` and `c` come from a point of the finite set `s`. Then `scaledGraph t u c` maps the
 square-zero points of the complement `offPoints s` of `s` into the complement `offDiagonal X` of
 the diagonal. -/
-private lemma offPoints_whisker_le_preimage_scaledGraph [IsSeparatedFunctor X] {E : Type} [Field E]
+lemma offPoints_whisker_le_preimage_scaledGraph [IsSeparatedFunctor X] {E : Type} [Field E]
     [CharZero E] [Algebra k E] {W : CommAlg E ⥤ Type 1} (u c : W ⟶ restrictAlg k E ⋙ X)
     (s : Finset (W.obj (of E E))) (t : E)
     (h_field : ∀ K : CommAlg E, IsField K → ∀ x : W.obj K, c.app K x = u.app K x →
@@ -539,7 +572,7 @@ coordinates `xᵢ` of `A`, `f` is their difference, `ν` a section of
 `a.coordRing ⊕ a.coordRing ^ d → a.coordRing`, and `t du - dc = Q (du - dc)` at
 `w = W.map ζ a.point` (as in `HasJacobianRatio`). Then `ζ` kills
 `t (ν (φ xᵢ))ⱼ - (ν (ψ xᵢ))ⱼ - ∑ l, Q i l (ν (f l))ⱼ` for all `i`, `j`. -/
-private lemma apply_tangent_sub_sum_eq_zero {E : Type} [Field E] [Algebra k E]
+lemma apply_tangent_sub_sum_eq_zero {E : Type} [Field E] [Algebra k E]
     {W : CommAlg E ⥤ Type 1} {u c : W ⟶ restrictAlg k E ⋙ X} {t : E} {A : EtaleChart d X}
     {a : EtaleChart d W} {ζ : a.coordRing ⟶ of E E}
     {φ ψ : A.coordRing ⟶ (restrictAlg k E).obj a.coordRing}
@@ -579,7 +612,7 @@ diagonal) is the symbol of the coordinate differences of the chart `A`; `lift u 
 out `w = W.map ζ a.point` and generates `ker ζ`; `m` is the Jacobian ratio at `w`. Then on `a`,
 relative to the complement of `w`, `δ.baseChange` (`δ` read on `E`-algebras through
 `restrictAlg k E`) pulls back along `scaledGraph t u c` to `m • [df / f]`. -/
-private lemma map_pointMap_map_scaledGraph_eq_smul_symbolClass [IsSeparatedFunctor X] {E : Type}
+lemma map_pointMap_map_scaledGraph_eq_smul_symbolClass [IsSeparatedFunctor X] {E : Type}
     [Field E] [CharZero E] [Algebra k E] {W : CommAlg E ⥤ Type 1} {u c : W ⟶ restrictAlg k E ⋙ X}
     {s : Finset (W.obj (of E E))} {t m : E} {δ : HodgeH (relFreeAb (offDiagonal X)) d}
     {A : EtaleChart d X} {O : Subfunctor (X ⊗ X)} (hO : IsOpenSubfunctor O)
@@ -847,7 +880,7 @@ lemma exists_isPointSum_singleton [HasAtlas d X] (z : X.obj (of k k)) :
 
 /-- If `X` has an atlas of dimension `d`, the class of every `k`-point `z` of `X` is the pull-back
 of one class `δ` on `X × X` along `x ↦ (z, x)`. -/
-private lemma exists_map_lift_constMap_eq_pointClass [HasAtlas d X] :
+lemma exists_map_lift_constMap_eq_pointClass [HasAtlas d X] :
     ∃ δ : HodgeH (freeAb.obj (X ⊗ X)) d, ∀ z : X.obj (of k k),
       HodgeH.map (freeAb.map (lift (constMap z) (𝟙 X))) δ = pointClass d z := by
   obtain ⟨δ, hδ⟩ := exists_diagonal_pointClass (d := d) (X := X)

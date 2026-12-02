@@ -1,4 +1,49 @@
-import Lib.Cohomology.Etale.DenseSubfunctors
+module
+
+public import Lib.Cohomology.Etale.DenseSubfunctors
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Tactic.Congr
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Fin.Basic
+public import Init.Data.Function
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.RingTheory.Etale.Basic
+public import Mathlib.RingTheory.Etale.Kaehler
+public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+public import Mathlib.RingTheory.Kaehler.Basic
+public import Mathlib.RingTheory.Kaehler.Polynomial
+public import Mathlib.RingTheory.Localization.Away.AdjoinRoot
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.RingHom.Etale
+public import Mathlib.RingTheory.Smooth.Basic
+public import Mathlib.RingTheory.TensorProduct.IsBaseChangeFree
+public import Mathlib.RingTheory.TotallySplit
+public import Mathlib.RingTheory.Unramified.Basic
+public import Mathlib.RingTheory.Unramified.Finite
+
+@[expose] public section
 
 /-!
 # Functors of points on algebras: open subfunctors, étale charts, atlases, charted schemes
@@ -870,7 +915,7 @@ lemma EtaleChart.exists_eq_iff_coordinate_eq (a : EtaleChart d X) :
     have h_elem : productMap p' q' (elem (MvPolynomial (Fin d) k) a.coordRing) =
         ∑ j ∈ T, p j.1 * q j.2 := by
       simp [hT]
-      rfl
+      all_goals rfl
     refine hom_ext (ext fun s ↦ h_unit.mul_right_cancel ?_)
     calc p s * ∑ j ∈ T, p j.1 * q j.2
       _ = productMap p' q' ((s ⊗ₜ 1) * elem (MvPolynomial (Fin d) k) a.coordRing) := by

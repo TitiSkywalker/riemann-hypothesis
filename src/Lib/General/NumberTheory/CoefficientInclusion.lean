@@ -1,4 +1,24 @@
-import Lib.General.NumberTheory.GaussValuation
+module
+
+public import Lib.General.NumberTheory.GaussValuation
+public import Aesop.BuiltinRules
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Subtype.Order
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.TacticsExtra
+
+@[expose] public section
 
 /-!
 # Coefficient rings inside the ring of all integral elements

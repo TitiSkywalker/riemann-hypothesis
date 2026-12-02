@@ -1,15 +1,61 @@
-import Lib.Adelic.Adeles.LocalFactors
-import Lib.ClassField.Local.ArtinMap
-import Lib.General.NumberTheory.ImaginaryQuadraticField
-import Lib.Shimura.ComplexTheta.AppellHumbertData
-import Lib.Adelic.Unitary.CongruenceLevels
-import Lib.ClassField.LocalDuality.DualityInequality
-import Lib.ClassField.Places.TameInertia
-import Lib.General.Analysis.FiniteFourier
-import Lib.Weil.Construction.WeilData
-import Lib.PadicComparison.Descent.TestCategory
-import Lib.PadicHodge.BlochKato
-import Lib.PadicHodge.Crystalline.Regularity
+module
+
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.PadicComparison.Descent.TestCategory
+public import Lib.ClassField.Local.ArtinMap
+public import Lib.Adelic.Adeles.LocalFactors
+public import Lib.PadicHodge.BlochKato
+public import Lib.PadicHodge.Crystalline.Regularity
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Coprime
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSemiringAdapter
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Envelope
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Nat
+public import Init.GrindInstances.Ring.Nat
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Lean.Meta.Tactic.NormCast
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Classes of Galois lattices, pairings and local duality for crystalline cocycles

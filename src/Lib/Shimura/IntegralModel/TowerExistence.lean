@@ -1,6 +1,38 @@
-import Lib.General.Combinatorics
-import Lib.Shimura.CongruenceRelation.HeckeNeighbours
-import Lib.Shimura.IntegralModel.BallImmersion
+module
+
+public import Lib.General.Combinatorics
+public import Lib.Shimura.CongruenceRelation.HeckeNeighbours
+public import Lib.Shimura.IntegralModel.BallImmersion
+public import Aesop.BuiltinRules
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finsupp.Pointwise
+
+@[expose] public section
 
 /-!
 # Existence of the model: the tower of Kuga–Sato covers with its congruence relation
@@ -296,7 +328,7 @@ variable {E : Type} [Field E] [CMBase E] {R : Subalgebra (𝓞 E) E}
 
 /-- The finite quotient of `levelGU D.Index D.level` by the normal core of its subgroup of level
 `M`: the deck group of a cover of the tower in `New.Variety.exists_model`. -/
-private abbrev TowerQuot (D : PEL E) (M : nonZeroDivisors (𝓞 E)) : Type :=
+abbrev TowerQuot (D : PEL E) (M : nonZeroDivisors (𝓞 E)) : Type :=
   levelGU D.Index D.level ⧸ ((levelGU D.Index (M : 𝓞 E)).subgroupOf
     (levelGU D.Index D.level)).normalCore
 
@@ -304,7 +336,7 @@ open scoped Classical in
 /-- The pairs `(𝔪, κ * g)` that define the cover of level `i` in `New.Variety.exists_model`: `κ`
 runs over `New.Variety.TowerQuot D M` (through the chosen representative `out`) and `(𝔪, g)` over
 `i`, `(1, 1)` and `(M, 1)`. -/
-private noncomputable abbrev towerPairs (D : PEL E) (M : nonZeroDivisors (𝓞 E))
+noncomputable abbrev towerPairs (D : PEL E) (M : nonZeroDivisors (𝓞 E))
     (i : Finset (nonZeroDivisors (𝓞 E) × GUPlus E D.Index))
     (j : TowerQuot D M × ↥(insert (M, 1) (insert 1 i))) :
     nonZeroDivisors (𝓞 E) × GUPlus E D.Index :=
@@ -314,7 +346,7 @@ open scoped Classical in
 /-- On the cover `C` of level `i` with pairs `New.Variety.towerPairs D M i`, the factor `(⟦κ⟧, x)`
 of the point of `a` may be computed with the representative `κ` instead of the chosen one: the two
 differ by an element of level `M`, which `hM` conjugates into the level of every pair. -/
-private lemma UniversalFamily.GraphClosure.point_comp_proj_towerPairs
+lemma UniversalFamily.GraphClosure.point_comp_proj_towerPairs
     {M : nonZeroDivisors (𝓞 E)} {i : Finset (nonZeroDivisors (𝓞 E) × GUPlus E D.Index)}
     (hM : ∀ x ∈ insert (M, 1) (insert 1 i), ∀ k ∈ levelGU D.Index (M : 𝓞 E),
       (x.2 : GL D.Index (𝔸f E))⁻¹ * k * x.2 ∈ levelGU D.Index D.level ⊓ levelGU D.Index x.1)
@@ -332,7 +364,7 @@ private lemma UniversalFamily.GraphClosure.point_comp_proj_towerPairs
 open scoped Classical in
 /-- The element `κ` of `levelGU D.Index D.level` acts on the cover `C` of level `i` by a map `p`
 that permutes the factors, `(q, x) ↦ (κ⁻¹ q, x)`, and translates complex points by `κ⁻¹`. -/
-private lemma UniversalFamily.GraphClosure.exists_deck_towerPairs
+lemma UniversalFamily.GraphClosure.exists_deck_towerPairs
     {M : nonZeroDivisors (𝓞 E)} {i : Finset (nonZeroDivisors (𝓞 E) × GUPlus E D.Index)}
     (hM : ∀ x ∈ insert (M, 1) (insert 1 i), ∀ k ∈ levelGU D.Index (M : 𝓞 E),
       (x.2 : GL D.Index (𝔸f E))⁻¹ * k * x.2 ∈ levelGU D.Index D.level ⊓ levelGU D.Index x.1)
@@ -351,7 +383,7 @@ open scoped Classical in
 then `κ` and `κ'` have the same class in `New.Variety.TowerQuot D M`. Compare the factors
 `(⟦κ * q⁻¹⟧, (M, 1))`: the isomorphism between the two translates is an automorphism of level
 `D.level`, hence trivial as the level is neat. -/
-private lemma UniversalFamily.GraphClosure.eq_of_point_comp_deck_eq
+lemma UniversalFamily.GraphClosure.eq_of_point_comp_deck_eq
     (hN : IsNeat D.Index D.level) {M : nonZeroDivisors (𝓞 E)}
     {i : Finset (nonZeroDivisors (𝓞 E) × GUPlus E D.Index)}
     (hM : ∀ x ∈ insert (M, 1) (insert 1 i), ∀ k ∈ levelGU D.Index (M : 𝓞 E),

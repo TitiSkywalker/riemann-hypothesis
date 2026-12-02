@@ -1,5 +1,36 @@
-import Lib.Adelic.Landherr
-import Lib.Weil.MixedModel.ThetaInvariance
+module
+
+public import Lib.Adelic.Landherr
+public import Lib.Weil.MixedModel.ThetaInvariance
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Order.Lemmas
+public import Init.Data.Sum.Basic
+public import Init.Data.Sum.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Init.TacticsExtra
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Independence of the theta functional of the chosen group element; transport and sums
@@ -96,7 +127,7 @@ lemma exists_mapsTo_ratVectors : ∃ g : G E s, ∀ γ ∈ V.ratVectors, g • �
   exact ⟨a *ᵥ y, by simp [hx, adeleMatrix, RingHom.map_mulVec, vecAtPoint, comp_def]⟩
 
 /-- Entry `j` of `M *ᵥ (column i of N)` is the entry `(j, i)` of `M * N`. -/
-private lemma _root_.Matrix.mulVec_col_apply_eq_mul_apply {R m n o : Type*} [Fintype n]
+lemma _root_.Matrix.mulVec_col_apply_eq_mul_apply {R m n o : Type*} [Fintype n]
     [NonUnitalNonAssocSemiring R] (M : Matrix m n R) (N : Matrix n o R) (i : o) (j : m) :
     (M *ᵥ N.col i) j = (M * N) j i :=
   rfl

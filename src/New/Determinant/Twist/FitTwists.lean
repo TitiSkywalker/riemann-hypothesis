@@ -1,6 +1,41 @@
-import New.OneLift.HeckeValues.CharacterLiftNorm
-import New.OneLift.TestedForms
-import New.Reduction.Lattices.Heights
+module
+
+public import New.Reduction.Lattices.Heights
+public import New.OneLift.TestedForms
+public import New.OneLift.HeckeValues.CharacterLiftNorm
+public import Aesop.BuiltinRules
+public import Init.BinderPredicates
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Order
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Coprime
+public import Init.Data.Zero
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Omega.Logic
+public import Init.Prelude
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.AutomorphicForms.Basic
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.ClassField.Avatar.HeckeBaseChange
+public import Lib.ClassField.HeckeCharacter.Basic
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.Speed
+
+@[expose] public section
 
 /-!
 # The ratio of twisted to untwisted Hecke L-values, main pairs and regular families of twists

@@ -1,5 +1,39 @@
-import Lib.Cohomology.Hodge.CupProduct
-import Lib.General.Geometry.EtaleCharts
+module
+
+public import Lib.Cohomology.Hodge.CupProduct
+public import Lib.General.Geometry.EtaleCharts
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Init.Classical
+public import Init.Coe
+public import Init.Conv
+public import Init.Core
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.List.Basic
+public import Init.Data.List.OfFn
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Norm
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Data.Set.PowersetCard
+public import Mathlib.LinearAlgebra.CliffordAlgebra.Basic
+public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
+public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
+public import Mathlib.Order.Hom.PowersetCard
+public import Mathlib.RingTheory.Flat.TorsionFree
+
+@[expose] public section
 
 /-!
 # Hodge cohomology on algebras with free modules; universal points of charts
@@ -83,17 +117,17 @@ instance : Category (HodgeTest k) where
   id _ := ⟨𝟙 _, .id⟩
   comp f g := ⟨f.1 ≫ g.1, g.2.toAddHom.comp f.2.toAddHom, by simp⟩
 
-private lemma HodgeTest.id_fst (P : HodgeTest k) : (𝟙 P : P ⟶ P).1 = 𝟙 P.baseAlg := rfl
+lemma HodgeTest.id_fst (P : HodgeTest k) : (𝟙 P : P ⟶ P).1 = 𝟙 P.baseAlg := rfl
 
-private lemma HodgeTest.id_snd_apply (P : HodgeTest k) (x : P.Index → P.baseAlg) :
+lemma HodgeTest.id_snd_apply (P : HodgeTest k) (x : P.Index → P.baseAlg) :
     (𝟙 P : P ⟶ P).2 x = x := rfl
 
-private lemma HodgeTest.comp_fst {P Q R : HodgeTest k} (f : P ⟶ Q) (g : Q ⟶ R) :
+lemma HodgeTest.comp_fst {P Q R : HodgeTest k} (f : P ⟶ Q) (g : Q ⟶ R) :
     (f ≫ g).1 = f.1 ≫ g.1 := rfl
 
 /-- The semilinear map of a composite of morphisms of pairs is the composite of the semilinear
 maps. -/
-private lemma HodgeTest.comp_snd_apply {P Q R : HodgeTest k} (f : P ⟶ Q) (g : Q ⟶ R)
+lemma HodgeTest.comp_snd_apply {P Q R : HodgeTest k} (f : P ⟶ Q) (g : Q ⟶ R)
     (x : P.Index → P.baseAlg) : (f ≫ g).2 x = g.2 (f.2 x) := rfl
 
 /-! ### Functors on pairs: square-zero extension and exterior algebra -/
@@ -187,7 +221,7 @@ lemma exteriorMap_formBasis (f : P ⟶ Q) (j : P.Index ↪o Q.Index)
   simp [basis_apply_ofCard, h_basis, comp_def, ιMulti_family, Set.powersetCard.ofFinEmbEquiv,
     ιMulti_apply, map_list_prod, ← h_enum]
 
-private lemma HodgeTest.withIndex_map_snd_single (i : ι) :
+lemma HodgeTest.withIndex_map_snd_single (i : ι) :
     ((withIndex ι).map f).2 (single i 1) = single i 1 := by
   show f ∘ single i 1 = single i 1
   grind
@@ -225,13 +259,13 @@ lemma HodgeTest.hom_ext {f g : P ⟶ Q} (h_ring : f.1 = g.1)
   obtain rfl : m = m' := (basisFun P.baseAlg P.Index).ext fun i ↦ by simpa using h_basis i
   rfl
 
-private lemma HodgeTest.snd_sqZeroExt_map_apply (f : P ⟶ Q) (x : sqZeroExt.obj P) :
+lemma HodgeTest.snd_sqZeroExt_map_apply (f : P ⟶ Q) (x : sqZeroExt.obj P) :
     (sqZeroExt.map f x).snd = f.2 x.snd := rfl
 
 private lemma HodgeTest.baseProj_apply (C : HodgeTest k) (x : sqZeroExt.obj C) :
     C.baseProj x = x.fst := rfl
 
-private lemma HodgeTest.sqZeroExt_map_comp_baseProj (f : P ⟶ Q) :
+lemma HodgeTest.sqZeroExt_map_comp_baseProj (f : P ⟶ Q) :
     sqZeroExt.map f ≫ Q.baseProj = P.baseProj ≫ f.1 := rfl
 
 /-! ### Hodge cohomology, scaling, localisation and base change -/
@@ -326,7 +360,7 @@ variable {k : Type} [Field k] {d : ℕ} {X : CommAlg k ⥤ Type 1} (a : EtaleCha
 /-- Étale maps lift uniquely along square-zero extensions, so exactly one k-algebra map u :
 a.coordRing → a.coordRing ⊕ a.coordRing^d lifts the identity and sends each coordinate x_i to (x_i,
 e_i). -/
-private lemma EtaleChart.existsUnique_univPoint :
+lemma EtaleChart.existsUnique_univPoint :
     ∃! u : a.coordRing ⟶ HodgeTest.sqZeroExt.obj ⟨a.coordRing, Fin d⟩,
       u ≫ baseProj ⟨a.coordRing, Fin d⟩ = 𝟙 a.coordRing ∧
         ∀ i : Fin d, u (a.coordinate i) = (a.coordinate i, single i 1) :=
@@ -340,11 +374,11 @@ e_i is the i-th basis vector of R^d. These two conditions determine u. -/
 def EtaleChart.univPoint : a.coordRing ⟶ HodgeTest.sqZeroExt.obj ⟨a.coordRing, Fin d⟩ :=
   (EtaleChart.existsUnique_univPoint a).exists.choose
 
-private lemma EtaleChart.univPoint_comp_baseProj :
+lemma EtaleChart.univPoint_comp_baseProj :
     a.univPoint ≫ baseProj ⟨a.coordRing, Fin d⟩ = 𝟙 a.coordRing :=
   (EtaleChart.existsUnique_univPoint a).exists.choose_spec.left
 
-private lemma EtaleChart.univPoint_coordinate (i : Fin d) :
+lemma EtaleChart.univPoint_coordinate (i : Fin d) :
     a.univPoint (a.coordinate i) = (a.coordinate i, single i 1) :=
   (EtaleChart.existsUnique_univPoint a).exists.choose_spec.right i
 

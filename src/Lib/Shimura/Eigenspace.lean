@@ -1,9 +1,46 @@
-import Lib.Cohomology.WoodsHole
-import Lib.PadicComparison.CrystallineFrobenius
-import Lib.GaloisRep.Main.Defs
-import Lib.PadicHodge.Limit.CrystallineLimit
-import Lib.Shimura.CongruenceRelation.EichlerShimura
-import Lib.Shimura.Transfer.Lefschetz
+module
+
+public import Lib.GaloisRep.Main.Defs
+public import Lib.PadicHodge.Limit.CrystallineLimit
+public import Lib.Shimura.Transfer.Lefschetz
+public import Lib.Cohomology.WoodsHole
+public import Lib.Shimura.CongruenceRelation.EichlerShimura
+public import Lib.PadicComparison.CrystallineFrobenius
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Util.ExtendedBinder
+public import Init.ByCases
+public import Init.Classical
+public import Init.Conv
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.LemmasAux
+public import Init.Data.List.Basic
+public import Init.Data.List.Lemmas
+public import Init.Data.List.Notation
+public import Init.Data.NeZero
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Eigenquotients for Hecke eigensystems and the Galois representations they cut out

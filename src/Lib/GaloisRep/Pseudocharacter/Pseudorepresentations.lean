@@ -1,5 +1,41 @@
-import Lib.GaloisRep.Pseudocharacter.SemisimpleRepresentations
-import Lib.General.NumberTheory.PadicLimitsValuation
+module
+
+public import Lib.GaloisRep.Pseudocharacter.SemisimpleRepresentations
+public import Lib.General.NumberTheory.PadicLimitsValuation
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Homo.Fin
+public import Init.Grind.Norm
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Spanning criteria, limits of traces and pseudorepresentations
@@ -61,12 +97,12 @@ section ResidualIrreducibility
 open Matrix IsLocalRing Fintype Module Submodule Set End
 
 /-- The coordinates of a matrix in the standard basis are its entries. -/
-private lemma Matrix.stdBasis_repr_apply {R m : Type*} [CommRing R] [Fintype m]
+lemma Matrix.stdBasis_repr_apply {R m : Type*} [CommRing R] [Fintype m]
     (M : Matrix m m R) (i j : m) : (stdBasis R m m).repr M (i, j) = M i j :=
   rfl
 
 /-- In a group, if `x ^ q = y⁻¹ * x * y`, then `x * y ^ k = y ^ k * x ^ q ^ k` for every `k`. -/
-private lemma mul_pow_eq_pow_mul_pow_pow_of_pow_eq_inv_mul_mul {M : Type*} [Group M] {x y : M}
+lemma mul_pow_eq_pow_mul_pow_pow_of_pow_eq_inv_mul_mul {M : Type*} [Group M] {x y : M}
     {q : ℕ} (h : x ^ q = y⁻¹ * x * y) (k : ℕ) : x * y ^ k = y ^ k * x ^ q ^ k := by
   induction k with
   | zero => simp
@@ -78,7 +114,7 @@ private lemma mul_pow_eq_pow_mul_pow_pow_of_pow_eq_inv_mul_mul {M : Type*} [Grou
 
 /-- Let `R : G →* M` be a homomorphism of groups and `R (γ * φ ^ d) = R (φ ^ d * γ)`. Then every
 `R (φ ^ a * γ ^ b)` commutes with `R (φ⁻¹ ^ d)`. -/
-private lemma commute_map_pow_mul_pow_map_inv_pow {G M : Type*} [Group G] [Group M] (R : G →* M)
+lemma commute_map_pow_mul_pow_map_inv_pow {G M : Type*} [Group G] [Group M] (R : G →* M)
     {γ φ : G} {d : ℕ} (h_comm : R (γ * φ ^ d) = R (φ ^ d * γ)) (a b : ℕ) :
     Commute (R (φ ^ a * γ ^ b)) (R (φ⁻¹ ^ d)) := by
   have h_γ : Commute (R γ) (R (φ ^ d)) := by simpa only [map_mul, commute_iff_eq] using h_comm
@@ -88,7 +124,7 @@ private lemma commute_map_pow_mul_pow_map_inv_pow {G M : Type*} [Group G] [Group
 /-- If the differences `ζ ^ q ^ i - ζ ^ q ^ j` for distinct `i, j < d` have norm `1`, then the
 residues of the `ζ ^ q ^ i`, `i < d`, are pairwise distinct: a difference of norm `1` is a unit of
 `O`, so its residue is not zero. -/
-private lemma New.injective_residue_pow_pow_of_norm_sub_eq_one {ℓ : ℕ} [ThePrime ℓ]
+lemma New.injective_residue_pow_pow_of_norm_sub_eq_one {ℓ : ℕ} [ThePrime ℓ]
     {O : CoeffRing ℓ} {ζ : ↑O} {q d : ℕ}
     (h_dist : ∀ i < d, ∀ j < d, i ≠ j → ‖ζ.val ^ q ^ i - ζ ^ q ^ j‖ = 1) :
     Function.Injective fun j : Fin d ↦ residue O ζ ^ q ^ (j : ℕ) := by
@@ -100,7 +136,7 @@ private lemma New.injective_residue_pow_pow_of_norm_sub_eq_one {ℓ : ℕ} [TheP
 
 /-- A square matrix that commutes with every member of a family spanning all matrices is a scalar
 multiple of `1`. -/
-private lemma Matrix.exists_eq_smul_one_of_commute_of_span_eq_top {R n ι : Type*} [CommRing R]
+lemma Matrix.exists_eq_smul_one_of_commute_of_span_eq_top {R n ι : Type*} [CommRing R]
     [Fintype n] [DecidableEq n] {v : ι → Matrix n n R} (h_span : Submodule.span R (range v) = ⊤)
     {M : Matrix n n R} (h_comm : ∀ i : ι, Commute (v i) M) : ∃ α : R, M = α • 1 := by
   have h_scalar : M ∈ range (scalar n) := by
@@ -337,10 +373,10 @@ lemma IsApproximatingMonoid.tendstoUniformly_eval {P : Type*} {s : Set.Ioi (0 : 
 noncomputable def newtonPoly : ℕ → ℕ → MvPolynomial ℕ k :=
   Nat.rec 1 fun j b m ↦ X m * b 1 - j • b (m + 1)
 
-private lemma newtonPoly_zero (m : ℕ) : newtonPoly 0 m = (1 : MvPolynomial ℕ k) := rfl
+lemma newtonPoly_zero (m : ℕ) : newtonPoly 0 m = (1 : MvPolynomial ℕ k) := rfl
 
 /-- The recursion that defines `newtonPoly`. -/
-private lemma newtonPoly_succ (j m : ℕ) :
+lemma newtonPoly_succ (j m : ℕ) :
     newtonPoly (j + 1) m = (X m * newtonPoly j 1 - j • newtonPoly j (m + 1) : MvPolynomial ℕ k) :=
   rfl
 
@@ -386,7 +422,7 @@ lemma eval_newtonPoly (s : Multiset k) :
 /-- Let `τ` be a linear form on a `k`-algebra `A` and `y : A` with `y ^ (m + 1) = l ^ m • y` for all
 `m`. At the values `τ (y ^ i)`, the Newton polynomial `newtonPoly (j + 1) (m + 1)` takes the value
 `l ^ m` times the product of `τ y - i * l` over `i ≤ j`. -/
-private lemma eval_newtonPoly_eq_pow_mul_prod_of_pow_succ_eq_smul {A : Type*} [Ring A] [Algebra k A]
+lemma eval_newtonPoly_eq_pow_mul_prod_of_pow_succ_eq_smul {A : Type*} [Ring A] [Algebra k A]
     (τ : A →ₗ[k] k) {l : k} {y : A} (hy : ∀ m : ℕ, y ^ (m + 1) = l ^ m • y) (j : ℕ) :
     ∀ m : ℕ, eval (fun i : ℕ ↦ τ (y ^ i)) (newtonPoly (j + 1) (m + 1)) =
       l ^ m * ∏ i ∈ range (j + 1), (τ y - i * l) := by
@@ -403,7 +439,7 @@ private lemma eval_newtonPoly_eq_pow_mul_prod_of_pow_succ_eq_smul {A : Type*} [R
 /-- Let `τ` be a linear form on a `k`-algebra `A` and `y : A` with `y ^ (m + 1) = l ^ m • y` for all
 `m`. If the Newton polynomial `newtonPoly (d + 1) 1` vanishes at the values `τ (y ^ i)`, then
 `τ y = j * l` for some natural number `j`. -/
-private lemma exists_eq_nat_mul_of_eval_newtonPoly_eq_zero {A : Type*} [Ring A] [Algebra k A]
+lemma exists_eq_nat_mul_of_eval_newtonPoly_eq_zero {A : Type*} [Ring A] [Algebra k A]
     (τ : A →ₗ[k] k) {l : k} {y : A} (hy : ∀ m : ℕ, y ^ (m + 1) = l ^ m • y) {d : ℕ}
     (h_zero : eval (fun i : ℕ ↦ τ (y ^ i)) (newtonPoly (d + 1) 1) = 0) :
     ∃ j : ℕ, τ y = j * l := by
@@ -415,7 +451,7 @@ private lemma exists_eq_nat_mul_of_eval_newtonPoly_eq_zero {A : Type*} [Ring A] 
 
 /-- More than `card n ^ 2` linear forms `A ↦ trace (M i * A)` on the `n × n` matrices over a
 field are linearly dependent. -/
-private lemma _root_.Matrix.not_linearIndependent_trace_mul_of_card_lt {k n N : Type*} [Field k]
+lemma _root_.Matrix.not_linearIndependent_trace_mul_of_card_lt {k n N : Type*} [Field k]
     [Fintype n] [DecidableEq n] [Fintype N] (M : N → Matrix n n k)
     (h_card : Fintype.card n * Fintype.card n < Fintype.card N) :
     ¬LinearIndependent k fun (i : N) (A : Matrix n n k) ↦ (M i * A).trace := by
@@ -428,13 +464,13 @@ private lemma _root_.Matrix.not_linearIndependent_trace_mul_of_card_lt {k n N : 
   lia
 
 /-- The linear form on `k[G]` that extends `T : G → k`. -/
-private noncomputable def linearExtension (T : G → k) : k[G] →ₗ[k] k :=
+noncomputable def linearExtension (T : G → k) : k[G] →ₗ[k] k :=
   (aeval T).toLinearMap ∘ₗ Finsupp.lift _ k G X ∘ₗ (coeffLinearEquiv k).toLinearMap
 
 /-- If `T : G → k` obeys every polynomial identity among traces of homomorphisms `G →* GL n k`, then
 its linear extension to `k[G]` obeys every polynomial identity among traces of algebra maps
 `k[G] →ₐ[k] Matrix n n k`. -/
-private lemma eval_linearExtension_eq_zero {T : G → k}
+lemma eval_linearExtension_eq_zero {T : G → k}
     (h_identities : ∀ B : MvPolynomial G k,
       (∀ x : G →* GL n k, eval (fun g : G ↦ (x g).val.trace) B = 0) → eval T B = 0)
     (B : MvPolynomial k[G] k)
@@ -447,7 +483,7 @@ private lemma eval_linearExtension_eq_zero {T : G → k}
 
 /-- The kernel of the pairing `(x, y) ↦ t (x * y)` on `k[G]`, for a linear form `t` with
 `t (x * y) = t (y * x)`; this symmetry makes the kernel a left ideal. -/
-private def pairingKernel (t : k[G] →ₗ[k] k) (t_comm : ∀ x y : k[G], t (x * y) = t (y * x)) :
+def pairingKernel (t : k[G] →ₗ[k] k) (t_comm : ∀ x y : k[G], t (x * y) = t (y * x)) :
     Ideal k[G] :=
   { toAddSubmonoid := ((mul k k[G]).compr₂ t).ker.toAddSubmonoid
     smul_mem' := fun a x hx ↦ by simp_all [t_comm a, DFunLike.ext_iff, mul_assoc] }
@@ -457,7 +493,7 @@ maps `k[G] → Matrix n n k`. Then the quotient of `k[G]` by the kernel of the p
 finite-dimensional: for `card n ^ 2 + 1` elements `s i`, independent modulo the kernel, the forms
 `y ↦ t (s i * y)` would be independent, but their minors `det (t (s i * b j))` are polynomial
 identities among traces, and these vanish since the `ρ (s i)` are dependent in every `ρ`. -/
-private lemma finite_quotient_pairingKernel (t : k[G] →ₗ[k] k)
+lemma finite_quotient_pairingKernel (t : k[G] →ₗ[k] k)
     (t_comm : ∀ x y : k[G], t (x * y) = t (y * x)) [hI : (pairingKernel t t_comm).IsTwoSided]
     (h_alg : ∀ B : MvPolynomial k[G] k,
       (∀ ρ : k[G] →ₐ[k] Matrix n n k, eval (fun x : k[G] ↦ (ρ x).trace) B = 0) → eval t B = 0) :

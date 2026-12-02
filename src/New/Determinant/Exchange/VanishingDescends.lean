@@ -1,6 +1,76 @@
-import Lib.SiegelWeil.Tower.FunctionalEquation
-import New.Determinant.Exchange.ConeImage
-import New.Determinant.Exchange.RemovingPlanes
+module
+
+public import New.Determinant.Exchange.ConeImage
+public import New.Determinant.Exchange.RemovingPlanes
+public import Aesop.BuiltinRules
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Basic
+public import Init.Data.Int.DivMod.Bootstrap
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Order
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Dvd
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Lemmas
+public import Init.Data.RArray
+public import Init.Data.Sum.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Adeles.IdeleModulus
+public import Lib.Adelic.Adeles.LocalFactors
+public import Lib.Adelic.Adeles.SemilocalProducts
+public import Lib.Adelic.Unitary.Defs
+public import Lib.Adelic.Witt.IwasawaDecomposition
+public import Lib.ClassField.Avatar.HeckeBaseChange
+public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+public import Lib.DiscreteSeries.FlenstedJensen.Defs
+public import Lib.General.Analysis.GaussianIntegral
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.IntegralLattices
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.SiegelWeil.SingularForms.UnimodularCoefficients
+public import Lib.SiegelWeil.Tower.ConstantTerm
+public import Lib.SiegelWeil.Tower.FunctionalEquation
+public import Lib.SiegelWeil.Tower.LargeSideConstantTerm
+public import Lib.SiegelWeil.Tower.LineGaussSums
+public import Lib.SiegelWeil.Tower.LineTerms
+public import Lib.SiegelWeil.Tower.RealConeIntegral
+public import Lib.Speed
+public import Lib.Weil.Construction.AdelicRepresentation
+public import Lib.Weil.Construction.HeisenbergModel
+public import Lib.Weil.Construction.WeilData
+public import Lib.Weil.DualPair.Defs
+public import Lib.Weil.DualPair.ThetaIntegrals
+public import Lib.Weil.DualPair.WeilAction
+public import Lib.Weil.Fock.Basic
+public import Lib.Weil.Fock.WeightedNorms
+public import Lib.Weil.MixedModel.AdaptedSplitting
+public import Lib.Weil.MixedModel.IsotropicSplitting
+public import Lib.Weil.MixedModel.Slices
+public import Lib.Weil.TameGaussSum
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Tactic.Linter.Style
+
+@[expose] public section
 
 /-!
 # Vanishing of theta integrals descends along hyperbolic planes

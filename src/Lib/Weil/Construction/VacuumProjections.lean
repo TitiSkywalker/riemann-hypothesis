@@ -1,6 +1,40 @@
-import Lib.Weil.Construction.AdelicRepresentation
-import Lib.Weil.Fock.PolynomialVectors
-import Lib.Weil.MixedModel.SchwartzBruhat
+module
+
+public import Lib.Weil.Fock.PolynomialVectors
+public import Lib.Weil.MixedModel.SchwartzBruhat
+public import Lib.Weil.Construction.AdelicRepresentation
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.AC
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Vacuum projections and the finite part of the Weil representation
@@ -192,7 +226,7 @@ lemma _root_.New.mulVec_finVec {n₁ : Type*} [Fintype n₁] (m : Matrix n n₁ 
 
 omit [WeilData E] in
 /-- The finite components of the matrix of `g : G E s` form the matrix of its finite part. -/
-private lemma adeleMatrix_map_snd (g : G E s) :
+lemma adeleMatrix_map_snd (g : G E s) :
     (g.adeleMatrix.map fun a : 𝔸 E ↦ a.snd) = (g.snd : Matrix n n (𝔸f E)) :=
   rfl
 
@@ -480,7 +514,7 @@ omit [DecidableEq n] in
 /-- The indicator of the vectors y that are integral at every place of T is the integral of the
 character x ↦ ψ₀(y_T* x) over the standard lattice, where y_T = `idem T • y` is the part of y
 above T. -/
-private lemma boxIndicator_eq_integral_selfDualAddChar (T : Set (FinPlace E)) (y : n → 𝔸f E) :
+lemma boxIndicator_eq_integral_selfDualAddChar (T : Set (FinPlace E)) (y : n → 𝔸f E) :
     boxIndicator n T y = ∫ x : n → 𝔸f E in stdLattice E n,
       selfDualAddChar E (star (idem T • y) ⬝ᵥ x) ∂latticeMeasure E n := by
   rw [integral_selfDualAddChar_stdLattice, boxIndicator]

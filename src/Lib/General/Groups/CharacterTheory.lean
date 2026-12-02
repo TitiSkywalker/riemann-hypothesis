@@ -1,6 +1,62 @@
-import Lib.Adelic.Adeles.Basic
-import Lib.General.Measure.IdempotentKernel
-import Lib.Base
+module
+
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Base
+public import Lib.General.Measure.IdempotentKernel
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Conv
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Azumaya.Basic
+public import Mathlib.Algebra.Category.FGModuleCat.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.Central.Matrix
+public import Mathlib.Algebra.Module.StablyFree.Basic
+public import Mathlib.Algebra.Order.PUnit
+public import Mathlib.Analysis.Fourier.FiniteAbelian.Orthogonality
+public import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
+public import Mathlib.CategoryTheory.Action.Monoidal
+public import Mathlib.CategoryTheory.Monoidal.Subcategory
+public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+public import Mathlib.RepresentationTheory.Character
+public import Mathlib.RepresentationTheory.FDRep
+public import Mathlib.RepresentationTheory.Invariants
+public import Mathlib.RepresentationTheory.Maschke
+public import Mathlib.RingTheory.Coalgebra.IsFrobenius
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.SimpleModule.IsAlgClosed
+public import Mathlib.RingTheory.Smooth.StandardSmooth
+public import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
+public import Mathlib.RingTheory.TotallySplit
+public import Mathlib.Tactic.Basic
+public import Mathlib.Tactic.FieldSimp.Lemmas
+public import Mathlib.Tactic.Linarith.Lemmas
+
+@[expose] public section
 
 /-!
 # Characters of finite groups: averages, virtual characters and central projections

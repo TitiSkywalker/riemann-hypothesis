@@ -1,5 +1,50 @@
-import Lib.Shimura.Uniformisation.HolomorphicFamilies
-import New.Spanning.SecondMoment.PositiveType
+module
+
+public import New.Spanning.SecondMoment.PositiveType
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Init.TacticsExtra
+public import Lean.Meta.Tactic.NormCast
+public import Lib.PadicComparison.Descent.TestCategory
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Lib.Speed
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Algebra.Order.Star.Int
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.RingTheory.Coalgebra.CoassocSimps
+public import Mathlib.Tactic.CancelDenoms.Core
+public import Mathlib.Tactic.Zify
+
+@[expose] public section
 
 /-!
 # Few translates fill
@@ -28,6 +73,7 @@ open Module LinearMap Finset
 open scoped InnerProductSpace
 
 namespace New
+open scoped InnerProductSpace
 
 section Spread
 
