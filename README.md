@@ -34,7 +34,7 @@ Most of the wrapper cost moves rather than disappears: `QuotientMeasure.Basic` 6
 
 ## The diff
 
-`git diff treant/03-dead_theorems..treant/04-merge`: 14 files, 1,596 insertions, 1,590 deletions.
+`git diff treant/03-dead_theorems..treant/04-merge -- src`: 14 files, 1,596 insertions, 1,590 deletions. `-- src` leaves out the README that each branch carries.
 
 - deleted `Lib/Adelic/QuotientMeasure/Basic.lean` (−855 lines)
 - deleted `Lib/ClassField/GaloisCohomology/ContinuousCocycles.lean` (−725 lines)
