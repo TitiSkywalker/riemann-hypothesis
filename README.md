@@ -20,9 +20,9 @@ The touched set is those 155 modules; the whole-project row is the same run over
 
 | tree | instructions | vs previous stage | cumulative |
 |---|---|---|---|
-| `treant/02`, the 155 touched modules | 1.7386e13 | — | — |
-| `treant/03`, the same 155 modules | 1.6844e13 | −3.12% | — |
-| whole project | 8.4036e13 | −0.64% (imports +0.00%, elaboration −0.71%) | −0.64% |
+| `treant/02`, the 155 touched modules | 17.39T | — | — |
+| `treant/03`, the same 155 modules | 16.84T | −3.12% | — |
+| whole project | 84.04T | −0.64% (imports +0.00%, elaboration −0.71%) | −0.64% |
 
 The drop concentrates where the dead lemmas were expensive to elaborate: `Lib.ClassField.HeckeCharacter.SplittingCharacters` 77.2G → 16.2G (−79.0%), `New.OneLift.ComparisonOperator.GluingMaps` 620.5G → 582.5G, `Lib.PadicHodge.RadiusLemma` 170.1G → 146.2G.
 
