@@ -22,7 +22,7 @@ The touched set is the one module, which is also where the whole saving sits.
 |---|---|---|---|
 | `treant/08`, the 1 touched module | 221.87G | — | — |
 | `treant/09`, the same module | 86.74G | −60.9% | — |
-| whole project | 8.2592e13 | −0.17% (imports +0.00%, elaboration −0.19%) | −2.35% |
+| whole project | 82.59T | −0.17% (imports +0.00%, elaboration −0.19%) | −2.35% |
 
 ## Verification
 
