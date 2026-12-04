@@ -12,7 +12,7 @@ This branch is stage 10 of Treant's performance run on this project: it turns th
 | operation | `modularize` |
 | edits | 799 files, 50 repair edits in 28 files |
 | kept, reverted | kept 50 repairs, reverted 0 |
-| builds | 12, green (`lake build` green) |
+| builds | 12, green |
 
 ## Effect
 
@@ -45,7 +45,7 @@ Three modules rise: `New.OneLift.HeckeValues.TwistedValueHeights` +13.4% (no rep
 
 ## The diff
 
-`git diff treant/09-kernel..treant/10-modularize`: 799 files, 49,483 insertions, 2,880 deletions.
+`git diff treant/09-kernel..treant/10-modularize -- src`: 799 files, 49,483 insertions, 2,880 deletions. `-- src` leaves out the README that each branch carries.
 
 The insertions are the module lines and 45,313 `public import` lines. Largest files by insertions: `New/Determinant/Exchange/NegativeIndices.lean` +422/−1, `New/OneLift/FalseLifts/HyperbolicPlaneStep.lean` +410/−6, `New/UpperBound/Objects/AuxiliaryPair.lean` +403/−7, `New/UpperBound/Seesaw/AdmissibleCombinations.lean` +366/−4.
 
