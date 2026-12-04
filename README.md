@@ -20,8 +20,8 @@ Nothing moved, as expected when no module leaves. The figure below drifts by 0.0
 
 | tree | instructions | vs previous stage | cumulative |
 |---|---|---|---|
-| `686902ae1d` (base) | 8.4577e13 | — | — |
-| `treant/01-dead_modules` | 8.4576e13 | −0.0007% (noise) | 0.00% |
+| `686902ae1d` (base) | 84.58T | — | — |
+| `treant/01-dead_modules` | 84.58T | −0.0007% (noise) | 0.00% |
 
 Unit: instructions retired by elaboration, whole project, `Lib.Cohomology.LerayHirsch` excluded.
 
