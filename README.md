@@ -32,7 +32,7 @@ The touched set is those 82 modules; the gain is almost entirely in the import h
 
 ## The diff
 
-`git diff treant/05-speedup_trials..treant/06-imports`: 82 files, 303 insertions, 57 deletions.
+`git diff treant/05-speedup_trials..treant/06-imports -- src`: 82 files, 303 insertions, 57 deletions. `-- src` leaves out the README that each branch carries.
 
 - `src/Statements.lean` +57/−1
 - `src/New/Main.lean` +16/−1
