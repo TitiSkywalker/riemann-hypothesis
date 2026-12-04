@@ -20,9 +20,9 @@ The touched set is the 799 modules, essentially the whole project, so the step's
 
 | tree | instructions | vs previous stage | cumulative |
 |---|---|---|---|
-| `treant/09`, the 799 touched modules | 8.2716e13 | — | — |
-| `treant/10`, the same 799 modules | 7.9827e13 | −3.49% | — |
-| whole project | 7.9713e13 | −3.49% (imports −17.24%, elaboration −1.95%) | −5.75% |
+| `treant/09`, the 799 touched modules | 82.72T | — | — |
+| `treant/10`, the same 799 modules | 79.83T | −3.49% | — |
+| whole project | 79.71T | −3.49% (imports −17.24%, elaboration −1.95%) | −5.75% |
 
 The gain is the header: an ordinary file that imports Mathlib also loads Mathlib's private parts, a `module` file loads only the public ones, so import loading falls 17.2%. Elaboration falls 1.95% as well.
 
