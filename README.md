@@ -4,7 +4,7 @@ This branch is stage 11 of Treant's performance run on this project: it folds on
 
 ## What changed
 
-One wrapper of one was merged: `Lib.Analytic.DirichletTheta` into `Lib.Analytic.PolyaVinogradov`, with 1 import site redirected.
+The single wrapper the second pass found was merged: `Lib.Analytic.DirichletTheta` into `Lib.Analytic.PolyaVinogradov`, with 1 import site redirected.
 This is the wrapper stage 04 deferred; after the conversion it is thin enough to fold, and the second pass finds nothing else to merge.
 
 | | |
