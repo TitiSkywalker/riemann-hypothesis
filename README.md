@@ -34,7 +34,7 @@ The touched set is the wrapper, its absorber and one redirected import; the wrap
 
 ## The diff
 
-`git diff treant/10-modularize..treant/11-merge`: 3 files, 544 insertions, 605 deletions.
+`git diff treant/10-modularize..treant/11-merge -- src`: 3 files, 544 insertions, 605 deletions. `-- src` leaves out the README that each branch carries.
 
 - deleted `src/Lib/Analytic/DirichletTheta.lean`
 - `Lib/Analytic/PolyaVinogradov.lean` absorbs it
