@@ -16,7 +16,7 @@ Each is dead in the dependency forest, not merely unused in its own file, and th
 
 ## Effect
 
-The touched set is those 155 modules; the whole-project row is the same run of all 802 modules.
+The touched set is those 155 modules; the whole-project row is the same run over all 804 modules.
 
 | tree | instructions | vs previous stage | cumulative |
 |---|---|---|---|
@@ -34,7 +34,7 @@ The drop concentrates where the dead lemmas were expensive to elaborate: `Lib.Cl
 
 ## The diff
 
-`git diff treant/02-dead_commands..treant/03-dead_theorems`: 155 files, 0 insertions, 5,075 deletions.
+`git diff treant/02-dead_commands..treant/03-dead_theorems -- src`: 155 files, 0 insertions, 5,075 deletions. `-- src` leaves out the README that each branch carries.
 
 - `New/Spanning/Unfolding/ReducedGroups.lean` −202
 - `New/Spanning/RemainingTerms/Denominators.lean` −197
