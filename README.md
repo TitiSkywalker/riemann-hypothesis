@@ -16,7 +16,7 @@ A shortcut is a concrete instance in front of the search's answer; it is kept on
 
 ## Effect
 
-The touched set is the two modules; each shortcut is a one-line instance, so the whole project moves by the same fraction of its two modules.
+The touched set is the two modules; −6.85% on them is −0.05% of the project, because together they are about 6% of its instructions.
 
 | tree | instructions | vs previous stage | cumulative |
 |---|---|---|---|
@@ -37,7 +37,7 @@ The touched set is the two modules; each shortcut is a one-line instance, so the
 
 ## The diff
 
-`git diff treant/07-dead_modules..treant/08-instances`: 2 files, 6 insertions, 0 deletions.
+`git diff treant/07-dead_modules..treant/08-instances -- src`: 2 files, 6 insertions, 0 deletions. `-- src` leaves out the README that each branch carries.
 
 - `Lib/PadicHodge/Crystalline/HodgeTateJumps.lean` +3 (`instShortcutCoeTMatrixCloseda8fcf7`)
 - `New/Spanning/MainTerm/SiegelTopBound.lean` +3 (`instShortcutStarAddMonoidLocProdClosed6c5104`)
