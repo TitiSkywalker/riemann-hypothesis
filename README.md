@@ -22,9 +22,9 @@ The touched module is the one file, and it costs the same before and after: a na
 |---|---|---|---|
 | `treant/01-dead_modules`, 1 touched module | 63.149G | — | — |
 | `treant/02-dead_commands`, same module | 63.148G | −0.002% (noise) | — |
-| whole project | 8.4577e13 | +0.0007% (noise) | 0.00% |
+| whole project | 84.58T | +0.0007% (noise) | 0.00% |
 
-Unit: instructions retired by elaboration; G = 1e9 instructions; `Lib.Cohomology.LerayHirsch` excluded.
+Unit: instructions retired by elaboration; G = 1G instructions; `Lib.Cohomology.LerayHirsch` excluded.
 
 ## Verification
 
