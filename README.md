@@ -32,7 +32,7 @@ The touched set is the one module, which is also where the whole saving sits.
 
 ## The diff
 
-`git diff treant/08-instances..treant/09-kernel`: 1 file, 2 insertions, 1 deletion.
+`git diff treant/08-instances..treant/09-kernel -- src`: 1 file, 2 insertions, 1 deletion. `-- src` leaves out the README that each branch carries.
 
 - `src/New/Spanning/Unfolding/BesselFormula.lean`, `coe_unitSignEquiv`: `:= rfl` → `:= by ext <;> rfl`
 
