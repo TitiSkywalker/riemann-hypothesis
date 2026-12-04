@@ -1,0 +1,57 @@
+[2026-12-01T11:32:35Z INFO  treant_optim::base] extract plan: merge: asks forest (core,occurrences,needs); a cache miss extracts forest (core,occurrences,needs)
+[2026-12-01T11:32:35Z INFO  treant_optim::pipeline] == merge (step 1/1)
+[2026-12-01T11:32:35Z INFO  treant_optim::base] analyzing /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf (forest (core,occurrences,needs))
+[2026-12-01T11:32:35Z INFO  treant_project::builder] lake build (default targets)
+[2026-12-01T11:33:10Z INFO  treant_project::builder] import graph: 806 files
+[2026-12-01T11:33:10Z INFO  treant_project::builder] 2 file(s) outside every library left out of extraction (e.g. ["scripts/Cache.lean", "scripts/PrintAxioms.lean"])
+[2026-12-01T11:33:10Z INFO  treant_project::builder] 2 file(s) outside every library left out of extraction (e.g. ["scripts/Cache.lean", "scripts/PrintAxioms.lean"])
+[2026-12-01T11:33:13Z INFO  treant_lean::extractor] extraction cache (forest (core,occurrences,needs)): 804 files unchanged, 0 to extract
+[2026-12-01T11:33:14Z INFO  treant_lean::extractor] Extracted 804 files in 0.7s (sum of per-file times 0.0s, speedup 0.00x on 256 workers)
+[2026-12-01T11:33:15Z WARN  treant_core::forest::builder] 1 problem(s), e.g. ["elaboration errors in /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf/src/New/Spanning/Unfolding/Climbing.lean"]
+[2026-12-01T11:33:16Z INFO  treant_project::builder] forest: 23478 declarations, 344525 edges
+[2026-12-01T11:33:18Z INFO  treant_optim_project::merge] merge: 3 wrappers into 3 modules, 11 files redirected (round 0)
+lake build: 9047/9849 jobs (91%)
+[2026-12-01T12:11:40Z WARN  treant_optim_project::merge] merge: build failed in ["src/Lib/Analytic/PolyaVinogradov.lean"]:
+    error: src/Lib/Analytic/PolyaVinogradov.lean:278:33: failed to synthesize instance of type class
+    error: src/Lib/Analytic/PolyaVinogradov.lean:278:29: Ambiguous term
+    error: src/Lib/Analytic/PolyaVinogradov.lean:278:22: failed to synthesize instance of type class
+    error: src/Lib/Analytic/PolyaVinogradov.lean:501:33: failed to synthesize instance of type class
+    error: src/Lib/Analytic/PolyaVinogradov.lean:501:29: Ambiguous term
+    error: src/Lib/Analytic/PolyaVinogradov.lean:501:22: failed to synthesize instance of type class
+    error: build failed
+[2026-12-01T12:11:40Z INFO  treant_optim_project::merge] merge: dropped 1 pairs whose files failed
+[2026-12-01T12:11:40Z INFO  treant_optim_project::merge] merge: 2 wrappers into 2 modules, 10 files redirected (round 1)
+lake build: 9047/9850 jobs (91%)
+lake build: 9047/9850 jobs (91%)
+[2026-12-01T12:14:09Z INFO  treant_optim::base] merge             ok       14 files     2492s  2/3 wrapper modules merged (0 skipped, 1 reverted)
+[2026-12-01T12:14:09Z INFO  treant_optim::optimizer] 
+    workspace: /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf
+    merge             ok       14 files     2492s  2/3 wrapper modules merged (0 skipped, 1 reverted)
+workspace: /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf
+merge             ok       14 files     2492s  2/3 wrapper modules merged (0 skipped, 1 reverted)
+summary: /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf/.lake/treant/pipeline/summary.md
+	Command being timed: "./treant-5496ac8 optimize --config optimize-base-perf.toml --copy-build -w 100% --step merge --report stages-perf/04-merge/report-full.json"
+	User time (seconds): 24054.36
+	System time (seconds): 1821.55
+	Percent of CPU this job got: 1018%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 42:20.46
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 10562240
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 7
+	Minor (reclaiming a frame) page faults: 159686026
+	Voluntary context switches: 4387682
+	Involuntary context switches: 7059813
+	Swaps: 0
+	File system inputs: 44240
+	File system outputs: 14477776
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+treant rc=0
+STAGE-DONE

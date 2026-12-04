@@ -1,0 +1,13 @@
+empty: stages-perf/01-dead_modules/changes.patch
+applied: stages-perf/02-dead_commands/changes.patch
+applied: stages-perf/03-dead_theorems/changes.patch
+applied: stages-perf/04-merge/changes.patch
+applied: stages-perf/05-speedup_trials/changes.patch
+applied: stages-perf/06-imports/changes.patch
+applied: stages-perf/07-dead_modules/changes.patch
+applied: stages-perf/08-instances/changes.patch
+applied: stages-perf/09-kernel/changes.patch
+applied: stages-perf/10-modularize/changes.patch
+applied: stages-perf/11-merge/changes.patch
+applied: stages-perf/12-imports/changes.patch
+ROUNDTRIP IDENTICAL

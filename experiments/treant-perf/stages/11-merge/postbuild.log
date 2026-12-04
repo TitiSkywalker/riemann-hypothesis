@@ -1,0 +1,48 @@
+⚠ [9047/9850] Replayed Challenge
+warning: src/../Challenge.lean:7:8: declaration uses `sorry`
+warning: src/../Challenge.lean:10:8: declaration uses `sorry`
+warning: src/../Challenge.lean:13:8: declaration uses `sorry`
+warning: src/../Challenge.lean:16:8: declaration uses `sorry`
+warning: src/../Challenge.lean:19:8: declaration uses `sorry`
+ℹ [9072/9850] Replayed Lib.General.NumberTheory.EmbeddingsAndDifferent
+info: src/Lib/General/NumberTheory/EmbeddingsAndDifferent.lean:283:8: Try these:
+  [apply] [grind .] for pattern: [@star (RingHom #3 `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0]
+  [apply] [grind
+    =>] for pattern: [IsTotallyComplex #3 #2, @star (RingHom _ `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0]
+ℹ [9112/9850] Replayed Lib.LocalGL.Iwahori.QuadraticRelation
+info: src/Lib/LocalGL/Iwahori/QuadraticRelation.lean:113:2: Try this:
+  [apply] [grind
+    =] for pattern: [@Membership.mem (Units _ _) (Subgroup (Units _ _) _) _ (@blockParahoric #5 #4 #3 #2 #1) #0]
+⚠ [9211/9850] Replayed Lib.Weil.MixedModel.RealTheta
+warning: src/Lib/Weil/MixedModel/RealTheta.lean:160:139: `continuous_prodMk._simp_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+ℹ [9217/9850] Replayed Lib.GLn.SchurModule.WeylKernel
+info: src/Lib/GLn/SchurModule/WeylKernel.lean:344:2: Try these:
+  [apply] [grind
+    =] for pattern: [@DFunLike.coe (Finsupp (Prod #5 `[ℕ]) `[ℕ] `[Nat.instMulZeroClass.toZero]) (Prod _ `[ℕ]) _ _ (@diagramWeight _ #4 #2 #3) (@Prod.mk _ `[ℕ] #1 #0)]
+  [apply] [grind
+    =_] for pattern: [@HAdd.hAdd `[ℕ] `[ℕ] `[ℕ] `[instHAdd] _ (@DFunLike.coe (Finsupp (Prod #5 `[ℕ]) `[ℕ] `[Nat.instMulZeroClass.toZero]) (Prod _ `[ℕ]) _ _ (@diagramWeight _ #4 #2 #3) (@Prod.mk _ `[ℕ] #1 (#0 + 1)))]
+ℹ [9522/9850] Replayed Lib.CM.ConjugateCurve
+info: src/Lib/CM/ConjugateCurve.lean:382:8: Try these:
+  [apply] [grind
+    =] for pattern: [@DFunLike.coe (AlgEquiv (@Subtype `[ℂ] _) `[ℂ] `[ℂ] _ `[Complex.instSemiring] `[Complex.instSemiring] _ _) `[ℂ] `[fun
+      x ↦
+    ℂ] _ #1 #2]
+  [apply] [grind
+    =>] for pattern: [@Membership.mem `[ℂ] `[Subring ℂ] `[SetLike.instMembership] (quadInt #3) #2, @DFunLike.coe (AlgEquiv (@Subtype `[ℂ] _) `[ℂ] `[ℂ] _ `[Complex.instSemiring] `[Complex.instSemiring] _ _) `[ℂ] `[fun
+      x ↦
+    ℂ] _ #1 #2]
+⚠ [9772/9850] Replayed New.OneLift.ComparisonOperator.ProductsSpan
+warning: src/New/OneLift/ComparisonOperator/ProductsSpan.lean:228:44: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9783/9850] Replayed New.Spanning.Unfolding.BesselFormula
+warning: src/New/Spanning/Unfolding/BesselFormula.lean:127:9: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: src/New/Spanning/Unfolding/BesselFormula.lean:127:9: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Build completed successfully (9850 jobs).
+postbuild rc=0

@@ -1,0 +1,26 @@
+{
+ "workspace": "/data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf",
+ "treant": "treant-rs 0.1.0",
+ "config_hash": "b94a6738e40159b9576cd476a3b6555a56f8223f61facdec458b11960407d327",
+ "steps": [
+  {
+   "name": "dead_modules",
+   "ok": true,
+   "summary": "0/804 modules deleted (0 bytes, 0 restored, 1 builds)",
+   "changed": [],
+   "result": {
+    "planned": 0,
+    "removed": [],
+    "restored": [],
+    "bytes_removed": 0,
+    "rounds": 1,
+    "ok": true
+   },
+   "error": null,
+   "seconds": 51.752612014,
+   "builds": 1,
+   "lines_removed": 0,
+   "lines_added": 0
+  }
+ ]
+}

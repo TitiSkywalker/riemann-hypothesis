@@ -1,0 +1,47 @@
+[2026-12-02T01:49:19Z INFO  treant_optim::base] extract plan: imports: asks imports (core,occurrences,needs,accesses); a cache miss extracts imports (core,occurrences,needs,accesses)
+[2026-12-02T01:49:19Z INFO  treant_optim::pipeline] == imports (step 1/1)
+[2026-12-02T01:49:20Z INFO  treant_optim::base] analyzing /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf (imports (core,occurrences,needs,accesses))
+[2026-12-02T01:49:20Z INFO  treant_project::builder] lake build (default targets)
+[2026-12-02T01:49:40Z INFO  treant_project::builder] import graph: 804 files
+[2026-12-02T01:49:40Z INFO  treant_project::builder] 2 file(s) outside every library left out of extraction (e.g. ["scripts/Cache.lean", "scripts/PrintAxioms.lean"])
+[2026-12-02T01:49:40Z INFO  treant_project::builder] 2 file(s) outside every library left out of extraction (e.g. ["scripts/Cache.lean", "scripts/PrintAxioms.lean"])
+[2026-12-02T01:49:40Z INFO  treant_lean::extractor] extraction cache (imports (core,occurrences,needs,accesses)): 0 files unchanged, 802 to extract
+[2026-12-02T01:54:09Z INFO  treant_lean::extractor] Extracted 802 files in 268.8s (sum of per-file times 60206.9s, speedup 223.96x on 256 workers)
+[2026-12-02T01:54:09Z WARN  treant_core::forest::builder] 1 problem(s), e.g. ["elaboration errors in /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf/src/New/Spanning/Unfolding/Climbing.lean"]
+[2026-12-02T01:54:09Z INFO  treant_project::builder] forest: 23478 declarations, 344472 edges
+[2026-12-02T01:54:18Z INFO  treant_optim_project::imports::record] imports: repair record of 88 files, 1031 KB: /data/liguchan/Lean/Treant/local/rh-e2e2/.work-base-perf-imports-record.json
+[2026-12-02T01:54:20Z INFO  treant_optim_project::imports::optimizer] imports: running lake build (372 clauses edited, 88 files)
+lake build: 9047/9850 jobs (91%)
+lake build: 3971/4226 jobs (93%)
+[2026-12-02T02:06:36Z INFO  treant_optim::base] imports           ok       82 files     1035s  372 import edits in 88 files (0 reverted)
+[2026-12-02T02:06:36Z INFO  treant_optim::optimizer] 
+    workspace: /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf
+    imports           ok       82 files     1035s  372 import edits in 88 files (0 reverted)
+workspace: /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf
+imports           ok       82 files     1035s  372 import edits in 88 files (0 reverted)
+summary: /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf/.lake/treant/pipeline/summary.md
+	Command being timed: "./treant-66b359d optimize --config optimize-base-perf.toml --copy-build -w 100% --step imports --report stages-perf/06-imports/report-full.json"
+	User time (seconds): 57497.97
+	System time (seconds): 3179.86
+	Percent of CPU this job got: 5572%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 18:08.88
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 12488072
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3839
+	Minor (reclaiming a frame) page faults: 321524755
+	Voluntary context switches: 18639904
+	Involuntary context switches: 15666778
+	Swaps: 0
+	File system inputs: 5929096
+	File system outputs: 20107320
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+treant rc=0
+STAGE-DONE

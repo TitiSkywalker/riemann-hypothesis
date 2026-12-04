@@ -1,0 +1,66 @@
+[2026-12-02T11:01:09Z INFO  treant_optim::base] extract plan: imports: asks imports (core,occurrences,needs,accesses); a cache miss extracts imports (core,occurrences,needs,accesses)
+[2026-12-02T11:01:09Z INFO  treant_optim::pipeline] == imports (step 1/1)
+[2026-12-02T11:01:09Z INFO  treant_optim::base] analyzing /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf-mod (imports (core,occurrences,needs,accesses))
+[2026-12-02T11:01:09Z INFO  treant_project::builder] lake build (default targets)
+[2026-12-02T11:01:24Z INFO  treant_project::builder] import graph: 802 files
+[2026-12-02T11:01:24Z INFO  treant_project::builder] 2 file(s) outside every library left out of extraction (e.g. ["scripts/Cache.lean", "scripts/PrintAxioms.lean"])
+[2026-12-02T11:01:24Z INFO  treant_project::builder] 2 file(s) outside every library left out of extraction (e.g. ["scripts/Cache.lean", "scripts/PrintAxioms.lean"])
+[2026-12-02T11:01:25Z INFO  treant_lean::extractor] extraction cache (imports (core,occurrences,needs,accesses)): 0 files unchanged, 800 to extract
+[2026-12-02T11:06:25Z INFO  treant_lean::extractor] Extracted 800 files in 300.5s (sum of per-file times 35062.2s, speedup 116.69x on 128 workers)
+[2026-12-02T11:06:26Z INFO  treant_project::builder] forest: 23480 declarations, 344770 edges
+[2026-12-02T11:06:38Z INFO  treant_optim_project::imports::record] imports: repair record of 797 files, 9665 KB: /data/liguchan/Lean/Treant/local/rh-e2e2/.work-base-perf-mod-imports-record.json
+[2026-12-02T11:06:42Z INFO  treant_optim_project::imports::optimizer] imports: running lake build (23430 clauses edited, 797 files)
+lake build: 9048/9848 jobs (91%)
+[2026-12-02T11:10:27Z WARN  treant_optim_project::imports::optimizer] imports: the plan build failed: 3 modules (Lib.Cohomology.TorsionTheories, Lib.General.Analysis.HolomorphicIntegrals, Lib.General.NumberTheory.EmbeddingsAndDifferent); full log in /data/liguchan/Lean/Treant/local/rh-e2e2/.work-base-perf-mod-imports-plan.log
+    error: src/Lib/General/Analysis/HolomorphicIntegrals.lean:272:4: 'change' tactic failed, pattern
+    error: src/Lib/General/NumberTheory/EmbeddingsAndDifferent.lean:116:22: `simp` made no progress
+    error: src/Lib/General/NumberTheory/EmbeddingsAndDifferent.lean:122:61: Invalid simp theorem `rootDiscr`: Expected a definition with an exposed body
+    error: src/Lib/General/NumberTheory/EmbeddingsAndDifferent.lean:121:77: unsolved goals
+    error: src/Lib/Cohomology/TorsionTheories.lean:493:38: Invalid field `allBijective_of_allBijective_sigma_reprBy`: The environment does not contain `New.Variety.Devissage.allBijective_of_allBijective_sigma_reprBy`, so it is not possible to project the field `allBijective_of_allBijective_sigma_reprBy` from an expression
+    error: src/Lib/Cohomology/TorsionTheories.lean:486:95: unsolved goals
+    error: build failed
+[2026-12-02T11:10:29Z INFO  treant_optim_project::imports::optimizer] imports: 3 modules failed; restoring the environments of 653 files behind them
+lake build: 9192/9848 jobs (93%)
+lake build: 9062/9848 jobs (92%)
+[2026-12-02T11:19:35Z INFO  treant_optim_project::imports::optimizer] imports: oracle: 1 modules built to another result (e.g. ["Challenge"])
+[2026-12-02T11:19:35Z WARN  treant_optim_project::imports::optimizer] imports: the restore build failed: 1 modules (Challenge); full log in /data/liguchan/Lean/Treant/local/rh-e2e2/.work-base-perf-mod-imports-restore.log
+    error: Challenge: elaborated to another result
+[2026-12-02T11:19:35Z INFO  treant_optim_project::imports::record] imports: repair record of 797 files, 9665 KB: /data/liguchan/Lean/Treant/local/rh-e2e2/.work-base-perf-mod-imports-record.json
+lake build: 3972/3974 jobs (99%)
+lake build: 3972/3974 jobs (99%)
+[2026-12-02T11:19:55Z INFO  treant_optim_project::imports::optimizer] imports: bisection: 1 of 2 edited files above 1 failing modules reverted (1 suspects, 2 builds)
+[2026-12-02T11:19:55Z INFO  treant_optim_project::imports::optimizer] imports: repair: 0 imports added to 0 failing files (); 0 knock-on errors dropped; reverting 1 edited files at or above 1 files with unattributed errors
+lake build: 9074/9848 jobs (92%)
+lake build: 9047/9848 jobs (91%)
+[2026-12-02T11:20:29Z INFO  treant_optim::base] imports           ok      173 files     1159s  4187 import edits in 173 files (624 reverted)
+[2026-12-02T11:20:29Z INFO  treant_optim::optimizer] 
+    workspace: /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf-mod
+    imports           ok      173 files     1159s  4187 import edits in 173 files (624 reverted)
+workspace: /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf-mod
+imports           ok      173 files     1159s  4187 import edits in 173 files (624 reverted)
+summary: /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf-mod/.lake/treant/pipeline/summary.md
+	Command being timed: "./treant-c36c112 optimize --config optimize-base-perf-mod2.toml --copy-build -w 128 --step imports --report stages-perf/12-imports/report-full.json"
+	User time (seconds): 54071.80
+	System time (seconds): 1810.63
+	Percent of CPU this job got: 4722%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 19:43.20
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 12296564
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 64
+	Minor (reclaiming a frame) page faults: 198370313
+	Voluntary context switches: 18177569
+	Involuntary context switches: 18061042
+	Swaps: 0
+	File system inputs: 4760
+	File system outputs: 18500552
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+treant rc=0
+STAGE-DONE

@@ -1,0 +1,698 @@
+{
+ "workspace": "/data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf",
+ "treant": "treant-rs 0.1.0",
+ "config_hash": "296f9c090e7a16fc7596865b56da8318a854fffde8d69ff03e5b76079e17b07a",
+ "steps": [
+  {
+   "name": "instances",
+   "ok": true,
+   "summary": "2 modules with shortcuts (accept: 519.3G -> 485.4G instructions (-6.5%))",
+   "changed": [
+    "src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean",
+    "src/New/Spanning/MainTerm/SiegelTopBound.lean"
+   ],
+   "result": {
+    "rounds": 2,
+    "traced": [
+     "New.Congruences.FirstOrder.AuxiliaryPrimeTie",
+     "Lib.PadicComparison.Crystalline.ComparisonMap",
+     "New.Congruences.FirstOrder.TiedTraces",
+     "Lib.Shimura.Deformation.TangentBound",
+     "New.Congruences.FirstOrder.RibetMatrices",
+     "Lib.PadicHodge.BlochKato",
+     "New.Spanning.MainTerm.SiegelTopBound",
+     "Lib.Cohomology.Hodge.GrothendieckSymbol",
+     "New.Congruences.Lifting.FewLowJumps",
+     "Lib.PadicHodge.Limit.CrystallineLimit",
+     "New.UpperBound.Objects.LiftLawsModuloN",
+     "New.Congruences.FirstOrder.TraceRelations",
+     "Lib.PadicComparison.HodgeTate.GenericFibre",
+     "Lib.PadicHodge.Crystalline.HodgeTateJumps",
+     "New.Spanning.Unfolding.SeriesPeriod",
+     "Lib.Shimura.Uniformisation.BallModel",
+     "Lib.PadicComparison.Descent.AlmostDescent",
+     "New.Congruences.Lifting.ExponentLattices",
+     "New.Spanning.Unfolding.AmplitudeSums",
+     "New.Spanning.Unfolding.Moments",
+     "Lib.Shimura.Eigenspace",
+     "Lib.SiegelWeil.Tower.ConstantTerm"
+    ],
+    "candidates": [
+     {
+      "round": 1,
+      "module": "New.Congruences.FirstOrder.AuxiliaryPrimeTie",
+      "goal": "NonUnitalNonAssocSemiring ↥(integralEnd Q.place)",
+      "heartbeats": 128146.62000000001,
+      "stage": "statement",
+      "reason": "goal does not elaborate at the declaration: typeclass instance problem is stuck\n  DecidableEq ?m.1024\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `Deci"
+     },
+     {
+      "round": 1,
+      "module": "New.Congruences.FirstOrder.AuxiliaryPrimeTie",
+      "goal": "MulActionHomClass (↥(heckeAlgebra Q.place) →ₐ[EllAdicIntegers] ↥(integralEnd Q.place)) EllAdicIntegers ↥(heckeAlgebra Q.place) ↥(integralEnd Q.place)",
+      "heartbeats": 77067.02900000001,
+      "stage": "statement",
+      "reason": "goal does not elaborate at the declaration: typeclass instance problem is stuck\n  DecidableEq ?m.511\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `Decid"
+     },
+     {
+      "round": 1,
+      "module": "New.Congruences.FirstOrder.AuxiliaryPrimeTie",
+      "goal": "NonUnitalNonAssocRing ↥(integralEnd Q.place)",
+      "heartbeats": 57288.841,
+      "stage": "statement",
+      "reason": "goal does not elaborate at the declaration: typeclass instance problem is stuck\n  DecidableEq ?m.2711\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `Deci"
+     },
+     {
+      "round": 1,
+      "module": "New.Congruences.FirstOrder.AuxiliaryPrimeTie",
+      "goal": "AddMonoid ↥(integralEnd Q.place)",
+      "heartbeats": 50670.473,
+      "stage": "statement",
+      "reason": "goal does not elaborate at the declaration: typeclass instance problem is stuck\n  DecidableEq ?m.610\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `Decid"
+     },
+     {
+      "round": 1,
+      "module": "New.Congruences.FirstOrder.AuxiliaryPrimeTie",
+      "goal": "HasDistribNeg ↥(integralEnd Q.place)",
+      "heartbeats": 34010.253,
+      "stage": "statement",
+      "reason": "goal does not elaborate at the declaration: typeclass instance problem is stuck\n  DecidableEq ?m.2535\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `Deci"
+     },
+     {
+      "round": 1,
+      "module": "Lib.PadicComparison.Crystalline.ComparisonMap",
+      "goal": "SMulCommClass (MvPolynomial (Fin d) R) OC OC[G]",
+      "heartbeats": 25788.612,
+      "stage": "statement",
+      "reason": "goal contains an elaboration error (sorry)"
+     },
+     {
+      "round": 1,
+      "module": "New.Congruences.FirstOrder.TiedTraces",
+      "goal": "NonAssocRing ↥(integralEnd Q.place)",
+      "heartbeats": 146682.71899999998,
+      "stage": "statement",
+      "reason": "goal does not elaborate at the declaration: typeclass instance problem is stuck\n  DecidableEq ?m.1061\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `Deci"
+     },
+     {
+      "round": 1,
+      "module": "New.Congruences.FirstOrder.TiedTraces",
+      "goal": "NonUnitalNonAssocSemiring ↥(integralEnd Q.place)",
+      "heartbeats": 138433.122,
+      "stage": "statement",
+      "reason": "goal does not elaborate at the declaration: typeclass instance problem is stuck\n  DecidableEq ?m.1024\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `Deci"
+     },
+     {
+      "round": 1,
+      "module": "New.Congruences.FirstOrder.TiedTraces",
+      "goal": "Mul ↥(formsOfLevel Q.place)",
+      "heartbeats": 28691.312999999995,
+      "stage": "detect",
+      "reason": "no search for it succeeds"
+     },
+     {
+      "round": 1,
+      "module": "Lib.Shimura.Deformation.TangentBound",
+      "goal": "ZeroHomClass (((Over.map (sqZeroReduction k k)).obj (Over.mk b) ⟶ x'.groupScheme) ≃ₗ[𝓞 E] (Over.map x').obj ((Over.map (sqZeroReduction k k)).obj (Over.mk b)) ⟶ Y.total) ((Over.map (sqZeroReduction k k)).obj (Over.mk b) ⟶ x'.groupScheme) ((Over.map x').obj ((Over.map (sqZeroReduction k k)).obj (Over.mk b)) ⟶ Y.total)",
+      "heartbeats": 46802.09099999999,
+      "stage": "statement",
+      "reason": "goal contains an elaboration error (sorry)"
+     },
+     {
+      "round": 1,
+      "module": "Lib.Shimura.Deformation.TangentBound",
+      "goal": "Module.IsTorsionFree (𝓞 E) (T ⟶ x'.groupScheme)",
+      "heartbeats": 27169.394999999997,
+      "stage": "detect",
+      "reason": "no search for it succeeds"
+     },
+     {
+      "round": 1,
+      "module": "New.Congruences.FirstOrder.RibetMatrices",
+      "goal": "Module (↥S) (Y → MvPolynomial J L)",
+      "heartbeats": 352718.14800000004,
+      "stage": "statement",
+      "reason": "goal does not elaborate at the declaration: stuck at solving universe constraint\n  max ?u.99 (?u.101 + 1) =?= ?u.95 + 1\nwhile trying to unify\n  Sort (max ?u.99 (?u.101 + 1) 1) : Type (max ?u.99 (?u.101 + "
+     },
+     {
+      "round": 1,
+      "module": "Lib.PadicHodge.BlochKato",
+      "goal": "IsScalarTower (Gp p) BdRᵐᵒᵖ (ι → BdR)",
+      "heartbeats": 25339.559,
+      "stage": "detect",
+      "reason": "no search for it succeeds"
+     },
+     {
+      "round": 1,
+      "module": "New.Spanning.MainTerm.SiegelTopBound",
+      "goal": "StarAddMonoid ((w : Subtype (Membership.mem T)) → IsDedekindDomain.HeightOneSpectrum.adicCompletion E ↑w)",
+      "heartbeats": 55660.569,
+      "stage": "statement",
+      "reason": "goal does not elaborate at the declaration: Type mismatch\n  w\nhas type\n  Subtype (Membership.mem T)\nbut is expected to have type\n  IsDedekindDomain.HeightOneSpectrum (?m.684 w)"
+     },
+     {
+      "round": 1,
+      "module": "New.Spanning.MainTerm.SiegelTopBound",
+      "goal": "StarAddMonoid (LocProd T)",
+      "heartbeats": 49686.209,
+      "stage": "accepted",
+      "reason": "New.Spanning.MainTerm.SiegelTopBound: accept: 283.3G -> 261.1G instructions (-7.8%)"
+     },
+     {
+      "round": 1,
+      "module": "New.Spanning.MainTerm.SiegelTopBound",
+      "goal": "StarMul (LocProd T)",
+      "heartbeats": 25901.605,
+      "stage": "placement",
+      "reason": "reject-placement; failed to synthesize instance of type class; StarMul (New.LocProd P)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command. -- in: instance _root_.New.instShortcutStarMulLocProd (E : Type) [i1 : Field.{0} E] [i2 : NumberField.{0} E] (P : Finset.{0} (New.FinPlace.{0} E)) : @StarMul.{0} (@New.LocProd E i1 i2 P); (@Pi.instMul.{0, 0"
+     },
+     {
+      "round": 1,
+      "module": "Lib.Cohomology.Hodge.GrothendieckSymbol",
+      "goal": "MulActionHomClass (↥(⋀[↑c.baseAlg]^d (c.Index → ↑c.baseAlg)) →+ H (relFreeAb U) hodgeCoeff d) (↑c.baseAlg) (↥(⋀[↑c.baseAlg]^d (c.Index → ↑c.baseAlg))) (H (relFreeAb U) hodgeCoeff d)",
+      "heartbeats": 79763.542,
+      "stage": "detect",
+      "reason": "no search for it succeeds"
+     },
+     {
+      "round": 1,
+      "module": "New.Congruences.Lifting.FewLowJumps",
+      "goal": "Module ℤ_[p] ↥kisinLoc",
+      "heartbeats": 64405.096999999994,
+      "stage": "statement",
+      "reason": "goal mentions names bound inside the proof"
+     },
+     {
+      "round": 1,
+      "module": "New.Congruences.Lifting.FewLowJumps",
+      "goal": "IsAdicComplete (Subtype (Membership.mem (valRingCp p)) ∙ ↑p) (Subtype (Membership.mem (valRingCp p)))",
+      "heartbeats": 49032.494,
+      "stage": "placement",
+      "reason": "reject-placement; don't know how to synthesize placeholder\ncontext:\np✝ : ℕ\ninst✝ : ThePrime p✝\nΓ : GroupOverGp p✝\nk : KummerChart Γ\nO : Coeffs\nS : PairingSide O\ni : Letter\nc : ℕ → ℤ → ℤ\np : ℕ\ni1 : ThePrime p\ni2 : GroupOverGp p\ni3 : KummerChart i2\n⊢ Fact (Nat.Prime p)\n\nNote: Because this declaration's type has been ex -- in: instance _root_.instShortcutIsAdicCompleteSubtypeClosed7ca65c {p : Nat} [i1 : New.ThePrime p] [i2 : New.Period.GroupOverGp p] [i3 : New.Lift.KummerChart i2] : @IsAdicComplete.{0, 0}; (@Subtype.{1} (@"
+     },
+     {
+      "round": 1,
+      "module": "New.Congruences.Lifting.FewLowJumps",
+      "goal": "Module ℤ_[p] (Subtype (Membership.mem kisinLoc))",
+      "heartbeats": 41701.973,
+      "stage": "statement",
+      "reason": "goal mentions names bound inside the proof"
+     },
+     {
+      "round": 1,
+      "module": "New.Congruences.Lifting.FewLowJumps",
+      "goal": "SMul (S.Carrier × S.paramLattice.Carrier →ₗ[O.O] S.Carrier × S.paramLattice.Carrier) (S.Carrier × S.paramLattice.Carrier)",
+      "heartbeats": 40857.58900000001,
+      "stage": "judge",
+      "reason": "reject-no-gain: 428.1G -> 419.8G instructions (-1.9%)"
+     },
+     {
+      "round": 1,
+      "module": "New.Congruences.Lifting.FewLowJumps",
+      "goal": "HSMul ℤ_[p] ↥kisinLoc ↥kisinLoc",
+      "heartbeats": 40219.61899999999,
+      "stage": "statement",
+      "reason": "goal mentions names bound inside the proof"
+     },
+     {
+      "round": 1,
+      "module": "New.Congruences.Lifting.FewLowJumps",
+      "goal": "HSMul ↥k.S ↥kisinLoc ↥kisinLoc",
+      "heartbeats": 29010.834000000003,
+      "stage": "statement",
+      "reason": "goal mentions names bound inside the proof"
+     },
+     {
+      "round": 1,
+      "module": "Lib.PadicHodge.Limit.CrystallineLimit",
+      "goal": "Nontrivial ↥(AlgHom.pi fun s ↦ groupRingHom (τ s)).range",
+      "heartbeats": 26190.328,
+      "stage": "detect",
+      "reason": "no search for it succeeds"
+     },
+     {
+      "round": 1,
+      "module": "New.UpperBound.Objects.LiftLawsModuloN",
+      "goal": "",
+      "heartbeats": 0.0,
+      "stage": "detect",
+      "reason": "no search group of 25000 heartbeats or more"
+     },
+     {
+      "round": 1,
+      "module": "New.Congruences.FirstOrder.TraceRelations",
+      "goal": "CoeT (GL n (PadicAlgCl ℓ)) x (Matrix n n (PadicAlgCl ℓ))",
+      "heartbeats": 30853.155,
+      "stage": "statement",
+      "reason": "goal contains an elaboration error (sorry)"
+     },
+     {
+      "round": 1,
+      "module": "New.Congruences.FirstOrder.TraceRelations",
+      "goal": "CoeT (GL n (PadicAlgCl ℓ)) ((u x) g') (Matrix n n (PadicAlgCl ℓ))",
+      "heartbeats": 27376.91,
+      "stage": "statement",
+      "reason": "goal contains an elaboration error (sorry)"
+     },
+     {
+      "round": 1,
+      "module": "Lib.PadicComparison.HodgeTate.GenericFibre",
+      "goal": "CoeT (c.Thickening →ₐ[ℤ_[p]] c.GenericRing) π (Surjective ⇑?)",
+      "heartbeats": 90289.441,
+      "stage": "detect",
+      "reason": "no search for it succeeds"
+     },
+     {
+      "round": 1,
+      "module": "Lib.PadicComparison.HodgeTate.GenericFibre",
+      "goal": "Algebra k ↑↧Z✝.Thickening",
+      "heartbeats": 44754.804000000004,
+      "stage": "placement",
+      "reason": "reject-placement; failed to synthesize instance of type class; Algebra k c.Thickening\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command. -- in: instance _root_.instShortcutAlgebraThickeningClosedaf28ff (k : Type) [i1 : Field.{0} k] {p : Nat} [i2 : New.ThePrime p] (c : New.Variety.PadicTest) : @Algebra.{0, 0} k (@New.Variety.PadicTest.Thickeni"
+     },
+     {
+      "round": 1,
+      "module": "Lib.PadicComparison.HodgeTate.GenericFibre",
+      "goal": "Algebra k c.Thickening",
+      "heartbeats": 43224.919,
+      "stage": "placement",
+      "reason": "reject-placement; failed to synthesize instance of type class; Algebra k c.Thickening\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command. -- in: instance _root_.instShortcutAlgebraThickeningClosedaf28ff (k : Type) [i1 : Field.{0} k] {p : Nat} [i2 : New.ThePrime p] (c : New.Variety.PadicTest) : @Algebra.{0, 0} k (@New.Variety.PadicTest.Thickeni"
+     },
+     {
+      "round": 1,
+      "module": "Lib.PadicHodge.Crystalline.HodgeTateJumps",
+      "goal": "CoeT (GL ι ℂ_[p]) P (Matrix ι ι ℂ_[p])",
+      "heartbeats": 33551.534,
+      "stage": "accepted",
+      "reason": "Lib.PadicHodge.Crystalline.HodgeTateJumps: accept: 236.0G -> 224.1G instructions (-5.0%)"
+     },
+     {
+      "round": 1,
+      "module": "New.Spanning.Unfolding.SeriesPeriod",
+      "goal": "DivisionMonoid ↥S.GFin",
+      "heartbeats": 38456.134,
+      "stage": "judge",
+      "reason": "reject-no-gain: 350.9G -> 344.0G instructions (-2.0%)"
+     },
+     {
+      "round": 1,
+      "module": "Lib.Shimura.Uniformisation.BallModel",
+      "goal": "SMul (NumberField.InfinitePlace E → ℂ) (BallFibre E D.Index)",
+      "heartbeats": 49946.355,
+      "stage": "detect",
+      "reason": "no search for it succeeds"
+     },
+     {
+      "round": 1,
+      "module": "Lib.Shimura.Uniformisation.BallModel",
+      "goal": "MulActionHomClass ((D.Index → ℂ) ≃ₗ[ℂ] ℂ × BallBase D.Index) ℂ (D.Index → ℂ) (ℂ × BallBase D.Index)",
+      "heartbeats": 25640.721999999998,
+      "stage": "judge",
+      "reason": "reject-no-gain: 294.4G -> 295.5G instructions (+0.4%)"
+     },
+     {
+      "round": 1,
+      "module": "Lib.PadicComparison.Descent.AlmostDescent",
+      "goal": "CoeT (OC ⊗[Ainf] ↑((wittFunctor (WittVector p OFlat)).obj V) →ₐ[Ainf] IsLocalRing.ResidueField ↑V) π (Filter ?)",
+      "heartbeats": 31473.841999999997,
+      "stage": "detect",
+      "reason": "no search for it succeeds"
+     },
+     {
+      "round": 1,
+      "module": "New.Congruences.Lifting.ExponentLattices",
+      "goal": "SMul (FrobGroup Γ) ↥k.S",
+      "heartbeats": 34748.841,
+      "stage": "detect",
+      "reason": "no search for it succeeds"
+     },
+     {
+      "round": 1,
+      "module": "New.Congruences.Lifting.ExponentLattices",
+      "goal": "AddMonoidHomClass (Ainf →+* OC) Ainf OC",
+      "heartbeats": 27179.807,
+      "stage": "placement",
+      "reason": "reject-placement; Unknown identifier `New.Period.Ainf` -- in: instance _root_.New.instShortcutAddMonoidHomClassOC {p : Nat} [i1 : New.ThePrime p] : @AddMonoidHomClass.{0, 0, 0}; (@RingHom.{0, 0} (@New.Period.Ainf p i1) (@New.OC p i1);   (@Semiring.toNonAssocSe"
+     },
+     {
+      "round": 1,
+      "module": "New.Spanning.Unfolding.AmplitudeSums",
+      "goal": "SMul Δ (↑X × Y)",
+      "heartbeats": 48316.237,
+      "stage": "statement",
+      "reason": "goal contains an elaboration error (sorry)"
+     },
+     {
+      "round": 1,
+      "module": "New.Spanning.Unfolding.AmplitudeSums",
+      "goal": "MulHomClass (↥(S.G E) →* InfinitePlace E → ↥𝔰.G₁) (↥(S.G E)) (InfinitePlace E → ↥𝔰.G₁)",
+      "heartbeats": 45749.437,
+      "stage": "statement",
+      "reason": ""
+     },
+     {
+      "round": 1,
+      "module": "New.Spanning.Unfolding.AmplitudeSums",
+      "goal": "HSMul Δ (↑X × Y) (↑X × Y)",
+      "heartbeats": 33156.521,
+      "stage": "statement",
+      "reason": "goal contains an elaboration error (sorry)"
+     },
+     {
+      "round": 1,
+      "module": "New.Spanning.Unfolding.Moments",
+      "goal": "",
+      "heartbeats": 0.0,
+      "stage": "detect",
+      "reason": "no search group of 25000 heartbeats or more"
+     },
+     {
+      "round": 2,
+      "module": "New.Congruences.FirstOrder.AuxiliaryPrimeTie",
+      "goal": "NonUnitalNonAssocSemiring ↥(integralEnd Q.place)",
+      "heartbeats": 128146.62000000001,
+      "stage": "statement",
+      "reason": "goal does not elaborate at the declaration: typeclass instance problem is stuck\n  DecidableEq ?m.1024\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `Deci"
+     },
+     {
+      "round": 2,
+      "module": "New.Congruences.FirstOrder.AuxiliaryPrimeTie",
+      "goal": "MulActionHomClass (↥(heckeAlgebra Q.place) →ₐ[EllAdicIntegers] ↥(integralEnd Q.place)) EllAdicIntegers ↥(heckeAlgebra Q.place) ↥(integralEnd Q.place)",
+      "heartbeats": 77067.02900000001,
+      "stage": "statement",
+      "reason": "goal does not elaborate at the declaration: typeclass instance problem is stuck\n  DecidableEq ?m.511\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `Decid"
+     },
+     {
+      "round": 2,
+      "module": "New.Congruences.FirstOrder.AuxiliaryPrimeTie",
+      "goal": "NonUnitalNonAssocRing ↥(integralEnd Q.place)",
+      "heartbeats": 57288.841,
+      "stage": "statement",
+      "reason": "goal does not elaborate at the declaration: typeclass instance problem is stuck\n  DecidableEq ?m.2711\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `Deci"
+     },
+     {
+      "round": 2,
+      "module": "New.Congruences.FirstOrder.AuxiliaryPrimeTie",
+      "goal": "AddMonoid ↥(integralEnd Q.place)",
+      "heartbeats": 50670.473,
+      "stage": "statement",
+      "reason": "goal does not elaborate at the declaration: typeclass instance problem is stuck\n  DecidableEq ?m.610\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `Decid"
+     },
+     {
+      "round": 2,
+      "module": "New.Congruences.FirstOrder.AuxiliaryPrimeTie",
+      "goal": "HasDistribNeg ↥(integralEnd Q.place)",
+      "heartbeats": 34010.253,
+      "stage": "statement",
+      "reason": "goal does not elaborate at the declaration: typeclass instance problem is stuck\n  DecidableEq ?m.2535\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `Deci"
+     },
+     {
+      "round": 2,
+      "module": "Lib.PadicComparison.Crystalline.ComparisonMap",
+      "goal": "SMulCommClass (MvPolynomial (Fin d) R) OC OC[G]",
+      "heartbeats": 25788.612,
+      "stage": "statement",
+      "reason": "goal contains an elaboration error (sorry)"
+     },
+     {
+      "round": 2,
+      "module": "New.Congruences.FirstOrder.TiedTraces",
+      "goal": "NonAssocRing ↥(integralEnd Q.place)",
+      "heartbeats": 146682.71899999998,
+      "stage": "statement",
+      "reason": "goal does not elaborate at the declaration: typeclass instance problem is stuck\n  DecidableEq ?m.1061\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `Deci"
+     },
+     {
+      "round": 2,
+      "module": "New.Congruences.FirstOrder.TiedTraces",
+      "goal": "NonUnitalNonAssocSemiring ↥(integralEnd Q.place)",
+      "heartbeats": 138433.122,
+      "stage": "statement",
+      "reason": "goal does not elaborate at the declaration: typeclass instance problem is stuck\n  DecidableEq ?m.1024\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `Deci"
+     },
+     {
+      "round": 2,
+      "module": "New.Congruences.FirstOrder.TiedTraces",
+      "goal": "Mul ↥(formsOfLevel Q.place)",
+      "heartbeats": 28691.312999999995,
+      "stage": "detect",
+      "reason": "no search for it succeeds"
+     },
+     {
+      "round": 2,
+      "module": "Lib.Shimura.Deformation.TangentBound",
+      "goal": "ZeroHomClass (((Over.map (sqZeroReduction k k)).obj (Over.mk b) ⟶ x'.groupScheme) ≃ₗ[𝓞 E] (Over.map x').obj ((Over.map (sqZeroReduction k k)).obj (Over.mk b)) ⟶ Y.total) ((Over.map (sqZeroReduction k k)).obj (Over.mk b) ⟶ x'.groupScheme) ((Over.map x').obj ((Over.map (sqZeroReduction k k)).obj (Over.mk b)) ⟶ Y.total)",
+      "heartbeats": 46802.09099999999,
+      "stage": "statement",
+      "reason": "goal contains an elaboration error (sorry)"
+     },
+     {
+      "round": 2,
+      "module": "Lib.Shimura.Deformation.TangentBound",
+      "goal": "Module.IsTorsionFree (𝓞 E) (T ⟶ x'.groupScheme)",
+      "heartbeats": 27169.394999999997,
+      "stage": "detect",
+      "reason": "no search for it succeeds"
+     },
+     {
+      "round": 2,
+      "module": "Lib.PadicHodge.BlochKato",
+      "goal": "IsScalarTower (Gp p) BdRᵐᵒᵖ (ι → BdR)",
+      "heartbeats": 25339.559,
+      "stage": "detect",
+      "reason": "no search for it succeeds"
+     },
+     {
+      "round": 2,
+      "module": "Lib.Cohomology.Hodge.GrothendieckSymbol",
+      "goal": "MulActionHomClass (↥(⋀[↑c.baseAlg]^d (c.Index → ↑c.baseAlg)) →+ H (relFreeAb U) hodgeCoeff d) (↑c.baseAlg) (↥(⋀[↑c.baseAlg]^d (c.Index → ↑c.baseAlg))) (H (relFreeAb U) hodgeCoeff d)",
+      "heartbeats": 79763.542,
+      "stage": "detect",
+      "reason": "no search for it succeeds"
+     },
+     {
+      "round": 2,
+      "module": "Lib.PadicHodge.Limit.CrystallineLimit",
+      "goal": "Nontrivial ↥(AlgHom.pi fun s ↦ groupRingHom (τ s)).range",
+      "heartbeats": 26190.328,
+      "stage": "detect",
+      "reason": "no search for it succeeds"
+     },
+     {
+      "round": 2,
+      "module": "New.Congruences.Lifting.FewLowJumps",
+      "goal": "Module ℤ_[p] ↥kisinLoc",
+      "heartbeats": 64405.096999999994,
+      "stage": "statement",
+      "reason": "goal mentions names bound inside the proof"
+     },
+     {
+      "round": 2,
+      "module": "New.Congruences.Lifting.FewLowJumps",
+      "goal": "IsAdicComplete (Subtype (Membership.mem (valRingCp p)) ∙ ↑p) (Subtype (Membership.mem (valRingCp p)))",
+      "heartbeats": 49032.494,
+      "stage": "placement",
+      "reason": "reject-placement; don't know how to synthesize placeholder\ncontext:\np✝ : ℕ\ninst✝ : ThePrime p✝\nΓ : GroupOverGp p✝\nk : KummerChart Γ\nO : Coeffs\nS : PairingSide O\ni : Letter\nc : ℕ → ℤ → ℤ\np : ℕ\ni1 : ThePrime p\ni2 : GroupOverGp p\ni3 : KummerChart i2\n⊢ Fact (Nat.Prime p)\n\nNote: Because this declaration's type has been ex -- in: instance _root_.instShortcutIsAdicCompleteSubtypeClosed7ca65c {p : Nat} [i1 : New.ThePrime p] [i2 : New.Period.GroupOverGp p] [i3 : New.Lift.KummerChart i2] : @IsAdicComplete.{0, 0}; (@Subtype.{1} (@"
+     },
+     {
+      "round": 2,
+      "module": "New.Congruences.Lifting.FewLowJumps",
+      "goal": "Module ℤ_[p] (Subtype (Membership.mem kisinLoc))",
+      "heartbeats": 41701.973,
+      "stage": "statement",
+      "reason": "goal mentions names bound inside the proof"
+     },
+     {
+      "round": 2,
+      "module": "New.Congruences.Lifting.FewLowJumps",
+      "goal": "SMul (S.Carrier × S.paramLattice.Carrier →ₗ[O.O] S.Carrier × S.paramLattice.Carrier) (S.Carrier × S.paramLattice.Carrier)",
+      "heartbeats": 40857.58900000001,
+      "stage": "judge",
+      "reason": "reject-no-gain: 428.0G -> 419.8G instructions (-1.9%)"
+     },
+     {
+      "round": 2,
+      "module": "New.Congruences.Lifting.FewLowJumps",
+      "goal": "HSMul ℤ_[p] ↥kisinLoc ↥kisinLoc",
+      "heartbeats": 40219.61899999999,
+      "stage": "statement",
+      "reason": "goal mentions names bound inside the proof"
+     },
+     {
+      "round": 2,
+      "module": "New.Congruences.Lifting.FewLowJumps",
+      "goal": "HSMul ↥k.S ↥kisinLoc ↥kisinLoc",
+      "heartbeats": 29010.834000000003,
+      "stage": "statement",
+      "reason": "goal mentions names bound inside the proof"
+     },
+     {
+      "round": 2,
+      "module": "New.UpperBound.Objects.LiftLawsModuloN",
+      "goal": "",
+      "heartbeats": 0.0,
+      "stage": "detect",
+      "reason": "no search group of 25000 heartbeats or more"
+     },
+     {
+      "round": 2,
+      "module": "Lib.PadicComparison.HodgeTate.GenericFibre",
+      "goal": "CoeT (c.Thickening →ₐ[ℤ_[p]] c.GenericRing) π (Surjective ⇑?)",
+      "heartbeats": 90289.441,
+      "stage": "detect",
+      "reason": "no search for it succeeds"
+     },
+     {
+      "round": 2,
+      "module": "Lib.PadicComparison.HodgeTate.GenericFibre",
+      "goal": "Algebra k ↑↧Z✝.Thickening",
+      "heartbeats": 44754.804000000004,
+      "stage": "placement",
+      "reason": "reject-placement; failed to synthesize instance of type class; Algebra k c.Thickening\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command. -- in: instance _root_.instShortcutAlgebraThickeningClosedaf28ff (k : Type) [i1 : Field.{0} k] {p : Nat} [i2 : New.ThePrime p] (c : New.Variety.PadicTest) : @Algebra.{0, 0} k (@New.Variety.PadicTest.Thickeni"
+     },
+     {
+      "round": 2,
+      "module": "Lib.PadicComparison.HodgeTate.GenericFibre",
+      "goal": "Algebra k c.Thickening",
+      "heartbeats": 43224.919,
+      "stage": "placement",
+      "reason": "reject-placement; failed to synthesize instance of type class; Algebra k c.Thickening\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command. -- in: instance _root_.instShortcutAlgebraThickeningClosedaf28ff (k : Type) [i1 : Field.{0} k] {p : Nat} [i2 : New.ThePrime p] (c : New.Variety.PadicTest) : @Algebra.{0, 0} k (@New.Variety.PadicTest.Thickeni"
+     },
+     {
+      "round": 2,
+      "module": "New.Congruences.FirstOrder.TraceRelations",
+      "goal": "CoeT (GL n (PadicAlgCl ℓ)) x (Matrix n n (PadicAlgCl ℓ))",
+      "heartbeats": 30854.025,
+      "stage": "statement",
+      "reason": "goal contains an elaboration error (sorry)"
+     },
+     {
+      "round": 2,
+      "module": "New.Congruences.FirstOrder.TraceRelations",
+      "goal": "CoeT (GL n (PadicAlgCl ℓ)) ((u x) g') (Matrix n n (PadicAlgCl ℓ))",
+      "heartbeats": 27377.693,
+      "stage": "statement",
+      "reason": "goal contains an elaboration error (sorry)"
+     },
+     {
+      "round": 2,
+      "module": "New.Spanning.Unfolding.SeriesPeriod",
+      "goal": "DivisionMonoid ↥S.GFin",
+      "heartbeats": 38456.134,
+      "stage": "judge",
+      "reason": "reject-no-gain: 350.8G -> 344.1G instructions (-1.9%)"
+     },
+     {
+      "round": 2,
+      "module": "Lib.Shimura.Uniformisation.BallModel",
+      "goal": "SMul (NumberField.InfinitePlace E → ℂ) (BallFibre E D.Index)",
+      "heartbeats": 49946.355,
+      "stage": "detect",
+      "reason": "no search for it succeeds"
+     },
+     {
+      "round": 2,
+      "module": "Lib.Shimura.Uniformisation.BallModel",
+      "goal": "MulActionHomClass ((D.Index → ℂ) ≃ₗ[ℂ] ℂ × BallBase D.Index) ℂ (D.Index → ℂ) (ℂ × BallBase D.Index)",
+      "heartbeats": 25640.721999999998,
+      "stage": "judge",
+      "reason": "reject-no-gain: 294.4G -> 295.5G instructions (+0.4%)"
+     },
+     {
+      "round": 2,
+      "module": "New.Spanning.Unfolding.Moments",
+      "goal": "",
+      "heartbeats": 0.0,
+      "stage": "detect",
+      "reason": "no search group of 25000 heartbeats or more"
+     },
+     {
+      "round": 2,
+      "module": "Lib.PadicComparison.Descent.AlmostDescent",
+      "goal": "CoeT (OC ⊗[Ainf] ↑((wittFunctor (WittVector p OFlat)).obj V) →ₐ[Ainf] IsLocalRing.ResidueField ↑V) π (Filter ?)",
+      "heartbeats": 31473.841999999997,
+      "stage": "detect",
+      "reason": "no search for it succeeds"
+     },
+     {
+      "round": 2,
+      "module": "New.Spanning.MainTerm.SiegelTopBound",
+      "goal": "StarMul (LocProd T)",
+      "heartbeats": 25919.761,
+      "stage": "placement",
+      "reason": "reject-placement; failed to synthesize instance of type class; StarMul (New.LocProd P)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command. -- in: instance _root_.New.instShortcutStarMulLocProd (E : Type) [i1 : Field.{0} E] [i2 : NumberField.{0} E] (P : Finset.{0} (New.FinPlace.{0} E)) : @StarMul.{0} (@New.LocProd E i1 i2 P); (@Pi.instMul.{0, 0"
+     },
+     {
+      "round": 2,
+      "module": "Lib.Shimura.Eigenspace",
+      "goal": "",
+      "heartbeats": 0.0,
+      "stage": "detect",
+      "reason": "no search group of 25000 heartbeats or more"
+     },
+     {
+      "round": 2,
+      "module": "New.Spanning.Unfolding.AmplitudeSums",
+      "goal": "SMul Δ (↑X × Y)",
+      "heartbeats": 48316.237,
+      "stage": "statement",
+      "reason": "goal contains an elaboration error (sorry)"
+     },
+     {
+      "round": 2,
+      "module": "New.Spanning.Unfolding.AmplitudeSums",
+      "goal": "MulHomClass (↥(S.G E) →* InfinitePlace E → ↥𝔰.G₁) (↥(S.G E)) (InfinitePlace E → ↥𝔰.G₁)",
+      "heartbeats": 45749.437,
+      "stage": "statement",
+      "reason": ""
+     },
+     {
+      "round": 2,
+      "module": "New.Spanning.Unfolding.AmplitudeSums",
+      "goal": "HSMul Δ (↑X × Y) (↑X × Y)",
+      "heartbeats": 33156.521,
+      "stage": "statement",
+      "reason": "goal contains an elaboration error (sorry)"
+     },
+     {
+      "round": 2,
+      "module": "New.Congruences.Lifting.ExponentLattices",
+      "goal": "SMul (FrobGroup Γ) ↥k.S",
+      "heartbeats": 34748.841,
+      "stage": "detect",
+      "reason": "no search for it succeeds"
+     },
+     {
+      "round": 2,
+      "module": "New.Congruences.Lifting.ExponentLattices",
+      "goal": "AddMonoidHomClass (Ainf →+* OC) Ainf OC",
+      "heartbeats": 27179.807,
+      "stage": "placement",
+      "reason": "reject-placement; Unknown identifier `New.Period.Ainf` -- in: instance _root_.New.instShortcutAddMonoidHomClassOC {p : Nat} [i1 : New.ThePrime p] : @AddMonoidHomClass.{0, 0, 0}; (@RingHom.{0, 0} (@New.Period.Ainf p i1) (@New.OC p i1);   (@Semiring.toNonAssocSe"
+     },
+     {
+      "round": 2,
+      "module": "Lib.SiegelWeil.Tower.ConstantTerm",
+      "goal": "ZeroHomClass (𝒮 (W.hom V)) (r × n → 𝔸 E) ℂ",
+      "heartbeats": 49848.68,
+      "stage": "detect",
+      "reason": "no search for it succeeds"
+     },
+     {
+      "round": 2,
+      "module": "Lib.SiegelWeil.Tower.ConstantTerm",
+      "goal": "LocallyCompactSpace ↥(maxCompact E t')",
+      "heartbeats": 31257.329,
+      "stage": "placement",
+      "reason": "reject-placement; failed to synthesize instance of type class; LocallyCompactSpace ↥(New.maxCompact E s)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command. -- in: instance _root_.New.instShortcutLocallyCompactSpaceMaxCompact (E : Type) (n : Type) [i1 : Field.{0} E] [i2 : NumberField.{0} E] [i3 : NumberField.IsCMField.{0} E] [i4 : Fintype.{0} n] [i5 : DecidableE"
+     }
+    ]
+   },
+   "error": null,
+   "seconds": 1728.304222708,
+   "builds": 4,
+   "lines_removed": 0,
+   "lines_added": 6
+  }
+ ]
+}

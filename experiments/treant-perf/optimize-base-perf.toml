@@ -1,0 +1,21 @@
+# rh-e2e2 base, performance line only (76561bf), binary treant-5496ac8 (stages 01-04), treant-66b359d (05+), stage by stage (--step).
+project = "base"
+work_dir = "work-base-perf"
+roots = ["src/Main.lean", "src/Statements.lean", "Challenge.lean"]
+keep = ["riemannHypothesis", "riemannZeta_eq_zero_re", "LFunction_ne_zero_of_half_lt_re", "LFunction_eq_zero_re", "LFunction_eq_zero_re_of_isPrimitive"]
+extract_cache = "/data/liguchan/.cache/treant-rh-e2e2-base"
+workers = "100%"
+copy_build = true
+line = "performance"
+# stages 05+ with treant-66b359d: speedup_trials (screen 74f5289) back in; modularize (GoodPairs red) and proof_mutation (rewrite line) left out
+steps = ["dead_modules", "dead_commands", "dead_theorems", "speedup_trials", "merge", "imports", "dead_modules", "instances", "kernel"]
+stop_on_failure = false
+
+[step.dead_theorems]
+kinds = ["theorem", "def"]
+
+[step.imports]
+# RH keeps Lib.Speed in every importer and, since 9950bd6, its own imports as written
+keep_downstream = ["Lib.Speed"]
+oracle = true
+keep_order = true

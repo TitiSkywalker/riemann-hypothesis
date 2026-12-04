@@ -1,0 +1,14 @@
+{
+ "name": "kernel",
+ "ok": true,
+ "summary": "57 slow kernel checks in 18 modules, 0 projection lemmas, 2 other defeq statements, 1 fixed (-210647 kernel heartbeats); 1 kernel fixes in 1 modules",
+ "changed": [
+  "src/New/Spanning/Unfolding/BesselFormula.lean"
+ ],
+ "result": null,
+ "error": null,
+ "seconds": 3986.173500783,
+ "builds": 2,
+ "lines_removed": 1,
+ "lines_added": 2
+}

@@ -1,0 +1,20 @@
+{
+ "name": "dead_commands",
+ "ok": true,
+ "summary": "1/1 inert commands removed in 1 files",
+ "changed": [
+  "src/Lib/Adelic/QuotientMeasure/Basic.lean"
+ ],
+ "result": {
+  "found": 1,
+  "removed": 1,
+  "files": 1,
+  "reverted": [],
+  "ok": true
+ },
+ "error": null,
+ "seconds": 2494.818734587,
+ "builds": 3,
+ "lines_removed": 2,
+ "lines_added": 0
+}

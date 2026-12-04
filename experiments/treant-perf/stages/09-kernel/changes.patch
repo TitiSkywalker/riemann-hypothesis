@@ -1,0 +1,14 @@
+diff --git a/src/New/Spanning/Unfolding/BesselFormula.lean b/src/New/Spanning/Unfolding/BesselFormula.lean
+index 7d0d74a3be0fa1c3ac25ddce7c1c5dfa167b5243..fec91f652cd5599b560b521a9d64d29cfd5aeec1 100644
+--- a/src/New/Spanning/Unfolding/BesselFormula.lean
++++ b/src/New/Spanning/Unfolding/BesselFormula.lean
+@@ -69,7 +69,8 @@ def unitSignEquiv (n : Type) [Fintype n] [DecidableEq n] :
+ 
+ /-- The isomorphism `unitSignEquiv` does not change the matrix. -/
+ lemma coe_unitSignEquiv {n : Type} [Fintype n] [DecidableEq n] (u : USign (1 : n → ℤˣ)) :
+-    (unitSignEquiv n u : GL n ℂ) = u := rfl
++    (unitSignEquiv n u : GL n ℂ) = u :=
++  by ext <;> rfl
+ 
+ namespace Filling.Fits
+ 

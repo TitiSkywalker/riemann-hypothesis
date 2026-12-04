@@ -1,0 +1,34 @@
+[2026-12-02T02:17:20Z INFO  treant_optim::base] extract plan: instances: asks nothing; a cache miss extracts nothing
+[2026-12-02T02:17:20Z INFO  treant_optim::pipeline] == instances (step 1/1)
+[2026-12-02T02:46:09Z INFO  treant_optim::base] instances         ok        2 files     1728s  2 modules with shortcuts (accept: 519.3G -> 485.4G instructions (-6.5%))
+[2026-12-02T02:46:09Z INFO  treant_optim::optimizer] 
+    workspace: /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf
+    instances         ok        2 files     1728s  2 modules with shortcuts (accept: 519.3G -> 485.4G instructions (-6.5%))
+workspace: /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf
+instances         ok        2 files     1728s  2 modules with shortcuts (accept: 519.3G -> 485.4G instructions (-6.5%))
+summary: /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf/.lake/treant/pipeline/summary.md
+	Command being timed: "./treant-66b359d optimize --config optimize-base-perf.toml --copy-build -w 100% --step instances --report stages-perf/08-instances/report-full.json"
+	User time (seconds): 25859.92
+	System time (seconds): 1921.68
+	Percent of CPU this job got: 1590%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 29:06.80
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 10568096
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 608
+	Minor (reclaiming a frame) page faults: 245846558
+	Voluntary context switches: 11471734
+	Involuntary context switches: 1545081
+	Swaps: 0
+	File system inputs: 611512
+	File system outputs: 4593576
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+treant rc=0
+STAGE-DONE
