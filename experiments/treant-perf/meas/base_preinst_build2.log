@@ -1,0 +1,124 @@
+⚠ [9047/9851] Replayed Lib.Speed
+warning: src/Lib/Speed.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9084/9851] Replayed Lib.General.NumberTheory.EmbeddingsAndDifferent
+info: src/Lib/General/NumberTheory/EmbeddingsAndDifferent.lean:245:8: Try these:
+  [apply] [grind .] for pattern: [@star (RingHom #3 `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0]
+  [apply] [grind
+    =>] for pattern: [IsTotallyComplex #3 #2, @star (RingHom _ `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0]
+ℹ [9136/9851] Replayed Lib.GLn.SchurModule.WeylKernel
+info: src/Lib/GLn/SchurModule/WeylKernel.lean:282:2: Try these:
+  [apply] [grind
+    =] for pattern: [@DFunLike.coe (Finsupp (Prod #5 `[ℕ]) `[ℕ] `[Nat.instMulZeroClass.toZero]) (Prod _ `[ℕ]) _ _ (@diagramWeight _ #4 #2 #3) (@Prod.mk _ `[ℕ] #1 #0)]
+  [apply] [grind
+    =_] for pattern: [@HAdd.hAdd `[ℕ] `[ℕ] `[ℕ] `[instHAdd] _ (@DFunLike.coe (Finsupp (Prod #5 `[ℕ]) `[ℕ] `[Nat.instMulZeroClass.toZero]) (Prod _ `[ℕ]) _ _ (@diagramWeight _ #4 #2 #3) (@Prod.mk _ `[ℕ] #1 (#0 + 1)))]
+⚠ [9151/9851] Replayed Lib.General.Algebra.CohomologyBaseChange
+warning: src/Lib/General/Algebra/CohomologyBaseChange.lean:142:65: This simp argument is unused:
+  yonedaEquiv₀_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [LinearEquiv.lTensor_tmul, baseChangeMap_tmul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [9239/9851] Replayed Lib.LocalGL.Iwahori.QuadraticRelation
+info: src/Lib/LocalGL/Iwahori/QuadraticRelation.lean:55:2: Try this:
+  [apply] [grind
+    =] for pattern: [@Membership.mem (Units _ _) (Subgroup (Units _ _) _) _ (@blockParahoric #5 #4 #3 #2 #1) #0]
+⚠ [9273/9851] Replayed Lib.Weil.Construction.VacuumProjections
+warning: src/Lib/Weil/Construction/VacuumProjections.lean:297:38: This simp argument is unused:
+  h_product v f
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h_product v, h_restrict]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9360/9851] Replayed Lib.PadicComparison.Descent.AlmostDescent
+warning: src/Lib/PadicComparison/Descent/AlmostDescent.lean:604:68: This simp argument is unused:
+  smul_tmul'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hy', ← Algebra.smul_def, smul_tmul, ← tmul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9372/9851] Replayed Lib.Cohomology.ProjectiveLine.ChernClass
+warning: src/Lib/Cohomology/ProjectiveLine/ChernClass.lean:932:33: This simp argument is unused:
+  pullbackAlong_of
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [comp_of (h := rfl), etaAt, AddMonoidHom.mk'_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9405/9851] Replayed Lib.DiscreteSeries.Character.OpenOrbitIntegral
+warning: src/Lib/DiscreteSeries/Character/OpenOrbitIntegral.lean:440:4: This simp argument is unused:
+  IsHermitianInvolution.det_ne_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hz, GeneralLinearGroup.det_ne_zero, IsAccretive.det_ne_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [9538/9851] Replayed Lib.CM.ConjugateCurve
+info: src/Lib/CM/ConjugateCurve.lean:338:8: Try these:
+  [apply] [grind
+    =] for pattern: [@DFunLike.coe (AlgEquiv (@Subtype `[ℂ] _) `[ℂ] `[ℂ] _ `[Complex.instSemiring] `[Complex.instSemiring] _ _) `[ℂ] `[fun
+      x ↦
+    ℂ] _ #1 #2]
+  [apply] [grind
+    =>] for pattern: [@Membership.mem `[ℂ] `[Subring ℂ] `[SetLike.instMembership] (quadInt #3) #2, @DFunLike.coe (AlgEquiv (@Subtype `[ℂ] _) `[ℂ] `[ℂ] _ `[Complex.instSemiring] `[Complex.instSemiring] _ _) `[ℂ] `[fun
+      x ↦
+    ℂ] _ #1 #2]
+⚠ [9582/9851] Replayed New.Derivatives.Vacuum.Scale
+warning: src/New/Derivatives/Vacuum/Scale.lean:103:15: This simp argument is unused:
+  RingOfIntegers.coe_eq_algebraMap
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_one, one_mul] at h_val
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9780/9851] Replayed New.OneLift.ComparisonOperator.ProductsSpan
+warning: src/New/OneLift/ComparisonOperator/ProductsSpan.lean:99:44: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9844/9851] Built Statements (2.9s)
+warning: src/Statements.lean: imports `Mathlib.Algebra.Order.Floor.Extended` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Algebra.Order.Floor.Semifield` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Algebra.Order.Interval.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Analysis.Complex.UpperHalfPlane.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Combinatorics.Enumerative.DyckWord` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Combinatorics.SimpleGraph.Triangle.Removal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Data.NNRat.Floor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Data.Nat.Choose.Multinomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Geometry.Euclidean.Volume.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.NumberTheory.Chebyshev` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.NumberTheory.Height.NumberField` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.NumberTheory.Height.Projectivization` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.NumberTheory.LSeries.DirichletContinuation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.NumberTheory.LucasLehmer` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.NumberTheory.SelbergSieve` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.RingTheory.Radical.NatInt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.Echelon.Zsqrtd` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.Inclusion.Extension.Core.Core` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Rational` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.Irrational` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.IsCoprime` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.IsSquare` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.LegendreSymbol` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.ModEq` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.NatFib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.NatLog` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.NatSqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.Ordinal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.Parity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.Prime` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.RealSqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Topology.Sheaves.Init` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9845/9851] Built Challenge (2.8s)
+warning: src/../Challenge.lean:7:8: declaration uses `sorry`
+warning: src/../Challenge.lean:10:8: declaration uses `sorry`
+warning: src/../Challenge.lean:13:8: declaration uses `sorry`
+warning: src/../Challenge.lean:16:8: declaration uses `sorry`
+warning: src/../Challenge.lean:19:8: declaration uses `sorry`
+✔ [9847/9851] Built New.Main (6.2s)
+✔ [9848/9851] Built New.Reduction.OneSidedBound (9.2s)
+✔ [9850/9851] Built Main (6.1s)
+Build completed successfully (9851 jobs).

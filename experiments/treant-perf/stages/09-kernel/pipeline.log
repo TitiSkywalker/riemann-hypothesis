@@ -1,0 +1,35 @@
+[2026-12-02T02:49:34Z INFO  treant_optim::base] extract plan: kernel: asks nothing; a cache miss extracts nothing
+[2026-12-02T02:49:34Z INFO  treant_optim::pipeline] == kernel (step 1/1)
+[2026-12-02T03:51:31Z INFO  treant_optim_instance::kernel::optimizer] 57 slow kernel checks in 18 modules, 0 projection lemmas, 2 other defeq statements, 1 fixed (-210647 kernel heartbeats)
+[2026-12-02T03:56:00Z INFO  treant_optim::base] kernel            ok        1 files     3986s  57 slow kernel checks in 18 modules, 0 projection lemmas, 2 other defeq statements, 1 fixed (-210647 kernel heartbeats); 1 kernel fixes in 1 modules
+[2026-12-02T03:56:04Z INFO  treant_optim::optimizer] 
+    workspace: /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf
+    kernel            ok        1 files     3986s  57 slow kernel checks in 18 modules, 0 projection lemmas, 2 other defeq statements, 1 fixed (-210647 kernel heartbeats); 1 kernel fixes in 1 modules
+workspace: /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf
+kernel            ok        1 files     3986s  57 slow kernel checks in 18 modules, 0 projection lemmas, 2 other defeq statements, 1 fixed (-210647 kernel heartbeats); 1 kernel fixes in 1 modules
+summary: /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf/.lake/treant/pipeline/summary.md
+	Command being timed: "./treant-66b359d optimize --config optimize-base-perf.toml --copy-build -w 100% --step kernel --report stages-perf/09-kernel/report-full.json"
+	User time (seconds): 6516.15
+	System time (seconds): 122.25
+	Percent of CPU this job got: 165%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:06:48
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 24895456
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 238
+	Minor (reclaiming a frame) page faults: 22932931
+	Voluntary context switches: 463821
+	Involuntary context switches: 444444
+	Swaps: 0
+	File system inputs: 24
+	File system outputs: 2968472
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+treant rc=0
+STAGE-DONE

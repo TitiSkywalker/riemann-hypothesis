@@ -1,0 +1,22 @@
+# rh-e2e2 base performance run, stage 10: modularize alone on top of perf/09-kernel (project perf09-tree = clone at perf/09-kernel + its build).
+project = "perf09-tree"
+work_dir = "work-base-perf-mod"
+roots = ["src/Main.lean", "src/Statements.lean", "Challenge.lean"]
+keep = ["riemannHypothesis", "riemannZeta_eq_zero_re", "LFunction_ne_zero_of_half_lt_re", "LFunction_eq_zero_re", "LFunction_eq_zero_re_of_isPrimitive"]
+extract_cache = "/data/liguchan/.cache/treant-rh-e2e2-base"
+workers = "100%"
+copy_build = true
+line = "performance"
+steps = ["dead_modules", "dead_commands", "dead_theorems", "speedup_trials", "merge", "imports", "dead_modules", "instances", "kernel", "modularize"]
+stop_on_failure = false
+
+[step.dead_theorems]
+kinds = ["theorem", "def"]
+
+[step.imports]
+keep_downstream = ["Lib.Speed"]
+# oracle = true  (removed key in 2fb62dd; irrelevant to --step modularize)
+keep_order = true
+
+[step.modularize]
+libraries = ["Lib", "New"]

@@ -1,0 +1,28 @@
+diff --git a/src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean b/src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean
+index 48ffe2a1f8128daf9fa723d24087b1dcdd15d114..8f5c8b7c6e2faf10844734bfff0248655311a91e 100644
+--- a/src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean
++++ b/src/Lib/PadicHodge/Crystalline/HodgeTateJumps.lean
+@@ -305,6 +305,9 @@ variable {p : ℕ} [ThePrime p]
+   [Algebra.IsAlgebraic ℤ_[p] R] [OverGp Γ p] {ρ : Representation R Γ T}
+   {ι : Type*} [Fintype ι] [DecidableEq ι] (e : Basis ι R T)
+ 
++
++instance _root_.instShortcutCoeTMatrixCloseda8fcf7 {p : ℕ} [New.ThePrime p] (ι : Type*) [Fintype ι] [DecidableEq ι] {P : GL ι ℂ_[p]} : CoeT (GL ι ℂ_[p]) P (Matrix ι ι ℂ_[p]) := inferInstance
++
+ /-- The rows of the inverse of an invertible Hodge–Tate frame `P` satisfy
+ `P⁻¹ N = diag (χ(g) ^ (-k i)) · g(P⁻¹)`. -/
+ lemma inv_mul_apply_of_isHodgeTateFrame {N : Matrix ι ι ℂ_[p]} {k : ι → ℤ} {g : Gp p}
+diff --git a/src/New/Spanning/MainTerm/SiegelTopBound.lean b/src/New/Spanning/MainTerm/SiegelTopBound.lean
+index 078a0616ab3c6cdc6284a7e37460ccd8b5950c83..205f30d7472caa3349d6bf0d6a68ddb4d93cbe30 100644
+--- a/src/New/Spanning/MainTerm/SiegelTopBound.lean
++++ b/src/New/Spanning/MainTerm/SiegelTopBound.lean
+@@ -61,6 +61,9 @@ variable {E : Type} {𝔰 : Shape} [Field E] [CMType E] {S : Filling E 𝔰}
+ 
+ section Factorisation
+ 
++
++noncomputable instance _root_.instShortcutStarAddMonoidLocProdClosed6c5104 (E : Type) [Field E] [New.CMType E] (T : Finset (New.FinPlace E)) [T.StarStable] : StarAddMonoid (New.LocProd T) := inferInstance
++
+ variable (S T) in
+ /-- A skew frequency `b` at the places of `T`, as a self-adjoint finite adele: extend by zero and
+ multiply by `-ϖ⁻¹`, where `ϖ = S.deltaE` generates the different. -/

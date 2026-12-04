@@ -1,0 +1,19 @@
+{
+ "name": "dead_modules",
+ "ok": true,
+ "summary": "0/804 modules deleted (0 bytes, 0 restored, 1 builds)",
+ "changed": [],
+ "result": {
+  "planned": 0,
+  "removed": [],
+  "restored": [],
+  "bytes_removed": 0,
+  "rounds": 1,
+  "ok": true
+ },
+ "error": null,
+ "seconds": 51.752612014,
+ "builds": 1,
+ "lines_removed": 0,
+ "lines_added": 0
+}

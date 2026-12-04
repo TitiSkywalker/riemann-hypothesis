@@ -1,0 +1,47 @@
+[2026-12-01T09:55:38Z INFO  treant_optim::base] extract plan: dead_commands: asks forest (core,occurrences,needs); a cache miss extracts forest (core,occurrences,needs)
+[2026-12-01T09:55:38Z INFO  treant_optim::pipeline] == dead_commands (step 1/1)
+[2026-12-01T09:55:38Z INFO  treant_optim::base] analyzing /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf (forest (core,occurrences,needs))
+[2026-12-01T09:55:38Z INFO  treant_project::builder] lake build (default targets)
+[2026-12-01T09:56:13Z INFO  treant_project::builder] import graph: 806 files
+[2026-12-01T09:56:13Z INFO  treant_project::builder] 2 file(s) outside every library left out of extraction (e.g. ["scripts/Cache.lean", "scripts/PrintAxioms.lean"])
+[2026-12-01T09:56:13Z INFO  treant_project::builder] 2 file(s) outside every library left out of extraction (e.g. ["scripts/Cache.lean", "scripts/PrintAxioms.lean"])
+[2026-12-01T09:56:14Z INFO  treant_lean::extractor] extraction cache (forest (core,occurrences,needs)): 48 files unchanged, 756 to extract
+[2026-12-01T10:04:26Z INFO  treant_lean::extractor] Extracted 804 files in 492.2s (sum of per-file times 90027.2s, speedup 182.92x on 256 workers)
+[2026-12-01T10:04:27Z WARN  treant_core::forest::builder] 1 problem(s), e.g. ["elaboration errors in /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf/src/New/Spanning/Unfolding/Climbing.lean"]
+[2026-12-01T10:04:27Z INFO  treant_project::builder] forest: 23834 declarations, 349987 edges
+[2026-12-01T10:04:28Z INFO  treant_optim_project::dead_command] dead commands: lake build (1 files edited, round 0)
+lake build: 9047/9852 jobs (91%)
+lake build: 9047/9852 jobs (91%)
+[2026-12-01T10:37:14Z INFO  treant_optim::base] dead_commands     ok        1 files     2495s  1/1 inert commands removed in 1 files
+[2026-12-01T10:37:15Z INFO  treant_optim::optimizer] 
+    workspace: /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf
+    dead_commands     ok        1 files     2495s  1/1 inert commands removed in 1 files
+workspace: /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf
+dead_commands     ok        1 files     2495s  1/1 inert commands removed in 1 files
+summary: /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf/.lake/treant/pipeline/summary.md
+	Command being timed: "./treant-5496ac8 optimize --config optimize-base-perf.toml --copy-build -w 100% --step dead_commands --report stages-perf/02-dead_commands/report-full.json"
+	User time (seconds): 63838.00
+	System time (seconds): 2959.63
+	Percent of CPU this job got: 2581%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 43:07.64
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 12353148
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2656
+	Minor (reclaiming a frame) page faults: 299722248
+	Voluntary context switches: 14315629
+	Involuntary context switches: 22491923
+	Swaps: 0
+	File system inputs: 6221744
+	File system outputs: 18012784
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+treant rc=0
+empty patch: det_cost skipped
+STAGE-DONE

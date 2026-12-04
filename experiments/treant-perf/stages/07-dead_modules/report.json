@@ -1,0 +1,23 @@
+{
+ "name": "dead_modules",
+ "ok": true,
+ "summary": "1/802 modules deleted (2402 bytes, 0 restored, 1 builds)",
+ "changed": [
+  "src/New/Spanning/RemainingTerms/Denominators.lean"
+ ],
+ "result": {
+  "planned": 1,
+  "removed": [
+   "src/New/Spanning/RemainingTerms/Denominators.lean"
+  ],
+  "restored": [],
+  "bytes_removed": 2402,
+  "rounds": 1,
+  "ok": true
+ },
+ "error": null,
+ "seconds": 23.186045196,
+ "builds": 2,
+ "lines_removed": 49,
+ "lines_added": 0
+}

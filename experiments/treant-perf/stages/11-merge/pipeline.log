@@ -1,0 +1,45 @@
+[2026-12-02T10:48:14Z INFO  treant_optim::base] extract plan: merge: asks forest (core,occurrences,needs); a cache miss extracts forest (core,occurrences,needs)
+[2026-12-02T10:48:14Z INFO  treant_optim::pipeline] == merge (step 1/1)
+[2026-12-02T10:48:14Z INFO  treant_optim::base] analyzing /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf-mod (forest (core,occurrences,needs))
+[2026-12-02T10:48:14Z INFO  treant_project::builder] lake build (default targets)
+[2026-12-02T10:48:29Z INFO  treant_project::builder] import graph: 803 files
+[2026-12-02T10:48:29Z INFO  treant_project::builder] 2 file(s) outside every library left out of extraction (e.g. ["scripts/Cache.lean", "scripts/PrintAxioms.lean"])
+[2026-12-02T10:48:29Z INFO  treant_project::builder] 2 file(s) outside every library left out of extraction (e.g. ["scripts/Cache.lean", "scripts/PrintAxioms.lean"])
+[2026-12-02T10:48:29Z INFO  treant_lean::extractor] extraction cache (forest (core,occurrences,needs)): 0 files unchanged, 801 to extract
+[2026-12-02T10:53:11Z INFO  treant_lean::extractor] Extracted 801 files in 281.6s (sum of per-file times 31141.8s, speedup 110.60x on 128 workers)
+[2026-12-02T10:53:11Z INFO  treant_project::builder] forest: 23480 declarations, 344770 edges
+[2026-12-02T10:53:11Z INFO  treant_optim_project::merge] merge: 1 wrappers into 1 modules, 1 files redirected (round 0)
+lake build: 9070/9848 jobs (92%)
+lake build: 9047/9848 jobs (91%)
+[2026-12-02T10:54:15Z INFO  treant_optim::base] merge             ok        3 files      359s  1/1 wrapper modules merged (0 skipped, 0 reverted)
+[2026-12-02T10:54:15Z INFO  treant_optim::optimizer] 
+    workspace: /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf-mod
+    merge             ok        3 files      359s  1/1 wrapper modules merged (0 skipped, 0 reverted)
+workspace: /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf-mod
+merge             ok        3 files      359s  1/1 wrapper modules merged (0 skipped, 0 reverted)
+summary: /data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf-mod/.lake/treant/pipeline/summary.md
+	Command being timed: "./treant-c36c112 optimize --config optimize-base-perf-mod2.toml --copy-build -w 128 --step merge --report stages-perf/11-merge/report-full.json"
+	User time (seconds): 37350.83
+	System time (seconds): 1251.45
+	Percent of CPU this job got: 9909%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:29.56
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 10060120
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1752
+	Minor (reclaiming a frame) page faults: 106478277
+	Voluntary context switches: 12252773
+	Involuntary context switches: 13973966
+	Swaps: 0
+	File system inputs: 4130272
+	File system outputs: 4346160
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+treant rc=0
+STAGE-DONE

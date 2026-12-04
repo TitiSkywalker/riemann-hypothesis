@@ -1,0 +1,10 @@
+Main	riemannHypothesis	Main	18270340661411357419	Classical.choice,Quot.sound,propext
+Main	riemannZeta_eq_zero_re	Main	8553507194331598772	Classical.choice,Quot.sound,propext
+Main	LFunction_ne_zero_of_half_lt_re	Main	10092635828940588201	Classical.choice,Quot.sound,propext
+Main	LFunction_eq_zero_re	Main	17400272236891767915	Classical.choice,Quot.sound,propext
+Main	LFunction_eq_zero_re_of_isPrimitive	Main	3723610360345066793	Classical.choice,Quot.sound,propext
+Challenge	riemannHypothesis	Challenge	18270340661411357419	Classical.choice,Quot.sound,propext,sorryAx
+Challenge	riemannZeta_eq_zero_re	Challenge	8553507194331598772	Classical.choice,Quot.sound,propext,sorryAx
+Challenge	LFunction_ne_zero_of_half_lt_re	Challenge	10092635828940588201	Classical.choice,Quot.sound,propext,sorryAx
+Challenge	LFunction_eq_zero_re	Challenge	17400272236891767915	Classical.choice,Quot.sound,propext,sorryAx
+Challenge	LFunction_eq_zero_re_of_isPrimitive	Challenge	3723610360345066793	Classical.choice,Quot.sound,propext,sorryAx

@@ -1,0 +1,24 @@
+{
+ "name": "merge",
+ "ok": true,
+ "summary": "1/1 wrapper modules merged (0 skipped, 0 reverted)",
+ "changed": [
+  "src/Lib/Analytic/DirichletTheta.lean",
+  "src/Lib/Analytic/PolyaVinogradov.lean",
+  "src/Lib/Analytic/QuadraticTwist.lean"
+ ],
+ "result": {
+  "planned": 1,
+  "merged": 1,
+  "skipped": {},
+  "renamed": [],
+  "redirected": 1,
+  "reverted": [],
+  "ok": true
+ },
+ "error": null,
+ "seconds": 359.401410716,
+ "builds": 3,
+ "lines_removed": 605,
+ "lines_added": 544
+}

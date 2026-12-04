@@ -1,0 +1,149 @@
+⚠ [9046/9852] Replayed Statements
+warning: src/Statements.lean: imports `Mathlib.Algebra.Order.Floor.Extended` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Algebra.Order.Floor.Semifield` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Algebra.Order.Interval.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Analysis.Complex.UpperHalfPlane.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Combinatorics.Enumerative.DyckWord` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Combinatorics.SimpleGraph.Triangle.Removal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Data.NNRat.Floor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Data.Nat.Choose.Multinomial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Geometry.Euclidean.Volume.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.NumberTheory.Chebyshev` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.NumberTheory.Height.NumberField` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.NumberTheory.Height.Projectivization` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.NumberTheory.LSeries.DirichletContinuation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.NumberTheory.LucasLehmer` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.NumberTheory.SelbergSieve` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.RingTheory.Radical.NatInt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.Echelon.Zsqrtd` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.Inclusion.Extension.Core.Core` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Rational` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.Linarith.NNRealPreprocessor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.Irrational` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.IsCoprime` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.IsSquare` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.LegendreSymbol` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.ModEq` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.NatFib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.NatLog` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.NatSqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.Ordinal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.Parity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.Prime` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.NormNum.RealSqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Topology.Sheaves.Init` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Combinatorics.Enumerative.Catalan.Tree` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Combinatorics.SimpleGraph.Regularity.Lemma` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Combinatorics.SimpleGraph.Triangle.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Data.List.ToFinsupp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Data.Nat.Fib.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Geometry.Euclidean.Volume.Def` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.LinearAlgebra.Projectivization.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.NumberTheory.AbelSummation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.NumberTheory.EulerProduct.DirichletLSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.NumberTheory.Fermat` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.NumberTheory.Height.Northcott` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.NumberTheory.LSeries.ZMod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.NumberTheory.NumberField.ProductFormula` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.NumberTheory.Primorial` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.NumberTheory.Real.Irrational` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.NumberTheory.Zsqrtd.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Order.Interval.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.RingTheory.Algebraic.Denominator` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.Echelon.Core` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.Inclusion.Extension.Core.Init` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Statements.lean: imports `Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9047/9852] Replayed Challenge
+warning: src/../Challenge.lean:7:8: declaration uses `sorry`
+warning: src/../Challenge.lean:10:8: declaration uses `sorry`
+warning: src/../Challenge.lean:13:8: declaration uses `sorry`
+warning: src/../Challenge.lean:16:8: declaration uses `sorry`
+warning: src/../Challenge.lean:19:8: declaration uses `sorry`
+⚠ [9050/9852] Replayed Lib.Speed
+warning: src/Lib/Speed.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9051/9852] Replayed Lib.General.Algebra.AbsIntegrallyClosed
+warning: src/Lib/General/Algebra/AbsIntegrallyClosed.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9053/9852] Replayed Lib.General.Geometry.LineBundles
+warning: src/Lib/General/Geometry/LineBundles.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9057/9852] Replayed Lib.General.Groups.CongruenceSubgroups
+warning: src/Lib/General/Groups/CongruenceSubgroups.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9059/9852] Replayed Lib.Adelic.Adeles.Basic
+warning: src/Lib/Adelic/Adeles/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9060/9852] Replayed Lib.General.Measure.IdempotentKernel
+warning: src/Lib/General/Measure/IdempotentKernel.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9062/9852] Replayed Lib.Adelic.Hecke.Basic
+warning: src/Lib/Adelic/Hecke/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9063/9852] Replayed Lib.General.Topology
+warning: src/Lib/General/Topology.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9074/9852] Replayed Lib.GLn.SchurModule.Basic
+warning: src/Lib/GLn/SchurModule/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9075/9852] Replayed Lib.ClassField.Places.GaloisDefs
+warning: src/Lib/ClassField/Places/GaloisDefs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9077/9852] Replayed Lib.General.Algebra.AdicCompletion
+warning: src/Lib/General/Algebra/AdicCompletion.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9093/9852] Replayed Lib.General.NumberTheory.EmbeddingsAndDifferent
+info: src/Lib/General/NumberTheory/EmbeddingsAndDifferent.lean:249:8: Try these:
+  [apply] [grind .] for pattern: [@star (RingHom #3 `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0]
+  [apply] [grind
+    =>] for pattern: [IsTotallyComplex #3 #2, @star (RingHom _ `[ℂ] _ `[Complex.instSemiring.toNonAssocSemiring]) _ #0]
+⚠ [9109/9852] Replayed Lib.General.Analysis.FiniteFourier
+warning: src/Lib/General/Analysis/FiniteFourier.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9154/9852] Replayed Lib.LocalGL.Iwahori.QuadraticRelation
+info: src/Lib/LocalGL/Iwahori/QuadraticRelation.lean:56:2: Try this:
+  [apply] [grind
+    =] for pattern: [@Membership.mem (Units _ _) (Subgroup (Units _ _) _) _ (@blockParahoric #5 #4 #3 #2 #1) #0]
+⚠ [9161/9852] Replayed Lib.SiegelWeil.NeighbourLattices
+warning: src/Lib/SiegelWeil/NeighbourLattices.lean: imports `Mathlib.LinearAlgebra.Projectivization.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9191/9852] Replayed Lib.GLn.SchurModule.WeylKernel
+info: src/Lib/GLn/SchurModule/WeylKernel.lean:285:2: Try these:
+  [apply] [grind
+    =] for pattern: [@DFunLike.coe (Finsupp (Prod #5 `[ℕ]) `[ℕ] `[Nat.instMulZeroClass.toZero]) (Prod _ `[ℕ]) _ _ (@diagramWeight _ #4 #2 #3) (@Prod.mk _ `[ℕ] #1 #0)]
+  [apply] [grind
+    =_] for pattern: [@HAdd.hAdd `[ℕ] `[ℕ] `[ℕ] `[instHAdd] _ (@DFunLike.coe (Finsupp (Prod #5 `[ℕ]) `[ℕ] `[Nat.instMulZeroClass.toZero]) (Prod _ `[ℕ]) _ _ (@diagramWeight _ #4 #2 #3) (@Prod.mk _ `[ℕ] #1 (#0 + 1)))]
+⚠ [9212/9852] Replayed Lib.Analytic.ZeroSymmetry
+warning: src/Lib/Analytic/ZeroSymmetry.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9252/9852] Replayed Lib.General.Combinatorics
+warning: src/Lib/General/Combinatorics.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9253/9852] Replayed Lib.General.LinearAlgebra.BlockEmbeddings
+warning: src/Lib/General/LinearAlgebra/BlockEmbeddings.lean: imports `Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9283/9852] Replayed Lib.DiscreteSeries.Bruhat.QuadricBlocks
+warning: src/Lib/DiscreteSeries/Bruhat/QuadricBlocks.lean: imports `Mathlib.Probability.Kernel.Composition.MeasureCompProd` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9295/9852] Replayed Lib.SiegelWeil.UnramifiedSeries.VacuumCoefficients
+warning: src/Lib/SiegelWeil/UnramifiedSeries/VacuumCoefficients.lean: imports `Mathlib.LinearAlgebra.Projectivization.Cardinality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9297/9852] Replayed Lib.SiegelWeil.UnramifiedSeries.RallisSeries
+warning: src/Lib/SiegelWeil/UnramifiedSeries/RallisSeries.lean: imports `Mathlib.LinearAlgebra.Projectivization.Cardinality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9370/9852] Replayed Lib.Adelic.TraceFormula.LineDeterminant
+warning: src/Lib/Adelic/TraceFormula/LineDeterminant.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9404/9852] Replayed Lib.General.LinearAlgebra.TensorChains
+warning: src/Lib/General/LinearAlgebra/TensorChains.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9505/9852] Replayed Lib.General.Measure.FibreMeasure
+warning: src/Lib/General/Measure/FibreMeasure.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9516/9852] Replayed Lib.DiscreteSeries.Bruhat.FourierKernels
+warning: src/Lib/DiscreteSeries/Bruhat/FourierKernels.lean: imports `Mathlib.Probability.Kernel.Composition.IntegralCompProd` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9521/9852] Replayed Lib.General.Algebra.ResidueSums
+warning: src/Lib/General/Algebra/ResidueSums.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9532/9852] Replayed Lib.General.Groups.IndexOfProduct
+warning: src/Lib/General/Groups/IndexOfProduct.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [9534/9852] Replayed Lib.CM.ConjugateCurve
+info: src/Lib/CM/ConjugateCurve.lean:338:8: Try these:
+  [apply] [grind
+    =] for pattern: [@DFunLike.coe (AlgEquiv (@Subtype `[ℂ] _) `[ℂ] `[ℂ] _ `[Complex.instSemiring] `[Complex.instSemiring] _ _) `[ℂ] `[fun
+      x ↦
+    ℂ] _ #1 #2]
+  [apply] [grind
+    =>] for pattern: [@Membership.mem `[ℂ] `[Subring ℂ] `[SetLike.instMembership] (quadInt #3) #2, @DFunLike.coe (AlgEquiv (@Subtype `[ℂ] _) `[ℂ] `[ℂ] _ `[Complex.instSemiring] `[Complex.instSemiring] _ _) `[ℂ] `[fun
+      x ↦
+    ℂ] _ #1 #2]
+⚠ [9584/9852] Replayed New.Determinant.AuxiliaryForms.GridPaths
+warning: src/New/Determinant/AuxiliaryForms/GridPaths.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [9630/9852] Replayed New.OneLift.ComparisonOperator.ProductsSpan
+warning: src/New/OneLift/ComparisonOperator/ProductsSpan.lean:99:44: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [9822/9852] Replayed New.UpperBound.ElementaryDivisors.PieriCone
+warning: src/New/UpperBound/ElementaryDivisors/PieriCone.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (9852 jobs).
+postbuild rc=0

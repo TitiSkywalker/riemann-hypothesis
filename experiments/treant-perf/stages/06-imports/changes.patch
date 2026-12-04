@@ -1,0 +1,1088 @@
+diff --git a/src/Lib/Adelic/Adeles/Basic.lean b/src/Lib/Adelic/Adeles/Basic.lean
+index 8f1e3814be70f8f78ec1c562ad704deb57906bf6..9f1176c52b246046a8ab3fdc57ce9ecfcca12580 100644
+--- a/src/Lib/Adelic/Adeles/Basic.lean
++++ b/src/Lib/Adelic/Adeles/Basic.lean
+@@ -1,4 +1,10 @@
+-import Lib.Base
++import Lib.Speed
++import Mathlib
++import Lake.Build.Trace
++import Lean.Meta.Tactic.Grind.Arith.Simproc
++import Lean.Meta.Tactic.Grind.ForallProp
++import Lean.Meta.Tactic.Grind.MatchDiscrOnly
++import Lean.Meta.Tactic.Grind.SimpUtil
+ 
+ /-!
+ # Finite adeles of number fields: topology, idempotents, functoriality and base change
+diff --git a/src/Lib/Adelic/AutomorphicForms/Cuspidality.lean b/src/Lib/Adelic/AutomorphicForms/Cuspidality.lean
+index aa3ba584f9dd27059dd785fb856c7a29581e689c..590b0665b15bd5708b9736c300524c8deb6ba106 100644
+--- a/src/Lib/Adelic/AutomorphicForms/Cuspidality.lean
++++ b/src/Lib/Adelic/AutomorphicForms/Cuspidality.lean
+@@ -1,6 +1,5 @@
+ import Lib.Adelic.Adeles.SemilocalProducts
+ import Lib.Adelic.AutomorphicForms.UnipotentRadical
+-import Lib.Weil.Construction.AdelicRepresentation
+ import Lib.Weil.Unramified.HeckeGL
+ 
+ /-!
+diff --git a/src/Lib/Adelic/Hecke/Basic.lean b/src/Lib/Adelic/Hecke/Basic.lean
+index d79f865ac3800beddc8d1259116b8bfe5433cf4e..840a112eabcccce927d17b2fde7bf12d8e464bd5 100644
+--- a/src/Lib/Adelic/Hecke/Basic.lean
++++ b/src/Lib/Adelic/Hecke/Basic.lean
+@@ -1,4 +1,5 @@
+-import Lib.Base
++import Lib.Speed
++import Mathlib
+ 
+ /-!
+ # Level spaces, Hecke operators, stabilisers and class sums
+diff --git a/src/Lib/Adelic/Hecke/ClassSums.lean b/src/Lib/Adelic/Hecke/ClassSums.lean
+index 3c30bf7bcc2e5292821410a23e5f63ac4c45e997..91f4da48959df99eea4ba573ac204a7261740606 100644
+--- a/src/Lib/Adelic/Hecke/ClassSums.lean
++++ b/src/Lib/Adelic/Hecke/ClassSums.lean
+@@ -1,5 +1,9 @@
+ import Lib.Adelic.Hecke.Basic
+ import Lib.General.Measure.IdempotentKernel
++import Lean.Meta.Tactic.Grind.Arith.Simproc
++import Lean.Meta.Tactic.Grind.ForallProp
++import Lean.Meta.Tactic.Grind.MatchDiscrOnly
++import Lean.Meta.Tactic.Grind.SimpUtil
+ 
+ /-!
+ # Class sums as integrals over Γ\G, orbit unfolding and means over compact subgroups
+diff --git a/src/Lib/Adelic/QuotientMeasure/UnfoldingInStages.lean b/src/Lib/Adelic/QuotientMeasure/UnfoldingInStages.lean
+index 3bb2e526aa1cf3f4f0daee986400e8fad273d8ca..e0ef9c8838d3d13b83793ca18cec86c95a3d8a13 100644
+--- a/src/Lib/Adelic/QuotientMeasure/UnfoldingInStages.lean
++++ b/src/Lib/Adelic/QuotientMeasure/UnfoldingInStages.lean
+@@ -1,4 +1,8 @@
+ import Lib.General.Measure.IdempotentKernel
++import Lean.Meta.Tactic.Grind.Arith.Simproc
++import Lean.Meta.Tactic.Grind.ForallProp
++import Lean.Meta.Tactic.Grind.MatchDiscrOnly
++import Lean.Meta.Tactic.Grind.SimpUtil
+ 
+ /-!
+ # Pushing forward quotient measures, unfolding in stages and vanishing criteria
+diff --git a/src/Lib/Adelic/TraceFormula/FibreIntegral.lean b/src/Lib/Adelic/TraceFormula/FibreIntegral.lean
+index 390220250966d0f9fdee60a8165b90bd63b14af1..2990ee6e9150cf7cf3022e20c2b56a384b7b111f 100644
+--- a/src/Lib/Adelic/TraceFormula/FibreIntegral.lean
++++ b/src/Lib/Adelic/TraceFormula/FibreIntegral.lean
+@@ -1,5 +1,4 @@
+ import Lib.Adelic.TraceFormula.TestFunction
+-import Lib.DiscreteSeries.Haar.CayleyChart
+ 
+ /-!
+ # Integration over the fibres of a conjugation map
+diff --git a/src/Lib/Adelic/TraceFormula/LevelAlgebra.lean b/src/Lib/Adelic/TraceFormula/LevelAlgebra.lean
+index fb7c870e32f1242c903eb79982312a7345ecf005..776a17dc5a997adc7ace6a42f1c893c28901f809 100644
+--- a/src/Lib/Adelic/TraceFormula/LevelAlgebra.lean
++++ b/src/Lib/Adelic/TraceFormula/LevelAlgebra.lean
+@@ -1,4 +1,5 @@
+ import Lib.Adelic.Hecke.Basic
++import Lake.Build.Trace
+ 
+ /-!
+ # The elements of a group algebra that keep a level
+diff --git a/src/Lib/Adelic/TraceFormula/LineDeterminant.lean b/src/Lib/Adelic/TraceFormula/LineDeterminant.lean
+index 956284bc4d3d66e44e6a3c9e28c73e552b769585..215173b147f4cb666dddae13563deaeea563019f 100644
+--- a/src/Lib/Adelic/TraceFormula/LineDeterminant.lean
++++ b/src/Lib/Adelic/TraceFormula/LineDeterminant.lean
+@@ -1,4 +1,5 @@
+-import Lib.Base
++import Lib.Speed
++import Mathlib
+ 
+ /-!
+ # Traces on the range of an idempotent from traces of a raising operator
+diff --git a/src/Lib/Adelic/TraceFormula/OrbitalUnfolding.lean b/src/Lib/Adelic/TraceFormula/OrbitalUnfolding.lean
+index 49b9c8aaa30ab95053937ae0eab8665d33b22bc0..f53433d23496c6ddc04e558f4f2d3bfc62cbf8cb 100644
+--- a/src/Lib/Adelic/TraceFormula/OrbitalUnfolding.lean
++++ b/src/Lib/Adelic/TraceFormula/OrbitalUnfolding.lean
+@@ -1,5 +1,6 @@
+ import Lib.Adelic.TraceFormula.ChangingSigns
+ import Lib.Adelic.TraceFormula.ReduciblePolynomials
++import Lib.Weil.Construction.AdelicRepresentation
+ import Lib.Weil.Periods.Grading
+ 
+ /-!
+diff --git a/src/Lib/Adelic/Witt/WittTheorem.lean b/src/Lib/Adelic/Witt/WittTheorem.lean
+index 852452c7da92a57362bb6dad40061f9020cd3640..437f7c77de1b040cde804109bb68ce89dbb84553 100644
+--- a/src/Lib/Adelic/Witt/WittTheorem.lean
++++ b/src/Lib/Adelic/Witt/WittTheorem.lean
+@@ -1,4 +1,5 @@
+ import Lib.Adelic.Adeles.IdeleModulus
++import Lib.Base
+ import Lib.GaloisRep.Hilbert90.UnitaryGroups
+ 
+ /-!
+diff --git a/src/Lib/Analytic/PolyaVinogradov.lean b/src/Lib/Analytic/PolyaVinogradov.lean
+index 4ad93ead0afb8d8a4deb282cc678c1d34145ea2d..188792e39f79d9ffc75401aaf19c94cbff1245fb 100644
+--- a/src/Lib/Analytic/PolyaVinogradov.lean
++++ b/src/Lib/Analytic/PolyaVinogradov.lean
+@@ -1,4 +1,9 @@
+ import Lib.Analytic.ZeroSymmetry
++import Lake.Build.Trace
++import Lean.Meta.Tactic.Grind.Arith.Simproc
++import Lean.Meta.Tactic.Grind.ForallProp
++import Lean.Meta.Tactic.Grind.MatchDiscrOnly
++import Lean.Meta.Tactic.Grind.SimpUtil
+ 
+ /-!
+ # Gauss sums of primitive characters and the Pólya–Vinogradov bound
+diff --git a/src/Lib/Analytic/ZeroSymmetry.lean b/src/Lib/Analytic/ZeroSymmetry.lean
+index 30cedd0a5db4a7b68b3bab22981457f7bea944d2..eb9b8e60aeff2c520b07607dfba42315fd03c2d6 100644
+--- a/src/Lib/Analytic/ZeroSymmetry.lean
++++ b/src/Lib/Analytic/ZeroSymmetry.lean
+@@ -1,4 +1,5 @@
+-import Lib.Base
++import Lib.Speed
++import Mathlib
+ 
+ /-!
+ # Zeros of L(s, χ) and of L(1 − s, χ⁻¹)
+diff --git a/src/Lib/ClassField/LocalDuality/CrystallineDuality.lean b/src/Lib/ClassField/LocalDuality/CrystallineDuality.lean
+index 4b0f0cb9654bd38d6346e13119fe5573d325c306..1599cb1df7877da111ddb2d519357f0b1fab097c 100644
+--- a/src/Lib/ClassField/LocalDuality/CrystallineDuality.lean
++++ b/src/Lib/ClassField/LocalDuality/CrystallineDuality.lean
+@@ -1,4 +1,12 @@
+-import Lib.GaloisRep.Main.Defs
++import Lib.Adelic.Adeles.LocalFactors
++import Lib.ClassField.Local.ArtinMap
++import Lib.General.NumberTheory.ImaginaryQuadraticField
++import Lib.Shimura.ComplexTheta.AppellHumbertData
++import Lib.Adelic.Unitary.CongruenceLevels
++import Lib.ClassField.LocalDuality.DualityInequality
++import Lib.ClassField.Places.TameInertia
++import Lib.General.Analysis.FiniteFourier
++import Lib.Weil.Construction.WeilData
+ import Lib.PadicComparison.Descent.TestCategory
+ import Lib.PadicHodge.BlochKato
+ import Lib.PadicHodge.Crystalline.Regularity
+diff --git a/src/Lib/ClassField/Places/GaloisDefs.lean b/src/Lib/ClassField/Places/GaloisDefs.lean
+index ccc6d6476a90eaddec1326d65d8e725ffadbf08f..fbf9f8f46bdd39124bcb03bc9577b3494ea0952d 100644
+--- a/src/Lib/ClassField/Places/GaloisDefs.lean
++++ b/src/Lib/ClassField/Places/GaloisDefs.lean
+@@ -1,4 +1,10 @@
+-import Lib.Base
++import Lib.Speed
++import Mathlib
++import Lake.Build.Trace
++import Lean.Meta.Tactic.Grind.Arith.Simproc
++import Lean.Meta.Tactic.Grind.ForallProp
++import Lean.Meta.Tactic.Grind.MatchDiscrOnly
++import Lean.Meta.Tactic.Grind.SimpUtil
+ 
+ /-!
+ # Vocabulary of Galois theory: places, decomposition, Frobenius elements and inertia
+diff --git a/src/Lib/Cohomology/Hodge/FixedPointFormula.lean b/src/Lib/Cohomology/Hodge/FixedPointFormula.lean
+index 11611c7a68a34512dbce6507aa21f13f5d68520a..bba9dd8a3121ca429fdde87b6aabb4f2a843614d 100644
+--- a/src/Lib/Cohomology/Hodge/FixedPointFormula.lean
++++ b/src/Lib/Cohomology/Hodge/FixedPointFormula.lean
+@@ -1,4 +1,6 @@
+-import Lib.Adelic.Unitary.Defs
++import Lib.Adelic.Adeles.Basic
++import Lib.General.Measure.IdempotentKernel
++import Lib.General.Groups.CongruenceSubgroups
+ import Lib.Cohomology.Hodge.DiagonalClass
+ import Lib.Cohomology.Hodge.Kunneth
+ import Lib.General.Algebra.MultivariatePolynomials
+diff --git a/src/Lib/Cyclotomic/Voronoi.lean b/src/Lib/Cyclotomic/Voronoi.lean
+index 14e47629ca83dd3f8c52eb559a7fb82424a97885..4c0496184c1681c2183d4554e01c03f549dba99b 100644
+--- a/src/Lib/Cyclotomic/Voronoi.lean
++++ b/src/Lib/Cyclotomic/Voronoi.lean
+@@ -1,4 +1,9 @@
+ import Lib.Analytic.ZeroSymmetry
++import Lake.Build.Trace
++import Lean.Meta.Tactic.Grind.Arith.Simproc
++import Lean.Meta.Tactic.Grind.ForallProp
++import Lean.Meta.Tactic.Grind.MatchDiscrOnly
++import Lean.Meta.Tactic.Grind.SimpUtil
+ 
+ /-!
+ # A small nonzero integer in all Stickelberger ideals via Voronoi's congruence
+diff --git a/src/Lib/DiscreteSeries/Bruhat/SphereFibres.lean b/src/Lib/DiscreteSeries/Bruhat/SphereFibres.lean
+index 190c6d67fb2ffee779563e6caa07326beb991294..31597fd6cd37694a8304a7507a65fe6e35f5c639 100644
+--- a/src/Lib/DiscreteSeries/Bruhat/SphereFibres.lean
++++ b/src/Lib/DiscreteSeries/Bruhat/SphereFibres.lean
+@@ -1,6 +1,5 @@
+ import Lib.DiscreteSeries.Bruhat.ComplexPlace
+ import Lib.DiscreteSeries.Bruhat.QuadricBlocks
+-import Mathlib.Probability.Kernel.WithDensity
+ 
+ /-!
+ # The spheres of ℂ^κ as fibres of the standard form
+diff --git a/src/Lib/GLn/SchurModule/Basic.lean b/src/Lib/GLn/SchurModule/Basic.lean
+index 5adf6c731e30d0e8f8eef1750185f2d73068c8ee..fd19cb55a0a1a8d805010c559bb437eab4bbb817 100644
+--- a/src/Lib/GLn/SchurModule/Basic.lean
++++ b/src/Lib/GLn/SchurModule/Basic.lean
+@@ -1,4 +1,10 @@
+-import Lib.Base
++import Lib.Speed
++import Mathlib
++import Lake.Build.Trace
++import Lean.Meta.Tactic.Grind.Arith.Simproc
++import Lean.Meta.Tactic.Grind.ForallProp
++import Lean.Meta.Tactic.Grind.MatchDiscrOnly
++import Lean.Meta.Tactic.Grind.SimpUtil
+ 
+ /-!
+ # Schur modules: semi-invariants, minors, Fock pairing, Schur and Gram matrices
+diff --git a/src/Lib/GLn/SchurModule/WeylKernel.lean b/src/Lib/GLn/SchurModule/WeylKernel.lean
+index 44e45c183312e16c2b54c9cc0468b3f14fbaa3dd..1464fa22be77a6d98d695683c327433d0e062e60 100644
+--- a/src/Lib/GLn/SchurModule/WeylKernel.lean
++++ b/src/Lib/GLn/SchurModule/WeylKernel.lean
+@@ -1,4 +1,6 @@
+-import Lib.Adelic.Unitary.Defs
++import Lib.Adelic.Adeles.AdditiveCharacter
++import Lib.Adelic.Hecke.Basic
++import Lib.General.Topology
+ import Lib.GLn.SchurModule.TensorModel
+ import Lib.Shimura.ComplexTheta.AppellHumbertData
+ 
+diff --git a/src/Lib/GaloisRep/Main/LocalConditions.lean b/src/Lib/GaloisRep/Main/LocalConditions.lean
+index 3eaa0db4bf0572f3c045b737762c6488b22ad119..5c52489f4c4f649c59e1de51fbbccaca720d9470 100644
+--- a/src/Lib/GaloisRep/Main/LocalConditions.lean
++++ b/src/Lib/GaloisRep/Main/LocalConditions.lean
+@@ -1,4 +1,10 @@
+-import Lib.GaloisRep.Main.Defs
++import Lib.Adelic.Adeles.LocalFactors
++import Lib.General.NumberTheory.ImaginaryQuadraticField
++import Lib.Shimura.ComplexTheta.AppellHumbertData
++import Lib.Adelic.Unitary.CongruenceLevels
++import Lib.ClassField.Places.TameInertia
++import Lib.General.Analysis.FiniteFourier
++import Lib.Weil.Construction.WeilData
+ import Lib.PadicHodge.Crystalline.HodgeTateJumps
+ import Lib.PadicHodge.Crystalline.Regularity
+ 
+diff --git a/src/Lib/General/Algebra/AbsIntegrallyClosed.lean b/src/Lib/General/Algebra/AbsIntegrallyClosed.lean
+index 5deaf5903619da343ab187e4349f8ed2ceed4f39..76081254eb8fe5603d4ff10bcba2ba7c18042b14 100644
+--- a/src/Lib/General/Algebra/AbsIntegrallyClosed.lean
++++ b/src/Lib/General/Algebra/AbsIntegrallyClosed.lean
+@@ -1,4 +1,10 @@
+-import Lib.Base
++import Lib.Speed
++import Mathlib
++import Lake.Build.Trace
++import Lean.Meta.Tactic.Grind.Arith.Simproc
++import Lean.Meta.Tactic.Grind.ForallProp
++import Lean.Meta.Tactic.Grind.MatchDiscrOnly
++import Lean.Meta.Tactic.Grind.SimpUtil
+ 
+ /-!
+ # Absolutely integrally closed rings and their stability properties; Frobenius powers
+diff --git a/src/Lib/General/Algebra/AdicCompletion.lean b/src/Lib/General/Algebra/AdicCompletion.lean
+index 8f97791a3b6cce2c707506d88d777ae43c38c148..79bdbd6fd21364720594fe402fdef33f63fc9ba1 100644
+--- a/src/Lib/General/Algebra/AdicCompletion.lean
++++ b/src/Lib/General/Algebra/AdicCompletion.lean
+@@ -1,4 +1,10 @@
+-import Lib.Base
++import Lib.Speed
++import Mathlib
++import Lake.Build.Trace
++import Lean.Meta.Tactic.Grind.Arith.Simproc
++import Lean.Meta.Tactic.Grind.ForallProp
++import Lean.Meta.Tactic.Grind.MatchDiscrOnly
++import Lean.Meta.Tactic.Grind.SimpUtil
+ 
+ /-!
+ # Adic completeness: p-adic tools, extension by continuity, topological bases
+diff --git a/src/Lib/General/Algebra/ResidueSums.lean b/src/Lib/General/Algebra/ResidueSums.lean
+index f9659dbeb2faeedc1902b57146963931680a0f40..b9599e42bc0a806311c72a16611f95cca6880c74 100644
+--- a/src/Lib/General/Algebra/ResidueSums.lean
++++ b/src/Lib/General/Algebra/ResidueSums.lean
+@@ -1,4 +1,10 @@
+-import Lib.DiscreteSeries.FlenstedJensen.Defs
++import Lib.Speed
++import Mathlib
++import Lake.Build.Trace
++import Lean.Meta.Tactic.Grind.Arith.Simproc
++import Lean.Meta.Tactic.Grind.ForallProp
++import Lean.Meta.Tactic.Grind.MatchDiscrOnly
++import Lean.Meta.Tactic.Grind.SimpUtil
+ 
+ /-!
+ # Sums of residues at simple real poles
+diff --git a/src/Lib/General/Analysis/FiniteFourier.lean b/src/Lib/General/Analysis/FiniteFourier.lean
+index 69b47a31d7286024a64c0b014e59d53b29b813bd..3af18635f3f34556702c2c83bd7a7afc51004e4a 100644
+--- a/src/Lib/General/Analysis/FiniteFourier.lean
++++ b/src/Lib/General/Analysis/FiniteFourier.lean
+@@ -1,4 +1,6 @@
+-import Lib.Base
++import Lib.Speed
++import Mathlib
++import Lake.Build.Trace
+ 
+ /-!
+ # Orthogonality, Fourier inversion and matrix Gauss sums over a finite ring
+diff --git a/src/Lib/General/Analysis/GaussianIntegral.lean b/src/Lib/General/Analysis/GaussianIntegral.lean
+index 5f79b6553bb90ef0ffbc4c744e74cd04ad7a34cb..277202a003eaec238e58be0f4f320e2fcccd5307 100644
+--- a/src/Lib/General/Analysis/GaussianIntegral.lean
++++ b/src/Lib/General/Analysis/GaussianIntegral.lean
+@@ -1,4 +1,5 @@
+ import Lib.Base
++import Lake.Build.Trace
+ 
+ /-!
+ # Matrix norm estimates, the Ostrowski–Taussky inequality, and the complex Gaussian integral
+diff --git a/src/Lib/General/Analysis/PackingAndSobolev.lean b/src/Lib/General/Analysis/PackingAndSobolev.lean
+index 86cdd1144f441421a1000a04ad9e5bd4d0a25f4a..7095909246ea0781b3cd75e1427fb67bb649f880 100644
+--- a/src/Lib/General/Analysis/PackingAndSobolev.lean
++++ b/src/Lib/General/Analysis/PackingAndSobolev.lean
+@@ -1,4 +1,8 @@
+ import Lib.General.Measure.IntegralOperators
++import Lean.Meta.Tactic.Grind.Arith.Simproc
++import Lean.Meta.Tactic.Grind.ForallProp
++import Lean.Meta.Tactic.Grind.MatchDiscrOnly
++import Lean.Meta.Tactic.Grind.SimpUtil
+ 
+ /-!
+ # Packing bounds for separated points and Sobolev trace inequalities
+diff --git a/src/Lib/General/Combinatorics.lean b/src/Lib/General/Combinatorics.lean
+index 683364238df3c3e6d6c3743faf7312275a46a66c..8b11aa9ce2fc0a09027bc7969160379879579046 100644
+--- a/src/Lib/General/Combinatorics.lean
++++ b/src/Lib/General/Combinatorics.lean
+@@ -1,4 +1,10 @@
+-import Lib.Base
++import Lib.Speed
++import Mathlib
++import Lake.Build.Trace
++import Lean.Meta.Tactic.Grind.Arith.Simproc
++import Lean.Meta.Tactic.Grind.ForallProp
++import Lean.Meta.Tactic.Grind.MatchDiscrOnly
++import Lean.Meta.Tactic.Grind.SimpUtil
+ 
+ /-!
+ # The q-binomial theorem, fibre sums, and Schur polynomials in the coefficients
+diff --git a/src/Lib/General/Geometry/GeometricPoints.lean b/src/Lib/General/Geometry/GeometricPoints.lean
+index 4a8b99433d57b0a73787a93bb6b012be887fff57..ce4f56c0c8458fd92be28a3cdd810f697d5608f9 100644
+--- a/src/Lib/General/Geometry/GeometricPoints.lean
++++ b/src/Lib/General/Geometry/GeometricPoints.lean
+@@ -1,6 +1,7 @@
+ import Lib.Cohomology.Etale.Basic
+ import Lib.General.Geometry.DenseComplexPoints
+ import Lib.Shimura.AbelianScheme.Basic
++import Lib.General.Groups.CongruenceSubgroups
+ 
+ /-!
+ # Geometric points, specialisation, separating products and integral abelian varieties
+diff --git a/src/Lib/General/Geometry/LineBundles.lean b/src/Lib/General/Geometry/LineBundles.lean
+index e67f1eb91ff195c65cb69771e790fd54554b8e3c..c60506c10f3e10fa8edb0810b6eb5cf56220fb48 100644
+--- a/src/Lib/General/Geometry/LineBundles.lean
++++ b/src/Lib/General/Geometry/LineBundles.lean
+@@ -1,4 +1,10 @@
+-import Lib.Base
++import Lib.Speed
++import Mathlib
++import Lake.Build.Trace
++import Lean.Meta.Tactic.Grind.Arith.Simproc
++import Lean.Meta.Tactic.Grind.ForallProp
++import Lean.Meta.Tactic.Grind.MatchDiscrOnly
++import Lean.Meta.Tactic.Grind.SimpUtil
+ 
+ /-!
+ # Line bundles on schemes via ring-valued points: descent and the Picard group
+diff --git a/src/Lib/General/Groups/BesselGroups.lean b/src/Lib/General/Groups/BesselGroups.lean
+index 74f8b359e84611a41fdd5902506e22ef843fe344..33542bad64858dcbd71d2990601fd797f0371505 100644
+--- a/src/Lib/General/Groups/BesselGroups.lean
++++ b/src/Lib/General/Groups/BesselGroups.lean
+@@ -1,4 +1,8 @@
+ import Lib.General.Groups.CongruenceSubgroups
++import Lean.Meta.Tactic.Grind.Arith.Simproc
++import Lean.Meta.Tactic.Grind.ForallProp
++import Lean.Meta.Tactic.Grind.MatchDiscrOnly
++import Lean.Meta.Tactic.Grind.SimpUtil
+ 
+ /-!
+ # Block triangular groups, unipotent Bessel groups, Levi and parahoric subgroups
+diff --git a/src/Lib/General/Groups/CharacterTheory.lean b/src/Lib/General/Groups/CharacterTheory.lean
+index 8c8b820d77efeaa722062e3964d350a21d5a1d30..ddabcde10519e8cac8e7de9851fee17d7e9f0b2c 100644
+--- a/src/Lib/General/Groups/CharacterTheory.lean
++++ b/src/Lib/General/Groups/CharacterTheory.lean
+@@ -1,4 +1,6 @@
+-import Lib.Adelic.Unitary.Defs
++import Lib.Adelic.Adeles.Basic
++import Lib.General.Measure.IdempotentKernel
++import Lib.Base
+ 
+ /-!
+ # Characters of finite groups: averages, virtual characters and central projections
+diff --git a/src/Lib/General/Groups/CongruenceSubgroups.lean b/src/Lib/General/Groups/CongruenceSubgroups.lean
+index c309bcaa89bd4e0dfcfc64270f33a3350077d56f..6a107951df94ab6223d91a8ce2f34142992c49d0 100644
+--- a/src/Lib/General/Groups/CongruenceSubgroups.lean
++++ b/src/Lib/General/Groups/CongruenceSubgroups.lean
+@@ -1,4 +1,6 @@
+-import Lib.Base
++import Lib.Speed
++import Mathlib
++import Lake.Build.Trace
+ 
+ /-!
+ # Integral, congruence and unitary matrix groups over a ring, with their topology
+diff --git a/src/Lib/General/Groups/IndexOfProduct.lean b/src/Lib/General/Groups/IndexOfProduct.lean
+index c189d97fef171fa35989b89278e608b5e737c633..226b5fd605426ead3ae71aa916879733480ddaf1 100644
+--- a/src/Lib/General/Groups/IndexOfProduct.lean
++++ b/src/Lib/General/Groups/IndexOfProduct.lean
+@@ -1,4 +1,5 @@
+-import Lib.Base
++import Lib.Speed
++import Mathlib
+ 
+ /-!
+ # The index of a product of subgroups is the product of the indices
+diff --git a/src/Lib/General/LinearAlgebra/HermitianMatrices.lean b/src/Lib/General/LinearAlgebra/HermitianMatrices.lean
+index 002511228cce7115de55a836ce9373c68f472374..e5314e65fe13a1b99df18fcc9d1453e8daa98d34 100644
+--- a/src/Lib/General/LinearAlgebra/HermitianMatrices.lean
++++ b/src/Lib/General/LinearAlgebra/HermitianMatrices.lean
+@@ -1,5 +1,9 @@
+ import Lib.General.Analysis.GaussianIntegral
+ import Lib.General.Groups.CongruenceSubgroups
++import Lean.Meta.Tactic.Grind.Arith.Simproc
++import Lean.Meta.Tactic.Grind.ForallProp
++import Lean.Meta.Tactic.Grind.MatchDiscrOnly
++import Lean.Meta.Tactic.Grind.SimpUtil
+ 
+ /-!
+ # Determinants of positive semidefinite matrices, principal minors and hermitian involutions
+diff --git a/src/Lib/General/LinearAlgebra/TensorChains.lean b/src/Lib/General/LinearAlgebra/TensorChains.lean
+index f92882e84b89b3937524a1e2136b61cf6310c95d..44bdd5aa456f1183523c71e929e72ca2fb199af3 100644
+--- a/src/Lib/General/LinearAlgebra/TensorChains.lean
++++ b/src/Lib/General/LinearAlgebra/TensorChains.lean
+@@ -1,4 +1,6 @@
+-import Lib.Base
++import Lib.Speed
++import Mathlib
++import Lake.Build.Trace
+ 
+ /-!
+ # Chains of linear maps, tensor products of their data, and separation by forms
+diff --git a/src/Lib/General/Measure/FibreMeasure.lean b/src/Lib/General/Measure/FibreMeasure.lean
+index 4dae02c53837a80ab16b3eab78ad317e470cfe82..73affc40c6f548f53cd94ec2f0cf4c10cb63d6ff 100644
+--- a/src/Lib/General/Measure/FibreMeasure.lean
++++ b/src/Lib/General/Measure/FibreMeasure.lean
+@@ -1,4 +1,5 @@
+-import Lib.Base
++import Lib.Speed
++import Mathlib
+ 
+ /-!
+ # Measures below a fibre measure
+diff --git a/src/Lib/General/Measure/HaarNormalisation.lean b/src/Lib/General/Measure/HaarNormalisation.lean
+index 5e9284e0dc623eefad869754b3f6b77efa0cf5b6..5003b4305a3c87dfc851cb97adf6e77069caba99 100644
+--- a/src/Lib/General/Measure/HaarNormalisation.lean
++++ b/src/Lib/General/Measure/HaarNormalisation.lean
+@@ -1,4 +1,5 @@
+ import Lib.Adelic.Hecke.Basic
++import Lake.Build.Trace
+ 
+ /-!
+ # Uniqueness of Haar measure, integrals over subgroups and Gaussian normalisation of volumes
+diff --git a/src/Lib/General/Measure/IdempotentKernel.lean b/src/Lib/General/Measure/IdempotentKernel.lean
+index f2d935278b6f21c7c7bf34af0e99b19aac0989c9..5cc6378698cdc12270b870bdfdfe9efb635cecad 100644
+--- a/src/Lib/General/Measure/IdempotentKernel.lean
++++ b/src/Lib/General/Measure/IdempotentKernel.lean
+@@ -1,4 +1,6 @@
+-import Lib.Base
++import Lib.Speed
++import Mathlib
++import Lake.Build.Trace
+ 
+ /-!
+ # Fubini and convolution lemmas; idempotent kernels
+diff --git a/src/Lib/General/Topology.lean b/src/Lib/General/Topology.lean
+index a2def398631d6f376e80b68a111ceeafb02f156c..4205c302e7d4273aae5160a66a58d57f4001b322 100644
+--- a/src/Lib/General/Topology.lean
++++ b/src/Lib/General/Topology.lean
+@@ -1,4 +1,6 @@
+-import Lib.Base
++import Lib.Speed
++import Mathlib
++import Lake.Build.Trace
+ 
+ /-!
+ # Open subgroups, a tube lemma, and procyclic images of ℓ-adic characters
+diff --git a/src/Lib/LocalGL/Iwahori/QuadraticRelation.lean b/src/Lib/LocalGL/Iwahori/QuadraticRelation.lean
+index efb3e14db1aa529117824d816be5713360786111..c3d484fba1d5c5a9238369b55bab48dccb1d5114 100644
+--- a/src/Lib/LocalGL/Iwahori/QuadraticRelation.lean
++++ b/src/Lib/LocalGL/Iwahori/QuadraticRelation.lean
+@@ -1,4 +1,4 @@
+-import Lib.Adelic.Unitary.ComponentsAndBlockSums
++import Lib.Adelic.Witt.WittTheorem
+ import Lib.General.LinearAlgebra.Eigenvalues
+ import Lib.LocalGL.Iwahori.ParahoricStructure
+ import Lib.Shimura.Uniformisation.HolomorphicFamilies
+diff --git a/src/Lib/LocalGL/Shintani/CosetRootChoice.lean b/src/Lib/LocalGL/Shintani/CosetRootChoice.lean
+index 22c50b9ec5304ae841a47246d023b49691c1b280..c6fe75a5c65cf681c77cd9312eaac510270a8894 100644
+--- a/src/Lib/LocalGL/Shintani/CosetRootChoice.lean
++++ b/src/Lib/LocalGL/Shintani/CosetRootChoice.lean
+@@ -1,5 +1,5 @@
+ import Lib.GaloisRep.Hilbert90.TameActions
+-import Lib.LocalGL.Green.HallAlgebra
++import Lib.General.Groups.CharacterTheory
+ 
+ /-!
+ # Root choices in a coset, induction, and extension of invariant characters
+diff --git a/src/Lib/PadicHodge/Characters.lean b/src/Lib/PadicHodge/Characters.lean
+index 9f16ab8eb92d59842f06088abeb0c5cfb2112074..acdea7eae7f9525ba59edc6ca9df062c745c7ccc 100644
+--- a/src/Lib/PadicHodge/Characters.lean
++++ b/src/Lib/PadicHodge/Characters.lean
+@@ -1,5 +1,6 @@
+ import Lib.ClassField.Global.ExistenceTheorem
+ import Lib.GaloisRep.Main.LocalConditions
++import Lib.GaloisRep.Main.Defs
+ import Lib.General.NumberTheory.PadicLimitsValuation
+ 
+ /-!
+diff --git a/src/Lib/PadicHodge/TateSen.lean b/src/Lib/PadicHodge/TateSen.lean
+index 5d132322bf2fe9c41a6e117e354f316d98341d9b..921c6f370b22d4a4440f9be9d3551049f0bfd3e1 100644
+--- a/src/Lib/PadicHodge/TateSen.lean
++++ b/src/Lib/PadicHodge/TateSen.lean
+@@ -1,5 +1,4 @@
+ import Lib.ClassField.Places.TameInertia
+-import Lib.General.Groups.CongruenceSubgroups
+ 
+ /-!
+ # Tate's vanishing theorem, Hodge–Tate elimination and the filtration of B_dR
+diff --git a/src/Lib/Shimura/AbelianScheme/Basic.lean b/src/Lib/Shimura/AbelianScheme/Basic.lean
+index b1757f51d47c06427078c27464e12c48af55d697..315c43da932034e5539fcb17422008105b2ff2e9 100644
+--- a/src/Lib/Shimura/AbelianScheme/Basic.lean
++++ b/src/Lib/Shimura/AbelianScheme/Basic.lean
+@@ -1,5 +1,4 @@
+ import Lib.General.Geometry.LineBundles
+-import Lib.General.Groups.CongruenceSubgroups
+ 
+ /-!
+ # Abelian schemes: base change, finite kernels and constant functions
+diff --git a/src/Lib/Shimura/AbelianScheme/Pairings.lean b/src/Lib/Shimura/AbelianScheme/Pairings.lean
+index f7b2a2390753ab322ff863093beb6d39ff368cad..b28780db698c91f9b1a5846c8df00c1c74847676 100644
+--- a/src/Lib/Shimura/AbelianScheme/Pairings.lean
++++ b/src/Lib/Shimura/AbelianScheme/Pairings.lean
+@@ -1,7 +1,7 @@
+-import Lib.Adelic.Unitary.Defs
++import Lib.General.Measure.IdempotentKernel
++import Lib.General.Groups.CongruenceSubgroups
+ import Lib.Cohomology.Etale.Basic
+ import Lib.General.Geometry.ProjectiveSpace
+-import Lib.General.NumberTheory.EmbeddingsAndDifferent
+ import Lib.Shimura.AbelianScheme.Basic
+ 
+ /-!
+diff --git a/src/Lib/Shimura/Eigenspace.lean b/src/Lib/Shimura/Eigenspace.lean
+index 7c31cd3821af5de44f80f627c6c7d91147e32738..45442b73bae698cb0c3457b8acc1fef44c42c7ff 100644
+--- a/src/Lib/Shimura/Eigenspace.lean
++++ b/src/Lib/Shimura/Eigenspace.lean
+@@ -1,5 +1,6 @@
+ import Lib.Cohomology.WoodsHole
+ import Lib.PadicComparison.CrystallineFrobenius
++import Lib.GaloisRep.Main.Defs
+ import Lib.PadicHodge.Limit.CrystallineLimit
+ import Lib.Shimura.CongruenceRelation.EichlerShimura
+ import Lib.Shimura.Transfer.Lefschetz
+diff --git a/src/Lib/Shimura/ThetaGroup.lean b/src/Lib/Shimura/ThetaGroup.lean
+index efafb232b52c45aa2ae5dce66e13424414020f3a..b1097d8bf642a6dd200923639c5323d264c1218b 100644
+--- a/src/Lib/Shimura/ThetaGroup.lean
++++ b/src/Lib/Shimura/ThetaGroup.lean
+@@ -1,4 +1,5 @@
+ import Lib.Shimura.AbelianScheme.Pairings
++import Lib.Adelic.Adeles.Basic
+ 
+ /-!
+ # Lifts of morphisms to sections of line bundles, and theta structures on abelian schemes
+diff --git a/src/Lib/Shimura/TraceFormula/DefiniteTrace.lean b/src/Lib/Shimura/TraceFormula/DefiniteTrace.lean
+index ad069b8770e1d00cb948b99b58bcc7fcc5a509b3..9f0644db8554c5e995baca51bef46e1eaf0f9ad3 100644
+--- a/src/Lib/Shimura/TraceFormula/DefiniteTrace.lean
++++ b/src/Lib/Shimura/TraceFormula/DefiniteTrace.lean
+@@ -1,5 +1,4 @@
+ import Lib.Adelic.Reduction.FiniteVolume
+-import Lib.Shimura.AbelianScheme.Basic
+ import Lib.Shimura.Transfer.MarkedPairs
+ 
+ /-!
+diff --git a/src/Lib/Shimura/Uniformisation/AppellHumbert.lean b/src/Lib/Shimura/Uniformisation/AppellHumbert.lean
+index 58fd8539decb523616df214630ee6eb600657907..524b7ce27ab72231832ec96754e68fc3ebac946d 100644
+--- a/src/Lib/Shimura/Uniformisation/AppellHumbert.lean
++++ b/src/Lib/Shimura/Uniformisation/AppellHumbert.lean
+@@ -1,5 +1,6 @@
+ import Lib.General.Analysis.HolomorphicIntegrals
+ import Lib.Shimura.AbelianScheme.Pairings
++import Lib.Adelic.Unitary.Defs
+ import Lib.Shimura.Uniformisation.HolomorphicFamilies
+ 
+ /-!
+diff --git a/src/Lib/SiegelWeil/Formula/LagrangianZeroTerms.lean b/src/Lib/SiegelWeil/Formula/LagrangianZeroTerms.lean
+index 5a8afbfeb58c6522efd2006b2110f3133f25b647..5ef46b590ae33c31caddd45c0fa65f3dcd304b76 100644
+--- a/src/Lib/SiegelWeil/Formula/LagrangianZeroTerms.lean
++++ b/src/Lib/SiegelWeil/Formula/LagrangianZeroTerms.lean
+@@ -1,4 +1,5 @@
+ import Lib.Weil.DualPair.MixedModel
++import Lib.Adelic.Witt.IwasawaDecomposition
+ import Lib.Weil.Unramified.HeckeTransfer
+ 
+ /-!
+diff --git a/src/Lib/SiegelWeil/Formula/StrongApproximation.lean b/src/Lib/SiegelWeil/Formula/StrongApproximation.lean
+index abb5f6cb9986a3a2cdd4750297853645224cb225..54fe7313f4bac07f3a7587f6819576d39c398459 100644
+--- a/src/Lib/SiegelWeil/Formula/StrongApproximation.lean
++++ b/src/Lib/SiegelWeil/Formula/StrongApproximation.lean
+@@ -1,4 +1,11 @@
+-import Lib.SiegelWeil.Formula.LagrangianZeroTerms
++import Lib.LocalGL.Green.TauFunctions
++import Lib.Shimura.Uniformisation.HolomorphicFamilies
++import Lib.ClassField.HeckeCharacter.SplitTameCharacters
++import Lib.General.Geometry.ProjectiveSpace
++import Lib.LocalGL.Green.CuspidalFunctions
++import Lib.PadicComparison.Descent.TestCategory
++import Lib.Shimura.AbelianScheme.TangentCoordinates
++import Lib.Weil.DualPair.MixedModel
+ import Lib.SiegelWeil.SingularForms.UnimodularCoefficients
+ 
+ /-!
+diff --git a/src/Lib/Weil/Construction/HeisenbergModel.lean b/src/Lib/Weil/Construction/HeisenbergModel.lean
+index 0511521b6512355d6b4edd602b023c2d8fe9805a..eb2545668c94a7dd9bb81dc0503a9f54acc14dae 100644
+--- a/src/Lib/Weil/Construction/HeisenbergModel.lean
++++ b/src/Lib/Weil/Construction/HeisenbergModel.lean
+@@ -1,4 +1,8 @@
+ import Lib.General.Analysis.HolomorphicIntegrals
++import Lean.Meta.Tactic.Grind.Arith.Simproc
++import Lean.Meta.Tactic.Grind.ForallProp
++import Lean.Meta.Tactic.Grind.MatchDiscrOnly
++import Lean.Meta.Tactic.Grind.SimpUtil
+ 
+ /-!
+ # Heisenberg cocycles, vacua, the reproducing model and Schur's lemma
+diff --git a/src/Lib/Weil/DualPair/WeilAction.lean b/src/Lib/Weil/DualPair/WeilAction.lean
+index 806ec9f996a49632ce43210e1144db6313cd9a69..c76ff60b39f0e1a051d0d846505c6d1e8f4150f1 100644
+--- a/src/Lib/Weil/DualPair/WeilAction.lean
++++ b/src/Lib/Weil/DualPair/WeilAction.lean
+@@ -1,6 +1,8 @@
+ import Lib.Adelic.AutomorphicForms.Basic
+ import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
+-import Lib.Adelic.Witt.IwasawaDecomposition
++import Lib.GaloisRep.Main.SelmerModules
++import Lib.Cyclotomic.Voronoi
++import Lib.General.Algebra.FittingIdealsAndLengths
+ import Lib.Weil.Fock.OscillatorPair
+ import Lib.Weil.MixedModel.ThetaInvariance
+ import Lib.Weil.Periods.Grading
+diff --git a/src/Lib/Weil/MixedModel/ZeroTerm.lean b/src/Lib/Weil/MixedModel/ZeroTerm.lean
+index b08680ddd9eead48ccf7138b7bdd1ea690c677f1..199bccf6426320867856d79944dd33cc7bb9c39a 100644
+--- a/src/Lib/Weil/MixedModel/ZeroTerm.lean
++++ b/src/Lib/Weil/MixedModel/ZeroTerm.lean
+@@ -1,4 +1,7 @@
+-import Lib.DiscreteSeries.Holomorphic.MaximalCompactMinors
++import Lib.Adelic.Witt.WittTheorem
++import Lib.DiscreteSeries.Rigidity.RepresentationsAndCasimirs
++import Lib.General.Analysis.HolomorphicIntegrals
++import Lib.General.Measure.IntegralOperators
+ import Lib.Weil.MixedModel.NamedData
+ import Lib.Weil.MixedModel.RealTheta
+ 
+diff --git a/src/Lib/Weil/Periods/ConstantTerm.lean b/src/Lib/Weil/Periods/ConstantTerm.lean
+index b39d40f4758587504b072b97c7e68fbb5348c5ad..2e7de16a23dbf4f995c77dc8876ccef06ca49768 100644
+--- a/src/Lib/Weil/Periods/ConstantTerm.lean
++++ b/src/Lib/Weil/Periods/ConstantTerm.lean
+@@ -1,6 +1,7 @@
+ import Lib.Adelic.AutomorphicForms.BlockPeriods
+ import Lib.General.LinearAlgebra.BlockEmbeddings
+ import Lib.Weil.DualPair.MixedModel
++import Lib.Adelic.Witt.IwasawaDecomposition
+ import Lib.Weil.Periods.BesselIntegral
+ import Lib.Weil.Periods.Equivariant
+ 
+diff --git a/src/Main.lean b/src/Main.lean
+index 1adf4187a938510363cdb0dde0a6d628ff39c600..2e173f5e922fca391dfe561b522e6b8e0180270e 100644
+--- a/src/Main.lean
++++ b/src/Main.lean
+@@ -1,5 +1,6 @@
+ -- The proof is Levent Alpöge's, with Claude.
+ import New.Main
++import New.Reduction.OneSidedBound
+ 
+ /-- **The Riemann Hypothesis**, as stated in Mathlib. -/
+ theorem riemannHypothesis : RiemannHypothesis := New.zeta_zeros_on_line New.grh
+diff --git a/src/New/Determinant/AuxiliaryForms/GridPaths.lean b/src/New/Determinant/AuxiliaryForms/GridPaths.lean
+index fc45b488982f0021470fc2c177878b83a148b311..6139130bdf11f5d783e4db220f4f16898682dd5f 100644
+--- a/src/New/Determinant/AuxiliaryForms/GridPaths.lean
++++ b/src/New/Determinant/AuxiliaryForms/GridPaths.lean
+@@ -1,4 +1,9 @@
+-import Lib.Base
++import Lib.Speed
++import Mathlib
++import Lean.Meta.Tactic.Grind.Arith.Simproc
++import Lean.Meta.Tactic.Grind.ForallProp
++import Lean.Meta.Tactic.Grind.MatchDiscrOnly
++import Lean.Meta.Tactic.Grind.SimpUtil
+ 
+ /-!
+ # Monotone paths through two square grids, and their turns
+diff --git a/src/New/Determinant/AuxiliaryForms/PathData.lean b/src/New/Determinant/AuxiliaryForms/PathData.lean
+index 974ae3f47125da55fc5692585448b1220fb0a1cb..5ca87844194e9eed6921fa455b81a7a5a9681c83 100644
+--- a/src/New/Determinant/AuxiliaryForms/PathData.lean
++++ b/src/New/Determinant/AuxiliaryForms/PathData.lean
+@@ -1,7 +1,8 @@
+ import Lib.Weil.DualPair.Flip
+ import New.Determinant.AuxiliaryForms.GridPaths
+ import New.Determinant.Chain.SquareLaw
+-import New.Determinant.Twist.FitTwists
++import New.OneLift.HeckeValues.CharacterLift
++import New.UpperBound.Objects.Rows
+ import New.OneLift.ComparisonOperator.ExchangeData
+ 
+ /-!
+diff --git a/src/New/Determinant/Chain/Moduli.lean b/src/New/Determinant/Chain/Moduli.lean
+index 42c8f2c995539af35b5c5509c722a5946313f04a..cbd2e13b2c30b18e9be6b640e12a2c6ac8be9ebe 100644
+--- a/src/New/Determinant/Chain/Moduli.lean
++++ b/src/New/Determinant/Chain/Moduli.lean
+@@ -1,4 +1,4 @@
+-import New.Determinant.AuxiliaryForms.GridPaths
++import Lib.Base
+ import New.OneLift.ComparisonOperator.ExchangeData
+ import New.OneLift.HeckeValues.TwistedRatio
+ 
+diff --git a/src/New/Determinant/Chain/TriangleLifts.lean b/src/New/Determinant/Chain/TriangleLifts.lean
+index 12b017ba42a3524037119eca53c4a3cf3e7fdb54..97395da6516aae10d3bb6d6bc3ffe3e01a94910b 100644
+--- a/src/New/Determinant/Chain/TriangleLifts.lean
++++ b/src/New/Determinant/Chain/TriangleLifts.lean
+@@ -1,4 +1,5 @@
+ import New.Determinant.AuxiliaryForms.PathData
++import New.Determinant.Norms.AdjointThetaLift
+ import New.Determinant.Exchange.RemovingPlanes
+ 
+ /-!
+diff --git a/src/New/Determinant/Exchange/LargeTriple.lean b/src/New/Determinant/Exchange/LargeTriple.lean
+index 07ef8d4eb447d81f59668d2b30db6def92a277fa..7eb00d207f934a8891ea574e1866bad92e49e8cf 100644
+--- a/src/New/Determinant/Exchange/LargeTriple.lean
++++ b/src/New/Determinant/Exchange/LargeTriple.lean
+@@ -1,4 +1,5 @@
+ import Lib.SiegelWeil.Formula.StrongApproximation
++import Lib.SiegelWeil.Formula.LagrangianZeroTerms
+ import Lib.SiegelWeil.Tower.LargeSideConstantTerm
+ import New.Determinant.Exchange.EquivariantDifference
+ import New.Determinant.Exchange.NegativeIndices
+diff --git a/src/New/Main.lean b/src/New/Main.lean
+index b1f543cfba695d4d46dc01a602e58c402f5d291b..95dd24cf6c8debf7d35d8d1b74d1ea7e83821cb2 100644
+--- a/src/New/Main.lean
++++ b/src/New/Main.lean
+@@ -1,4 +1,19 @@
+-import New.Reduction.OneSidedBound
++import Lib.GaloisRep.BaseChange.CommutingHeckeFamilies
++import Lib.GaloisRep.Main.SelmerModules
++import Lib.PadicComparison.HodgeTate.GenericFibre
++import Lib.Shimura.Uniformisation.HolomorphicFamilies
++import Statements
++import Lib.Adelic.Adeles.LocalFactors
++import Lib.ClassField.Global.AlbertBrauerHasseNoether
++import Lib.Cyclotomic.Voronoi
++import Lib.GLn.SchurModule.Basic
++import Lib.General.Algebra.FittingIdealsAndLengths
++import Lib.General.Geometry.ProjectiveSpace
++import Lib.PadicComparison.Completion
++import Lib.PadicComparison.Descent.TestCovers
++import Lib.Shimura.AbelianScheme.TangentCoordinates
++import Lib.Shimura.HeckeTower.HeckeData
++import Lib.Weil.Unramified.SplitHecke
+ 
+ /-!
+ # From non-vanishing in Re s > 1/2 to zeros on the critical line
+diff --git a/src/New/OneLift/FalseLifts/HyperbolicPlaneStep.lean b/src/New/OneLift/FalseLifts/HyperbolicPlaneStep.lean
+index 34db325ac41ef765f94907892a9ec90f1eb91303..f21629d01faf5fa5a8e1b1f47250f89cf040dde6 100644
+--- a/src/New/OneLift/FalseLifts/HyperbolicPlaneStep.lean
++++ b/src/New/OneLift/FalseLifts/HyperbolicPlaneStep.lean
+@@ -1,7 +1,9 @@
+ import Lib.DiscreteSeries.Bruhat.ComplexPlace
+ import Lib.SiegelWeil.Formula.LagrangianZeroTerms
+-import New.OneLift.ComparisonOperator.GluedLattices
+-import New.OneLift.FalseLifts.BottomOfTower
++import Lib.SiegelWeil.SingularForms.UnimodularCoefficients
++import Lib.Weil.DualPair.ThetaIntegrals
++import Lib.Weil.Periods.DescentVanishing
++import Lib.Adelic.QuotientMeasure.UnfoldingInStages
+ 
+ /-!
+ # Vanishing of theta descents from W to W plus hyperbolic planes
+diff --git a/src/New/OneLift/FalseLifts/PeriodsOfFalseLifts.lean b/src/New/OneLift/FalseLifts/PeriodsOfFalseLifts.lean
+index 1de62a58b207ea582d4ad20687378cc149d66876..b8aff07162d18cb052656f9c02580d76d82f81d1 100644
+--- a/src/New/OneLift/FalseLifts/PeriodsOfFalseLifts.lean
++++ b/src/New/OneLift/FalseLifts/PeriodsOfFalseLifts.lean
+@@ -1,4 +1,6 @@
+ import New.OneLift.FalseLifts.HyperbolicPlaneStep
++import New.OneLift.ComparisonOperator.GluedLattices
++import New.OneLift.FalseLifts.BottomOfTower
+ 
+ /-!
+ # The tower of descents and the periods of false lifts
+diff --git a/src/New/OneLift/HeckeValues/CentralAction.lean b/src/New/OneLift/HeckeValues/CentralAction.lean
+index b2fe38a358bae2897262b498af2950da321ff56e..1d1d1d80db96fd0e934337c61273864d8685ac2f 100644
+--- a/src/New/OneLift/HeckeValues/CentralAction.lean
++++ b/src/New/OneLift/HeckeValues/CentralAction.lean
+@@ -1,5 +1,12 @@
+-import New.OneLift.ComparisonOperator.GluedLattices
+-import New.OneLift.HeckeValues.CharacterLiftNorm
++import New.OneLift.TestedForms
++import Lib.LocalGL.Green.LabelCharacters
++import Lib.Weil.DualPair.ThetaIntegrals
++import New.UpperBound.Objects.AuxiliaryPair
++import New.Determinant.Norms.AdjointThetaLift
++import Lib.General.Groups.IndexOfProduct
++import Lib.SiegelWeil.RallisInner.SharpData
++import New.OneLift.HeckeValues.CharacterLift
++import New.Spanning.Multiplicities.HeckeEigensystems
+ import New.UpperBound.Size.ShortColumns
+ 
+ /-!
+diff --git a/src/New/Spanning/Frames/Correlations.lean b/src/New/Spanning/Frames/Correlations.lean
+index cebb21df8f477e20fbc9cf304afc016facfd67a0..7b51ee7ec0060e3e15a96cfb40f103db3db80776 100644
+--- a/src/New/Spanning/Frames/Correlations.lean
++++ b/src/New/Spanning/Frames/Correlations.lean
+@@ -1,5 +1,4 @@
+ import New.Spanning.Frames.Levels
+-import New.Spanning.Frames.TwoGauges
+ 
+ /-!
+ # The scale, near points and partial correlations
+diff --git a/src/New/Spanning/Frames/QuadricVolumes.lean b/src/New/Spanning/Frames/QuadricVolumes.lean
+index 278300e101f43279d6f74f05db4b6dc5dfdf66d0..b34d94f2f152e3f740f1ca0449c12c6ed3f466d2 100644
+--- a/src/New/Spanning/Frames/QuadricVolumes.lean
++++ b/src/New/Spanning/Frames/QuadricVolumes.lean
+@@ -1,5 +1,6 @@
+ import Lib.DiscreteSeries.Bruhat.FourierKernels
+ import New.Spanning.Frames.Correlations
++import New.Spanning.Frames.TwoGauges
+ 
+ /-!
+ # Volumes on quadrics and on sections
+diff --git a/src/New/Spanning/Frames/RealBandLimits.lean b/src/New/Spanning/Frames/RealBandLimits.lean
+index 3ea94afbce9fa4ff90392ae5a7e4a2e4b27314a1..e044f982355c913ddc7a043c4e9341f00618094e 100644
+--- a/src/New/Spanning/Frames/RealBandLimits.lean
++++ b/src/New/Spanning/Frames/RealBandLimits.lean
+@@ -1,5 +1,6 @@
+ import Lib.Cohomology.Etale.Basic
+ import New.Spanning.Frames.RealShells
++import Lib.Weil.Construction.HeisenbergModel
+ 
+ /-!
+ # The normalized cell integral Ξ and the local bounds at ℂ for cut Bessel functions
+diff --git a/src/New/Spanning/Frames/RealPlaceGauge.lean b/src/New/Spanning/Frames/RealPlaceGauge.lean
+index 79dd3b2019c4a896f67a93cef5e070af503673eb..1d4b5d7ee919dac7c6ec0e04a23c6918eae224f5 100644
+--- a/src/New/Spanning/Frames/RealPlaceGauge.lean
++++ b/src/New/Spanning/Frames/RealPlaceGauge.lean
+@@ -1,10 +1,14 @@
+-import Lib.CM.Sigma.Basic
++import Lib.General.NumberTheory.ImaginaryQuadraticField
++import Lib.Shimura.ComplexTheta.AppellHumbertData
++import Lib.General.Analysis.FourierTransforms
++import Lib.General.Analysis.HolomorphicIntegrals
++import Lib.General.NumberTheory.EmbeddingsAndDifferent
+ import Lib.DiscreteSeries.Bessel.FrameFibre
+ import Lib.DiscreteSeries.Bruhat.FloorFibre
+ import Lib.DiscreteSeries.Bruhat.SphereFibres
+-import Lib.Weil.Construction.HeisenbergModel
+ import New.Spanning.Bessel.Basic
+ import New.Spanning.Frames.Correlations
++import New.Spanning.Frames.TwoGauges
+ 
+ /-!
+ # Floor measures at the complex place: Haar measure, place datum and gauge
+diff --git a/src/New/Spanning/MainTerm/BadTypes.lean b/src/New/Spanning/MainTerm/BadTypes.lean
+index 2633c843367facd8e261933a53662e757a8c8195..bfcefa4b7190ce955c13ab5105def49188e5c25d 100644
+--- a/src/New/Spanning/MainTerm/BadTypes.lean
++++ b/src/New/Spanning/MainTerm/BadTypes.lean
+@@ -1,5 +1,9 @@
+ import Lib.Analytic.Primes
+-import New.Spanning.RemainingTerms.Size
++import Lib.Shimura.HeckeTower.HeckeData
++import Lib.Adelic.Adeles.SemilocalProducts
++import Lib.GLn.SchurModule.Basic
++import Lib.Shimura.Uniformisation.AdelicFrames
++import Lib.Weil.Unramified.HeckeGL
+ import New.UpperBound.Objects.LabelsAndIndexTypes
+ 
+ /-!
+diff --git a/src/New/Spanning/MainTerm/EnergyEstimate.lean b/src/New/Spanning/MainTerm/EnergyEstimate.lean
+index 5d6a67a035d70eabdd0fd0e3febb6e7e1d7afaa7..6fa41300d67c20855d54192e974173c8fefb14d6 100644
+--- a/src/New/Spanning/MainTerm/EnergyEstimate.lean
++++ b/src/New/Spanning/MainTerm/EnergyEstimate.lean
+@@ -1,6 +1,8 @@
+ import New.Spanning.MainTerm.FiniteSieveSystem
+ import New.Spanning.RemainingTerms.Size
+-import New.UpperBound.Objects.LabelsAndIndexTypes
++import New.Reduction.Data.AdmissibleData
++import New.Derivatives.Vacuum.IntegralVacuum
++import New.Reduction.Zeros.PrimeError
+ 
+ /-!
+ # Main-term bound for the second moment over open reductions fixing given vectors
+diff --git a/src/New/Spanning/RemainingTerms/Cut.lean b/src/New/Spanning/RemainingTerms/Cut.lean
+index 15711c7929a5c71778eb45b7324584196d8f2300..486e4b0288f10ccd345a663f76e52a839c4b62fa 100644
+--- a/src/New/Spanning/RemainingTerms/Cut.lean
++++ b/src/New/Spanning/RemainingTerms/Cut.lean
+@@ -1,5 +1,6 @@
+ import New.Spanning.RemainingTerms.LinkLattice
+ import New.Spanning.RemainingTerms.LinkVectors
++import New.Spanning.RemainingTerms.Data
+ 
+ /-!
+ # The cut: from the lattice of a link to the vectors common to two links
+diff --git a/src/New/Spanning/RemainingTerms/FrameCount.lean b/src/New/Spanning/RemainingTerms/FrameCount.lean
+index a3ac486dd7d546261d1188e8ab5609eff01779b6..6bc39ba1dde2de13536f73edded9d0fe11a6c9f8 100644
+--- a/src/New/Spanning/RemainingTerms/FrameCount.lean
++++ b/src/New/Spanning/RemainingTerms/FrameCount.lean
+@@ -1,4 +1,4 @@
+-import Lib.GLn.SchurModule.Basic
++import Lib.Base
+ import New.Spanning.Unfolding.ReducedPoints
+ 
+ /-!
+diff --git a/src/New/Spanning/RemainingTerms/LatticesOfCorank.lean b/src/New/Spanning/RemainingTerms/LatticesOfCorank.lean
+index ccd6650e56236c42184589419c343aa1bfb63f10..9f764a0346f5fe789d57eba5f57bbae880cb9157 100644
+--- a/src/New/Spanning/RemainingTerms/LatticesOfCorank.lean
++++ b/src/New/Spanning/RemainingTerms/LatticesOfCorank.lean
+@@ -1,4 +1,5 @@
+ import New.Spanning.RemainingTerms.FramesOverLattice
++import Lib.GLn.SchurModule.Basic
+ import New.Spanning.Unfolding.Climbing
+ 
+ /-!
+diff --git a/src/New/Spanning/RemainingTerms/LinkVectors.lean b/src/New/Spanning/RemainingTerms/LinkVectors.lean
+index 7ed4402cc7fb89f3d9b0de2298566c5bd5c7c9cf..f089a331b65f96b3348d3eb755fc89d09b65f870 100644
+--- a/src/New/Spanning/RemainingTerms/LinkVectors.lean
++++ b/src/New/Spanning/RemainingTerms/LinkVectors.lean
+@@ -1,4 +1,4 @@
+-import New.Spanning.RemainingTerms.Data
++import New.Spanning.RemainingTerms.BorderedDeterminant
+ import New.Spanning.Unfolding.TermStructure
+ 
+ /-!
+diff --git a/src/New/Spanning/RemainingTerms/SchurOrbit.lean b/src/New/Spanning/RemainingTerms/SchurOrbit.lean
+index 909eb6500cc1dfb4030670c31ef758c3258654c3..50c8e3c0bfdd63c5dd78ce0bcf0c434f396e8b8c 100644
+--- a/src/New/Spanning/RemainingTerms/SchurOrbit.lean
++++ b/src/New/Spanning/RemainingTerms/SchurOrbit.lean
+@@ -1,4 +1,5 @@
+ import New.Spanning.RemainingTerms.ColumnLattice
++import Lib.GLn.SchurModule.Basic
+ import New.Spanning.RemainingTerms.FrameParts
+ import New.Spanning.RemainingTerms.LinkLattice
+ import New.Spanning.RemainingTerms.SchurTest
+diff --git a/src/New/Spanning/RemainingTerms/Sum.lean b/src/New/Spanning/RemainingTerms/Sum.lean
+index cc6bd2c9ce1805ac053b7e498465434273b6f1d5..61403dfd040515d2b6e6cdb44be05d148121f653 100644
+--- a/src/New/Spanning/RemainingTerms/Sum.lean
++++ b/src/New/Spanning/RemainingTerms/Sum.lean
+@@ -1,5 +1,4 @@
+ import New.Spanning.RemainingTerms.Count
+-import New.Spanning.RemainingTerms.Denominators
+ import New.Spanning.RemainingTerms.Size
+ 
+ /-!
+diff --git a/src/New/Spanning/SecondMoment/PositiveType.lean b/src/New/Spanning/SecondMoment/PositiveType.lean
+index 2832d7465ef520ca8c216616ff2ca4e25c746e1c..28f4652a1a0124b4a2b8e81a293872bcf5f70009 100644
+--- a/src/New/Spanning/SecondMoment/PositiveType.lean
++++ b/src/New/Spanning/SecondMoment/PositiveType.lean
+@@ -1,4 +1,6 @@
+-import Lib.Adelic.Unitary.Defs
++import Lib.Adelic.Adeles.Basic
++import Lib.Adelic.Hecke.Basic
++import Lib.General.Groups.CongruenceSubgroups
+ import Lib.General.Analysis.FiniteFourier
+ import Lib.General.LinearAlgebra.IntegralLattices
+ 
+diff --git a/src/New/UpperBound/ElementaryDivisors/Edges.lean b/src/New/UpperBound/ElementaryDivisors/Edges.lean
+index 7004d239900101848f7f76ee24cf27da9867e1db..11825d2dbaf8ee07cd172ece4c784df63979c85c 100644
+--- a/src/New/UpperBound/ElementaryDivisors/Edges.lean
++++ b/src/New/UpperBound/ElementaryDivisors/Edges.lean
+@@ -1,5 +1,4 @@
+ import Lib.General.LinearAlgebra.HermiteForm
+-import Lib.LocalGL.Green.HallAlgebra
+ import New.UpperBound.ElementaryDivisors.InvariantAverage
+ import New.UpperBound.ElementaryDivisors.RootLemma
+ 
+diff --git a/src/New/UpperBound/ElementaryDivisors/PieriCone.lean b/src/New/UpperBound/ElementaryDivisors/PieriCone.lean
+index e246cc8146da367db34457f44506026639238b4b..efefd15e6966bed6b4ce4c6f0ec0d300ed5fccd4 100644
+--- a/src/New/UpperBound/ElementaryDivisors/PieriCone.lean
++++ b/src/New/UpperBound/ElementaryDivisors/PieriCone.lean
+@@ -1,4 +1,6 @@
+-import Lib.Base
++import Lib.Speed
++import Mathlib
++import Lake.Build.Trace
+ 
+ /-!
+ # The Pieri cone, the step map and the slab: interlacing and volume of the cone
+diff --git a/src/New/UpperBound/Objects/CharactersAtLevel.lean b/src/New/UpperBound/Objects/CharactersAtLevel.lean
+index 46e549d192b361b5042700e152b461d683cc8412..78764a88b56415bf4f9da6396a16e58ff1d57b6a 100644
+--- a/src/New/UpperBound/Objects/CharactersAtLevel.lean
++++ b/src/New/UpperBound/Objects/CharactersAtLevel.lean
+@@ -1,4 +1,8 @@
+-import New.UpperBound.Divisibility.MarkedPrimes
++import New.UpperBound.Size.ShortColumns
++import Lib.CM.FormalGroup.PrimeNotation
++import Lib.GLn.Dual
++import New.UpperBound.Kernels.JetConjugatesAndBounds
++import New.UpperBound.Objects.Columns
+ import New.UpperBound.Objects.Rows
+ 
+ /-!
+diff --git a/src/Statements.lean b/src/Statements.lean
+index 1cd1bce93344065936b2b392b23306254e0785ef..23c28f9c0a43cdfd4054b26f4679365781c274ca 100644
+--- a/src/Statements.lean
++++ b/src/Statements.lean
+@@ -1,4 +1,60 @@
+-import Mathlib
++import Mathlib.Algebra.Order.Floor.Extended
++import Mathlib.Algebra.Order.Floor.Semifield
++import Mathlib.Algebra.Order.Interval.Basic
++import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
++import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
++import Mathlib.Combinatorics.Enumerative.DyckWord
++import Mathlib.Combinatorics.SimpleGraph.Triangle.Removal
++import Mathlib.Data.NNRat.Floor
++import Mathlib.Data.Nat.Choose.Multinomial
++import Mathlib.Geometry.Euclidean.Volume.Basic
++import Mathlib.NumberTheory.Chebyshev
++import Mathlib.NumberTheory.Height.NumberField
++import Mathlib.NumberTheory.Height.Projectivization
++import Mathlib.NumberTheory.LSeries.DirichletContinuation
++import Mathlib.NumberTheory.LucasLehmer
++import Mathlib.NumberTheory.SelbergSieve
++import Mathlib.RingTheory.Radical.NatInt
++import Mathlib.Tactic.Echelon.Zsqrtd
++import Mathlib.Tactic.Inclusion.Extension.Core.Core
++import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Hypotheses
++import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Rational
++import Mathlib.Tactic.Linarith.NNRealPreprocessor
++import Mathlib.Tactic.NormNum.Irrational
++import Mathlib.Tactic.NormNum.IsCoprime
++import Mathlib.Tactic.NormNum.IsSquare
++import Mathlib.Tactic.NormNum.LegendreSymbol
++import Mathlib.Tactic.NormNum.ModEq
++import Mathlib.Tactic.NormNum.NatFib
++import Mathlib.Tactic.NormNum.NatLog
++import Mathlib.Tactic.NormNum.NatSqrt
++import Mathlib.Tactic.NormNum.Ordinal
++import Mathlib.Tactic.NormNum.Parity
++import Mathlib.Tactic.NormNum.Prime
++import Mathlib.Tactic.NormNum.RealSqrt
++import Mathlib.Topology.Sheaves.Init
++import Mathlib.Combinatorics.Enumerative.Catalan.Tree
++import Mathlib.Combinatorics.SimpleGraph.Regularity.Lemma
++import Mathlib.Combinatorics.SimpleGraph.Triangle.Basic
++import Mathlib.Data.List.ToFinsupp
++import Mathlib.Data.Nat.Fib.Basic
++import Mathlib.Geometry.Euclidean.Volume.Def
++import Mathlib.LinearAlgebra.Projectivization.Basic
++import Mathlib.NumberTheory.AbelSummation
++import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
++import Mathlib.NumberTheory.Fermat
++import Mathlib.NumberTheory.Height.Northcott
++import Mathlib.NumberTheory.LSeries.ZMod
++import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
++import Mathlib.NumberTheory.NumberField.ProductFormula
++import Mathlib.NumberTheory.Primorial
++import Mathlib.NumberTheory.Real.Irrational
++import Mathlib.NumberTheory.Zsqrtd.Basic
++import Mathlib.Order.Interval.Basic
++import Mathlib.RingTheory.Algebraic.Denominator
++import Mathlib.Tactic.Echelon.Core
++import Mathlib.Tactic.Inclusion.Extension.Core.Init
++import Mathlib.Tactic.Inclusion.Extension.IntervalDyadicReal.Basic
+ 
+ def RiemannZetaZerosOnLine : Prop :=
+   ∀ s : ℂ, riemannZeta s = 0 → (¬∃ n : ℕ, s = -2 * ((n : ℂ) + 1)) → s ≠ 1 → s.re = 1 / 2

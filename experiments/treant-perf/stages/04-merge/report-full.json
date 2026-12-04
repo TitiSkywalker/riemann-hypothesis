@@ -1,0 +1,44 @@
+{
+ "workspace": "/data/liguchan/Lean/Treant/local/rh-e2e2/work-base-perf",
+ "treant": "treant-rs 0.1.0",
+ "config_hash": "3e6f208ec5de28ef7ab34a2f00324b739d272334641d9f465e3f80e94ce81b96",
+ "steps": [
+  {
+   "name": "merge",
+   "ok": true,
+   "summary": "2/3 wrapper modules merged (0 skipped, 1 reverted)",
+   "changed": [
+    "src/Lib/Adelic/Adeles/AdditiveCharacter.lean",
+    "src/Lib/Adelic/Hecke/ClassSums.lean",
+    "src/Lib/Adelic/QuotientMeasure/Basic.lean",
+    "src/Lib/Adelic/QuotientMeasure/IwasawaUnfolding.lean",
+    "src/Lib/Adelic/QuotientMeasure/MovingTheQuotient.lean",
+    "src/Lib/Adelic/QuotientMeasure/UnfoldingInStages.lean",
+    "src/Lib/ClassField/GaloisCohomology/ContinuousCocycles.lean",
+    "src/Lib/ClassField/Places/GaloisDefs.lean",
+    "src/Lib/ClassField/Places/ProfiniteGalois.lean",
+    "src/Lib/General/Algebra/CartanMap.lean",
+    "src/Lib/General/Analysis/FourierTransforms.lean",
+    "src/Lib/General/Groups/ProfiniteCharacters.lean",
+    "src/Lib/General/Measure/IdempotentKernel.lean",
+    "src/Lib/General/Measure/IntegralOperators.lean"
+   ],
+   "result": {
+    "planned": 3,
+    "merged": 2,
+    "skipped": {},
+    "renamed": [],
+    "redirected": 10,
+    "reverted": [
+     "Lib.Analytic.DirichletTheta"
+    ],
+    "ok": true
+   },
+   "error": null,
+   "seconds": 2492.341981514,
+   "builds": 4,
+   "lines_removed": 1590,
+   "lines_added": 1596
+  }
+ ]
+}
