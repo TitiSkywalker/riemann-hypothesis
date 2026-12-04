@@ -22,7 +22,7 @@ The touched set is the two modules; −6.85% on them is −0.05% of the project,
 |---|---|---|---|
 | `treant/07`, the 2 touched modules | 511.31G | — | — |
 | `treant/08`, the same 2 modules | 476.29G | −6.85% | — |
-| whole project | 8.2730e13 | −0.05% (imports +0.01%, elaboration −0.05%) | −2.18% |
+| whole project | 82.73T | −0.05% (imports +0.01%, elaboration −0.05%) | −2.18% |
 
 | module | previous | this stage | change |
 |---|---|---|---|
