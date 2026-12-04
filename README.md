@@ -22,7 +22,7 @@ The touched set is the wrapper, its absorber and one redirected import; the wrap
 |---|---|---|---|
 | `treant/10`, the 3 touched modules | 145.22G | — | — |
 | `treant/11`, the same set (deleted wrapper as zero) | 136.32G | −6.12% | — |
-| whole project | 7.9705e13 | −0.01% (imports −0.12%, elaboration +0.00%) | −5.76% |
+| whole project | 79.7T | −0.01% (imports −0.12%, elaboration +0.00%) | −5.76% |
 
 `DirichletTheta` cost 46.7G on its own; `PolyaVinogradov` goes 24.1G → 61.9G, so the wrapper's contents cost 37.8G inside the absorber and the net is −8.9G, plus the header.
 
