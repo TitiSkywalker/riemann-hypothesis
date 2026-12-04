@@ -1,56 +1,51 @@
-> **About this repository.** The `main` branch of this repository is a copy of the readable
-> edition (`grh/`) of https://github.com/lsernau/grh-lean at commit
-> 72fead102f663d5c7a407964a13dc0cf9d977207, moved to the repository root, with build cache
-> configuration added (see `CACHE.md`). The text below is the authors' README for that edition;
-> its link to `../grh-compact` refers to the compact edition, which is on branch `grh-lean` of this
-> repository. The earlier work in this repository, based on Levent Alpöge's proof, is on branch
-> `alpoge`.
->
-> To use the shared build cache, run `lake exe cache get`, then `lake build`; the second command
-> should build nothing. The cached files come from a build of this third-party proof, which has
-> not been verified; the cache only provides build outputs and checks nothing about the proof.
+# Stage 08 — instances
 
-# The Generalized Riemann Hypothesis for Dirichlet L-functions, in Lean 4
+This branch is stage 08 of Treant's performance run on this project: it adds shortcut instances for typeclass searches that are repeated and slow. It is built on `treant/07-dead_modules`; the whole run is [the default branch's README](https://github.com/TitiSkywalker/riemann-hypothesis/blob/main/README.md).
 
-Research artifact. Not maintained and not accepting contributions.
+## What changed
 
-The proof is Levent Alpöge's, with Claude.
-The Lean text and the documents in this project were written by Claude (AI).
+81 candidate shortcuts were tried over 2 rounds on the 22 modules the profiler traced, and 2 were accepted: `StarAddMonoid (LocProd T)` in `New.Spanning.MainTerm.SiegelTopBound` and `CoeT (GL ι ℂ_[p]) P (Matrix …)` in `Lib.PadicHodge.Crystalline.HodgeTateJumps`.
+A shortcut is a concrete instance in front of the search's answer; it is kept only if its module gets cheaper. The other 79 were rejected because no search succeeded, the goal does not elaborate at the declaration, or the gain was negative.
 
-This project holds a Lean 4 proof of the Riemann Hypothesis. It also proves the Generalized Riemann Hypothesis for Dirichlet L-functions. The proof builds on Mathlib. It uses only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+| | |
+|---|---|
+| operation | `instances` |
+| edits | 2 files, 2 shortcut instances |
+| kept, reverted | kept 2, rejected 79 candidates |
+| builds | 4 (2 rounds), green |
 
-This project is a shorter rewriting of Levent Alpöge's Lean proof (see <https://alpo.ge/remark.pdf>). It follows that proof's method; many steps are proved by other arguments, and parts of it, mostly background material, were ported from there and then rewritten.
+## Effect
 
-This is the readable edition, about 300,000 lines of code. A compact edition, about 76,000 lines, is in [../grh-compact](../grh-compact/); some of its steps use other arguments.
+The touched set is the two modules; each shortcut is a one-line instance, so the whole project moves by the same fraction of its two modules.
 
-## Theorems
-`src/Statements.lean` states the theorems in Mathlib's terms. `src/Main.lean` proves five theorems:
-- `riemannHypothesis`: Mathlib's `RiemannHypothesis`.
-- `riemannZeta_eq_zero_re`: every zero s ≠ 1 of ζ other than −2, −4, … has real part 1/2 (s = 1 is the pole).
-- `LFunction_ne_zero_of_half_lt_re`: L(s, χ) ≠ 0 for re s > 1/2, except at s = 1 for the principal character of each modulus (the pole).
-- `LFunction_eq_zero_re`: every zero of L(s, χ) with 0 < re s < 1 has real part 1/2.
-- `LFunction_eq_zero_re_of_isPrimitive`: the special case of primitive χ.
+| tree | instructions | vs previous stage | cumulative |
+|---|---|---|---|
+| `treant/07`, the 2 touched modules | 511.31G | — | — |
+| `treant/08`, the same 2 modules | 476.29G | −6.85% | — |
+| whole project | 8.2730e13 | −0.05% (imports +0.01%, elaboration −0.05%) | −2.18% |
 
-All moduli N ≥ 1 and all characters are covered, primitive or not. The last three theorems say nothing about zeros with re s ≤ 0. To trust the result, read `src/Statements.lean`, which imports only Mathlib, the five statements in `src/Main.lean`, and the list of axioms, and build or replay the files. All other definitions occur only inside the proof.
+| module | previous | this stage | change |
+|---|---|---|---|
+| `New.Spanning.MainTerm.SiegelTopBound` | 277.5G | 254.9G | −8.2% |
+| `Lib.PadicHodge.Crystalline.HodgeTateJumps` | 233.8G | 221.4G | −5.3% |
 
-## Build
-The build needs Lean v4.35.0, set in `lean-toolchain`. It needs Mathlib at commit 56a005855ea17e0b0958f73ec801ae140b0a1679, set in `lake-manifest.json`. Run `lake exe cache get`, then `lake build`. If the cache is missing, Lake builds Mathlib from source (about 85 minutes on 12 cores). A build takes one to two hours on 12 cores; allow 24 GB of memory. The build prints some linter and deprecation warnings. To list the axioms, run `lake env lean scripts/PrintAxioms.lean`. The first of its five results is `'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]`. To replay a compiled module through the kernel, run `lake env leanchecker <module>`.
+## Verification
 
-## Checks
-Every file in `src` compiles with the pinned Lean and Mathlib, without errors or `sorry`. The first theorem has Mathlib's type `RiemannHypothesis`, the other four have the types fixed in `src/Statements.lean`, and all five depend only on the three axioms above. An export of the five theorems with all they depend on, Mathlib included (`lake env leanexport Main -- riemannHypothesis riemannZeta_eq_zero_re LFunction_ne_zero_of_half_lt_re LFunction_eq_zero_re LFunction_eq_zero_re_of_isPrimitive`), is accepted by the independent checkers nanoda, con-leche and con-ron. These checks show that Lean accepts the proof of the stated theorems. Several hundred of the more than 20,000 declarations are not used by the five theorems: they state results for their own sake, or serve automation.
+- Gate: 4 builds over 2 rounds, green; the rebuild after the step is green, 9,851 jobs.
+- Statement guard and axioms: byte-equal to base over the nine-stage prefix (stages 01–09), `experiments/treant-perf/meas/guard_base_perf.txt` and `axioms_base_perf.txt` on `main`; no per-stage guard is kept.
+- `sorry`: 5 warnings, all in `Challenge.lean`, as in base.
 
-`Challenge.lean` states the five theorems with `sorry` in place of proofs, and `comparator.json` sets up the tool [Comparator](https://github.com/leanprover/comparator), which compares them with `src/Main.lean` and checks the proofs again. Nothing imports `Challenge.lean`, and `lake build` does not build it. We ran Comparator v4.35.0 on this folder (Linux, with a stand-in for its sandbox and `ulimit -s unlimited`), and it accepted the proofs; allow 64 GB of memory and a few hours.
+## The diff
 
-## Layout
-About 300,000 lines of code; 433,000 non-blank lines with comments; 477,000 lines in all.
-- `src/Lib` (495 files): background results, classed as known in the literature, that Mathlib lacks, with the steps of their proofs. It imports nothing from `src/New`.
-- `src/New` (306 files): the set-up and the steps of the argument, in folders that follow its order. The main inequality is in `src/New/Reduction/MainInequality.lean`, the theorem in half-plane form in `src/New/Reduction/OneSidedBound.lean`.
-- `src/Lib/Speed.lean` holds the main settings that apply to the whole development (instance priorities, `simp` lemmas taken out of the default set, one added `simp` lemma). With the file emptied, everything still compiled on Lean 4.33.1. `GUIDE.md` explains them.
-- `GUIDE.md`: start here. It gives the reading order, a glossary, sizes and conventions. `CONTENTS.md`: every file with its title. `INDEX.md`: the results, with sources or related work and files.
-- `REFERENCES.md` lists the citations and says which were compared with their sources.
+`git diff treant/07-dead_modules..treant/08-instances`: 2 files, 6 insertions, 0 deletions.
 
-## Acknowledgements
-We thank the colleagues at Anthropic whose direction and suggestions shaped this rewriting.
+- `Lib/PadicHodge/Crystalline/HodgeTateJumps.lean` +3 (`instShortcutCoeTMatrixCloseda8fcf7`)
+- `New/Spanning/MainTerm/SiegelTopBound.lean` +3 (`instShortcutStarAddMonoidLocProdClosed6c5104`)
 
-## License
-Apache 2.0; see `LICENSE`, `NOTICE` and `ATTRIBUTION.md`. The project depends on Mathlib (Apache 2.0), which it does not include; some declarations are adapted from it.
+## Where this sits
+
+Previous stage: `treant/07-dead_modules`. Next stage: `treant/09-kernel`. Whole run: [README on `main`](https://github.com/TitiSkywalker/riemann-hypothesis/blob/main/README.md).
+
+## The project's README
+
+The project's original README is [here](https://github.com/leanprover-community/riemann-hypothesis/blob/main/README.md) (the text these branches replace).
