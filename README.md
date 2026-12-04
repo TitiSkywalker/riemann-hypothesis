@@ -34,7 +34,7 @@ The large drops are all tactic-level: `New.Determinant.Exchange.OneSquare` 239.6
 
 ## The diff
 
-`git diff treant/04-merge..treant/05-speedup_trials`: 522 files, 1,256 insertions, 1,360 deletions.
+`git diff treant/04-merge..treant/05-speedup_trials -- src`: 522 files, 1,256 insertions, 1,360 deletions. `-- src` leaves out the README that each branch carries.
 
 Largest files by changed lines (each edit is one tactic argument, so no file is large):
 
