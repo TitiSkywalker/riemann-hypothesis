@@ -22,7 +22,7 @@ The touched set is the 14 modules; the two deleted wrappers count as zero afterw
 |---|---|---|---|
 | `treant/03`, the 14 touched modules | 572.75G | — | — |
 | `treant/04`, the same 14 modules | 551.89G | −3.64% | — |
-| whole project | 8.4014e13 | −0.03% (imports −0.26%, elaboration −0.00%) | −0.67% |
+| whole project | 84.01T | −0.03% (imports −0.26%, elaboration −0.00%) | −0.67% |
 
 Most of the wrapper cost moves rather than disappears: `QuotientMeasure.Basic` 61.5G and `ContinuousCocycles` 58.3G are gone, while `IdempotentKernel` goes 15.5G → 67.0G and `GaloisDefs` 22.1G → 69.7G. The net is −20.9G, plus the two import headers no longer loaded.
 
