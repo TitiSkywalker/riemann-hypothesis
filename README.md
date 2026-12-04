@@ -22,7 +22,7 @@ The touched set is the deleted module alone, so its cost is now zero; the whole-
 |---|---|---|---|
 | `treant/06`, the 1 touched module | 10.46G | — | — |
 | `treant/07`, the same module | gone | −100% | — |
-| whole project | 8.2769e13 | −0.01% (imports −0.13%, elaboration +0.00%) | −2.14% |
+| whole project | 82.77T | −0.01% (imports −0.13%, elaboration +0.00%) | −2.14% |
 
 ## Verification
 
