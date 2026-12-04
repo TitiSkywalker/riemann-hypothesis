@@ -32,7 +32,7 @@ The touched set is the deleted module alone, so its cost is now zero; the whole-
 
 ## The diff
 
-`git diff treant/06-imports..treant/07-dead_modules`: 1 file, 0 insertions, 49 deletions.
+`git diff treant/06-imports..treant/07-dead_modules -- src`: 1 file, 0 insertions, 49 deletions. `-- src` leaves out the README that each branch carries.
 
 - deleted `src/New/Spanning/RemainingTerms/Denominators.lean`
 
