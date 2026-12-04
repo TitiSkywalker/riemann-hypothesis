@@ -8,9 +8,9 @@
 
 | tree | total | import loading | elaboration |
 |---|---|---|---|
-| `686902ae1d` (base) | 8.4577e13 | 8.3473e12 (9.9%) | 7.6229e13 |
-| performance line without `module` conversion (9 steps) | 8.2610e13 (−2.33%) | | |
-| **final (`treant/12-imports`)** | **7.9723e13 (−5.74%)** | 6.8875e12 (−17.49%) | 7.2835e13 (−4.45%) |
+| `686902ae1d` (base) | 84.58T | 8.347T (9.9%) | 76.23T |
+| performance line without `module` conversion (9 steps) | 82.61T (−2.33%) | | |
+| **final (`treant/12-imports`)** | **79.72T (−5.74%)** | 6.888T (−17.49%) | 72.83T (−4.45%) |
 
 Memory and disk move the same way:
 
