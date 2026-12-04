@@ -4,7 +4,7 @@ This branch is stage 12 of Treant's performance run on this project, the final s
 
 ## What changed
 
-4,187 import edits in 173 files, of which 3,563 were kept and 624 reverted. One file was reverted wholesale, `Lib/General/NumberTheory/EmbeddingsAndDifferent.lean`, after an error there could not be attributed to one edit: `Invalid simp theorem 'rootDiscr': Expected a definition with an exposed body`.
+4,187 import edits in 173 files, of which 3,563 were kept and 624 reverted. One file was reverted wholesale, `Lib/General/NumberTheory/EmbeddingsAndDifferent.lean`, after an error that could not be attributed to one edit: `Invalid simp theorem 'rootDiscr': Expected a definition with an exposed body`.
 The edits re-plan every header for the module system: `public import` where a name crosses the module boundary, private where it does not.
 
 | | |
@@ -35,7 +35,7 @@ Modularize already cut the import headers by 17.2%; re-planning them adds almost
 
 ## The diff
 
-`git diff treant/11-merge..treant/12-imports`: 173 files, 661 insertions, 3,736 deletions.
+`git diff treant/11-merge..treant/12-imports -- src`: 173 files, 661 insertions, 3,736 deletions. `-- src` leaves out the README that each branch carries.
 
 Largest by deletions: `New/UpperBound/ElementaryDivisors/PieriCone.lean` −270, `New/UpperBound/ElementaryDivisors/InvariantAverage.lean` −253, `New/Appendix/DiscreteSeries/MinorSecondOrder.lean` −232, `New/Spanning/SecondMoment/PositiveType.lean` −193.
 
