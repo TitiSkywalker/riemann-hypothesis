@@ -20,11 +20,11 @@ The touched set is those 173 modules; the whole project moves by less than a tho
 
 | tree | instructions | vs previous stage | cumulative |
 |---|---|---|---|
-| `treant/11`, the 173 touched modules | 1.6269e13 | — | — |
-| `treant/12`, the same 173 modules | 1.6269e13 | −0.004% | — |
-| whole project | 7.9705e13 | −0.0006% (imports +0.01%, elaboration −0.00%) | −5.76% |
+| `treant/11`, the 173 touched modules | 16.27T | — | — |
+| `treant/12`, the same 173 modules | 16.27T | −0.004% | — |
+| whole project | 79.7T | −0.0006% (imports +0.01%, elaboration −0.00%) | −5.76% |
 
-Modularize already cut the import headers by 17.2%; re-planning them adds almost nothing. The final whole-run figure on the from-scratch round-trip tree is −5.74% (8.4577e13 → 7.9723e13), with import loading −17.49% and elaboration −4.45%; memory and disk are in the whole-run README on `main`.
+Modularize already cut the import headers by 17.2%; re-planning them adds almost nothing. The final whole-run figure on the from-scratch round-trip tree is −5.74% (84.58T → 79.72T), with import loading −17.49% and elaboration −4.45%; memory and disk are in the whole-run README on `main`.
 
 ## Verification
 
