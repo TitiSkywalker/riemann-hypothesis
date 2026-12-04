@@ -20,9 +20,9 @@ The touched set is those 82 modules; the gain is almost entirely in the import h
 
 | tree | instructions | vs previous stage | cumulative |
 |---|---|---|---|
-| `treant/05`, the 82 touched modules | 6.7167e12 | — | — |
-| `treant/06`, the same 82 modules | 6.7117e12 | −0.074% | — |
-| whole project | 8.2778e13 | −0.01% (imports −0.10%, elaboration −0.00%) | −2.13% |
+| `treant/05`, the 82 touched modules | 6.717T | — | — |
+| `treant/06`, the same 82 modules | 6.712T | −0.074% | — |
+| whole project | 82.78T | −0.01% (imports −0.10%, elaboration −0.00%) | −2.13% |
 
 ## Verification
 
