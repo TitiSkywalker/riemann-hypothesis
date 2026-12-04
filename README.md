@@ -20,9 +20,9 @@ The touched set is those 522 modules; they carry 71% of the project's instructio
 
 | tree | instructions | vs previous stage | cumulative |
 |---|---|---|---|
-| `treant/04`, the 522 touched modules | 5.9673e13 | — | — |
-| `treant/05`, the same 522 modules | 5.8448e13 | −2.05% | — |
-| whole project | 8.2789e13 | −1.46% (imports +0.00%, elaboration −1.62%) | −2.11% |
+| `treant/04`, the 522 touched modules | 59.67T | — | — |
+| `treant/05`, the same 522 modules | 58.45T | −2.05% | — |
+| whole project | 82.79T | −1.46% (imports +0.00%, elaboration −1.62%) | −2.11% |
 
 The large drops are all tactic-level: `New.Determinant.Exchange.OneSquare` 239.6G → 84.9G (−64.6%), `Lib.Shimura.ThetaModuli.FamilyFromPoints` 308.8G → 202.3G (−34.5%), `Lib.ClassField.Global.AlbertBrauerHasseNoether` 163.4G → 75.2G (−54.0%), `Lib.Shimura.ThetaNormality.RiemannRelation` 201.5G → 127.0G (−36.9%), `Lib.LocalGL.Green.LabelCharacters` 138.0G → 80.0G (−42.0%).
 
