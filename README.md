@@ -33,7 +33,7 @@ Unit: instructions retired by elaboration, whole project, `Lib.Cohomology.LerayH
 
 ## The diff
 
-`git diff 686902ae1d..treant/01-dead_modules`: 0 files, 0 insertions, 0 deletions.
+`git diff 686902ae1d..treant/01-dead_modules -- src`: 0 files, 0 insertions, 0 deletions. `-- src` leaves out the README that each branch carries.
 
 ## Where this sits
 
