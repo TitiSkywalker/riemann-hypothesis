@@ -5,7 +5,7 @@ This branch is stage 08 of Treant's performance run on this project: it adds sho
 ## What changed
 
 81 candidate shortcuts were tried over 2 rounds on the 22 modules the profiler traced, and 2 were accepted: `StarAddMonoid (LocProd T)` in `New.Spanning.MainTerm.SiegelTopBound` and `CoeT (GL ι ℂ_[p]) P (Matrix …)` in `Lib.PadicHodge.Crystalline.HodgeTateJumps`.
-A shortcut is a concrete instance in front of the search's answer; it is kept only if its module gets cheaper. The other 79 were rejected because no search succeeded, the goal does not elaborate at the declaration, or the gain was negative.
+A shortcut is a concrete instance in front of the search's answer; it is kept only if its module gets cheaper. The other 79 were rejected: the goal does not elaborate at the declaration, no search succeeds, the shortcut cannot be placed or synthesized, or the gain is too small.
 
 | | |
 |---|---|
