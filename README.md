@@ -4,7 +4,7 @@ This branch is stage 03 of Treant's performance run on this project: it deletes 
 
 ## What changed
 
-356 declarations in 155 files are unreachable from `Main`, `Challenge` and the libraries' roots, and were deleted: 336 KB of source, 5,075 lines.
+356 declarations in 155 files are unreachable from `Main`, `Challenge` and the libraries' roots, and were deleted: 336,087 bytes of source, 5,075 lines.
 Each is dead in the dependency forest, not merely unused in its own file, and the build after deletion is green, so nothing that was kept referred to them.
 
 | | |
