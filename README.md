@@ -16,7 +16,7 @@ It registers a name hint that no later declaration uses, so removing it cannot c
 
 ## Effect
 
-The touched module is the one file, and it costs the same before and after: a name hint is consumed at parse time, not by elaboration.
+The touched module is the one file, and it costs the same before and after: a name hint is a command, and it registers nothing that elaboration checks.
 
 | tree | instructions | vs previous stage | cumulative |
 |---|---|---|---|
@@ -34,7 +34,7 @@ Unit: instructions retired by elaboration; G = 1e9 instructions; `Lib.Cohomology
 
 ## The diff
 
-`git diff treant/01-dead_modules..treant/02-dead_commands`: 1 file, 0 insertions, 2 deletions.
+`git diff treant/01-dead_modules..treant/02-dead_commands -- src`: 1 file, 0 insertions, 2 deletions. `-- src` leaves out the README that each branch carries.
 
 ## Where this sits
 
