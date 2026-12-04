@@ -16,7 +16,7 @@ Each candidate was compiled and then measured on its own file; 72,812 were scree
 
 ## Effect
 
-The touched set is those 522 modules, more than half the project, so the step's own share is close to the whole-tree share.
+The touched set is those 522 modules; they carry 71% of the project's instructions, and −2.05% on them is −1.46% overall.
 
 | tree | instructions | vs previous stage | cumulative |
 |---|---|---|---|
