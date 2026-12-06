@@ -7,7 +7,7 @@
 **The optimized tree needs 5.74% fewer instructions and 46.0% less aggregated RSS to elaborate than `686902ae1d`, with the same root statements and base axioms; the disk usage drops by 13.3%.**
 
 | tree | instructions | peak RSS p99 | peak RSS max | aggregated RSS | build disk |
-|---|---|---|---|---|
+|---|---|---|---|---|---|
 | `686902ae1d` (base) | 84.58T | 7.67 GiB | 9.54 GiB | 5,439 GiB | 7.64 GB |
 | performance line without `module` conversion (09) | 82.61T (−2.33%) | 7.55 GiB | 9.57 GiB | 5,419 GiB (−0.36%) | 7.64 GB |
 | **final (`treant/12-imports`)** | **79.72T (−5.74%)** | **4.22 GiB** | **7.71 GiB** | **2,937 GiB (−46.0%)** | **6.63 GB (−13.3%)** |
@@ -21,15 +21,15 @@ Peak RSS is the largest peak resident set of a single module; aggregated RSS is 
 Ten operations, in the order they ran. Instructions are that step's own share of the whole-project cost.
 
 | operation | what it does | edits | instructions | peak RSS p99 | peak RSS max | aggregated RSS | build disk |
-|---|---|---|---|---|---|---|
-| dead_modules | deletes modules no kept file reaches | 0 modules | 0 | — | — | — |
-| dead_commands | deletes inert commands (`#check`, …) | 1 command | 0 | — | — | — |
-| dead_theorems | deletes theorems and definitions nothing kept reaches | 356 declarations in 155 files | **−0.64%** | — | — | — |
-| merge | folds thin wrapper modules into what they wrap | 2 of 3 wrappers | −0.03% | — | — | — |
-| speedup_trials | drops `simp` arguments that do not change the goal, `simpa` → term, `grind` → `tauto`, `nlinarith` → `linarith`, kept only if the file gets measurably cheaper | 1,259 edits in 522 files | **−1.46%** | — | — | — |
-| imports | gives each file the exact set of imported modules it uses | 372 edits in 88 files | −0.01% | — | — | — |
-| dead_modules (second pass) | deletes what the import edits orphaned | 1 module | −0.01% | — | — | — |
-| instances | adds shortcut instances for slow, repeated typeclass searches | 2 shortcuts | −0.05% | — | — | — |
+|---|---|---|---|---|---|---|---|
+| dead_modules | deletes modules no kept file reaches | 0 modules | 0 | — | — | — | |
+| dead_commands | deletes inert commands (`#check`, …) | 1 command | 0 | — | — | — | |
+| dead_theorems | deletes theorems and definitions nothing kept reaches | 356 declarations in 155 files | **−0.64%** | — | — | — | |
+| merge | folds thin wrapper modules into what they wrap | 2 of 3 wrappers | −0.03% | — | — | — | |
+| speedup_trials | drops `simp` arguments that do not change the goal, `simpa` → term, `grind` → `tauto`, `nlinarith` → `linarith`, kept only if the file gets measurably cheaper | 1,259 edits in 522 files | **−1.46%** | — | — | — | |
+| imports | gives each file the exact set of imported modules it uses | 372 edits in 88 files | −0.01% | — | — | — | |
+| dead_modules (second pass) | deletes what the import edits orphaned | 1 module | −0.01% | — | — | — | |
+| instances | adds shortcut instances for slow, repeated typeclass searches | 2 shortcuts | −0.05% | — | — | — | |
 | kernel | re-proves a slowly checked `rfl` as `by ext <;> rfl` | 1 proof | −0.17% | 7.55 GiB | 9.57 GiB | 5,419 GiB | 7.64 GB |
 | modularize | turns `Lib` and `New` into `module` files, repairing the proofs the module system breaks | 798 files, 50 repairs | **−3.49%** | 4.22 GiB | 7.71 GiB | **2,937 GiB (−46.0%)** | 6.63 GB (−13.3%) |
 | merge (second pass) | folds what the conversion left thin | 1 wrapper | −0.01% | 4.22 GiB | 7.71 GiB | 2,937 GiB | 6.63 GB |
