@@ -8,9 +8,9 @@
 
 | tree | instructions | peak RSS mean | peak RSS p99 | peak RSS max | build disk |
 |---|---|---|---|---|---|
-| `686902ae1d` (base) | 84.58T | 6.76 GiB | 7.67 GiB | 9.54 GiB | 7.64 GB |
-| performance line without `module` conversion (09) | 82.61T (−2.33%) | 6.77 GiB (0.0%) | 7.55 GiB (−1.6%) | 9.57 GiB (+0.3%) | 7.64 GB (0.0%) |
-| **final (`treant/12-imports`)** | **79.72T (−5.74%)** | **3.67 GiB (−45.7%)** | **4.22 GiB (−45.0%)** | **7.71 GiB (−19.2%)** | **6.63 GB (−13.3%)** |
+| `686902ae1d` (base) | 84.58T | 6.81 GiB | 7.67 GiB | 9.54 GiB | 7.64 GB |
+| performance line without `module` conversion (09) | 82.61T (−2.33%) | 6.78 GiB (−0.4%) | 7.55 GiB (−1.6%) | 9.57 GiB (+0.3%) | 7.64 GB (0.0%) |
+| **final (`treant/12-imports`)** | **79.72T (−5.74%)** | **3.68 GiB (−46.0%)** | **4.22 GiB (−45.0%)** | **7.71 GiB (−19.2%)** | **6.63 GB (−13.3%)** |
 
 Peak RSS is the largest peak resident set of a single module; aggregated RSS is the sum of every module's peak, each compiled alone. Import loading falls 17.49% and elaboration 4.45%. The memory drop is the `module` conversion: an ordinary file that imports Mathlib also loads Mathlib's private parts (3.45 GiB); a `module` file loads only the public ones (1.69 GiB).
 
@@ -31,11 +31,11 @@ Ten operations, in the order they ran. Instructions are that step's own share of
 | dead_modules (second pass) | deletes what the import edits orphaned | 1 module | 82.77T (−0.01%) | — | — | — | — |
 | instances | adds shortcut instances for slow, repeated typeclass searches | 2 shortcuts | 82.73T (−0.05%) | — | — | — | — |
 | kernel | re-proves a slowly checked `rfl` as `by ext <;> rfl` | 1 proof | 82.59T (−0.17%) | — | 7.55 GiB (−1.6%) | 9.57 GiB (+0.3%) | 7.64 GB (0.0%) |
-| modularize | turns `Lib` and `New` into `module` files, repairing the proofs the module system breaks | 798 files, 50 repairs | 79.71T (−3.49%) | 3.67 GiB (−45.7%) | 4.22 GiB (−45.0%) | 7.71 GiB (−19.2%) | 6.63 GB (−13.2%) |
-| merge (second pass) | folds what the conversion left thin | 1 wrapper | 79.71T (−0.01%) | 3.67 GiB (−45.7%) | 4.22 GiB (−45.0%) | 7.71 GiB (−19.2%) | 6.63 GB (−13.2%) |
-| imports (second pass) | re-plans over `module` files, where imports can also be private | 4,187 edits in 173 files | 79.71T (−0.0006%) | 3.67 GiB (−45.7%) | 4.22 GiB (−45.0%) | 7.71 GiB (−19.2%) | 6.63 GB (−13.2%) |
+| modularize | turns `Lib` and `New` into `module` files, repairing the proofs the module system breaks | 798 files, 50 repairs | 79.71T (−3.49%) | 3.68 GiB (−46.0%) | 4.22 GiB (−45.0%) | 7.71 GiB (−19.2%) | 6.63 GB (−13.2%) |
+| merge (second pass) | folds what the conversion left thin | 1 wrapper | 79.71T (−0.01%) | 3.68 GiB (−46.0%) | 4.22 GiB (−45.0%) | 7.71 GiB (−19.2%) | 6.63 GB (−13.2%) |
+| imports (second pass) | re-plans over `module` files, where imports can also be private | 4,187 edits in 173 files | 79.71T (−0.0006%) | 3.68 GiB (−46.0%) | 4.22 GiB (−45.0%) | 7.71 GiB (−19.2%) | 6.63 GB (−13.2%) |
 
-Memory and disk were measured at three checkpoints only, base, after stage 09 and final (base: peak RSS 7.67 / 9.54 GiB, aggregated 5,439 GiB, disk 7.64 GB): the per-module runs that produced the instruction tables of stages 01–09 predate the RSS column. Measured across stages 01–09 together, aggregated RSS moved −0.36% and the build disk not at all, so the table's figures carry the memory and disk story: the drop is stage 10, where `module` files stop loading Mathlib's private parts and shrink Lake's `.setup.json` from 5.49 to 4.46 GB.
+Memory and disk were measured at three checkpoints only, base, after stage 09 and final (base: peak RSS mean 6.81, p99 7.67, max 9.54 GiB, aggregated 5,439 GiB, disk 7.64 GB): the per-module runs that produced the instruction tables of stages 01–09 predate the RSS column. Measured across stages 01–09 together, aggregated RSS moved −0.36% and the build disk not at all, so the table's figures carry the memory and disk story: the drop is stage 10, where `module` files stop loading Mathlib's private parts and shrink Lake's `.setup.json` from 5.49 to 4.46 GB.
 
 The two structural operations dominate: deleting unused theorems and definitions, and converting to `module` files. Once `module` files are in place, re-running `merge` and `imports` adds almost nothing.
 
