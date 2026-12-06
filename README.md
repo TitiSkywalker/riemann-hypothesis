@@ -22,18 +22,18 @@ Ten operations, in the order they ran. Instructions are that step's own share of
 
 | operation | what it does | edits | instructions | peak RSS mean | peak RSS p99 | peak RSS max | build disk |
 |---|---|---|---|---|---|---|---|
-| dead_modules | deletes modules no kept file reaches | 0 modules | 0 | — | — | — | — |
-| dead_commands | deletes inert commands (`#check`, …) | 1 command | 0 | — | — | — | — |
-| dead_theorems | deletes theorems and definitions nothing kept reaches | 356 declarations in 155 files | **−0.64%** | — | — | — | — |
-| merge | folds thin wrapper modules into what they wrap | 2 of 3 wrappers | −0.03% | — | — | — | — |
-| speedup_trials | drops `simp` arguments that do not change the goal, `simpa` → term, `grind` → `tauto`, `nlinarith` → `linarith`, kept only if the file gets measurably cheaper | 1,259 edits in 522 files | **−1.46%** | — | — | — | — |
-| imports | gives each file the exact set of imported modules it uses | 372 edits in 88 files | −0.01% | — | — | — | — |
-| dead_modules (second pass) | deletes what the import edits orphaned | 1 module | −0.01% | — | — | — | — |
-| instances | adds shortcut instances for slow, repeated typeclass searches | 2 shortcuts | −0.05% | — | — | — | — |
-| kernel | re-proves a slowly checked `rfl` as `by ext <;> rfl` | 1 proof | −0.17% | — | 7.55 GiB (−1.6%) | 9.57 GiB (+0.3%) | 7.64 GB (0.0%) |
-| modularize | turns `Lib` and `New` into `module` files, repairing the proofs the module system breaks | 798 files, 50 repairs | **−3.49%** | 3.67 GiB (−45.7%) | 4.22 GiB (−45.0%) | 7.71 GiB (−19.2%) | 6.63 GB (−13.2%) |
-| merge (second pass) | folds what the conversion left thin | 1 wrapper | −0.01% | 3.67 GiB (−45.7%) | 4.22 GiB (−45.0%) | 7.71 GiB (−19.2%) | 6.63 GB (−13.2%) |
-| imports (second pass) | re-plans over `module` files, where imports can also be private | 4,187 edits in 173 files | −0.0006% | 3.67 GiB (−45.7%) | 4.22 GiB (−45.0%) | 7.71 GiB (−19.2%) | 6.63 GB (−13.2%) |
+| dead_modules | deletes modules no kept file reaches | 0 modules | 84.58T (0) | — | — | — | — |
+| dead_commands | deletes inert commands (`#check`, …) | 1 command | 84.58T (0) | — | — | — | — |
+| dead_theorems | deletes theorems and definitions nothing kept reaches | 356 declarations in 155 files | 84.04T (−0.64%) | — | — | — | — |
+| merge | folds thin wrapper modules into what they wrap | 2 of 3 wrappers | 84.01T (−0.03%) | — | — | — | — |
+| speedup_trials | drops `simp` arguments that do not change the goal, `simpa` → term, `grind` → `tauto`, `nlinarith` → `linarith`, kept only if the file gets measurably cheaper | 1,259 edits in 522 files | 82.79T (−1.46%) | — | — | — | — |
+| imports | gives each file the exact set of imported modules it uses | 372 edits in 88 files | 82.78T (−0.01%) | — | — | — | — |
+| dead_modules (second pass) | deletes what the import edits orphaned | 1 module | 82.77T (−0.01%) | — | — | — | — |
+| instances | adds shortcut instances for slow, repeated typeclass searches | 2 shortcuts | 82.73T (−0.05%) | — | — | — | — |
+| kernel | re-proves a slowly checked `rfl` as `by ext <;> rfl` | 1 proof | 82.59T (−0.17%) | — | 7.55 GiB (−1.6%) | 9.57 GiB (+0.3%) | 7.64 GB (0.0%) |
+| modularize | turns `Lib` and `New` into `module` files, repairing the proofs the module system breaks | 798 files, 50 repairs | 79.71T (−3.49%) | 3.67 GiB (−45.7%) | 4.22 GiB (−45.0%) | 7.71 GiB (−19.2%) | 6.63 GB (−13.2%) |
+| merge (second pass) | folds what the conversion left thin | 1 wrapper | 79.71T (−0.01%) | 3.67 GiB (−45.7%) | 4.22 GiB (−45.0%) | 7.71 GiB (−19.2%) | 6.63 GB (−13.2%) |
+| imports (second pass) | re-plans over `module` files, where imports can also be private | 4,187 edits in 173 files | 79.71T (−0.0006%) | 3.67 GiB (−45.7%) | 4.22 GiB (−45.0%) | 7.71 GiB (−19.2%) | 6.63 GB (−13.2%) |
 
 Memory and disk were measured at three checkpoints only, base, after stage 09 and final (base: peak RSS 7.67 / 9.54 GiB, aggregated 5,439 GiB, disk 7.64 GB): the per-module runs that produced the instruction tables of stages 01–09 predate the RSS column. Measured across stages 01–09 together, aggregated RSS moved −0.36% and the build disk not at all, so the table's figures carry the memory and disk story: the drop is stage 10, where `module` files stop loading Mathlib's private parts and shrink Lake's `.setup.json` from 5.49 to 4.46 GB.
 
