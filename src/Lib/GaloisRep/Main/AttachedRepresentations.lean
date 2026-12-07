@@ -198,7 +198,7 @@ lemma norm_eq_one_of_continuous {G : Type*} [Group G] [TopologicalSpace G] [Comp
   obtain ⟨a, ha⟩ : ∃ a : G, ∀ b : G, ‖(ψ b).val‖ ≤ ‖(ψ a).val‖ :=
     (continuous_val.comp hψ).norm.exists_forall_ge (by simp)
   apply le_antisymm
-  · simpa [field] using ha (a * g)
+  · simpa using ha (a * g)
   · simpa [field] using ha (a / g)
 
 /-- For polynomials `D`, `R` over the algebraic closure of `ℚ_ℓ` with `R` monic, if all coefficients
@@ -239,7 +239,7 @@ lemma GaloisRep.Attached.tendsto_charpoly_coeff [PadicIso ℓ] (hρ : Attached P
     hρ.isOpenMap.image_mem_nhds (hc.continuousAt (closedBall_mem_nhds _ hη))
   filter_upwards [mem_inf_of_left (hρ.eventually_norm_coeff_le hη),
     mem_inf_of_right (map_comap_le h_nhds)] with y h_close ⟨z, hz, hzy⟩
-  have h_dist : ‖c z - ιℓ ((P y.place).coeff i)‖ ≤ η := by simpa [c] using h_close z hzy i
+  have h_dist : ‖c z - ιℓ ((P y.place).coeff i)‖ ≤ η := by simpa using h_close z hzy i
   -- every point of an ultrametric ball is a centre of it
   rwa [closedBall_eq_of_mem hz, mem_closedBall_iff_norm']
 
@@ -287,7 +287,7 @@ lemma New.exists_character_of_eigenvalues {A V : Type*} [CommGroup A] [AddCommGr
         simp [hp, hq, smul_smul, mul_comm]
       one_mem' := by simp
       inv_mem' := fun {p} (hp : ρ p.1 f = p.2 • f) ↦ by
-        simp [inv_apply_eq_iff, hp, smul_smul] }
+        simp [inv_apply_eq_iff, hp] }
   have h_ker (a : H) (ha : a.val.1 = 1) : a.val.2 = 1 := by
     have h_act : ρ a.val.1 f = (a.val.2 : ℂ) • f := a.prop
     exact Units.ext ((smul_left_inj hf).mp (by simp [← h_act, ha]))

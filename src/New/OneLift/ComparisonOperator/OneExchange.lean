@@ -440,7 +440,7 @@ lemma modKernelStdSpace_stdEmbFin_mul {s : n → ℤˣ} {𝔪 : Modulus E} {α �
     signedRowSubst s (fun τ : InfinitePlace E ↦ (↑δ⁻¹ : Matrix b b E).map (Φ τ))
       (fun τ : InfinitePlace E ↦ (δ : Matrix b b E).map (Φ τ)) P
   have h_point : T.ratEmbed δ⁻¹ * (1, stdEmbFin δ * h) = (u, h) :=
-    Prod.ext (by simp [u, T]) (by simp [T, embFin])
+    Prod.ext (by simp [u]) (by simp [T, embFin])
   have h_split : ((g, u, h) : G E s × G E _) = (g, 1, h) * (1, u, 1) := by simp [Prod.mul_def]
   have h_inv (f : 𝒮 (W.hom T)) :
       pairTheta W T α β f (g, 1, stdEmbFin δ * h) = pairTheta W T α β f (g, u, h) := by

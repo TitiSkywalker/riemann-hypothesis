@@ -162,10 +162,10 @@ lemma orthogonal_frame_iff :
   simp only [form_frameImage_one]
   refine ⟨fun h ↦ ⟨fun a ↦ ?_, ?_⟩, fun ⟨h_dual, h_z⟩ x ↦ by simp [h_dual, h_z]⟩
   · -- The vector `e_a` reads off the coordinate at `e*_a`.
-    simpa [Pi.single_apply, castSucc_inj, (castSucc_ne_last a).symm, apply_ite star]
+    simpa [Pi.single_apply, castSucc_inj, apply_ite star]
       using h (Pi.single a.castSucc 1)
   · -- The vector `z_N` has the norm `-N ≠ 0`.
-    simpa [Pi.single_apply, castSucc_ne_last, S.N_prime.ne_zero] using h (Pi.single 𝔰.top 1)
+    simpa [Pi.single_apply, S.N_prime.ne_zero] using h (Pi.single 𝔰.top 1)
 
 /-- Let `A⁺_γ = A⁺ + γ A⁺`, where `A⁺ = ⟨e_1, …, e_ϱ, z_N⟩`, and take orthogonal complements for the
 hermitian form `S.ratGram`. A vector `y` lies in `(A⁺_γ)^⊥` if and only if it is orthogonal to
@@ -179,7 +179,7 @@ lemma mem_framePerp :
     refine ⟨fun h ↦ ⟨fun x ↦ h _ (Submodule.mem_sup_left ⟨x, rfl⟩),
       fun x ↦ h _ (Submodule.mem_sup_right ⟨x, rfl⟩)⟩, fun ⟨h_one, h_coe⟩ w hw ↦ ?_⟩
     obtain ⟨_, ⟨a, rfl⟩, _, ⟨b, rfl⟩, rfl⟩ := Submodule.mem_sup.1 hw
-    simp [add_dotProduct, h_one, h_coe]
+    simp [h_one, h_coe]
   simp only [h_split, form_frameImage_coe, orthogonal_frame_iff, mem_isotropicPerp]
   exact and_and_and_comm
 
@@ -429,7 +429,7 @@ theorem finrank_linkedX₀_add_one (h_disc : S.termDisc γ ≠ 0) :
       add_zero]
   have h_perp : 𝔰.n + 𝔰.n + finrank E (framePerp γ) = 𝔰.r := by
     rw [← finrank_frameSum_of_termDisc_ne_zero h_disc, finrank_frameSum_add_finrank_framePerp]
-  have h_r : 𝔰.r = 𝔰.ϱ + (𝔰.k + 1 + 𝔰.ϱ) := by simp [Shape.r]
+  have h_r : 𝔰.r = 𝔰.ϱ + (𝔰.k + 1 + 𝔰.ϱ) := by simp
   have h_n : 𝔰.n = 𝔰.ϱ + 1 := rfl
   lia
 
@@ -544,7 +544,7 @@ lemma _root_.New.NormOnePairOccursFrom.flagSpan_one_sup_commonIsotropic {j : Fin
     exists_frameImage_eq_of_normOnePairOccursFrom h_occurs.inv x
   have h_shared : frameImage 1 *ᵥ x' = frameImage γ *ᵥ w := by
     rw [frameImage_mulVec _ w, h_inv, frameImage_mulVec (γ⁻¹ : S.G E) x']
-    simp [mulVec_mulVec]
+    simp
   exact ⟨x', hx', frameImage_mulVec_mem_commonIsotropic h_shared (.inl ((hx' 𝔰.top hj).trans hx))⟩
 
 omit [CMType E] in

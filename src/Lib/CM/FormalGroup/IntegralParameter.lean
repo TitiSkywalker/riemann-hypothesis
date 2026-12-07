@@ -647,7 +647,7 @@ lemma dvd_coeff_sub_of_C_dvd_sub_pow_sub_X {R : Type*} [CommRing R] {π : R} (h�
   have : Nontrivial (R ⧸ Ideal.span {π}) :=
     Ideal.Quotient.nontrivial_iff.2 (mt Ideal.span_singleton_eq_top.1 hπ)
   have : CharP (R ⧸ Ideal.span {π}) p :=
-    (CharP.charP_iff_prime_eq_zero Fact.out).2 (by simpa using hφ.2 hπp)
+    (CharP.charP_iff_prime_eq_zero Fact.out).2 (hφ.2 hπp)
   have h_map : S.map φ - S.map φ ^ p ^ e = X := by
     simpa [hφ.2 dvd_rfl, sub_eq_zero] using map_dvd (PowerSeries.map φ) hS
   have h_coeff : coeff n (S.map φ) = if ∃ j : ℕ, n = (p ^ e) ^ j then 1 else 0 :=

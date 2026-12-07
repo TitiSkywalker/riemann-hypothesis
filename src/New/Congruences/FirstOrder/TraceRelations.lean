@@ -727,7 +727,7 @@ lemma sum_index_mul_defectBound_le (hr : 1 ≤ card r) (ht : t ≤ D.t) :
       _ = ∑ v : placesDividing D.E ℓ, ∑ σ : D.E →+* ℂ with
             ∃ g : Gp ℓ, complexEmbeddingOf ((localChart ℓ D.E v).e.comp (algebraMap D.E Ω)) g = σ,
               1 := by
-        simp [(localChart ℓ D.E _).inducesPlace.2.index_eq_card_range, Fintype.card_subtype]
+        simp [(localChart ℓ D.E _).inducesPlace.2.index_eq_card_range]
       _ ≤ 2 * D.f := by
         simpa [Embeddings.card, finrank_eq_two_mul_card_infinitePlace] using
           sum_complexEmbeddingOf_le fun _ : D.E →+* ℂ ↦ 1

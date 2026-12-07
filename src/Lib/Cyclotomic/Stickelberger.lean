@@ -116,7 +116,7 @@ lemma exists_galUnitsRep_gaussSum_eq {ψ : AddChar (ZMod p) (𝓞 Ω)}
     rw [gaussSum_mulShift_eq]
   simpa [K, c, DiscreteUnits.ext_iff, smul_eq_pow_cyclotomicCharMod (N := p),
     smul_eq_pow_cyclotomicCharMod (N := r), hg, gaussSum, sum_eq_add_sum_units, smul_sum,
-    NeZero.ne, ← RingHom.map_pow, ← pow_apply_coe, ← map_nsmul_eq_pow, natCast_self]
+    ← RingHom.map_pow, ← pow_apply_coe, ← map_nsmul_eq_pow, natCast_self]
     using h_shift (cyclotomicCharMod Ω r σ * t)
 
 /-- Let `B` be a place of `Ω` above the prime `p`. An algebraic integer `x` with `x ^ p = 1` is

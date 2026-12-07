@@ -151,7 +151,7 @@ lemma vec_orthogonal_sub_one_mul (hP : IsPosition ε η d v i₀) (g : positionG
       formAdjoint ε ε Y * v = initCols v * N := by
     simpa [hY, formAdjoint_sub_one] using exists_sub_one_mul_eq_initCols_mul g⁻¹
   calc vᴴ * signMatrix ε * (Y * i₀) = (formAdjoint ε ε Y * v)ᴴ * signMatrix ε * i₀ := by
-        simp [formAdjoint, IsHermitianInvolution.isHermitian.eq, Matrix.mul_assoc,
+        simp [formAdjoint, Matrix.mul_assoc,
           signMatrix_mul_self]
     _ = Nᴴ * ((initCols v)ᴴ * signMatrix ε * i₀) := by
         simp only [hN, conjTranspose_mul, Matrix.mul_assoc]
@@ -280,7 +280,7 @@ lemma exists_inducedHom_eq (hP : IsPosition ε η d v i₀) (y : USign η) :
       formAdjoint_one, Matrix.mul_assoc]
   have h_unitary : formAdjoint ε ε (A y) * A y = 1 := by
     have h_inv (M : Matrix m n ℂ) : (↑y⁻¹ : Matrix m m ℂ) * ((y : Matrix m m ℂ) * M) = M := by
-      simp [← Matrix.mul_assoc]
+      simp
     rw [h_adj]
     simp only [A, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_assoc, h_cancel, h_inv, Matrix.one_mul,
       Matrix.mul_one]
@@ -394,7 +394,7 @@ theorem IsStationary.integrable_periodIntegrand_and_measure_le [Fintype X] [Deci
     ext g
     simp [IsPosition.periodIntegrand, HCParam.laplaceIntegrand, j]
   have h_cont : Continuous fun g : positionGroup ε v ↦ (j g).2 := by
-    simp only [continuous_U_iff_matrix, j, MonoidHom.prod_apply, IsPosition.inducedHom_val]
+    simp only [continuous_U_iff_matrix, j, MonoidHom.prod_apply]
     fun_prop
   rw [h_integrand_eq]
   exact (hP.isLaplaceDatum h_steep h_sign_inl h_weight_inl h_weight_nonneg
@@ -494,7 +494,7 @@ lemma IsPosition.gram_fromCols {v : Matrix (n ⊕ Unit) (Fin 1) ℂ} {i₀ : Mat
       fromCols i₀ (replicateCol Unit (v.col 0)) = signMatrix (Sum.elim ε 1) := by
   have h_herm : ((fromCols i₀ (replicateCol Unit (v.col 0)))ᴴ * signMatrix (Sum.elim ε 1) *
       fromCols i₀ (replicateCol Unit (v.col 0))).IsHermitian :=
-    isHermitian_conjTranspose_mul_mul _ (by simp [IsHermitian, signMatrix])
+    isHermitian_conjTranspose_mul_mul _ (by simp [IsHermitian])
   refine Eq.trans ?_ (signMatrix_sum ε 1)
   -- The blocks: `i₀` is an isometry, `v₁` is orthogonal to its image (twice), `v₁` has norm `1`.
   ext (a | a) (b | b)

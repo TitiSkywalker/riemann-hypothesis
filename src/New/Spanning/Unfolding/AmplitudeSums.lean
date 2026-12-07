@@ -240,7 +240,7 @@ lemma tsum_classCutoff_mul_inv_pow_le [HasPrimitiveRoot5040 E] [S.IsAdmissible]
   have h_dim : Module.finrank ℝ (⊤ : Submodule ℝ
       (InfinitePlace E → Fin (𝔰.ϱ + 1) → EuclideanSpace ℂ 𝔰.BesselIndex)) =
       2 * 𝔰.n * 𝔰.r * numInfPlaces E := by
-    simp [finrank_top, Module.finrank_pi_fintype, finrank_real_of_complex]
+    simp [Module.finrank_pi_fintype, finrank_real_of_complex]
     ring
   have h_count (R : ℝ) (hR : R ≥ 1) :
       ∑' p, {p | S.scaledBesselLengthProd (z p) ≤ R}.indicator weight p ≤
@@ -421,7 +421,7 @@ lemma cut_exponent_le {n r k f : ℕ} (hk : 12 * n ^ 3 + 500 ≤ k) (hr : k + 1 
   have h_small : 402 * r ^ 2 ≤ r ^ 3 := by grw [pow_succ' r 2, show 402 ≤ r by lia]
   have h_cube : k ^ 3 ≤ r ^ 3 := Nat.pow_le_pow_left (by lia) 3
   calc
-    _ ≤ (12 * n ^ 3 * r + 400 * r ^ 2 + (2 * k + 1) + k ^ 3) * f := by nlinarith
+    _ ≤ (12 * n ^ 3 * r + 400 * r ^ 2 + (2 * k + 1) + k ^ 3) * f := by linarith
     _ ≤ 2 * r ^ 3 * f := Nat.mul_le_mul_right f (by lia)
     _ = _ := mul_assoc ..
 
@@ -482,7 +482,7 @@ lemma tsum_lintegral_classCutoff_mul_majorant_le [HasPrimitiveRoot5040 E]
         mul_comm _ countBound, mul_mul_mul_comm, mul_comm (univ.prod _), ← prod_mul_distrib]
     _ ≤ _ := by
       grw [prod_le_prod fun v _ ↦ (hw v).bound_mul_lintegral_le]
-      simp [countBound, prod_mul_distrib, Fintype.card_pi]
+      simp [countBound, prod_mul_distrib]
 
 /-- For admissible `S`, twice the product of `ν`, `2 b ^ (12 n ^ 3 r f)`, `b ^ (400 r ^ 2 f)` and
 the number `card S.BesselCoord` of Bessel coordinates, divided by `b ^ (2 r ^ 3 f)`, is at most
@@ -509,7 +509,7 @@ lemma inv_pow_mul_unipotentCovolume_mul_card_le :
   -- Clear the denominators and cancel `unipotentCovolume`; the constant `8` is at most `b`, and the
   -- number of coordinates is at most `b ^ (2 k f)`.
   simp (disch := positivity) only [toReal_mul, toReal_inv, toReal_pow, toReal_ofReal,
-    toReal_ofNat, toReal_natCast, fieldLe]
+    toReal_ofNat, fieldLe]
   change (2 : ℝ) ^ 3 * S.b ^ (12 * 𝔰.n ^ 3 * 𝔰.r * numInfPlaces E) *
       (S.b ^ (400 * 𝔰.r ^ 2)) ^ numInfPlaces E * (card S.BesselCoord : ℝ) *
         S.b ^ (𝔰.k ^ 3 * numInfPlaces E) ≤ S.b ^ (2 * (𝔰.r ^ 3 * numInfPlaces E))
@@ -660,7 +660,7 @@ lemma tsum_classCutoff_ratToInf_mul_eq_one {c c₁ : S.Classes} {t : S.ResidueGL
       γ ∈ S.classUnipotent c₁ ↔ MulAut.conj σ γ ∈ S.classUnipotent c := by
     refine ((besselS_le_normalizer_besselU hσ γ).and
       (mem_termsOver_iff_mul_mul_inv_mem (s := 1) hσ_over hσ_over)).trans ?_
-    simp only [MulAut.conj_apply, mul_one, mul_inv_cancel, mul_assoc]
+    simp only [MulAut.conj_apply, mul_one, mul_inv_cancel]
     rfl
   simpa [mul_assoc] using (((MulAut.conj σ).subtypeEquiv conj_mem).tsum_eq _).trans
     (tsum_classCutoff_eq_one c (S.ratToInf σ * y))
@@ -687,8 +687,8 @@ lemma mul_mul_inv_mem_inter_termsOver (hT : S.IsStable T) {c : S.Classes} {s : S
     (hγ_mem : γ ∈ T ∩ S.termsOver c s c') : u.1 * γ * u'.1⁻¹ ∈ T ∩ S.termsOver c s c' := by
   obtain ⟨hu, hu_over⟩ := u.2
   obtain ⟨hu', hu'_over⟩ := (u'⁻¹).2
-  exact ⟨by simpa using (hT u.1⁻¹ (inv_mem hu) u'.1⁻¹ hu' γ).2 hγ_mem.1,
-    by simpa [mul_assoc] using termsOver.mul (.mul hu_over hγ_mem.2) hu'_over⟩
+  exact ⟨(hT u.1⁻¹ (inv_mem hu) u'.1⁻¹ hu' γ).2 hγ_mem.1,
+    by simpa using termsOver.mul (.mul hu_over hγ_mem.2) hu'_over⟩
 
 /-- Let the group `H`, with an s-finite inversion invariant measure `η`, act measurably on `Z` and
 preserve the s-finite measure `μ`. A cutoff (`IsCutoff η β`) is a measurable `β : Z → [0, ∞]` with
@@ -784,7 +784,7 @@ lemma hasSum_amplitudeSum_of_cutoff (hT : S.IsStable T) (c : S.Classes) (s : S.R
     rw [hβ.integral_orbitMeasure (kernel_smul side) (kernel_meas side),
       integral_prod _ (integrable hβ)]
     exact (hasSum_integral_measure (integrable hβ).integral_prod_left).congr_fun
-      (by simp [kernel, Y])
+      (by simp [kernel])
   have block_eq :
       S.amplitudeSum side T c s c' = ∫ p, kernel side p ∂orbitMeasure (count : Measure Δ) ρ :=
     (hasSum β₀_cutoff).tsum_eq
@@ -941,8 +941,7 @@ lemma amplitudeSum_besselS_one_eq_ite {E : Type} [Field E] [CMType E] {𝔰 : Sh
       simp [φ, ker_one]
     _ = ∫ x, S.unipotentCovolume * ∏ v, F v (x v) ∂.pi fun _ ↦ besselQuotMeasure := by
       rw [← (measurePreserving_pi_orbitMeasure 𝔰.besselHaar).integral_integral_comp h_int_prod]
-      simp [Pi.mul_def, F_mul, integral_mul_const, integral_const_mul,
-        integral_classCutoff_eq_unipotentCovolume]
+      simp [Pi.mul_def, F_mul, integral_mul_const, integral_classCutoff_eq_unipotentCovolume]
     _ = S.unipotentCovolume * ∏ v, if i v = j v then 1 else 0 := by
       rw [integral_const_mul, integral_fintype_prod_eq_prod]
       exact congrArg _ (prod_congr rfl fun v _ ↦ (S.besselSystem v).orthonormal (i v) (j v))

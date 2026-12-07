@@ -554,7 +554,7 @@ lemma form_sub_form_mem_ofSize {v' w' : 𝔰.BesselIndex → A} (hr_star : star 
       -(star v' ⬝ᵥ T.splitGram *ᵥ (r⁻¹.val • (w - w'))) -
         star (r⁻¹.val • (v - v')) ⬝ᵥ T.splitGram *ᵥ w := by
     simp only [star_smul, hr_inv, star_sub, mulVec_smul, mulVec_sub, dotProduct_smul,
-      smul_dotProduct, dotProduct_sub, sub_dotProduct, smul_eq_mul]
+      smul_dotProduct, dotProduct_sub, sub_dotProduct]
     ring
   have h_left : star v' ⬝ᵥ T.splitGram *ᵥ (r⁻¹.val • (w - w')) ∈ S.ofSize (i + j + 5) :=
     mem_ofSize_mono (form_mem_ofSize hv'_size hw')

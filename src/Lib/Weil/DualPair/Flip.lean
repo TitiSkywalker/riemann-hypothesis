@@ -422,7 +422,7 @@ private lemma Modulus.exists_pairWeil_vacTranslate (V : Space E m (-t)) (a b : A
   -- (x − w) / 𝔪.generator being integral above 𝔪, and `generator_spec` matches the two conditions.
   rw [𝔪.liftFn_single]
   ext
-  simp [u, boxIndicator, mem_integralBox, mem_Ô, vecToMatrix, scalarFin, idem_apply, coe_divStar,
+  simp [u, mem_integralBox, mem_Ô, vecToMatrix, scalarFin, idem_apply, coe_divStar,
     matrixToVec]
   congr! 6
   grind [generator_spec]
@@ -448,7 +448,7 @@ private lemma Modulus.flipCoords_map_vacTranslate {c : (Ô E)ˣ}
   have h_vec : idem 𝔪.places • -(↑𝔪.generator⁻¹ : 𝔸f E) • Subtype.val ∘ matrixToVec v =
       (flipCoords (s := s) hc_neg (neg_neg t).symm).finEquiv
         (star (idem 𝔪.places • (↑𝔪.generator⁻¹ : 𝔸f E) • Subtype.val ∘ y)) := by
-    simp [y, flipCoords, starCoordEquiv, funext_iff, matrixToVec]
+    simp [y, flipCoords, starCoordEquiv, funext_iff]
     grind
   rw [vacTranslate, h_vec, ← apply_finVec, map_rho, map_vacElem, ← projOn_vacElem (S := 𝔪.places),
     ← 𝔪.schrodingerOp_char_eq_translate_projOn, projOn_vacElem]
@@ -600,7 +600,7 @@ lemma exists_modKernel_flip_line (ε : ℤˣ) (𝔪 : Modulus E) (b a' : AutChar
   let g : G E fun _ : Unit ↦ ε := (1, k * 𝔪.flipScalar Unit)
   let c : ℂˣ := Units.mk0 C hC_ne * Circle.toUnits (μ.val g.det)
   refine ⟨𝔪.primAddChar.mulShift (𝔪.reduction (-star c₀)), c,
-    by simpa [c, Circle.norm_coe] using hC, fun P D h ↦ (h_flip D P (1, k) h).trans ?_⟩
+    by simpa [c] using hC, fun P D h ↦ (h_flip D P (1, k) h).trans ?_⟩
   rw [← mul_div_cancel a' (_ * _), inv_one, mul_comm 1, modKernel_twist]
   simp [c, μ, g, field]
 

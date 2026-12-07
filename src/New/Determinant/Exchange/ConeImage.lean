@@ -303,7 +303,7 @@ lemma exists_slice_eq_smul_realPairWeil [IsBaseAdapted A] (γ : InfinitePlace E 
       simp only [det_apply]
       fun_prop
     cases γ w with
-    | ofNat m => simpa using h_det.pow m
+    | ofNat m => exact h_det.pow m
     | negSucc m =>
       simp only [zpow_negSucc]
       exact (h_det.pow (m + 1)).inv fun x ↦ pow_ne_zero _ (GeneralLinearGroup.det_ne_zero _)
@@ -313,7 +313,7 @@ lemma exists_slice_eq_smul_realPairWeil [IsBaseAdapted A] (γ : InfinitePlace E 
       Matrix (InfinitePlace E × r' × n) (InfinitePlace E × r' × n) ℂ) := by
     refine contDiff_pi' fun ⟨w, i, a⟩ ↦ contDiff_pi' fun ⟨w', j, b⟩ ↦ ?_
     obtain rfl | h_ne := eq_or_ne w w'
-    · simpa [pairHomInf, blockDiagonal_apply, pairHom, one_apply] using
+    · simpa [pairHomInf, blockDiagonal_apply, pairHom] using
         (h_entry w i j).mul (contDiff_const (c := (1 : Matrix n n ℂ) a b))
     · simp [pairHomInf, blockDiagonal_apply, h_ne, contDiff_const]
   obtain ⟨v', hv', h_slice⟩ :=
@@ -390,7 +390,7 @@ lemma thetaLarge_realPairWeil (μ : InfinitePlace E → ℤ) (𝔠 : SplitTameCh
   let f : 𝒮 (W.hom V) := localDatum W V v Φ 𝔠.readsAt
   have h_move : thetaIntegral W V a a (pairWeil W V a a (1, h, 1) f) g =
       thetaIntegral W V a a f (g * 1) := thetaIntegral_pairWeil (1, h, 1) g
-  simpa +unfoldPartialApp only [pairWeil_integrated_right, mul_one, thetaLarge, localDatum, a, f,
+  simpa +unfoldPartialApp only [pairWeil_integrated_right, mul_one, thetaLarge, a, f,
     targetWeight, Pi.neg_apply, sub_eq_add_neg] using h_move
 
 /-- Let `A` and `X` be adapted splittings `W' = W ⊕ H` and `V' = V ⊕ H` with `H` a hyperbolic plane,

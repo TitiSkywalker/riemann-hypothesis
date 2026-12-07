@@ -203,7 +203,7 @@ lemma polyMatrixCoeff_paddedMinorProd_ne_zero_and_bounded (γ e : D.Φ → ℤ) 
     (isUnitaryRep_detTwist (ε := ε) (f := .id _) (γ := 0) (one_mul _).ge).exists_innerProductSpace
   refine ⟨?_, ‖l v‖ * ‖l v‖, fun h h' ↦ ?_⟩
   · -- Each minor in `paddedMinorProd` has distinct rows and distinct columns.
-    simp [polyMatrixCoeff, ε, ← h_inner, paddedMinorProd, prod_eq_zero_iff,
+    simp [polyMatrixCoeff, ← h_inner, paddedMinorProd, prod_eq_zero_iff,
       negIndex_posRowIndex_injective_and_padSigns j,
       inl_injective, inr_injective, mk_one_one]
   · -- Up to factors of modulus one this is an inner product; apply Cauchy–Schwarz.
@@ -211,7 +211,7 @@ lemma polyMatrixCoeff_paddedMinorProd_ne_zero_and_bounded (γ e : D.Φ → ℤ) 
         ‖inner ℂ (l v) (l (realWeil (pairHomInf (h, h')) v))‖ := by
       simp [polyMatrixCoeff, realPairWeil, v, ε, ← h_inner]
     have h_iso : ‖l (realWeil (pairHomInf (h, h')) v)‖ = ‖l v‖ := by
-      simpa [ε] using h_unitary (pairHomInf (h, h')) v
+      simpa using h_unitary (pairHomInf (h, h')) v
     grw [h_phase, norm_inner_le_norm, h_iso]
 
 /-- The product of minors `paddedMinorProd j` is homogeneous of degree at most `b ^ (3 / 2)`, where
@@ -243,7 +243,7 @@ lemma exists_eval_smul_paddedMinorProd : ∃ d : ℕ, d ≤ D.b * √D.b ∧
     simp only [paddedMinorProd, map_prod, ← prod_pow_eq_pow_sum, ← prod_mul_distrib]
     refine prod_congr rfl fun w _ ↦ ?_
     simp only [deg, map_mul, map_pow, map_prod, h_minor, Fintype.card_fin, mul_pow,
-      prod_mul_distrib, pow_add, ← pow_mul, prod_pow_eq_pow_sum]
+      prod_mul_distrib, ← pow_mul, prod_pow_eq_pow_sum]
     ring
 
 variable (D) in
@@ -479,7 +479,7 @@ lemma exists_sum_choiceFn_eq_integral {o : D.CarrierIndex → ℤ} (ho : IsPosFi
   have h_seesaw (r : D.RowChoice) (g : New.G D.E (D.signsW j))
       (x : New.G D.E (1 ⊕ᵥ -1 : D.CarrierIndex → ℤˣ)) :
       θ₁ g x * θ₂ r x = ∑ Λ, f Λ * θ (Λ, r) g x := by
-    simp only [θ₁, θ₂, θ]
+    simp only [θ₂, θ]
     rw [← modKernel_sum_right, ← h_fourier, mul_one]
     simp only [← modKernelBilin_apply, map_sum, map_smul, LinearMap.sum_apply,
       LinearMap.smul_apply, smul_eq_mul]
@@ -645,7 +645,7 @@ theorem exists_choiceFn_approx : ∃ (F₀ : GInf D.E (D.signsW j) → ℂ) (C :
       (le_mul_of_one_le_right ((norm_nonneg _).trans (cP_le 1 1))
         (one_le_pow₀ (one_le_maxOpNorm h')))
   have F₀_one : F₀ 1 = J * (φ g₁ * cP 1 1) := by
-    simpa [F₀, ι, J, cP, m₁, φ, mk_one_one] using
+    simpa [F₀, ι, J, cP, m₁, mk_one_one] using
       integral_mul_polyMatrixCoeff_paddedMinorProd j ho (φ_hol g₁) (fun _ ↦ D.m) (F₀_bound 1).1
   refine ⟨F₀, 2 * ‖φ g₁‖ * B * D.b ^ nStar D * J,
     by simp [F₀_one, J_pos.ne', g₁_peak.ne_zero, cP_ne, φ], fun h ↦ (F₀_bound (ι h)).2,
@@ -825,8 +825,7 @@ lemma integral_mul_sum_choiceFn_eq_zero (F : D.goodForms (D.spaceW j))
     range_toPoly.ge prod_tableauPoly_mem_nabla
   have h_theta (x : New.G D.E (D.signsW j)) :
     thetaKernelPairing j (Pi.single p.1 (star v)) x = K x := by
-    simp [thetaKernelPairing, K, Q, ← modKernelBilin_apply, apply_ite, letterPoly, hv, nablaBasis,
-      Pi.single_apply]
+    simp [thetaKernelPairing, K, Q, ← modKernelBilin_apply, apply_ite, letterPoly, hv, Pi.single_apply]
     rfl
   have h_pair (i : ChoiceIndex j) :
       ∫ x, F.1.1 x * (choiceFn j i * K) x ∂(D.spaceW j).quotMeasure = 0 := by

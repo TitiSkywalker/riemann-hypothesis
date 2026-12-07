@@ -139,7 +139,7 @@ lemma ideleModule_principal_eq_one : ∀ γ : principalIdeles K, ideleModule γ.
   have h_norm (x : K) : norm ℝ (mixedEmbedding K x) = norm ℚ x := by
     simp [← map_mul, norm_eq_matrix_det (latticeBasis K), norm_eq_matrix_det (integralBasis K),
       Matrix.det_apply', leftMulMatrix_eq_repr_mul, latticeBasis_repr_apply]
-  simp [principalIdeles, ideleModule, finIdeleAbs_principalIdele, field, h_norm]
+  simp [principalIdeles, ideleModule, finIdeleAbs_principalIdele, h_norm]
 
 open scoped Classical in
 /-- Where `adelicTent r d` is nonzero, the infinite part is within `r` of `1` and `d` times the

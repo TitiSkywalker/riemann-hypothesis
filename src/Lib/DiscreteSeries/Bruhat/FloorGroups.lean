@@ -310,7 +310,7 @@ lemma inv_mul_mem_of_orbitPoint_eq (hσ : σ ∈ floorGroup b) (hτ : τ ∈ flo
   calc (σ⁻¹ * τ).val.val *ᵥ Pi.single (𝔰.besselFrame b) 1
       = σ⁻¹.val.val *ᵥ τ.val.val *ᵥ Pi.single (𝔰.besselFrame b) 1 := (mulVec_mulVec _ _ _).symm
     _ = σ⁻¹.val.val *ᵥ σ.val.val *ᵥ Pi.single (𝔰.besselFrame b) 1 := by rw [h_image]
-    _ = Pi.single (𝔰.besselFrame b) 1 := by simp [mulVec_mulVec, -mulVec_single]
+    _ = Pi.single (𝔰.besselFrame b) 1 := by simp [-mulVec_single]
 
 /-- The unitriangular group `𝖴 = besselU` lies in every `Q_l = partialUnitriangularGroup l`. -/
 @[simp] lemma _root_.New.mem_partialUnitriangularGroup_of_mem_besselU (hg : g ∈ besselU) :
@@ -756,15 +756,14 @@ lemma partialUnitriangularGroup_apply_eStar (hs : s ∈ partialUnitriangularGrou
   have h_col (x : 𝔰.BesselIndex) (hx : a ≤ level x) :
       s⁻¹.val x (inl a) = (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A) x (inl a) :=
     mem_partialUnitriangularGroup.1 (inv_mem hs) x (inl a) hx (.inl ⟨ha, ha⟩)
-  have h_form : T.splitGram * s.val.val = s⁻¹.val.valᴴ * T.splitGram := by
-    simpa using U.form_mul_inv_eq s⁻¹
+  have h_form : T.splitGram * s.val.val = s⁻¹.val.valᴴ * T.splitGram := U.form_mul_inv_eq s⁻¹
   have h_row :
       s.val (eStar a) k = ∑ x : 𝔰.BesselIndex, star (s⁻¹.val x (inl a)) * T.splitGram x k := by
     simpa [Matrix.mul_apply] using congrFun₂ h_form (inl a) k
   rw [h_row]
   obtain b | m | b := k
   · have h_level : a ≤ level (eStar b : 𝔰.BesselIndex) := show (a : ℕ) ≤ 2 * 𝔰.ϱ - b by lia
-    rw [sum_eq_single (eStar b) (by simp +contextual [eq_comm]), h_col _ h_level]
+    rw [sum_eq_single (eStar b) (by simp +contextual), h_col _ h_level]
     simp
   · -- Only middle indices `x` pair with a middle index, and there the column `inl a` vanishes.
     have h_middle (m' : 𝔰.MiddleIndex) : s⁻¹.val (inr (inl m')) (inl a) = 0 :=
@@ -772,7 +771,7 @@ lemma partialUnitriangularGroup_apply_eStar (hs : s ∈ partialUnitriangularGrou
     simp only [sum_sum_type, h_middle]
     simp
   · have hab : a ≤ b := not_lt.1 fun hb ↦ hk b hb rfl
-    rw [sum_eq_single (inl b) (by simp +contextual [eq_comm]), h_col (inl b) hab]
+    rw [sum_eq_single (inl b) (by simp +contextual), h_col (inl b) hab]
     simp [Matrix.one_apply, apply_ite star, eq_comm]
 
 /-- For `a < j`, an element `s` of `Q_j` (`partialUnitriangularGroup j`, `j : ℕ`) keeps, under `*ᵥ`,
@@ -969,8 +968,7 @@ lemma mem_unitaryLevel_of_besselU_mul (hu : u ∈ besselU) (hh : h ∈ besselH)
   -- on the left by the unipotent `h⁻¹ * u⁻¹ * h`.
   have h_normalizer : h⁻¹ ∈ normalizer T.besselU :=
     besselS_le_normalizer_besselU (mem_partialUnitriangularGroup_of_mem_floorGroup (inv_mem hh))
-  have h_conj : h⁻¹ * u⁻¹ * h ∈ besselU := by
-    simpa using (mem_normalizer_iff.1 h_normalizer u⁻¹).1 (inv_mem hu)
+  have h_conj : h⁻¹ * u⁻¹ * h ∈ besselU := (mem_normalizer_iff.1 h_normalizer u⁻¹).1 (inv_mem hu)
   have h_inv : (u * h)⁻¹ = h⁻¹ * u⁻¹ * h * h⁻¹ := by group
   have h_inv_entry (i j : 𝔰.BesselIndex) : h⁻¹.val i j = (u * h)⁻¹.val i j ∨
       h⁻¹.val i j = (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex R) i j := by

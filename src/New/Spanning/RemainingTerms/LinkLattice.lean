@@ -648,7 +648,7 @@ lemma IsOrthogonalLift.eq_mul_of_isotropicRows_mul_eq_zero {σ : Type}
     have h_row (x : IndexNotBelow j) : u (.inl a) (.inl x) = if ⟨a, ha⟩ = x then 1 else 0 :=
       (hu.apply_inl ⟨a, ha⟩).1 x
     rw [hd, Matrix.sub_apply, mul_apply]
-    simp [h_row, apply_ite (algebraMap E (𝔸f E))]
+    simp [h_row]
   have h_orth : (isotropicRows (finAdeleMatrix (S.frameProducts γ)))ᴴ * d = 0 := by
     have h_shared :
         (isotropicRows (finAdeleMatrix (S.frameProducts γ)))ᴴ * finAdeleMatrix u.toCols₁.toRows₁ =

@@ -269,7 +269,7 @@ lemma IsSectionLift.comp {X'' : Over (Spec (CommRingCat.of R''))} {μ : Type}
       (ht : LandsIn (t ≫ 𝟙 X''.left) (M.opens (i, a))) (htb : LandsIn t ((L'.pull g).opens b)) :
       (Θ (Φ s)).val i A (t ≫ 𝟙 X''.left) =
         (w (i, a) * pull (g ≫ f) (s.val a)) A (t ≫ 𝟙 X''.left) := by
-    simp [M, T, IsFrame, IsSection, IsRegularOn] at hu hv hw_eq ht htb ⊢
+    simp [M, T, IsFrame, IsSection] at hu hv hw_eq ht htb ⊢
     grind
   simpa [M] using h_left.ext_of_dominant (𝟙 _) h_right (L'.pull g) h_local
 
@@ -518,7 +518,7 @@ lemma IsThetaStructure.card_nsmul_eq_zero_of_isTranslationLift (h : IsThetaStruc
     -- `Ψ ^ n` and `(Ψ * U s) ^ n` lift the same translation, because `n • η s = 0`; two lifts of
     -- one map are proportional (`IsSectionLift.exists_eq_smul`).
     have h_lift : IsTranslationLift N (card H • y) ((Ψ * U s) ^ card H) := by
-      simpa [← map_nsmul, IsTranslationLift] using (hΨ.mul (hU s)).pow (card H)
+      simpa [← map_nsmul] using (hΨ.mul (hU s)).pow (card H)
     obtain ⟨a, ha⟩ := (hΨ.pow (card H)).exists_eq_smul h_const h_lift
     -- So `Ψ ^ n` commutes with `Ψ * U s`; evaluate at `coordSection hN 0` and cancel `Ψ`.
     have h_commute : Commute (Ψ ^ card H) (Ψ * U s) := by

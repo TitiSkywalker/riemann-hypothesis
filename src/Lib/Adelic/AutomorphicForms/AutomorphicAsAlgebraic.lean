@@ -179,7 +179,7 @@ lemma toAlgFormFun_ofAlgForm (h : IsHCParam (n := n) κ e l) (ψ : AlgForm n κ 
           gramForm v (conjWeylRep κ e x⁻¹ (ψ.1 g)) := by
       rw [toAlgFormFun, eval_integral h_int, ← integral_const_mul]
       refine integral_congr_ae (.of_forall fun x ↦ ?_)
-      simp only [v, algFormCoeff_apply, Pi.smul_apply, smul_eq_mul, LinearMap.proj_apply]
+      simp only [algFormCoeff_apply, Pi.smul_apply, smul_eq_mul, LinearMap.proj_apply]
       ring
     _ = ψ.1 g a := by
       rw [schur_orthogonality, gramForm_highestVector_self fun w ↦ (h w).1, mul_one,

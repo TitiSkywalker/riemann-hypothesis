@@ -149,7 +149,7 @@ lemma extendGL_apply_of_notMem_range [DecidableEq r]
     (u : r ↪ n) (g : GL r R) {i : n} (hi : i ∉ range u) (j : n) :
     extendGL u g i j = (1 : Matrix n n R) i j := by
   have h_ne (k : r) : i ≠ u k := fun h ↦ hi ⟨k, h.symm⟩
-  simp [extendGL, inclMatrix, Matrix.mul_apply, Matrix.one_apply, h_ne]
+  simp [extendGL, inclMatrix, Matrix.mul_apply, h_ne]
 
 /-- The matrix `extendGL u g` has block g on the image of u and agrees with the identity matrix at
 every entry whose row index is outside that image. -/

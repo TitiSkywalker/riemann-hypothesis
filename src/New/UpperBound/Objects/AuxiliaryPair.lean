@@ -648,7 +648,7 @@ lemma DescentPair.omega_blockDatum_eq_smul (k : stdLevel E n) (k' : stdLevel E n
         (reduceFamily O.chosenPlace k i).val.det)⁻¹ := by
     rw [mul_comm]
     simp [charV_detFin_eq_prod, reduceFamily, prod_eq_zero_iff, apply_eq_zero_iff,
-      GeneralLinearGroup.det_ne_zero, -Sum.elim_inl, -Sum.elim_inr]
+      GeneralLinearGroup.det_ne_zero, -Sum.elim_inr]
     rfl
   -- Move the datum by `pairWeil_modDatum_stdLevel` and compare the naming functions at a matrix
   -- `x`.
@@ -881,7 +881,7 @@ lemma FitsParams.isJointHighest_productOfMinors {O : DescentPair E r n}
       fun i hi _ ↦ h_fits.colsMinus_eq_zero w i hi]
   · -- Minors of opposite signs fit into the rows, as `r₊ + r₋ = card r < card n`.
     have h_signs : card {c // O.signs c = 1} + negCount O.signs = card r := by
-      simpa [Fintype.card_subtype, negCount] using card_congr (.sigmaFiberEquiv O.signs)
+      simpa [negCount] using card_congr (.sigmaFiberEquiv O.signs)
     have h_rank : card r < card n := O.rank_lt
     intro i j hij
     by_cases hi : card {c // O.signs c = 1} < i
@@ -1004,7 +1004,7 @@ lemma omega_fockDatum_star (x : GInf E 1) (k : O.levelGroup) (ξ : WeylIndex n O
     rfl
   have h_fin : pairWeil O.W (stdSpace E n) O.charW O.charV ((1, 1), 1, k.val) O.blockDatum.val =
       O.levelChar k • O.blockDatum.val := by
-    simpa [j] using O.omega_blockDatum_eq_smul 1 ⟨k, levelOf_le_stdLevel k.prop⟩ j h_reduce
+    simpa using O.omega_blockDatum_eq_smul 1 ⟨k, levelOf_le_stdLevel k.prop⟩ j h_reduce
   refine (pairWeil_integrated_all 1 1 x k.val _ O.blockDatum.val).trans ?_
   rw [realPairWeil_fockPoly, h_fin, map_smul]
 

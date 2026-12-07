@@ -68,7 +68,7 @@ lemma New.eq_one_of_apply_apply_eq_neg {X : Type*} [AddCommGroup X] [Fintype X]
   have pow_mod (n : ℕ) : r ^ n % 4 = 1 := by simpa using (hr.pow n).eq
   -- Conjugating `h_eq` replaces c by c̄ = c⁻¹ and fixes the rest, so c⁻¹ = c.
   have conj_eq : c⁻¹ * (r : ℂ) ^ a = (∑ x : X, F x) * (r : ℂ) ^ b := by
-    simpa [star_mul', ← c.inv_eq_conj hc, h_real.star_eq, mul_comm] using congrArg star h_eq
+    simpa [star_mul', ← c.inv_eq_conj hc, h_real.star_eq] using congrArg star h_eq
   have r_ne : (r : ℂ) ≠ 0 := Int.cast_ne_zero.2 fun h ↦ by simp [h, Int.ModEq] at hr
   have inv_eq : c⁻¹ = c := mul_right_cancel₀ (pow_ne_zero a r_ne) (conj_eq.trans h_eq.symm)
   have c_sq : c * c = 1 := by

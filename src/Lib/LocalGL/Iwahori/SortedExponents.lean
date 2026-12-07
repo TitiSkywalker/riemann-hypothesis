@@ -389,7 +389,7 @@ lemma IsExponent.exists_sorted (hϖ : v ϖ.val = exp (-1)) (hx : x ∈ levelSpac
     -- `S_U` and `h_zero` both evaluate `S (U w y)`
     have h_eq : (θ (σ j) ϖ : ℂ) = θ (σ i) ϖ := by
       -- (`Fin.val_rev` is kept out so that `hrev` applies to `i.rev`)
-      simpa [χ_eq, ξ, w, w_swap, stepTorus, hϖ, hij, hrev, hSy, field, pow_succ, mul_assoc,
+      simpa [χ_eq, ξ, w, w_swap, stepTorus, hϖ, hij, hrev, field, pow_succ, mul_assoc,
         NeZero.ne, -Fin.val_rev] using (S_U w hw y hly).symm.trans h_zero
     simp [h_eq] at hf
   -- Hence `y` is also a multiple of `ρ (permGL σ⁻¹) x`, so both transvections at `i`, `j` fix it.
@@ -407,16 +407,16 @@ lemma IsExponent.exists_sorted (hϖ : v ϖ.val = exp (-1)) (hx : x ∈ levelSpac
         l (ρ (transvectionGL hne u.val⁻¹ * diagGL (mulSingle i (-u⁻¹) * mulSingle j u) *
           transvectionGL hne.symm u.val⁻¹) y) := by rw [swap_mul_transvectionGL]
     simpa [hl.apply_diagGL_unit, apply_ite, U, s, hl hw, field, π, hne.symm, hl.apply_proIwahori,
-      hu, hd, tv_y, hij, hne, mulSingle_apply, transvectionGL_mem_proIwahori] using h_fact.symm
+      hu, tv_y, hij, hne, mulSingle_apply, transvectionGL_mem_proIwahori] using h_fact.symm
   have h_quad : q • S (U w y) = ξ (w ∘ swap i j) * S y + (q - 1) • (ξ w * s y) :=
     hl.quadratic_relation_stepTorus hϖ hcov y (ξ w * s y) hκ
   -- With `h_zero` this reads `q * a = q * b + (q - 1) * a` for the roots `a` at `i` and `b` at `j`
   -- up to a common factor, so `a = q * b`, against `‖a‖ < ‖b‖`.
   have h_root : (θ (σ i) ϖ : ℂ) = q * θ (σ j) ϖ := by
     -- (`Fin.val_rev` is kept out so that `hrev` applies to `i.rev`)
-    simpa [S_eq (tv_y _ hne), hne, h_zero, χ_eq, w_swap, w, stepTorus, hij, hrev, hsy, π, ξ, q, hϖ,
+    simpa [S_eq (tv_y _ hne), hne, h_zero, w_swap, w, stepTorus, hij, hrev, hsy, π, ξ, q, hϖ,
       field, pow_succ, ← sub_eq_iff_eq_add, -Fin.val_rev, normAbsChar] using h_quad
-  simp [NeZero.ne, h_root, q] at hf
+  simp [NeZero.ne, h_root] at hf
 
 /-- Let `x` be fixed by `New.proIwahori`, let `l` be an exponent for `torusChar θ` that vanishes at
 every permuted vector `ρ (permGL σ) x`, and let `s` be strictly dominant. Then for every `z` in the
@@ -887,7 +887,7 @@ lemma New.exists_sorted_of_detChar {F : Type*} [Field F] [Valued F ℤᵐ⁰] [C
   have hτ (t : Fin N → Fˣ) (ht : diagGL t ∈ intGL (Fin N) 𝒪[F]) : ρ (diagGL t) y = τ t • y :=
     h_upper _ ht (by simp +contextual [ne_of_gt])
   have hτ_single (i : Fin N) (ε : Fˣ) : τ (mulSingle i ε) = χ (b (e.symm i)) (R ε) := by
-    have h_R_one : R 1 = 1 := by simpa using hR_apply 1
+    have h_R_one : R 1 = 1 := hR_apply 1
     simp [τ, mulSingle_apply, apply_ite, h_R_one]
   -- As the `χ a` are distinct, `τ` separates the blocks.
   have h_sep (i j : Fin N) (hij : ∀ ε : Fˣ, v ε.val = 1 → τ (mulSingle i ε) = τ (mulSingle j ε)) :

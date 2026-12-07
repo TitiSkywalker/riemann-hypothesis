@@ -270,7 +270,7 @@ lemma Envelope.algebraMap_mem_pdIdeal (hx : x ∈ J) :
   refine pdIdeal_le_comap (algebraMap (preEnvelope J) _) fun n ↦ ?_
   refine ⟨⟨(x ^ n) ⊗ₜ (n ! : ℚ)⁻¹, subset_adjoin ⟨x, hx, n, rfl⟩⟩, ?_⟩
   ext
-  simp [natCast_def', factorial_ne_zero]
+  simp [natCast_def']
 
 end New.Variety
 
@@ -481,7 +481,7 @@ lemma koszulExact_baseChange_of_sub_comp_eq_smul {K : Type} [CommRing K] [Algebr
       simpa [bc, baseChange_comp, sub_eq_add_neg] using h_bij_S
     · simpa [bc, baseChange_comp, sub_eq_add_neg] using congrArg bc hG
   -- `ULift.map` only changes the universe.
-  simpa [bc, KoszulExact, subset_def, IsFixedPt, Function.Injective, Surjective,
+  simpa [bc, KoszulExact, subset_def, IsFixedPt, Surjective,
     ← ULift.down_inj] using h_koszul
 
 /-- Let `B → E` be `p`-torsion-free, `p`-complete `A`-algebras, where `E` has the topological
@@ -550,11 +550,11 @@ lemma koszulExact_pd_line {K : Type} [CommRing K] [Algebra A K] (E : CrysTest A)
     refine hj.linearMap_comp_bijective.injective (b.ext fun (a, n) ↦ ?_)
     -- four cases, `n = 0` or not and `a = 0` or not, each an identity in the ring `E`
     rcases n with _ | n <;> simp +zetaDelta [hF] <;> split_ifs with ha
-    · simp [smul_def', hw, hd, hy_zero, ha, hb, hu_zero]
+    · simp [smul_def', hw, hy_zero, ha, hb, hu_zero]
       ring
     · simp [smul_def', hη a, hb, hy_zero, hγv, ha, hγu]
       ring
-    · simp [smul_def', hw, hd, ha, hb, hu_zero]
+    · simp [smul_def', hw, ha, hb, hu_zero]
       ring
     · simp [smul_def', hη a, hb, hγv, ha, hγu, hw]
       ring
@@ -567,11 +567,11 @@ lemma koszulExact_pd_line {K : Type} [CommRing K] [Algebra A K] (E : CrysTest A)
       simpa [factorial] using hy n.succ
     -- for `a = 0` the identity uses `hy` and `hy_succ`; for `a ≠ 0` it is a ring identity
     rcases n with _ | n <;> simp +zetaDelta [hF, hκ, apply_ite (F _)] <;> split_ifs with ha
-    · simp [smul_def', hd, ha, hb, hu_zero, hy_zero]
+    · simp [smul_def', ha, hb, hu_zero, hy_zero]
       grind
     · simp [smul_def', hη a, ha, hb, hy_zero]
       ring
-    · simp [smul_def', hd, ha, hb, hu_zero]
+    · simp [smul_def', ha, hb, hu_zero]
       grind
     · simp [smul_def', hη a, ha, hb]
       ring

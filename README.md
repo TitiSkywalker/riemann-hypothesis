@@ -1,15 +1,15 @@
-# Stage 03 — dead_theorems
+# Stage 04 — speedup_trials
 
-This branch is stage 03 of Treant's performance run on this project: Theorems and definitions nothing kept reaches are deleted; the whole drop is elaboration. It is built on `treant/02-dead_commands; the whole run is [the default branch's README](https://github.com/TitiSkywalker/riemann-hypothesis/blob/main/README.md).
+This branch is stage 04 of Treant's performance run on this project: Single small tactic edits, each compiled alone under `perf stat` and kept only if its file got measurably cheaper. It is built on `treant/03-dead_theorems; the whole run is [the default branch's README](https://github.com/TitiSkywalker/riemann-hypothesis/blob/main/README.md).
 
 ## What changed
 
-356 dead theorems in 155 files (−5,075 / +0, 336 KB).
+1,403 edits in 542 files (−1,512 / +1,398) of 78,170 candidates.
 
 | | |
 |---|---|
-| operation | `dead_theorems` |
-| edits | 356 dead theorems in 155 files (−5,075 / +0, 336 KB) |
+| operation | `speedup_trials` |
+| edits | 1,403 edits in 542 files (−1,512 / +1,398) of 78,170 candidates |
 
 ## Effect
 
@@ -17,10 +17,10 @@ Whole tree, one thread per module, `perf stat -e instructions:u`.
 
 | tree | instructions | vs previous stage | cumulative |
 |---|---|---|---|
-| stage 02 (`treant/02-dead_commands`) | 84.012 | — | -0.66% |
-| stage 03 (`treant/03-dead_theorems`) | 84.012T | **-0.64%** | **-0.66%** |
+| stage 03 (`treant/03-dead_theorems`) | 82.693 | — | -2.22% |
+| stage 04 (`treant/04-speedup_trials`) | 82.693T | **-1.57%** | **-2.22%** |
 
-Import loading 8.3242T; elaboration 75.688T. Per-module peak RSS over the modules common to every stage: mean 6.86 GiB, p50 6.79 GiB, p99 7.71 GiB, max 9.62 GiB, aggregate 5,499 GiB. Build disk 7.09 GB.
+Import loading 8.3241T; elaboration 74.369T. Per-module peak RSS over the modules common to every stage: mean 6.85 GiB, p50 6.79 GiB, p99 7.63 GiB, max 9.62 GiB, aggregate 5,496 GiB. Build disk 7.08 GB.
 
 ## Verification
 
@@ -28,11 +28,11 @@ The build gate is green and nothing was restored. The statement guard of `Main` 
 
 ## The diff
 
-`git diff treant/02-dead_commands..treant/03-dead_theorems` — see the commit.
+`git diff treant/03-dead_theorems..treant/04-speedup_trials` — see the commit.
 
 ## Where this sits
 
-Previous stage: `treant/02-dead_commands`. Next stage: `treant/04-speedup_trials`. Whole run: [the default branch's README](https://github.com/TitiSkywalker/riemann-hypothesis/blob/main/README.md).
+Previous stage: `treant/03-dead_theorems`. Next stage: `treant/05-modularize`. Whole run: [the default branch's README](https://github.com/TitiSkywalker/riemann-hypothesis/blob/main/README.md).
 
 ## The project's README
 

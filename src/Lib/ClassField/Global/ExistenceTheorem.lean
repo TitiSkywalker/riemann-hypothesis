@@ -259,8 +259,7 @@ lemma sum_ord_smul_frob_eq_zero {n : ℕ} {χ : QZChar Γ} (hχ_tors : n • χ 
           ∀ g ∈ inertiaGroup Γ (placeOver v), unitsRep g r = r) ∧
         inertiaGroup Γ (placeOver v) ≤ ker χ) :
     ∑ j : J, -((w j).valuation K x).log • χ.val (s j) = 0 := by
-  have h_nχ (g : Γ) : n • χ.val g = 0 := by
-    simpa using congr_arg (fun ψ : QZChar Γ ↦ ψ.val g) hχ_tors
+  have h_nχ (g : Γ) : n • χ.val g = 0 := congr_arg (fun ψ : QZChar Γ ↦ ψ.val g) hχ_tors
   -- In the product formula for `χ (artinMap x)` the factors off the `w j` are trivial.
   have h_off (v : FinPlace K) (hv : v ∉ range w) :
       abelianLift χ (artinAt Γ v (ideleAt v (principalIdele x))) = 1 := by
@@ -518,8 +517,7 @@ private lemma dvd_natCard_ker_powMonoidHom_of_cyclotomicCharMod_eq_one
   have hx_card : ((x : Kˣ) : K) ^ c = 1 := by
     simpa [c] using congrArg (fun z ↦ (((z.val : S.unit K) : Kˣ) : K))
       (pow_card_eq_one' (x := (⟨x, hx_ker⟩ : (powMonoidHom n : S.unit K →* S.unit K).ker)))
-  have hζ_val : (ζ.toMul : Ω) = algebraMap K Ω ((x : Kˣ) : K) := by
-    simpa using congrArg (fun z ↦ ((Subtype.val z).toMul : Ω)) hx_eq.symm
+  have hζ_val : (ζ.toMul : Ω) = algebraMap K Ω ((x : Kˣ) : K) := congrArg (fun z ↦ ((Subtype.val z).toMul : Ω)) hx_eq.symm
   refine hζ.dvd_of_pow_eq_one c (Units.ext ?_)
   rw [Units.val_pow_eq_pow_val, hζ_val, ← map_pow, hx_card, map_one, Units.val_one]
 

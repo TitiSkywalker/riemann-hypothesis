@@ -372,7 +372,7 @@ lemma finite_and_localNorm_eq_norm (k : Type) [Field k] [NumberField k] [Algebra
     -- `z` has component `0` at `w`, and `locIdele w y` has component `1` at the other places
     have h_fix : (locIdele w y).val * z = z := ext_iff.mpr ((and_forall_ne w).mp (by aesop))
     exact congrArg (TensorProduct.mk (𝔸f k) V (𝔸f K) 1) h_fix
-  have stable : ∀ x ∈ π.ker, M x ∈ π.ker := by grind
+  have stable : ∀ x ∈ π.ker, M x ∈ π.ker := by aesop
   have on_ker : M.restrict stable = 1 :=
     LinearMap.ext fun x ↦ Subtype.ext (fixes_ker x x.property)
   have on_quot : π.ker.mapQ π.ker M stable = ε.symm ∘ₗ Algebra.lmul V W y ∘ₗ ε.symm.symm := by
@@ -882,7 +882,7 @@ lemma valuation_smul_div_sub_lt_one {G k E : Type} [Group G] [TopologicalSpace G
   have h_kummer : g • y / y = φ • r / r := by
     let Y : DiscreteUnits E := Additive.ofMul (mk0 y hy_ne)
     have h_Y : (rootPowHom E n).val ((f π).val g) = unitsRep g Y - Y := hf π Y (ext hy) g
-    simpa [Y, r, DiscreteUnits.ext_iff, h_symbol, hf u (a u) (ha u)] using h_Y.symm
+    simpa [Y, DiscreteUnits.ext_iff, h_symbol, hf u (a u) (ha u)] using h_Y.symm
   -- `φ • r / r` is congruent to `r ^ n = u`, as `φ` is a Frobenius and `r` is a unit.
   have h_frob : B.valuation (φ • r - r ^ (n + 1)) < 1 := by simpa [hq] using hφ.right r hr_unit.le
   have h_eq : φ • r / r - algebraMap k E u = (φ • r - r ^ (n + 1)) / r := by

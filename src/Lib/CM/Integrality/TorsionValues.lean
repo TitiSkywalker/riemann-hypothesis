@@ -251,7 +251,7 @@ lemma squarePair_fst_eq_zero_iff {u : ℂ} : (C.squarePair u).1 = 0 ↔ u + C.t 
   simp [squarePair, torsionValue_eq, theta_eq_zero_iff]
 
 lemma squarePair_snd_eq_zero_iff {u : ℂ} : (C.squarePair u).2 = 0 ↔ u ∈ C.Λ := by
-  simp [squarePair, torsionValue_eq, sigma_eq_zero_iff]
+  simp [squarePair, torsionValue_eq]
 
 /-- The pair `w(u)` is never zero, because `t ∉ Λ`. -/
 lemma squarePair_ne_zero (u : ℂ) : C.squarePair u ≠ 0 := by

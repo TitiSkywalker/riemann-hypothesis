@@ -77,7 +77,7 @@ lemma inv_mul_mem_parabolic_ne :
   simp only [mem_parabolic_ne, h_col, ← exists_eq_smul_single_iff]
   refine exists_congr fun c ↦ ?_
   rw [← mulVec_single_one (g : Matrix n n F), ← mulVec_smul]
-  exact ⟨fun h_eq ↦ by simp [← h_eq, mulVec_mulVec],
+  exact ⟨fun h_eq ↦ by simp [← h_eq],
     fun h_eq ↦ by simp [h_eq, mulVec_mulVec]⟩
 
 /-- The elements `g` and `h` have the same right coset of `parabolic (· = i)`, the stabiliser of

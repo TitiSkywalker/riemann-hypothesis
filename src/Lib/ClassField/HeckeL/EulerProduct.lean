@@ -138,7 +138,7 @@ lemma summable_absNorm_rpow (hs : 1 < s) :
       (mod_cast dedekindZeta_residue_ne_zero K)).and (Ioc_mem_nhdsGT hs)).exists
   -- A divergent series has sum `0` by convention, so the series converges at `t`, hence at `s`.
   have h_s : LSeriesSummable (fun n ↦ Nat.card {I : Ideal (𝓞 K) // absNorm I = n}) s := by
-    refine LSeriesSummable.of_re_le_re (s := (t : ℂ)) (by simpa using ht_le) ?_
+    refine LSeriesSummable.of_re_le_re (s := (t : ℂ)) (ht_le) ?_
     by_contra h_not
     exact right_ne_zero_of_mul ht_ne (LSeries.eq_zero_of_not_LSeriesSummable _ _ h_not)
   -- Group the ideals by their norm: each group is finite and gives one term of that series.
@@ -281,7 +281,7 @@ lemma eulerProd_erase (ha : ∀ v : FinPlace K, ‖a v‖ ≤ 1) (Q : Finset (Fi
     simpa [sub_eq_add_neg] using
       slitPlane_ne_zero (one_add_neg_mul_cpow_mem_slitPlane_of_norm_le_one ha ht w)
   have hP_analytic : AnalyticAt ℂ P 1 := by fun_prop (disch := simp)
-  have hP_one : P 1 ≠ 0 := prod_ne_zero_iff.mpr fun w _ ↦ by simpa using h_factor_ne le_rfl w
+  have hP_one : P 1 ≠ 0 := prod_ne_zero_iff.mpr fun w _ ↦ h_factor_ne le_rfl w
   refine ⟨(hP_analytic.restrictScalars (𝕜' := ℂ)).comp_of_eq (ofRealCLM.analyticAt 1) (by simp),
     hP_one, fun s hs ↦ ?_⟩
   -- The two convergent products have the same factors outside `Q`, so their values differ by
@@ -378,7 +378,7 @@ lemma eulerProd_ne_zero_and_abs_log_norm_le (ha : ∀ v : FinPlace K, ‖a v‖ 
     have hp : 0 < v.q.minFac := v.q.minFac_pos
     calc _ ≤ 2 * (v.q : ℝ) ^ (-σ) :=
           norm_log_one_add_neg_mul_cpow_le_of_norm_le_one ha (by linarith) hs v
-      _ = 2 * v.q ^ (2 - σ) * (v.q ^ 2 : ℝ)⁻¹ := by simp [rpow_sub, v.q_bounds, field, rpow_neg]
+      _ = 2 * v.q ^ (2 - σ) * (v.q ^ 2 : ℝ)⁻¹ := by simp [rpow_sub, field, rpow_neg]
       _ ≤ _ := by
         grw [rpow_le_rpow_of_nonpos two_pos hq (sub_nonpos.mpr hσ), Nat.minFac_le v.one_lt_q.le]
   -- Sum over the primes, using `∑ p⁻² ≤ [K : ℚ]`.

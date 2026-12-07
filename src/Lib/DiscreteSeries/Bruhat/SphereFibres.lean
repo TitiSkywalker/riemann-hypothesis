@@ -67,7 +67,7 @@ theorem exists_isDisintegration_le_sphereDensity {κ : Type} [Fintype κ] [Decid
     rw [U.form_mulVec_mulVec]
     simp [star_trivial √r, ← Complex.ofReal_mul, mul_self_sqrt hr]
   have h_zero {r : ℝ} (hr : r ≤ 0) : mass r = 0 := by
-    simp [mass, sphereDensity, posPart_eq_zero.2 hr, Nat.sub_ne_zero_of_lt hκ]
+    simp [mass, posPart_eq_zero.2 hr, Nat.sub_ne_zero_of_lt hκ]
   obtain ⟨l, _, hl⟩ : ∃ l : Kernel (skewAdjoint ℂ) (κ → ℂ), IsSFiniteKernel l ∧
       ∀ β : skewAdjoint ℂ, l β = volume.map (point (2 * β.val.im)) :=
     exists_kernel_eq_map volume

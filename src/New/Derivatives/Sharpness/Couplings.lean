@@ -133,7 +133,7 @@ lemma exists_pderiv_mul_eq_smul {κ : ℂ_[p]} (hκ : 1 < ‖κ‖) {G : MvPower
   -- `g' = g A + κ⁻¹ (∂g + g B)`, and `κ⁻¹` lies in the maximal ideal
   let κInv : valRingCp p := ⟨κ⁻¹, (norm_inv κ).trans_le (inv_le_one_of_one_le₀ hκ.le)⟩
   have h_residue : residue (valRingCp p) κInv = 0 := by
-    simp [residue_eq_zero_iff, mem_nonunits_iff, isUnit_integer_iff_norm_eq_one, κInv, hκ.ne']
+    simp [residue_eq_zero_iff, mem_nonunits_iff, κInv, hκ.ne']
   have h_cancel : C κ * seriesToCp (C κInv) = (1 : MvPowerSeries Y ℂ_[p]) := by
     simp [κInv, ← map_mul, norm_pos_iff.1 (one_pos.trans hκ)]
   refine ⟨g * A + C κInv * (pderiv y g + g * B), ?_, by simp [h_residue]⟩
@@ -259,7 +259,7 @@ lemma IsCouplingFamily.norm_coeff_powerDegree {pr : ℕ → Φ → Φ} {Φ₀ : 
       IsLowestTerm 1 (Z (g.map (residue (valRingCp p)))) (powerDegree p Φ₀ e j) lead := by
     rw [hg, map_prod]
     refine IsLowestTerm.prod fun τ hτ ↦ ?_
-    simpa [Z, mul_comm] using (he.isLowestTerm_pderiv_couplingSum (l := l) hτ).pow (j τ)
+    simpa [mul_comm] using (he.isLowestTerm_pderiv_couplingSum (l := l) hτ).pow (j τ)
   have h_coeff :
       coeff (powerDegree p Φ₀ e j) (Z ((g * U).map (residue (valRingCp p)))) = lead := by
     have hU_low : IsLowestTerm 1 (Z (U.map (residue (valRingCp p)))) 0 1 :=

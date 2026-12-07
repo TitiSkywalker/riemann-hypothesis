@@ -157,7 +157,7 @@ lemma exists_basis_forms_lerayHirsch {k : Type} [Field k] (c : HodgeTest k) :
     have h_right : exteriorMap q.snd (c.formBasis T) = p.formBasis (T.map .inr) :=
       exteriorMap_formBasis q (.sumLexInr ..) hq T
     have h_disjoint : Disjoint (S.map .inl) (T.map .inr) := disjoint_map_inl_map_inr S T
-    have h_union : (S.map .inl).disjUnion (T.map .inr) h_disjoint = S.disjSum T := by aesop
+    have h_union : (S.map .inl).disjUnion (T.map .inr) h_disjoint = S.disjSum T := by tauto
     rw [h_left, h_right, ← h_union]
     exact ⟨_, ExteriorAlgebra.basis_mul_of_disjoint (I := p.Index) _ ⟨_, rfl⟩ ⟨_, rfl⟩ h_disjoint⟩
   choose ε hε using h_wedge
@@ -358,6 +358,6 @@ lemma kunneth {k : Type} [Field k] [CharZero k] {X : CommAlg k ⥤ Type 1} {d n 
       simp [lerayHirsch_single, comp_of, H.map, x', y']
       rfl
     · -- A product of degree `b + a ≠ n` has no part in degree `n`.
-      simp [θ, lerayHirsch_single, comp_of, DirectSum.of_eq_of_ne, hn]
+      simp [lerayHirsch_single, comp_of, DirectSum.of_eq_of_ne, hn]
 
 end New.Variety

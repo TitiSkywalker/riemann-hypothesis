@@ -189,7 +189,7 @@ lemma idem_smul_eq_iff_mem_trivialOn : idem S • g.val.val = idem S • 1 ↔ g
   -- Both sides say that the entries of `g` are those of the identity at every place of `S`.
   simp +contextual [Units.ext_iff, Gf.atPlace, ← ext_iff, DFunLike.ext_iff, idem_apply, apply_ite,
     ite_prop_iff_and, Matrix.one_apply]
-  grind
+  aesop
 
 lemma trivialOn_le_localLevel {K : (w : FinPlace E) → Subgroup (GL n (LocField w))} :
     trivialOn n S ≤ localLevel n S K := by

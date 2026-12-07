@@ -132,7 +132,7 @@ lemma apply_eq_zero_of_mem_obeying_crysRelations {e ν : ℕ}
   obtain ⟨h_dec, h_one, h_ine⟩ : g ∈ decompGroup Gal(Ω/E) A ∧ tateTwist ℓ E O e g = 1 ∧
       (e = 0 → g ∈ inertiaGroup Gal(Ω/E) A) := by
     split_ifs at hg with he
-    · exact ⟨hg.1, by simp [*, tateTwist, cyclotomicInv]⟩
+    · exact ⟨hg.1, by simp [*, tateTwist]⟩
     · exact ⟨hg.1, by simp [*, tateTwist, cyclotomicInv]⟩
   have h_dec' : s * g * s⁻¹ ∈ decompGroup Gal(Ω/E) (placeOver v) := by
     simpa only [hs] using conj_mem_decompGroup_smul (g := s) h_dec

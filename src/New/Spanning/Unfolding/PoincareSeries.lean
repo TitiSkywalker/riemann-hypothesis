@@ -187,8 +187,7 @@ def finiteEquiv : Gf E 𝔰.BesselIndex ≃* S.GFin :=
 conjugated by the inverse of `S.inclHFin η`. -/
 theorem finiteEquiv_eq_conj_adelicToFin :
     X.finiteEquiv g.2 = (S.inclHFin η)⁻¹ * S.adelicToFin (X.adelicEquiv g) * S.inclHFin η := by
-  simp only [finiteEquiv, adelicToFin, MulEquiv.trans_apply, MulAut.conj_apply, inv_inv,
-    MonoidHom.comp_apply, MonoidHom.coe_ofClass]
+  simp only [finiteEquiv, adelicToFin, MulEquiv.trans_apply, MulAut.conj_apply, MonoidHom.comp_apply, MonoidHom.coe_ofClass]
   congr 3
   ext : 2
   -- It remains to compare the matrices of the finite part in rational coordinates.
@@ -333,8 +332,7 @@ theorem tsum_cutBessel_classUnipotent :
   have h_level (u : S.classUnipotent a.1) :
       (S.classRep a.1)⁻¹ * (S.ratToFin u * x) ∈ S.principalLevel ↔
         (S.classRep a.1)⁻¹ * x ∈ S.principalLevel := by
-    have hu : (S.classRep a.1)⁻¹ * S.ratToFin u * S.classRep a.1 ∈ S.principalLevel := by
-      simpa using (Subgroup.mem_inf.1 u.2).2
+    have hu : (S.classRep a.1)⁻¹ * S.ratToFin u * S.classRep a.1 ∈ S.principalLevel := (Subgroup.mem_inf.1 u.2).2
     simp [← S.principalLevel.mul_mem_cancel_left hu (y := (S.classRep a.1)⁻¹ * x), mul_assoc]
   simp only [cutBessel_ratEquiv_mul, besselFn_mul_of_mem_classUnipotent, h_level, x]
   split

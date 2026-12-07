@@ -1198,7 +1198,7 @@ theorem exists_operator_ellVal_le_liftValuationBound {P : Parameters} {D : Data 
   have h_comb (G' : ι → Module.End ℂ Z) (d : ι → PadicAlgCl ℓ) (hG' : ∀ p : ι, G' p ∈ Good)
       (hd : ∀ p : ι, ‖d p‖ ≤ 1) : ∑ p : ι, ιℓ.symm (d p) • G' p ∈ Good := by
     intro y hy_int hy
-    simp only [LinearMap.sum_apply, LinearMap.smul_apply, Submodule.coe_sum, Submodule.coe_smul]
+    simp only [LinearMap.sum_apply, LinearMap.smul_apply, Submodule.coe_sum]
     have h_nnnorm (p : ι) : ‖d p‖₊ ≤ 1 := hd p
     exact sum_mem fun p _ ↦
       (integralForms _).smul_mem ⟨ιℓ.symm (d p), by simpa [PadicPlace.ιₚ_ofIso] using h_nnnorm p⟩

@@ -226,7 +226,7 @@ lemma mem_span_rankOneMaps_iff {d : Matrix n' n' E} (hd : IsUnit d) {c : Matrix 
     exact ⟨d.val * vecToMatrix ξ, by simp [kronecker_mulVec_eq_matrixToVec]⟩
   · rintro ⟨z, rfl⟩
     use matrixToVec (d⁻¹.val * z)
-    simp [kronecker_mulVec_eq_matrixToVec, ← Matrix.mul_assoc]
+    simp [kronecker_mulVec_eq_matrixToVec]
 
 /-- For a short pair `d`, `c`, the functional `ℓ` is invariant under the Heisenberg operators of the
 span of the maps `dᵢ ⟨cⱼ, ·⟩`. -/

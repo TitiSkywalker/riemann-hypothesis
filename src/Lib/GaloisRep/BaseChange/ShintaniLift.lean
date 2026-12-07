@@ -89,7 +89,7 @@ lemma exists_representation_heckeFun_inflateConj (hw : w.IsSplit) {κ : Weight E
   obtain ⟨hv_K, -⟩ := Submodule.mem_inf.mp v.prop
   have h_sum : (ρ.asAlgebraHom (groupAlgElem fun g ↦ conj (χ g)) v).1 =
       ∑ x, conj (χ x) • π (lift x) v := by
-    simp [asAlgebraHom_eq_sum, Subtype.ext_iff]
+    simp [asAlgebraHom_eq_sum]
     -- `ρ x v` is `π (lift x) v` by the definition of `ρ`
     rfl
   -- the kernel of reduction fixes `v`, so the first half of `HasLabel` holds
@@ -106,8 +106,7 @@ lemma exists_representation_heckeFun_inflateConj (hw : w.IsSplit) {κ : Weight E
     have h_inj : Set.InjOn (fun x ↦ (lift x : GL n (LocField w) ⧸ localCongruence n w 0))
         (SetLike.coe (⊤ : Finset (GL n (ResField w)))) := by
       simp +contextual [lift, surjInv_eq, Set.InjOn, inv_mul_eq_one, QuotientGroup.eq,
-        ← InvMemClass.coe_inv, -Subgroup.coe_inv, mem_localCongruence_zero, ← MulMemClass.mk_mul_mk,
-        mul_mem_cancel_left]
+        ← InvMemClass.coe_inv, -Subgroup.coe_inv, mem_localCongruence_zero, ← MulMemClass.mk_mul_mk]
     have h_cover : ∀ g : GL n (LocField w), inflateConj χ g ≠ 0 →
         ∃ x ∈ (⊤ : Finset (GL n (ResField w))),
           (lift x : GL n (LocField w) ⧸ localCongruence n w 0) = g := by

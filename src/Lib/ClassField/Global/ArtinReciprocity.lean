@@ -161,7 +161,7 @@ lemma abelianLift_artinAt_eq_toHom_iff_of_tame {ξ : QZChar Gal(Ω/ℚ)} {v : Fi
   have h_dvd : (v.q : ℤ) ∣ k - a := by
     have h_norm_dvd := Ideal.absNorm_dvd_norm_of_mem h_mem
     rw [h_norm] at h_norm_dvd
-    simpa using h_norm_dvd
+    exact h_norm_dvd
   have h_cyc : (cyclotomicCharMod Ω v.q s.val).val = k := by
     simpa [a] using (intCast_eq_intCast_iff_dvd_sub (a : ℤ) k v.q).mpr h_dvd
   have h_sym : abelianLift ξ (artinAt Gal(Ω/ℚ) v (ideleAt v (principalIdele x))) = toHom ξ s :=

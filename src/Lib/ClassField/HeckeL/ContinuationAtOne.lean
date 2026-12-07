@@ -94,8 +94,7 @@ theorem _root_.MeasureTheory.integral_tsum_mul_indicator_mul_left_of_hasSum {G �
   have h_int (i : ι) : Integrable (fun x ↦ c i * W.indicator (1 : G → ℂ) (t i * x)) μ :=
     .const_mul (.of_integral_ne_zero (by simp [h_translate, hW_vol])) (c i)
   have h_sum : Summable fun i ↦ ∫ x, ‖c i * W.indicator (1 : G → ℂ) (t i * x)‖ ∂μ := by
-    simpa [hW, integral_const_mul, integral_mul_left_eq_self, Pi.one_def,
-      norm_indicator_eq_indicator_norm] using hc.summable.norm.mul_right (μ.real W)
+    simpa [hW, integral_const_mul, integral_mul_left_eq_self, norm_indicator_eq_indicator_norm] using hc.summable.norm.mul_right (μ.real W)
   rw [← integral_tsum_of_summable_integral_norm h_int h_sum]
   simp [integral_const_mul, h_translate, hc.tsum_eq, tsum_mul_right]
 
@@ -407,7 +406,7 @@ lemma exists_continuousAlgHom_mixedEmbedding_eq (w : InfinitePlace K) :
   · simp [p, h_eq, h_coord]
   · -- `w.embedding` is `Φ w` or its conjugate, since `Φ w` induces the place `w`.
     have h_conj : w.embedding = ComplexEmbedding.conjugate (Φ w) := by
-      simpa [mk_Φ, h_eq] using embedding_mk_eq (Φ w)
+      simpa [h_eq] using embedding_mk_eq (Φ w)
     simp only [p, ite_eq_right h_eq]
     simp [h_coord, h_conj]
 
@@ -930,7 +929,7 @@ lemma eulerProd_ne_zero (h : IsHeckeOfType ψ n) (hS : S.Finite) (hψ_sq : ψ ^ 
   -- The two densities, as a family indexed by `Fin 2` for `HasPrimeDensity.sum`.
   let a : Fin 2 → FinPlace K → ℂ := ![heckeCoeff ψ S, heckeCoeff (ψ ^ 2) S]
   have h_dens : ∀ i : Fin 2, HasPrimeDensity (a i) (![-(m₁ : ℂ), -(m₂ : ℂ)] i) := by
-    simpa [a, Fin.forall_fin_two] using ⟨h_dens₁, h_dens₂⟩
+    simpa [a] using ⟨h_dens₁, h_dens₂⟩
   have h_re_sum_ge (v : FinPlace K) (hv : v ∉ S) :
       (-3 : ℂ).re ≤ (∑ i : Fin 2, ![4, 1] i * a i v).re := by
     -- With `z = x + i y` of norm one, `3 + 4 x + (x ^ 2 - y ^ 2) = 2 * (x + 1) ^ 2`.
@@ -939,7 +938,7 @@ lemma eulerProd_ne_zero (h : IsHeckeOfType ψ n) (hS : S.Finite) (hψ_sq : ψ ^ 
     have h_sum_re : (∑ i : Fin 2, ![4, 1] i * a i v).re = 4 * z.re + (z.re ^ 2 - z.im ^ 2) := by
       simp [a, sq, heckeCoeff, hv, z]
     rw [h_sum_re, show (-3 : ℂ).re = -3 by norm_num]
-    nlinarith [sq_nonneg (z.re + 1)]
+    linarith [sq_nonneg (z.re + 1)]
   -- An inequality at almost all primes passes to the means.
   have h_mean_re : (-3 : ℂ).re ≤ (∑ i : Fin 2, ![4, 1] i * ![-(m₁ : ℂ), -(m₂ : ℂ)] i).re :=
     (hasPrimeDensity_const (-3)).re_le_re (.sum ![4, 1] h_dens)

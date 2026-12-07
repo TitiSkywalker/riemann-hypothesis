@@ -341,11 +341,11 @@ lemma exists_row_reduction (g : GL n F) (s : Finset n) :
     have h_det_unit : IsUnit (updateCol 1 a col).det := by simp [col, ← cramer_apply]
     let e : GL n F := .mk'' (updateCol 1 a col) h_det_unit
     have he_tri : e ∈ unitriangular id F := by
-      simp [e, col, updateCol_apply, Matrix.one_apply]
+      simp [e, updateCol_apply, Matrix.one_apply]
       grind
     have he_mul (r l : n) :
         (e * m) r l = if r < a then m r l - m r j / m a j * m a l else m r l := by
-      simp [e, col, updateCol_apply, mul_apply, Finset.sum_ite, Finset.filter_eq', Matrix.one_apply]
+      simp [e, updateCol_apply, mul_apply, Finset.sum_ite, Finset.filter_eq', Matrix.one_apply]
       grind
     have he_mem (hg : g ∈ proIwahori) : e ∈ proIwahori := by
       obtain ⟨hm_int, -, -⟩ := mem_proIwahori.mp (hm_K hg)
@@ -723,7 +723,7 @@ private lemma exists_twistedConj_mem_conjProIwahori (ht : StrictMono fun i : Fin
       cases j with
       | zero =>
         -- for the index `-1`, membership is conjugation by `diag(t)⁻¹`, which is `hu_conj`
-        simpa [_root_.zpow_neg_one, mul_assoc] using hu_conj
+        simpa [_root_.zpow_neg_one] using hu_conj
       | succ j =>
         -- `σ(z) = u⁻¹ * twistedConj t g σ k` and both factors lie in `diag(t)⁻ʲ I₁ diag(t)ʲ`
         rw [Nat.cast_succ, add_neg_cancel_right]
@@ -792,14 +792,14 @@ lemma exists_inv_mul_mul_map_eq_diagGL_mul [CompactSpace 𝒪[F]]
     have h_cont :
         Continuous fun k : proIwahori ↦ (MulAut.conj (diagGL t) ^ j) (twistedConj t g σ k) := by
       -- `simp` writes the conjugation by `diagGL t ^ j` as a product, which `fun_prop` handles
-      simp [← map_zpow, mul_assoc]
+      simp [← map_zpow]
       fun_prop
     have h_closed : IsClosed (twistedConj t g σ ⁻¹' conjProIwahori t j) :=
       (proIwahori.isClosed_of_isOpen isOpen_proIwahori).preimage h_cont
     refine h_closed.mem_of_mapClusterPt hk ?_
     filter_upwards [mem_atTop j.natAbs] with m hm using hf m m j (by lia) (by lia)
   -- The diagonal entries are `≡ 1`, so have valuation `1`, as `X k` lies in `K = H 0`.
-  have hX_mem : twistedConj t g σ k ∈ proIwahori := by simpa using h_all 0
+  have hX_mem : twistedConj t g σ k ∈ proIwahori := h_all 0
   have h_unit (i : Fin N) : twistedConj t g σ k i i ≠ 0 :=
     v.pos_iff.mp (one_pos.trans_eq (v_diag_eq_one_of_mem_proIwahori hX_mem i).symm)
   let d (i : Fin N) : Fˣ := .mk0 (twistedConj t g σ k i i) (h_unit i)

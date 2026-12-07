@@ -91,7 +91,7 @@ lemma filling_fits :
     -- Compare the entries: equal indices give the scalars, by `h_unit`. Otherwise both are 0, as
     -- the string indices `a`, `ϱ`, `2 ϱ - b` for `a, b < ϱ` are different.
     simp [u, h_unit, ← ext_iff, besselIndexEquiv, gradedLatticeBasis, diagonal_apply, smul_def,
-      fromBlocks_smul, Matrix.one_apply, Fin.ext_iff, Fin.val_rev]
+      Matrix.one_apply, Fin.ext_iff, Fin.val_rev]
     and_intros <;> grind
   rw [h_lat] at hγ
   exact
@@ -339,7 +339,7 @@ lemma relIndex_latticeStabilizer :
     have h_mem (j : D.shape.κ) : (x.1.1 - 1) D.shape.k₀ j ∈ Ô D.E ∙ D.piNIdele.val ↔
         algebraMap (RingOfIntegers D.E) (Ô D.E) D.piN ∣ r j := by
       by_cases hj : j = D.shape.k₀ <;>
-        simp [hj, Ne.symm, r, Submodule.mem_span_singleton, dvd_def, Subtype.ext_iff,
+        simp [hj, r, Submodule.mem_span_singleton, dvd_def, Subtype.ext_iff,
           Subring.smul_def, piNIdele, mul_comm, eq_comm]
     have h_fix (w : D.piNPlaces) : stdLevel.reduceFamily Subtype.val ⟨x, hx⟩ w ∈ H w ↔
         ∀ j : D.shape.κ, reduceAt w.1 (r j) = 0 := by

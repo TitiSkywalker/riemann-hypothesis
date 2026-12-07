@@ -222,7 +222,7 @@ lemma abs_det_lowerLiePart (ho : o.Injective) (ε : n → ℤˣ) (hb : IsBorelMa
   have h_tri : T.IsUpperTriangular := fun p q (hq : q < p) ↦ by
     rw [hT p.1 p.2 q hq.le, single_apply_of_ne _ _ _ _ _ (Prod.ext_iff.not.1 hq.ne), mul_zero]
   have h_abs (i j : n) : |T (i, j) (i, j)| = if o i < o j then d j / d i else d i / d j := by
-    simp [hT, x, apply_ite abs, abs_div, abs_mul, abs_unit_intCast, abs_of_pos (hd_pos _)]
+    simp [hT, x, apply_ite abs, abs_div, abs_unit_intCast, abs_of_pos (hd_pos _)]
   calc |T.det| = ∏ i : n, ∏ j : n, if o i < o j then d j / d i else d i / d j := by
         simp only [det_of_isUpperTriangular h_tri, abs_prod, Fintype.prod_prod_type, h_abs]
     _ = (∏ i : n, d i ^ twoRho o ⊤ i) ^ 2 :=
@@ -467,7 +467,7 @@ lemma lintegral_mul_left_eq_setLIntegral_openOrbit (ho : o.Injective) (ε : n �
   rw [← lintegral_indicator h_meas]
   apply le_antisymm
   · simpa [h_mem, Set.indicator] using lintegral_openOrbit_le ho 1 ε x f hf
-  · simpa [h_mem, Set.indicator, ← mul_assoc] using lintegral_openOrbit_le ho ε 1 x⁻¹ _ hf_translate
+  · simpa [h_mem, Set.indicator] using lintegral_openOrbit_le ho ε 1 x⁻¹ _ hf_translate
 
 /-- Let `o` be injective, `F` a density on flags that is continuous on `GL n ℂ`, and `x`
 invertible. Then `g ↦ F (x * g)` is integrable on `U(ε)`. -/

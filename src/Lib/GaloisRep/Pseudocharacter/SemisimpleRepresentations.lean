@@ -154,7 +154,7 @@ lemma IsTraceNondeg.of_span_piMatrix [CharZero k] [IsAlgClosed k]
   have trace_zero (y : PiMatrix k d) : (f' (y * a)).trace = 0 := by
     have h_lin : traceLinearMap n k k ∘ₗ f'.toLinearMap ∘ₗ .mulRight k a = 0 :=
       LinearMap.ext_on_range s_span fun g ↦ by simp [hr, Matrix.trace_mul_comm _ (f' a), h_trace]
-    simpa using LinearMap.congr_fun h_lin y
+    exact LinearMap.congr_fun h_lin y
   have idem_zero : f' (c * a) = 0 :=
     (eq_zero_iff_trace_eq_zero_of_isIdempotentElem (idem.map f')).2 (trace_zero c)
   rw [← hb, map_mul, idem_zero, mul_zero]
@@ -214,7 +214,7 @@ lemma intertwiner_mul_map_piMatrixUnit (U : Fin m → Matrix N n k) (i : Fin m) 
     intertwiner f f' U * f' (piMatrixUnit i a b) =
       f (piMatrixUnit i a) * U i * f' (piMatrixUnit i 0 b) := by
   -- Products of matrix units vanish unless block and index match, so one term of the sum is left.
-  simp +contextual [intertwiner, ← map_mul, eq_comm, sum_eq_single i,
+  simp +contextual [intertwiner, ← map_mul, sum_eq_single i,
     sum_eq_single a, Matrix.mul_assoc, Matrix.sum_mul, ← single_mul_left]
 
 /-- Multiplying `intertwiner f f' U` on the left by the image under `f` of the matrix unit
@@ -324,7 +324,7 @@ lemma exists_wedderburn [CharZero k] (f : H →* G) (h_semiprime : HasSemiprimeS
   refine ⟨b, d, hd, .comp e ρA, A.val.comp e.symm, ?_, ?_, by simp [ρA]⟩
   · simp [← ext_iff, Matrix.single]
   · have e_surj : Function.Surjective e.toLinearMap := e.surjective
-    simpa [Set.range_comp, ← span_image, range_eq_top.2 e_surj] using
+    simpa [Set.range_comp, ← span_image] using
       congrArg (Submodule.map e.toLinearMap) ρA_span
 
 /-- If the trace form of `r : G →* GL n k` is non-degenerate on the span of `r(G)`, then this span
@@ -379,7 +379,7 @@ lemma IsTraceNondeg.exists_conj_of_trace_eq [CharZero k]
     have h_lin :
         traceLinearMap n k k ∘ₗ F₁.toLinearMap = traceLinearMap n k k ∘ₗ F₂.toLinearMap :=
       LinearMap.ext_on_range s_span fun g ↦ by simp [F₁_s, F₂_s, h_trace]
-    simpa using LinearMap.congr_fun h_lin y
+    exact LinearMap.congr_fun h_lin y
   have rank_eq (i : Fin b) : (F₂ (piMatrixUnit i)).rank = (F₁ (piMatrixUnit i)).rank := by
     refine Nat.cast_injective (R := k) ?_
     rw [← trace_eq_rank_of_isIdempotentElem (isIdempotentElem_map_piMatrixUnit F₁ i),
@@ -561,7 +561,7 @@ lemma Selmer.IsLatticeIn.charpoly_eq_map (h_lattice : IsLatticeIn r u) (g : G) :
   have h_conj : (↑(P⁻¹ * r g * P) : Matrix n n (PadicAlgCl ℓ)).charpoly = (r g).val.charpoly := by
     rw [Units.val_mul, Units.val_mul, coe_units_inv, charpoly_units_conj']
   rw [← h_conj, hP g]
-  simpa using charpoly_map (u g) (O.val.val : O.val →+* PadicAlgCl ℓ)
+  exact charpoly_map (u g) (O.val.val : O.val →+* PadicAlgCl ℓ)
 
 /-- A continuous representation `r : G →* GL n ℚ̄_ℓ` of a compact group `G` has a lattice over
 every large enough coefficient ring: for all `O` in `CoeffRing ℓ` that contain some fixed one,

@@ -102,8 +102,7 @@ omit [WeilData E]
 is `g`. -/
 lemma iCoord_levi_iAdelic (m : GL Unit (𝔸 E)) (g : G E s) :
     A.iCoord * ((A.levi (m, g)).adeleMatrix * A.iAdelic) = g.adeleMatrix := by
-  simp [Splitting.levi, Matrix.mul_assoc, G.adeleMatrix_ofMatrix, Matrix.add_mul, coord_mul_frame,
-    coord_mul_frame_mul]
+  simp [Splitting.levi, Matrix.mul_assoc, G.adeleMatrix_ofMatrix, Matrix.add_mul, coord_mul_frame]
 
 /-- The Levi element of `A` acting by the scalar `u` on its line, on the right, and the inverse of
 `lineLevi X (c, h)`, on the left, scale the rank-one map `X.kAdelic * A.kCoord` by `c * u`. -/
@@ -112,7 +111,7 @@ lemma lineLevi_inv_mul_kAdelic_mul_levi (u c : (𝔸 E)ˣ) (g : G E s) (h : G E 
         (X.kAdelic * (A.kCoord * (A.levi (GeneralLinearGroup.scalar Unit u, g)).adeleMatrix)) =
       (↑(c * u) : 𝔸 E) • (X.kAdelic * A.kCoord) := by
   simp [lineLevi, Splitting.levi, G.adeleMatrix_inv, G.adeleMatrix_ofMatrix, conjTranspose_coord,
-    Pi.star_def, ← smul_eq_diagonal_mul, smul_smul, Matrix.mul_assoc, Matrix.mul_add,
+    ← smul_eq_diagonal_mul, smul_smul, Matrix.mul_assoc, Matrix.mul_add,
     Matrix.add_mul, stdForm_mul_stdForm_mul, coord_mul_frame_mul, mul_comm]
 
 /-- The Levi element of `A` acting by the scalar `u` on its line, on the right, and the inverse of
@@ -124,7 +123,7 @@ lemma lineLevi_inv_mul_lAdelic_mul_levi (u c : (𝔸 E)ˣ) (g : G E s) (h : G E 
       star (↑(c * u)⁻¹ : 𝔸 E) • (X.lAdelic * A.lCoord) := by
   simp [lineLevi, Splitting.levi, G.adeleMatrix_inv, G.adeleMatrix_ofMatrix, conjTranspose_coord,
     Pi.star_def, ← smul_eq_diagonal_mul, smul_smul, Matrix.mul_assoc, Matrix.mul_add,
-    Matrix.add_mul, stdForm_mul_stdForm_mul, coord_mul_frame_mul, mul_comm]
+    Matrix.add_mul, stdForm_mul_stdForm_mul, coord_mul_frame_mul]
 
 end
 
@@ -173,7 +172,7 @@ lemma lineTerm_pairWeil_levi {u : (𝔸 E)ˣ} (hu : u = 1 ∨ card r = card n) (
       √(ideleAbs u) ^ (2 * card r + 2) /
         ((a.spaceChar (card n)).val x * √(ideleAbs x) ^ (card n + 2)) := by
     obtain hu | hu := hu <;> simp [x, hu, A.card_eq, X.card_eq, AutChar.spaceChar, field, pow_add,
-      baseChange_upsilonU1, circleChar_inv_apply, pow_mul', mul_pow, ideleAbs_nonneg_and_ne_zero]
+      baseChange_upsilonU1, circleChar_inv_apply, pow_mul', mul_pow]
   -- In each model move `ϱ` across `pairWeil`, which rescales `ξ`, then apply the two laws.
   cases β <;> simp [x, lineTerm, homSlice, rho_pairWeil, h_target, h_source, Matrix.mul_assoc,
     vecToMatrix_matrixToVec, lineLevi_inv_mul_kAdelic_mul_levi, lineLevi_inv_mul_lAdelic_mul_levi,
@@ -243,11 +242,11 @@ lemma lineTerm_eq_comp_zeroTerm (β : Bool) (a : 𝔸 E) :
       simp [planeModel, planeSplitting, removePlanes, Splitting.symm, Splitting.comp, hom,
         homSource, homTarget, conjTranspose_J, ← W'.J⁻¹.mul_assoc, ← Matrix.mul_assoc _ (i _),
         conjTranspose_nonsing_inv, conjTranspose_fromCols_eq_fromRows_conjTranspose,
-        fromCols_mul_fromRows, conjTranspose_fromRows_eq_fromCols_conjTranspose, gram_kk, gram_ki,
+        fromCols_mul_fromRows, conjTranspose_fromRows_eq_fromCols_conjTranspose, gram_ki,
         gram_kl, gram_lk, conjTranspose_kronecker,
         conjTranspose_transpose_eq_transpose_conjTranspose, ← mul_kronecker_mul, ← transpose_mul]
     -- `↓`: the Gram relation must fire before its product is reassociated.
-    all_goals simp [Matrix.mul_assoc, ↓gram_ik]
+    all_goals simp [Matrix.mul_assoc]
   have h_point : ((planeSplitting A X).iAdelic * (planeModel W V β).lAdelic) *ᵥ
       matrixToVec (diagonal fun _ : Unit ↦ a) =
       a • matrixToVec (cond β (X.kAdelic * A.kCoord) (X.lAdelic * A.lCoord)) := by
@@ -296,7 +295,7 @@ lemma lineTerm_eq_slice (β : Bool) (a : 𝔸 E) :
         ((planeSplitting A X).iAdelic * (planeModel W V β).lAdelic) *ᵥ v := by
     simp [lineTermSplitting, lineTermBasis, Splitting.comp, lAdelic, iAdelic, ← map_inv,
       ratMap_mul_toAdele, fromCols_map, fromBlocks_conjTranspose, fromCols_mul_fromBlocks,
-      Matrix.mul_assoc, -coe_units_inv]
+      -coe_units_inv]
   ext1 f
   simp [lineTerm_eq_comp_zeroTerm, slice, ← h_point, lineTermSplitting, ← zeroTerm_rho_iAdelic,
     ← zeroTerm_comp, -coe_units_inv]
@@ -315,7 +314,7 @@ lemma frameAt_lineTermSplitting (β : Bool) :
         (X.iAdelic ⊗ₖ A.iCoordᵀ) := by
   -- Compare the three column blocks: the basis and its dual are block diagonal, so they act on each
   -- frame separately.
-  simp only [Splitting.frameAt, inv_one, G.adeleMatrix_one, Matrix.one_mul, fromCols_ext_iff]
+  simp only [Splitting.frameAt, inv_one, G.adeleMatrix_one, Matrix.one_mul]
   cases β
   -- The second `simp` may open `hom` only after `hom_point_inv_mul_kronecker` has been used.
   all_goals
@@ -354,7 +353,7 @@ lemma isAdapted_lineTermSplitting [hA : IsBaseAdapted A] [hX : IsBaseAdapted X] 
   cases β
   all_goals
     simp [cols, colMap, signs, ← ext_iff, stdForm, iAdelic, kCoord, lCoord, iCoord,
-      Matrix.mul_assoc, conjTranspose_fromCols_eq_fromRows_conjTranspose]
+      conjTranspose_fromCols_eq_fromRows_conjTranspose]
     ac_nf
     grind
 

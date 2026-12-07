@@ -483,7 +483,7 @@ lemma exists_detecting_tangent_vectors {R S : Type} [CommRing R] [IsLocalRing R]
     ∃ T : S, ∀ v : S →ₐ[R] k[ε],
       (∀ a : S, (v a).fst = o a) → (v T).snd = 0 → ∀ a : S, (v a).snd = 0 := by
   obtain ⟨L, hL⟩ := exists_isLieLine y hρ hb
-  have h_pow : ρ ((D.β - b) ^ (M + 1)) = 0 := by simp [pow_succ, hb]
+  have h_pow : ρ ((D.β - b) ^ (M + 1)) = 0 := by simp [hb]
   exact hL.exists_detects_tangent h_pow h_coprime.pow_left ι (by simpa using ι_ker)
     (fun W w hw ↦ ι_lift w (by simp [hw])) o
 

@@ -456,7 +456,7 @@ lemma IsImage.add [IsTopologicalGroup G] [T2Space G]
     [T2Space Γ] (hH : IsClosed (H : Set Γ)) (hf : IsImage j ν X Ψ f)
     (hf' : IsImage j ν X Ψ' f') : IsImage j ν X (Ψ + Ψ') (f + f') := by
   intro g y hy
-  simp only [Submodule.coe_add, Pi.add_apply, hf g y hy, hf' g y hy, fibreIntegral]
+  simp only [Submodule.coe_add, Pi.add_apply, hf g y hy, hf' g y hy]
   exact (integral_add (integrable_mul_conj hH Ψ g y) (integrable_mul_conj hH Ψ' g y)).symm
 
 /-- Let `X` be a slice. The integral of `Ψ` over the `H`-orbit of `(g, g⁻¹ x g)` is the same for all

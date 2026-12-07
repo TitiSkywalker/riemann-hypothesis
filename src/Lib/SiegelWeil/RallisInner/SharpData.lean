@@ -241,7 +241,7 @@ lemma IsSharp.hasSum_integral_weilMatrixCoeff_mul (hF : IsSharp b S₀ F J c) [b
     by_cases h_level : g ∈ J ⊓ stdLevel E n
     · have hg : g ∈ localLevel n S₀ᶜ := stdLevel_le_localLevel h_level.2
       simp only [φ, Set.indicator_of_mem hg, hF.weilMatrixCoeff_integrated_mul γ v x hu hg,
-        ite_eq_left h_level, hP g h_level.1]
+        hP g h_level.1]
       ring
     · simp +contextual only [φ, Set.indicator_apply_eq_zero, SetLike.mem_coe, ite_eq_right h_level,
         hF.weilMatrixCoeff_integrated_mul γ v x hu, mul_zero, zero_mul, implies_true]
@@ -290,7 +290,7 @@ theorem IsSharp.petersson_lift_eq_integral {S₀ : Set (FinPlace E)} {F : 𝒮 (
     have h_series : HasSum (fun q : Gf E n ⧸ localLevel n S₀ᶜ ↦
         vacuumCoeff (card m) b (cosetRep q).val * P (x, (cosetRep q).val))
         (S.petersson y' fun g ↦ rallisSeries (card m) b S₀ᶜ y (g * (x, 1))) := by
-      simpa [P, mul_assoc] using hasSum_petersson_rallisSeries h_rank b S₀ᶜ y_bdd y'_int (x, 1)
+      simpa [mul_assoc] using hasSum_petersson_rallisSeries h_rank b S₀ᶜ y_bdd y'_int (x, 1)
     exact (hF.hasSum_integral_weilMatrixCoeff_mul γ v x (h_level x) hx).unique
       ((h_series.mul_left _).mul_left c)
   refine ⟨(integrable_const_mul_iff hF.mass_ne_zero.isUnit _).1
@@ -339,7 +339,7 @@ lemma realConv_eq_zero_of_lift_eq_zero (hF : IsSharp b S₀ F J c) [b.HasWeight 
     have y'_bdd : IsBoundedMeasurable y' := .of_continuous hy'.2.bounded hy'.1.continuous
     rw [← petersson_realConv_right (series_bdd y_aut y_bdd) h_int y'_bdd,
       realConv_rallisSeries h_rank b S₀ᶜ y_bdd h_int, h_lift] at h_formula
-    simpa [petersson, hF.mass_ne_zero, measureReal_univ_ne_zero, z, y₁] using h_formula
+    simpa [petersson, hF.mass_ne_zero, measureReal_univ_ne_zero, y₁] using h_formula
   -- `z` is a sum of averages of translates of `y`, and the translates are rapidly decreasing.
   have h_translate (x : G E s) : S.petersson z (fun g : G E s ↦ y (g * x)) = 0 := by
     rw [← conj_petersson, h_orth ⟨y_aut.comp_mul_right x, y_rapid.comp_mul_right⟩, map_zero]
@@ -746,7 +746,7 @@ lemma vacuumCoeff_ofSplitPlace_uniformizer_zpow {l : InfinitePlace E → ℤ}
     rw [h_idele]
     exact (h_unram.apply_locFullIdele g.det).trans (by simp [hg])
   have h_unif : χ.atUniformizer w = ν.baseChange.atUniformizer w * υ.atUniformizer w ^ (2 * k) := by
-    simp [χ, HeckeChar.atUniformizer, finPart, pow_mul]
+    simp [χ, HeckeChar.atUniformizer, pow_mul]
   have h_conj : starRingEnd ℂ (υ.atUniformizer w) = (υ.atUniformizer w)⁻¹ := by
     simp [HeckeChar.atUniformizer, finPart, ← Circle.coe_inv_eq_conj]
   rw [vacuumCoeff, h_det, h_mult, h_unif, hν.atUniformizer_star hψ hψ_star, q_star,

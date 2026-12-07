@@ -563,7 +563,7 @@ lemma exists_isTodaCancellation {i : W' ⟶ W} [Mono i] {δ' : W' ⟶ W'} {δ : 
     simpa [ω, funext (map_comp_assoc _), Ext.mapExactFunctor_extClass] using! h_tri
   have h_class : comp ω (homClass u) =
       comp (homClass j) (hS.extClass.comp (H.map T.X₁ n 1 hT.extClass) rfl).toTotalH := by
-    simp [ω, j, H.map, h_nat₂, ← Ext.comp_assoc (h₁₂ := zero_add 1), comp_of, ← h_nat₁]
+    simp [ω, H.map, h_nat₂, ← Ext.comp_assoc (h₁₂ := zero_add 1), comp_of, ← h_nat₁]
   refine ⟨_, _, j, y, ω, ⟨?_, ?_, ?_⟩⟩
   · -- `e` kills the image of `σ`, so it factors through the cokernel.
     intro Q R e r s hi hδ hr
@@ -1011,7 +1011,7 @@ lemma exists_isTodaCancellation_etaClass [Algebra A ℂ_[ℓ]] :
     refine hom_ext ?_
     rintro c ⟨⟨_ | _⟩, y⟩
     · simp [α, κ, pointOrTorusTwist, -Functor.comp_obj]
-    · simp [α, pow, κ, pointOrTorusTwist, charTwist, ← neg_eq_iff_eq_neg, -Functor.comp_obj]
+    · simp [α, κ, pointOrTorusTwist, charTwist, ← neg_eq_iff_eq_neg, -Functor.comp_obj]
       refine sub_eq_of_eq_add (AddMonoidHom.ext fun s ↦ Gm.ext.2 ?_)
       -- The twist sends the power `X^s` to `χ s · X^s`, whose untilt is the root of unity at `s`
       -- times the untilt of `X^s`.

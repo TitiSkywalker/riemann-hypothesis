@@ -337,7 +337,7 @@ lemma mem_of_forall_abelianLift {H : Subgroup (TopologicalAbelianization G)}
     exists_apply_ne_zero_of_notMem_ker π τ h_closed (mt (mem_ker_π τ).1 h_notMem)
   have h_kills : ∀ g ∈ H, abelianLift χ g = 1 := forall_mk.2 fun g hg ↦ by
     rw [abelianLift_mk, hχ g ((mem_ker_π g).2 hg), ofAdd_zero]
-  exact h_ne (by simpa using hσ χ h_kills)
+  exact h_ne (hσ χ h_kills)
 
 /-- For a profinite group `G`, two elements of the topological abelianisation are equal if the
 map `abelianLift χ` induced by each character `χ : G → ℚ/ℤ` takes the same value on them. -/

@@ -459,8 +459,7 @@ lemma realMultiplier_mul_integral_eq_one {ε : ι → ℤˣ} (g h : USign ε) :
   -- invertible, and `(1 1; 1 1)` is positive semidefinite.
   have hA_pos : A.IsAccretive := by
     have hA_add : A + Aᴴ = Jᴴ * J + (1 : Matrix ι ι ℂ).submatrix (id ⊕ᵥ id) (id ⊕ᵥ id) := by
-      simp [A, J, ← ext_iff, fromBlocks_conjTranspose, fromBlocks_multiply, fromBlocks_smul,
-        Matrix.one_apply]
+      simp [A, J, ← ext_iff, fromBlocks_conjTranspose, fromBlocks_multiply, fromBlocks_smul]
       grind
     rw [IsAccretive, hA_add]
     exact (PosDef.conjTranspose_mul_self J
@@ -498,7 +497,7 @@ lemma realMultiplier_mul_integral_eq_one {ε : ι → ℤˣ} (g h : USign ε) :
   have h_integrand (x y : ι → ℂ) :
       realVac (h • x) * realVac (k • y) * (realHeisenberg ε).β x y * realVac (x + y) =
         cexp (-(star (S.equiv (x, y)) ⬝ᵥ A *ᵥ S.equiv (x, y))) := by
-    simp [S, A, J, field, realCoordSum, ← exp_add, fromBlocks_mulVec, star_mulVec_dotProduct,
+    simp [S, A, J, realCoordSum, ← exp_add, fromBlocks_mulVec, star_mulVec_dotProduct,
       Function.star_sumElim, realVac, realHeisenberg, fromBlocks_conjTranspose, fromBlocks_multiply,
       fromBlocks_smul, fromBlocks_add, add_mulVec, smul_mulVec, sub_mulVec]
     ring_nf

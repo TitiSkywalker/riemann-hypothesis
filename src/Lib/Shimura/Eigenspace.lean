@@ -467,7 +467,7 @@ lemma New.Variety.Model.isNullHecke_mul_of_kills_weight {E : Type} [Field E] [CM
   refine .trans ?_
     ((sum_congr rfl fun L hL ↦ congrArg (ε.symm (c L) • ·) (h_word L hL)).trans ?_)
   · simp [n, legPullback, ← hΘ, HodgeH.map_comp, cosetFn, cosetSum]
-  · simpa [legPullback, Finsupp.linearCombination, Finsupp.sum, c.support.sum_comm,
+  · simpa [Finsupp.linearCombination, Finsupp.sum, c.support.sum_comm,
       smul_comm (ε.symm _), cosetSum, baseChange_comp, smul_sum] using
       congr(cosetSum (fun g ↦ Θ (baseChange _ _ $(hc_kill n v hv_weight))) b.val)
 

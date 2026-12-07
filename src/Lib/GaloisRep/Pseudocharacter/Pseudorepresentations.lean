@@ -95,7 +95,7 @@ private lemma New.injective_residue_pow_pow_of_norm_sub_eq_one {ℓ : ℕ} [TheP
   refine .of_lt_imp_ne fun i j h_lt ↦ ?_
   have h_unit : IsUnit (ζ ^ q ^ (i : ℕ) - ζ ^ q ^ (j : ℕ)) := by
     rw [O.isUnit_iff_norm_eq_one]
-    simpa using h_dist i i.isLt j j.isLt (Fin.val_ne_of_ne h_lt.ne)
+    exact h_dist i i.isLt j j.isLt (Fin.val_ne_of_ne h_lt.ne)
   simpa [sub_ne_zero] using (residue_ne_zero_iff_isUnit _).2 h_unit
 
 /-- A square matrix that commutes with every member of a family spanning all matrices is a scalar
@@ -145,7 +145,7 @@ lemma New.Selmer.IsLatticeIn.span_range_eq_top_of_map_pow_eq_map_conj {G n : Typ
     simpa [map_mul, map_pow] using mul_pow_eq_pow_mul_pow_pow_of_pow_eq_inv_mul_mul
       (x := R γ) (y := R φ) (h_tame.trans (by simp)) k
   have hφ_inj (j : ℕ) : Function.Injective (τ φ ^ j) := by
-    simpa [← map_pow] using (Representation.apply_bijective τ (φ ^ j)).injective
+    simpa using (Representation.apply_bijective τ (φ ^ j)).injective
   let μ (j : ℕ) : ResidueField O := residue O ζ ^ q ^ j
   have h_eig (j : ℕ) : HasEigenvector (τ γ) (μ j) ((τ φ ^ j) v) := by
     have h_act : τ (γ * φ ^ j) v = τ (φ ^ j * γ ^ q ^ j) v := by
@@ -380,7 +380,7 @@ lemma eval_newtonPoly (s : Multiset k) :
     -- The power sums of `a ::ₘ s` are `a ^ m` plus those of `s`; `add_pow_eval` and `ih` expand
     -- the left side, and `esymm (j + 1)` of `a ::ₘ s` is `esymm (j + 1) + a * esymm j` of `s`.
     simp only [Multiset.map_cons, Multiset.sum_cons, add_pow_eval, ih]
-    simp [Nat.factorial_succ, Multiset.sum_map_mul_left, Multiset.esymm, mul_assoc]
+    simp [Nat.factorial_succ, Multiset.sum_map_mul_left, Multiset.esymm]
     ring
 
 /-- Let `τ` be a linear form on a `k`-algebra `A` and `y : A` with `y ^ (m + 1) = l ^ m • y` for all

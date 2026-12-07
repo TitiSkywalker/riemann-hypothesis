@@ -79,8 +79,7 @@ lemma simClassOf_radicalHom (T : Finset n) (Z : Matrix n n k) :
     ⟨LinearEquiv.sumArrowLequivProdArrow _ _ k k, fun x ↦ Prod.ext ?_ ?_⟩
   all_goals
     ext i
-    simp [fromBlocks_mulVec, upperRightBlock, Function.comp_def,
-      LinearEquiv.sumArrowLequivProdArrow, Equiv.sumArrowEquivProdArrow]
+    simp [fromBlocks_mulVec, upperRightBlock, LinearEquiv.sumArrowLequivProdArrow, Equiv.sumArrowEquivProdArrow]
 
 /-- A function of the upper right block of a matrix has the same mean over all matrices as over all
 linear maps. -/
@@ -130,7 +129,7 @@ lemma sum_coeff_labelIdem_radicalHom {c : k[X]} (hc : IsLabel (Fintype.card n) c
   have h_mean : finMean (χ ∘ U *
       (Representation.trivial ℂ (Multiplicative (Matrix n n k)) ℂ).character) = 0 := by
     have h_triv : (Representation.trivial ℂ (Multiplicative (Matrix n n k)) ℂ).character = 1 := by
-      ext Z; simp [Representation.character, Representation.trivial]
+      ext Z; simp [Representation.character]
     rw [h_triv, mul_one]
     obtain ⟨hc_monic, -⟩ := hc
     exact finMean_labelChar_radicalHom hc_monic hc_irr hT_empty hT_univ
@@ -147,7 +146,7 @@ lemma sum_coeff_labelIdem_radicalHom {c : k[X]} (hc : IsLabel (Fintype.card n) c
     have h_conj : χ (y * (u * z)) = χ (u * (z * y)) := by
       rw [show y * (u * z) = y * (u * (z * y)) * y⁻¹ by group]
       exact isClassFunction_evalGL _ y
-    simp [← h_conj, labelIdem, hc, χ, groupAlgElem]
+    simp [← h_conj, labelIdem, hc, χ]
   calc ∑ᶠ Z : Matrix n n k, (labelIdem n c).coeff (y * (U (ofAdd Z) * z))
       = χ 1 / Nat.card (GL n k) *
           starRingEnd ℂ (∑ Z : Matrix n n k, χ (U (ofAdd Z) * (z * y))) := by

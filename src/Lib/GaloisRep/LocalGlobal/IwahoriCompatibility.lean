@@ -381,7 +381,7 @@ lemma GaloisRep.Attached.local_global_of_eigencharacter_of_pos
   obtain ⟨p, hp, hp_dvd⟩ := D.index.exists_prime_and_dvd h_index
   obtain ⟨χ, x₀, hχ₀, hχp, hχD⟩ := exists_char_trivial_of_prime_dvd_index D hp hp_dvd
   have h_tame (y : (LocField w)ˣ) (hy : v y.val = 1) : χ (y ^ (w.q - 1)) = 1 :=
-    hχD _ (by simp [D, Subgroup.mem_comap, hf_iwahori.char_pow_q_sub_one_eq_one y hy, one_mem])
+    hχD _ (by simp [D, Subgroup.mem_comap, hf_iwahori.char_pow_q_sub_one_eq_one y hy])
   -- As `χ` is tame, Grunwald's theorem gives a Galois character `μ` such that the field
   -- `stepField μ` cut out by `symmetrise μ` has degree `p` and one place `u` above `w`. Under the
   -- Artin map at `w`, `μ` is trivial (`hμw`) and `symmetrise μ` is `χ` (`hμχ`).
@@ -637,7 +637,7 @@ lemma mul_sub_one_eq_smul_sub_one {k : Type*} {N : ℕ} [Field k] [NeZero N] {F 
       simp [Fin.prod_univ_succ, hd, q, mul_comm]
     have h_move : aeval (d 0 ^ b • F) q * (d 0 ^ b • (F - α 0 • 1)) * (T - 1) = 0 := by
       rw [← mul_zero (T - 1), ← hF b, aeval_semiconj (h_semi b), h_prod, map_mul]
-      simp [smul_sub, _root_.smul_pow, smul_smul, mul_comm, algebraMap_eq_smul_one]
+      simp [smul_sub, _root_.smul_pow, smul_smul, algebraMap_eq_smul_one]
     rw [aeval_eq_sum_range, show q.natDegree = N by simp [q], sum_range] at h_move
     simpa [hd_ne, sum_mul, _root_.smul_pow, ← smul_sum, smul_comm (q.coeff _)] using h_move
   -- `ζ ^ i = ζ ^ j` with `i < j ≤ N` gives `ζ ^ (j - i) = 1`, and `j - i` divides `(N + 1)!`

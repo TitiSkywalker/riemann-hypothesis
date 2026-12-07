@@ -353,7 +353,7 @@ lemma inclMatrix_mulVec_flatChart_eq_heisenbergElem_mulVec (a : Fin 𝔰.ϱ) (t 
   have h_weyl : (floorWeyl a t.val : T.G).val.val *ᵥ Pi.single (.inl a) 1 =
       Pi.single (eStar a) t.val := by
     ext i
-    simp [floorWeyl, weylOn, level, ← Pi.single_apply, col_apply']
+    simp [floorWeyl, weylOn, level, ← Pi.single_apply]
   -- `c = h(u, u)`, written with the Gram matrix of the higher floors or after extension by zero
   set c : A := star u ⬝ᵥ upperGram (T := T) (a + 1) *ᵥ u with hc
   have h_form : star (inclMatrix A Subtype.val *ᵥ u) ⬝ᵥ T.splitGram *ᵥ inclMatrix A Subtype.val *ᵥ u
@@ -629,7 +629,7 @@ lemma lintegral_floorMeasure_mul_right {s : T.G} {S : Subgroup T.G} {f : T.G →
           ((measurePreserving_orbitPoint b).lintegral_comp hf₀).symm
       _ = ∫⁻ x : T.G, f x ∂F.floorMeasure l := (lintegral_floorMeasure_congr rfl hf_eq).symm
   · -- on the last floor G^(l) is H, under which `F.measureH` is right invariant
-    rw [floorMeasure_top, ← lintegral_mconv_dirac, F.measureH_mconv_dirac (by simpa using hγ)]
+    rw [floorMeasure_top, ← lintegral_mconv_dirac, F.measureH_mconv_dirac (hγ)]
   · -- above the last floor the group G^(l) is trivial
     have hγ_one : γ = 1 := by simpa [floorGroup_eq_bot h] using hγ
     simp [hγ_one]

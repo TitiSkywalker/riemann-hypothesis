@@ -413,7 +413,7 @@ lemma swapTransvection_mem_rootSL {T : FrobeniusCycle N W R} (D : T.RootAt k) (r
   · have h_swap : Equiv.swap D.fst D.snd i = j ↔ i = j := by grind
     simp [swap, one_apply, h_swap]
   · have h_off : ¬(D.fst = i ∧ D.snd = j) := by grind
-    simp [transvection, one_apply, Matrix.single, h_off]
+    simp [transvection, Matrix.single, h_off]
   · obtain rfl | h_ne := eq_or_ne i j
     · simp [show i ≠ D.fst by tauto]
     · simp [h_ne]
@@ -651,16 +651,16 @@ lemma shiftCoeff_aeval_swapTransvection_X [NeZero N]
     simp [monomial_eq, card, ZMod.natCast_self]
     ring
   · -- `z = X_i`
-    simp [monomial_eq]
+    simp
   · -- `z = Y_s` with `s ≠ i`, the same computation for both signs
     rcases D.sign_varY_eq_one_or_neg_one s with h_sign | h_sign
     all_goals
-      simp [monomial_eq, card, frobPower, pow_add, ZMod.natCast_self, hs, h_sign]
+      simp [monomial_eq, card, frobPower, ZMod.natCast_self, hs, h_sign]
       ring
   · -- `z = X_s` with `s ≠ i`
-    simp [monomial_eq, hs]
+    simp [monomial_eq]
   · -- `z` lies off the root
-    simp [monomial_eq, hz.swapVar_eq, hz.sign_eq_zero, hz.poleOrder_eq_zero, hz.crossSign_eq_zero]
+    simp [hz.swapVar_eq, hz.sign_eq_zero, hz.poleOrder_eq_zero, hz.crossSign_eq_zero]
 
 /-- In each letter `s`, `X_s = D.varX s` and `Y_s = D.varY s` are the variables with the two indices
 of the root, and `D.swapVar` swaps them and fixes the others. Let the weights `c` rise from `X_s` to
@@ -823,7 +823,7 @@ lemma eq_of_mapDomain_merge_eq {T : FrobeniusCycle N W R} {D : T.RootAt k}
     induction γ using induction_linear with
     | zero => simp
     | add γ γ' hγ hγ' => grind [mapDomain_add, Finsupp.add_apply, Finsupp.single_add]
-    | single z n => by_cases hz : z = D.varY D.letter <;> simp [merge, hz, Ne.symm, add_comm]
+    | single z n => by_cases hz : z = D.varY D.letter <;> simp [merge, hz, add_comm]
   have h_pole_merge (γ : Fin k × ZMod N →₀ ℕ) : weight D.poleOrder (mapDomain D.merge γ) =
       weight D.poleOrder γ + γ (D.varY D.letter) * D.card := by
     simpa [weight_single] using congrArg (weight D.poleOrder) (h_merge_add γ)

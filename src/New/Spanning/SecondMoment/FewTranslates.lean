@@ -244,8 +244,7 @@ lemma IsNearIsometry.proj_comp {A : S →ₗ[ℂ] T} {ε δ : ℝ} (hA : IsNearI
   have h_split : hilbertSchmidtNorm (A ∘ₗ orthoProj U) ^ 2 = hilbertSchmidtNorm
     ((pr ∘ₗ A) ∘ₗ orthoProj U) ^ 2 +
       hilbertSchmidtNorm (((1 - pr) ∘ₗ A) ∘ₗ orthoProj U) ^ 2 := by
-    simp only [hilbertSchmidtNorm_sq_eq_sum (stdOrthonormalBasis ℂ S), ← sum_add_distrib,
-      comp_apply]
+    simp only [hilbertSchmidtNorm_sq_eq_sum (stdOrthonormalBasis ℂ S), ← sum_add_distrib]
     exact sum_congr rfl fun i _ ↦ norm_sq_eq_add_of_isSymmetricProjection hpr _
   have h_cut : hilbertSchmidtNorm (((1 - pr) ∘ₗ A) ∘ₗ orthoProj U) ^ 2 ≤ hilbertSchmidtNorm
     ((1 - pr) ∘ₗ A) ^ 2 :=
@@ -349,7 +348,7 @@ theorem isSpread_of_second_moment [Fintype Γ]
       _ = α * (1 + ε) * (Fintype.card Γ * finrank ℂ S) ^ 2 := by ring
       _ ≤ ((α + 1 + ε) / 2) ^ 2 * (Fintype.card Γ * finrank ℂ S) ^ 2 := by
           gcongr
-          nlinarith [sq_nonneg (α - (1 + ε))]
+          linarith [sq_nonneg (α - (1 + ε))]
       _ = (Fintype.card Γ * ((α + 1 + ε) / 2 * finrank ℂ S)) ^ 2 := by ring
   obtain ⟨s, -, hs⟩ : ∃ s ∈ (Finset.univ : Finset Γ),
       hilbertSchmidtNorm (orthoProj W ∘ₗ ρ s ∘ₗ B) ^ 2 ≤ (α + 1 + ε) / 2 * finrank ℂ S :=

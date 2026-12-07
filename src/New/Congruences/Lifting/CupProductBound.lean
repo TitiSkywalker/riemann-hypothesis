@@ -243,7 +243,7 @@ lemma Pairing.isCupCoboundary_of_eq_coboundary [TopologicalSpace Γ]
       simp [b, apply_mul ha, apply_mul ha', hz, hz', eq_add_of_sub_eq hu, ↓nsmul_quot_eq_zero]
     · -- `nsmul_eq_mul` would hide the multiples that `nsmul_zmodPowToUnits` removes.
       simp [D, b, map_cyclotomicGp_smul _ nsmul_zmodPowToUnits, apply_mul ha, apply_mul ha',
-        modPairing_rho, Units.smul_def, -nsmul_eq_mul]
+        modPairing_rho, Units.smul_def]
   let cls : D.H2 := ⟦⟨zmodPowToUnits P.exponent ∘ b, h_cocycle⟩⟧
   -- Near `1` both `κ h` and `b (g, h)` vanish, so `κ` is locally constant.
   have h_cont : Continuous (zmodPowToUnits P.exponent ∘ κ) := by
@@ -257,7 +257,7 @@ lemma Pairing.isCupCoboundary_of_eq_coboundary [TopologicalSpace Γ]
   have h_units (g h : k.subgroup) : zmodPowToUnits P.exponent (b (g, h)) = D.ρ g
     (zmodPowToUnits P.exponent (κ h)) -
       zmodPowToUnits P.exponent (κ (g * h)) + zmodPowToUnits P.exponent (κ g) := by
-    simpa [D, b, charRep, map_cyclotomicGp_smul _ nsmul_zmodPowToUnits] using
+    simpa [D, charRep, map_cyclotomicGp_smul _ nsmul_zmodPowToUnits] using
       congrArg (zmodPowToUnits P.exponent) (h_coboundary g h)
   -- The class restricts to zero on `k.subgroup`, so the index kills it (corestriction).
   have h_index : k.subgroup.index • cls = 0 := by
@@ -270,8 +270,7 @@ lemma Pairing.isCupCoboundary_of_eq_coboundary [TopologicalSpace Γ]
     exact congrArg (Quotient.mk _) h_kill
   have h_zero : cls = 0 :=
     (nsmul_eq_zero_iff_of_coprime (k.index_coprime.pow_right _)).1 ⟨h_index, h_pow⟩
-  have h_B2 : zmodPowToUnits P.exponent ∘ b ∈ B2 (unitsRep.comp toGp) := by
-    exact Submodule.mem_comap.1 ((Submodule.Quotient.mk_eq_zero _).1 h_zero)
+  have h_B2 : zmodPowToUnits P.exponent ∘ b ∈ B2 (unitsRep.comp toGp) := Submodule.mem_comap.1 ((Submodule.Quotient.mk_eq_zero _).1 h_zero)
   exact h_B2
 
 /-- `smul_comm` oriented for `simp`: an element of `FrobGroup Γ` moves inside any commuting
@@ -335,7 +334,7 @@ lemma Pairing.phi_smul_sub_mem_smallPart {e₁ e₂ : ℕ} {c : S.paramLattice} 
     linear_combination (norm := skip) h_y
     simp +zetaDelta [k.galMonoid.smul_def, hB, hf, hx, hw, hx', hw', smul_smul_frobGroup_comm,
       (commute_phi _).eq, wittFst_smul, extensionRep, smul_smul, smul_sub, smul_wittPairing,
-      MonoidHom.map_one, sub_eq_zero]
+      MonoidHom.map_one]
     abel
   rw [h_moves, hB, hB, hB, hB]
   exact add_mem (sub_mem (sub_mem (h_path.isSafeMoveSnd_start g₀) (h_path.isSafeMoveFst_start g₀))
@@ -870,7 +869,7 @@ lemma mem_liftIdeal_of_eq_mul_smul_sub {S : PairingSide O} {r : ℕ} {i : Letter
     s ∈ S.liftIdeal r 1 i := by
   have h_unit {L : JumpLattice O} (y : L.Ambient) :
       (k.zTauUnit * k.frobEUnit 0) • y = (k.zTau * k.E) • y := by
-    simp [frobEUnit, Chart.frobE, mul_smul, zTauUnit_smul, zTau]
+    simp [Chart.frobE, mul_smul, zTauUnit_smul, zTau]
   have h_regular : IsSMulRegular S.trivialLattice.Ambient (k.zTau * k.E) := fun y y' h ↦
     smul_left_cancel (k.zTauUnit * k.frobEUnit 0) (by simpa only [h_unit] using h)
   have h_div (x : S.extensionLattice.Ambient) (hx : x ∈ S.extensionLattice.stdOrdersPart 1 i) :
@@ -908,7 +907,7 @@ lemma mem_liftIdeal_zero_of_mem_liftIdeal_one_letterFrob {S : PairingSide O} {r 
   induction h_exponent generalizing c with
   | refl =>
     have h_zero : (p : Ainf) ^ c * k.z.val ^ a ∈ S.liftIdeal r 0 i :=
-      p_pow_mul_z_pow_mem_liftIdeal_iff.1 (by simpa using h_mem)
+      p_pow_mul_z_pow_mem_liftIdeal_iff.1 (h_mem)
     exact mem_of_dvd _ (mul_dvd_mul_right (pow_dvd_pow _ (by omega)) _) h_zero
   | @step n _ ih =>
     -- Take `t` in `Γ'` with `t z = [ε] z`; the derivation by `t` lowers `n + 1` to `n`.
@@ -1052,13 +1051,12 @@ lemma p_pow_mul_z_pow_div_mem_liftIdeal {S : PairingSide O} {r c n ω : ℕ} {j 
   -- Multiply by `E ^ ω` to reach level one, trade each factor `E` for a factor `z`, and come
   -- down by Frobenius, which costs nothing more.
   have h_one : (↑((p : k.S) ^ c * k.z ^ n * k.E ^ ω) : Ainf) ∈
-      S.liftIdeal r 1 (k.letterFrob j) := by
-    simpa using mul_E_pow_mem_liftIdeal_one h_mem h_wt
+      S.liftIdeal r 1 (k.letterFrob j) := mul_E_pow_mem_liftIdeal_one h_mem h_wt
   have h_traded : (p : Ainf) ^ (c + k.differentBound * ω + padicValNat p ω.factorial) *
       k.z.val ^ (n + ω) ∈ S.liftIdeal r 1 (k.letterFrob j) :=
     mem_liftIdeal_of_mul_E_pow h_one le_rfl le_rfl
   exact mem_liftIdeal_zero_of_mem_liftIdeal_one_letterFrob _ _ (Nat.mul_div_le (n + ω) p)
-    (by simpa using h_traded)
+    (h_traded)
     (by rw [padicValNat_mul_div_factorial])
 
 /-- Let `k` be a Kummer chart with coordinate `z = k.z`, an element of `Ainf`, the ring A_inf. Let

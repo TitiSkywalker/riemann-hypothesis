@@ -543,7 +543,7 @@ lemma integral_exp_neg_inv_mul_normalizedVolume {ι : Type} [Fintype ι] [Decida
     ∫ y : ι → ℂ, exp (-a⁻¹ * ∑ i : ι, ‖y i‖ ^ 2) ∂normalizedVolume ι = a ^ card ι := by
   rw [normalizedVolume, integral_smul_nnreal_measure,
     HasGaussianIntegral.integral_exp_eq (by positivity)]
-  simp [NNReal.smul_def, mul_pow, pi_ne_zero]
+  simp [NNReal.smul_def, mul_pow]
 
 /-- A function on `ι → ℂ` bounded by `C * exp (-|y|² / a)` has integral of norm at most
 `C * a ^ card ι` against `normalizedVolume ι`, for `a > 0`. This measure is Lebesgue measure
@@ -717,7 +717,7 @@ lemma Parameters.norm_map_pairChar {ea eb : P.Φ s → ℤ} {a b : AutChar (P.E 
     [AutChar.HasWeight a ea ψ] [AutChar.HasWeight b eb ψ']
     (σ : Gal(ℂ/P.K)) (g : Gf (P.E s) n) (h : Gf (P.E s) n') :
     ‖σ (pairChar a b (((1, g), (1, h)) : G (P.E s) 1 × G (P.E s) 1))‖ = 1 := by
-  simp [pairChar_apply, AutChar.HasWeight.norm_map_eq_one, funext_iff]
+  simp [AutChar.HasWeight.norm_map_eq_one, funext_iff]
 
 /-- Size of jets. Let `f = ∑ r x • (translate by x of the integral vacuum)` be a finite combination,
 on the space of maps between the standard hermitian spaces of ranks `n` and `n'` over `P.E s`, with

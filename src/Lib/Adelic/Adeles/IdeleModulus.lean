@@ -338,7 +338,7 @@ lemma volume_map_mulVec_adele (a : GL n (𝔸 E)) :
     simpa [h_det, rInf, Finset.prod_pow] using
       map_linearMap_addHaar_eq_smul_addHaar addHaar L.isUnit_det'.ne_zero
   have h_fin : volume.map (aFin.val *ᵥ ·) = ENNReal.ofReal rFin⁻¹ • volume := by
-    simpa [rFin, aFin, finIdeleAbs, ideleAbs, GeneralLinearGroup.map_det] using
+    simpa [aFin, finIdeleAbs, ideleAbs, GeneralLinearGroup.map_det] using
       map_mulVec_haar_finAdele volume aFin
   have h_prod : MeasurePreserving (Prod.map L.toLinearMap (aFin.val *ᵥ ·)) (addHaar.prod volume)
       ((ENNReal.ofReal rInf⁻¹ • addHaar).prod (ENNReal.ofReal rFin⁻¹ • volume)) :=

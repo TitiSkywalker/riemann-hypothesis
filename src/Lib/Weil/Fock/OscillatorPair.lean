@@ -595,7 +595,7 @@ lemma oscillatorPair_detTwist {γ γ' : ℤ} :
       (detTwist ((pairHom ε ε').comp (MonoidHom.inl (USign ε') (USign ε))) γ') := by
   refine ⟨oscillatorRep_detTwist_inr γ γ', oscillatorRep_detTwist_inl γ γ', fun h g ↦ ?_⟩
   have h_comm : ((1, h) : USign ε' × USign ε) * (g, 1) = (g, 1) * (1, h) := by simp
-  simp [commute_iff_eq, mul_comm, ← map_mul, smul_smul, h_comm]
+  simp [commute_iff_eq, mul_comm, ← map_mul, smul_smul]
 
 /-- Let R, C be finite and g a complex R × R matrix. The `principalMinor` (determinant of the
 principal submatrix) of `g ⊗ₖ 1` on the indices in R × C satisfying `p` is the product over the

@@ -240,7 +240,7 @@ private lemma charpoly_sum_kronecker_eq_of_perm {ι κ L : Type} [Fintype ι] [D
   have h_mat_γ : (∑ g, (toMatrix (MonoidAlgebra.basis Z ℤ) (MonoidAlgebra.basis Z ℤ)
       (ofMulAction ℤ Δ Z g⁻¹))ᵀ.kronecker (T g)).map (algebraMap ℤ ℝ) = toMatrix e_γ e_γ Φ := by
     ext ⟨⟩ ⟨⟩
-    simp [e_γ, Φ, mul_comm, hγ, basis, Finsupp.single_apply, eq_inv_smul_iff, eq_comm,
+    simp [e_γ, Φ, hγ, basis, Finsupp.single_apply, eq_inv_smul_iff, eq_comm,
       Matrix.sum_apply, toMatrix_apply]
   have : Module.Finite ℝ (L →ₗ[ℤ] ℝ) := Module.Finite.of_basis γ
   rw [h_mat_b, h_mat_γ, Φ.charpoly_toMatrix, Φ.charpoly_toMatrix]

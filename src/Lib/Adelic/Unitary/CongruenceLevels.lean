@@ -278,7 +278,7 @@ def levelOf.reduction (w : ι → FinPlace E) (H : Subgroup (∀ i : ι, GL n (R
 lemma inf_trivialOn_le_levelOf : stdLevel E n ⊓ trivialOn n (Set.range w) ≤ levelOf w H :=
   -- An element of the left side has component `1` at each `w i`, so it reduces to `1 ∈ H`.
   fun _ ⟨hg, h_trivial⟩ ↦ mem_levelOf.2 ⟨hg, H.ker_le_comap _ <| funext fun i ↦
-    reduceAt_eq_one_of_atPlace (by simp_all [trivialOn])⟩
+    reduceAt_eq_one_of_atPlace (by simp_all)⟩
 
 /-- If the integer a lies in every w_i, the principal level of a is contained in
 `levelOf w H`. -/
@@ -405,7 +405,7 @@ lemma dvd_iff_reduceAt_eq_zero
         ← WithZero.exp_add]
     · -- here `v_u(a) = 1`, and `y` is integral
       simp [ha, u.valuation_of_algebraMap, u.intValuation_eq_one_iff.2 ha, mem_Ô.1 y.2]
-  simp [exists_eq_mul_iff_v_le, reduceAt_eq_zero, h_local, dvd_def, Subtype.ext_iff]
+  simp [exists_eq_mul_iff_v_le, h_local, dvd_def, Subtype.ext_iff]
 
 /-- For distinct places w_i, an integer x of E lies in their product if and only if it lies in
 each w_i. -/

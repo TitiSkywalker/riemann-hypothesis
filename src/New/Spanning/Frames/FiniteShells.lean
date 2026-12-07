@@ -412,7 +412,7 @@ theorem exists_unit_formIntegrandL1Norm_sq_le {F : PlaceData ι T (m + 1)} (Z : 
       exists_unit_common_divisor ξ β
     have hψ (z : A) (hz : z ∈ Γ.ofSize (200 * 𝔰.n ^ 2)) : P.ψ (ξ * z) = P.ψ (η * z) := by
       have hβz : P.ψ (c * (β * z)) = 1 := by
-        simpa [mul_comm] using (self_dual (β * z)).2 hz c hc
+        simpa using (self_dual (β * z)).2 hz c hc
       rw [hη, add_mul, P.ψ.map_add_eq_mul, mul_assoc, hβz, mul_one]
     have hwξ : ξ * (η⁻¹ * β).val ∈ integers := by simpa [mul_assoc] using mul_mem hξη hβ
     refine ⟨η, η⁻¹ * β, hηβ, hwξ, hξη,

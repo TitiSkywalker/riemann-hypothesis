@@ -515,7 +515,7 @@ lemma LValueData.fitsParams_descentPair (X : LValueData E n) : X.descentPair.Fit
       ParamsCorrespond X.descentPair.detExp (-X.rowLength ·) 0 X.descentPair.paramV 1 1 :=
     (X.isHCParam_zero.paramsCorrespond_iff X.isLiftWeight).2 X.descentPair.isHCParam_paramV
   have h_detExp : (fun _ : InfinitePlace E ↦ (Exchange.negCount X.descentPair.signs : ℤ)) =
-      X.descentPair.detExp := by simp [funext_iff, DescentPair.detExp, Exchange.negCount]
+      X.descentPair.detExp := by simp [funext_iff, DescentPair.detExp]
   -- The other conditions are clear on a line (only columns of height `1` occur).
   exact
     { paramsCorrespond := by simpa [← h_detExp] using h_correspond
@@ -693,10 +693,10 @@ lemma LValueData.map_pairWeilFinite_blockDatum {P : Parameters} {s : ℕ} {n : T
   let χY : ℂ :=
     pairChar (s := 1) (s' := 1) Y.descentPair.charW Y.descentPair.charV
       ((1, g * scalarFin Unit z⁻¹), 1, h)
-  have hχX : χX = (X.descentPair.charV.val u : ℂ)⁻¹ := by simp [χX, DescentPair.charW, u]
+  have hχX : χX = (X.descentPair.charV.val u : ℂ)⁻¹ := by simp [χX, u]
   have hχY : χY = (Y.descentPair.charV.val u * Y.descentPair.charV.val v : ℂ)⁻¹ := by
     simp only [χY, pairChar_apply, ← one_mk_mul_one_mk g, map_mul]
-    simp [DescentPair.charW, u, v]
+    simp [u, v]
   have h_char : σ χX * multiplierRatio σ g' = Y.descentPair.charV.val v * χY := by
     have h_ratio_ne : multiplierRatio σ g' ≠ 0 := by simp [h_ratio]
     rw [hχX, hχY, map_inv₀, h_charV_conj]

@@ -300,7 +300,7 @@ lemma jump_extensionRep_le [Module.Finite R T] {γ : R →ₐ[ℤ_[p]] ℂ_[p]} 
     rw [← sub_eq_zero, ← map_sub, h_diff, h_vanish]
   -- Near `1`, `f y` is therefore fixed by the twisted Galois action of weight `u`.
   have h_twist : ∀ᶠ g : Γ in nearOne Γ, (cyclotomicGp (toGp g) ^ (-u)).val • toGp g • f.val y =
-      f.val y := (f.prop y).mono fun g hg ↦ by simpa using hg.symm.trans (h_fix g)
+      f.val y := (f.prop y).mono fun g hg ↦ hg.symm.trans (h_fix g)
   exact tate_eq_zero_of_cyclotomicGp_twist (neg_ne_zero.2 hu)
     (nhds_one_le_map_nearOne Γ (h_twist.mono fun g hg ↦ by simpa using hg))
 

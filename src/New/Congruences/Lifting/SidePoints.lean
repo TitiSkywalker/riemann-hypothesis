@@ -783,7 +783,7 @@ lemma phi_pow_smul_mem_pointsOver (hw : w ∈ S.pointsOver c (i.stepBack l) e o 
     φ ^ l • w ∈ S.pointsOver c i e (shiftedOrders l 0 o) (shiftedOrders l 1 o') := by
   have ⟨w_mem, pr_w, w_exp, _⟩ := hw
   refine ⟨phi_pow_smul_mem_kisinLoc w_mem, ?_, phi_pow_smul_mem_withOrders w_exp, fun g ↦ ?_⟩
-  · simp [pr_w, smul_comm, phi_pow_smul_constantAt, Perm.coe_inv]
+  · simp [pr_w, smul_comm, phi_pow_smul_constantAt]
   -- `g • w - w` is divisible by `k.zTau`, and `φ ^ l • k.zTau` vanishes at the levels `a < l`,
   -- which raises the order there from `0` to `1`
   have quot : φ ^ l • k.zTauUnit⁻¹ • (g • w - w) ∈

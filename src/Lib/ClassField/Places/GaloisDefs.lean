@@ -142,7 +142,7 @@ lemma smul_eq_comap : g • A = A.comap (toRingHom Γ Ω g⁻¹) :=
 
 lemma conj_mem_decompGroup_smul (hσ : σ ∈ decompGroup Γ A) :
     g * σ * g⁻¹ ∈ decompGroup Γ (g • A) := by
-  simp [mem_stabilizer_iff, mul_smul, mem_stabilizer_iff.mp hσ]
+  simp [mul_smul, mem_stabilizer_iff.mp hσ]
 
 lemma isEquiv_comap : (comap A' j).valuation.IsEquiv (A'.valuation.comap j) :=
   Valuation.isEquiv_of_val_le_one fun {x} ↦ by

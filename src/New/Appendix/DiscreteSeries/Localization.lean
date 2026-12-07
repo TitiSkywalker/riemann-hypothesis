@@ -241,10 +241,10 @@ lemma exists_unitary_sub_one_eq_inclMatrix {u : Matrix X X ℂ} {Y : Type} [Fint
     ∃ s : USign ε, (s : Matrix n n ℂ) - 1 =
       inclMatrix ℂ (f ∘ .inl) * (u - 1) * (inclMatrix ℂ (f ∘ .inl))ᴴ := by
   set Q : Matrix n X ℂ := inclMatrix ℂ (f ∘ .inl) with hQ
-  have hQ_iso : Qᴴ * Q = 1 := by ext; simp [hQ, inclMatrix, Matrix.mul_apply, one_apply, eq_comm]
+  have hQ_iso : Qᴴ * Q = 1 := by ext; simp [hQ, inclMatrix, Matrix.mul_apply, one_apply]
   have hQ_sgn : signMatrix ε * Q = Q := by
     ext i x
-    by_cases hi : i = f (.inl x) <;> simp [hQ, inclMatrix, signMatrix, one_apply, hε, hi]
+    by_cases hi : i = f (.inl x) <;> simp [hQ, inclMatrix, signMatrix, hε, hi]
   have hQ_sgn' : Qᴴ * signMatrix ε = Qᴴ := by
     rw [← conjTranspose_signMatrix, ← conjTranspose_mul, hQ_sgn]
   have h_expand : (uᴴ - 1) + (u - 1) + (uᴴ - 1) * (u - 1) = uᴴ * u - 1 := by noncomm_ring
@@ -254,7 +254,7 @@ lemma exists_unitary_sub_one_eq_inclMatrix {u : Matrix X X ℂ} {Y : Type} [Fint
   calc (1 + Q * (u - 1) * Qᴴ)ᴴ * signMatrix ε * (1 + Q * (u - 1) * Qᴴ)
       = signMatrix ε + Q * (uᴴ - 1) * (Qᴴ * signMatrix ε) + signMatrix ε * Q * (u - 1) * Qᴴ +
           Q * (uᴴ - 1) * (Qᴴ * (signMatrix ε * Q)) * (u - 1) * Qᴴ := by
-        simp [Matrix.add_mul, Matrix.mul_add, Matrix.mul_assoc, add_assoc, add_left_comm]
+        simp [Matrix.add_mul, Matrix.mul_add, Matrix.mul_assoc, add_assoc]
     _ = signMatrix ε + Q * ((uᴴ - 1) + (u - 1) + (uᴴ - 1) * (u - 1)) * Qᴴ := by
         simp [hQ_sgn, hQ_sgn', hQ_iso, Matrix.add_mul, Matrix.mul_add, Matrix.mul_assoc, add_assoc]
     _ = signMatrix ε := by simp [h_expand, hu]
@@ -398,7 +398,7 @@ lemma apply_eq_zero_of_sub_one_eq_inclMatrix {α : Type*} {f : n → α} {c : α
     (hA : A - 1 = inclMatrix ℂ σ * (u * (inclMatrix ℂ σ)ᴴ)) {i j : n} (hij : f i ≠ f j) :
     A i j = 0 := by
   have h_outside : i ∉ range σ ∨ j ∉ range σ := by grind
-  calc A i j = (A - 1) i j := by simp [show i ≠ j by grind]
+  calc A i j = (A - 1) i j := by simp [show i ≠ j by tauto]
     _ = 0 := by rw [hA, inclMatrix_mul_mul_conjTranspose_apply_eq_zero u h_outside]
 
 omit [DecidableEq X] in
@@ -510,8 +510,7 @@ lemma conjTranspose_blockDiagPart_mul_blockDiagPart (g : USign ε) :
     rw [hg', ← mul_assoc, ← mul_assoc, mem_U.1 g.2, signMatrix_mul_self]
   have h_left : g'ᴴ * (g : Matrix n n ℂ) = 1 := by simpa using congrArg conjTranspose h_right
   simp only [noncompactPart, blockDiagPart_eq, ← hg', conjTranspose_sub, conjTranspose_smul,
-    conjTranspose_add, star_inv₀, star_ofNat, mul_add, add_mul, mul_sub, sub_mul, smul_add,
-    smul_mul_assoc, mul_smul_comm, h_left, h_right]
+    conjTranspose_add, star_inv₀, star_ofNat, mul_add, add_mul, mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, h_left, h_right]
   module
 
 /-- Let the doubled Harish-Chandra parameter `l : HCParam ε` satisfy `l.HasLargeGap h`, i.e. have

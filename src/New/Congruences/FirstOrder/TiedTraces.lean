@@ -377,7 +377,7 @@ lemma exists_indicator_isCongruent (hN : IsGalRepTwist N a)
   let A : D.heckeAlgebra L := 1 - ∏ y : Cong, (1 - inv y • sepProd)
   have A_apply (x : D.Eigensystem L) :
       A.1 x = 1 - ∏ y : Cong, (1 - (sepProd.1 y.1)⁻¹ * sepProd.1 x) := by
-    simp [A, inv]
+    simp [A]
     rfl
   refine ⟨A, fun x hx ↦ ?_, fun x hx ↦ by simp [A_apply, h_zero x hx]⟩
   rw [A_apply, prod_eq_zero (mem_univ (⟨x, hx⟩ : Cong))
@@ -522,7 +522,7 @@ lemma tameTrace_smul_eq_diamond_sub_one (hQ : ∀ j : J, D.IsOffLevel ![] (Q.pla
   have killed : aeval (x.1.galRep γ).1 (X - C (ιℓ (ψ 1))) = 0 :=
     compat.aeval_inertia_eq_zero _ fun i ↦ by simp [← Units.coe_prod, P.ind_tameUnit]
   have scalar : (N x.1 γ).1 = ιℓ (ψ 1) • 1 := by
-    simpa [hN.coe_apply, ha, γ, θ, sub_eq_zero, Algebra.algebraMap_eq_smul_one] using killed
+    simpa [hN.coe_apply, ha, γ, sub_eq_zero, Algebra.algebraMap_eq_smul_one] using killed
   have trace_eq : (tameTrace Q hN j p g).1 x =
       (ιℓ (ψ 1) - 1) * (traceElement hN p θ.frob g : D.heckeAlgebra Q.place).1 x := by
     simp [tameTrace, traceElement, scalar, sub_mul, θ, γ]

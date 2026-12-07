@@ -235,7 +235,7 @@ lemma _root_.New.IsValuationPair.exists_firstCols_iff (hO : IsValuationPair O) :
   -- The square factor `D` is primitive, so it is an element `g` of `GL b O`.
   obtain ⟨g, hg, rfl⟩ := isPrimitiveMatrix_iff.1 ((isPrimitiveMatrix_firstCols e hk).mul_iff.1 hy)
   -- The factor `g` is absorbed into the basis.
-  exact (exists_mul_eq_firstCols_iff e (inv_mem hg)).1 ⟨k, hk, by simp [Matrix.mul_assoc]⟩
+  exact (exists_mul_eq_firstCols_iff e (inv_mem hg)).1 ⟨k, hk, by simp⟩
 
 end Blocks
 

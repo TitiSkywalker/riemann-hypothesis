@@ -77,7 +77,7 @@ lemma frameAt_homTarget :
   have h_inv : (adaptedTargetBasis W)⁻¹.val = 1 ⊗ₖ W.dualFrame.valᵀ := rfl
   have h_dual : W.x.valᵀ * W.dualFrame.valᵀᴴ = stdForm E s := by
     have h_pair : W.dualFrame.valᴴ * W.x.val = stdForm E s := by
-      simp [dualFrame, Matrix.mul_assoc]
+      simp [dualFrame]
     rw [conjTranspose_transpose_eq_transpose_conjTranspose, ← transpose_mul, h_pair, stdForm,
       diagonal_transpose]
   rw [Splitting.frameAt, h_l, homTarget_kAdelic, homTarget_iAdelic, h_basis, h_inv,
@@ -147,7 +147,7 @@ lemma lineTermReal_true_eq_realTargetZeroTerm [IsBaseAdapted A] [IsBaseAdapted X
   -- zero term.
   have h_zero (f : 𝒮 (W'.hom V')) :
       D.zeroTerm f = (X.homTarget W).zeroTerm ((A.homSource V').zeroTerm f) := by
-    simpa [lineTerm, homSlice, slice_zero, matrixToVec_zero, ← Pi.zero_def] using
+    simpa [lineTerm, homSlice, slice_zero, matrixToVec_zero] using
       congr_arg (· f) (lineTerm_eq_slice A X true 0).symm
   -- The zero term of a datum with the vacuum as real part has the vacuum as real part.
   have h_vac : (A.homSource V').zeroTerm ((W'.hom V').projReal f) =
@@ -302,7 +302,7 @@ lemma exists_realTargetZeroTerm_realPairWeil [IsBaseAdapted X] (hn : 2 ∣ card 
     refine Matrix.ext fun i j ↦ Prod.ext (funext fun w ↦ ?_) ?_
     · simpa [m, mul_apply, Prod.fst_sum, G.adeleMatrix_fst, mulVec, dotProduct, lineVector,
         mul_comm] using congrFun (hg w) i
-    · simp [m, mul_apply, Prod.snd_sum, G.adeleMatrix_snd, one_apply]
+    · simp [m, mul_apply, Prod.snd_sum, one_apply]
   obtain ⟨h, h_block⟩ : ∃ h : GInf E t,
       X.iCoord * (G.adeleMatrix ((g, 1) : G E t') * X.iAdelic) = G.adeleMatrix ((h, 1) : G E t) :=
     exists_real_block_of_actsOnFrame X h_frame
@@ -314,7 +314,7 @@ lemma exists_realTargetZeroTerm_realPairWeil [IsBaseAdapted X] (hn : 2 ∣ card 
     have h_div : (divStar m.det : 𝔸 E).1 w = u w ^ (2 : ℤ) := by
       have h_inv : a⁻¹.val w = (a.val w)⁻¹ := eq_inv_of_mul_eq_one_left (congrFun a.inv_mul w)
       have h_quotient : (divStar m.det : 𝔸 E).1 w = a.val w / starRingEnd ℂ (a.val w) := by
-        simp [coe_divStar, m, div_eq_mul_inv, ← map_inv]
+        simp [coe_divStar, m, div_eq_mul_inv]
       rw [h_quotient, zpow_two, div_mul_div_comm, ← sq (‖a.val w‖ : ℂ), ← Complex.mul_conj',
         mul_div_mul_left _ _ (piUnits_val_apply_ne_zero a w)]
     calc (g w : Matrix r' r' ℂ).det = (G.det ((g, 1) : G E t') : 𝔸 E).1 w := by rw [det_fst]

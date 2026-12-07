@@ -222,6 +222,6 @@ lemma theta_boxProd [DecidableEq n₂] {e : n₁ ⊕ n₂ ≃ n} (hs : s ∘ e =
     simp [← e.prod_comp, h_sign]
   have h_forms : .postcomp (𝒮 V₂) V.θ ∘L V.boxProd hs = .smulRight V₁.θ V₂.θ :=
     V₁.ext_of_vacElem g₁ fun y₁ ↦ V₂.ext_of_vacElem g₂ (h_vac y₁)
-  simpa using DFunLike.congr_fun (DFunLike.congr_fun h_forms f₁) f₂
+  exact DFunLike.congr_fun (DFunLike.congr_fun h_forms f₁) f₂
 
 end New.Space

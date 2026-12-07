@@ -147,7 +147,7 @@ lemma New.jet_subst_linearSeries {ι κ R : Type} [CommRing R] [Fintype ι] [Fin
       rw [constantCoeff_subst hM, finsum_eq_single _ 0 fun d hd ↦ ?_]
       · simp
       obtain ⟨i, hi⟩ : ∃ i : ι, d i ≠ 0 := Finsupp.ne_iff.1 hd
-      simp [Finsupp.prod_fintype, prod_eq_zero (mem_univ i), hi]
+      simp [prod_eq_zero (mem_univ i), hi]
     simp [jet_eq_sum, h_const]
   | add P Q hP hQ => simp [hP, hQ]
   | mul_X P k hP =>

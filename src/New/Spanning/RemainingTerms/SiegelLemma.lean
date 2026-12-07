@@ -394,7 +394,7 @@ lemma genIndex_sq_mul_abs_norm_eq [HasPrimitiveRoot5040 E] (u : Gf E κ) {t s : 
       rw [Matrix.mul_one, conjTranspose_fromCols_eq_fromRows_conjTranspose, fromRows_mul_fromCols]
       simp [fromBlocks_add]
     rw [h_index, h_block] at h_jacobi
-    simpa [w, Matrix.mul_assoc] using h_jacobi
+    simpa [w] using h_jacobi
   have h_conj : wᴴ * w = a.valᴴ * finAdeleMatrix (yᴴ * y) * a.val := by
     simp [w, finAdeleMatrix_conjTranspose, Matrix.mul_assoc]
   rw [h_gram, h_gram, h_conj, det_mul, det_mul, det_conjTranspose] at h_disc
@@ -621,7 +621,7 @@ lemma exists_inv_sublatticeDiscriminant_pow_le_prod (u : Gf E κ) {T : Submodule
       rw [inv_eq_one_div]
       exact div_le_of_le_mul₀ (by positivity) (by positivity)
         (by rwa [div_mul_eq_mul_div, one_le_div (by positivity)])
-    _ = _ := by simp [P, field, prod_pow, prod_mul_distrib]
+    _ = _ := by simp [field, prod_pow, prod_mul_distrib]
 
 /-- The height zeta function of the subspaces of codimension `s` converges at `k + 1`, `k = #κ`.
 Then `∑ (d T)⁻¹ ^ (k + 1) ≤ (200 f k rd) ^ (f (k + 1) s)`, the sum over all subspaces `T` of `E^κ`

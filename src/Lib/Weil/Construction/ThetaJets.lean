@@ -230,7 +230,7 @@ lemma entireTheta_translate_finiteImage (V : Space E n ε)
     -- Unfolded, both sides are exponentials; the exponents agree as polynomials in the four
     -- inner products of `y` and `r`.
     simp [IsStd.signs_eq_one (V := V), hB, realHeisenberg, realVac, signMatrix, ← exp_add,
-      ← exp_sub, ← exp_neg, dotProduct_add, add_dotProduct, mul_comm, fieldEq]
+      ← exp_sub, ← exp_neg, dotProduct_add, add_dotProduct, fieldEq]
     ring_nf
   rw [thetaShift_apply, entireTheta, entireTheta, h_translate, h_period]
   linear_combination -(f ((adelicSum E ε).equiv (y, z))) * h_exp
@@ -240,7 +240,7 @@ lemma entireTheta_translate_finiteImage (V : Space E n ε)
 omit [Fintype n] [DecidableEq n] in
 lemma realImage_smul_apply (c : E) (p : InfinitePlace E × n) :
     realImage (c • γ) p = Φ p.1 c * realImage γ p := by
-  simp [realImage, realCoord, val_scaleIdele_fst, fieldEq]
+  simp [realImage, realCoord, fieldEq]
 
 omit [Fintype n] [DecidableEq n] in
 lemma finiteImage_smul_apply (c : E) (j : n) :

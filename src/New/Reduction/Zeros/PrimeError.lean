@@ -111,7 +111,7 @@ lemma sum_vonMangoldt_div_le (N : ℕ) : ∑ n ∈ Ioc 0 N, vonMangoldt n / n �
     _ = 2 * ∑ n ∈ Ioc 0 N, Real.log n := by
         simp only [mul_left_comm _ (2 : ℝ), ← mul_sum, ← sum_Ioc_mul_zeta_eq_sum,
           vonMangoldt_mul_zeta, log_apply]
-    _ ≤ 2 * ∑ _n ∈ Ioc 0 N, Real.log N := by gcongr with n hn <;> simp_all [mem_Ioc]
+    _ ≤ 2 * ∑ _n ∈ Ioc 0 N, Real.log N := by gcongr with n hn <;> simp_all
     _ = N * (2 * Real.log N) := by simp [mul_left_comm]
 
 /-- Growth of the partial sums. Let `d` be a prime, `q` any natural number, and
@@ -240,12 +240,12 @@ lemma LSeries_lambdaKResidueClass {s : ℂ} (hs : 2 < s.re) (r : ℕ) :
   have h_subst (v : ℝ) :
       rexp v • ((∑ k ∈ Icc 1 ⌊rexp v⌋₊, f k) * (rexp v : ℂ) ^ (-(s + r - 1 + 1))) =
         lambdaKSum d q r (rexp v) * cexp ((1 - s) * v) := by
-    simp [f, lambdaKSum, field, cpow_add, cpow_neg, sub_mul, Complex.exp_sub, cpow_def _ s,
+    simp [lambdaKSum, field, cpow_add, cpow_neg, sub_mul, Complex.exp_sub, cpow_def _ s,
       Complex.log_exp, mul_comm s, le_of_lt, pi_pos]
   calc
     LSeries (fun n : ℕ ↦ lambdaKResidueClass d q n) s = LSeries f (s + r - 1) := by
       refine tsum_congr fun n ↦ ?_
-      obtain rfl | hn := eq_or_ne n 0 <;> simp [f, cpow_sub, cpow_add, field, *]
+      obtain rfl | hn := eq_or_ne n 0 <;> simp [cpow_sub, cpow_add, field, *]
     _ = (s + r - 1) * ∫ t in .Ioi (1 : ℝ), (∑ k ∈ Icc 1 ⌊t⌋₊, f k) * t ^ (-(s + r - 1 + 1)) :=
       LSeries_eq_mul_integral' f (by positivity) h_re h_sum
     _ = (s + r - 1) * ∫ v : ℝ in .Ioi 0, lambdaKSum d q r (rexp v) * cexp ((1 - s) * v) := by
@@ -307,7 +307,7 @@ lemma integral_primeRemainder (hd : d ≠ 2) (h_cop : q.Coprime d) {s : ℂ} (hs
     .of_integral_ne_zero (by simp [hP_val, k.factorial_ne_zero, hs_sub_ne])
   have h_split (v : ℝ) : primeRemainder d q (rexp v) * cexp ((1 - s) * v) =
       F 0 v - F 1 v - (φ q : ℂ)⁻¹ * P 1 v - c * P 0 v := by
-    simp [F, P, c, primeRemainder, field]
+    simp [F, c, primeRemainder, field]
   have h_integral : ∫ v : ℝ in Set.Ioi 0, primeRemainder d q (rexp v) * cexp ((1 - s) * v) =
       (∫ v in Set.Ioi 0, F 0 v) - (∫ v in Set.Ioi 0, F 1 v) -
         (φ q : ℂ)⁻¹ * (∫ v in Set.Ioi 0, P 1 v) - c * ∫ v in Set.Ioi 0, P 0 v := by

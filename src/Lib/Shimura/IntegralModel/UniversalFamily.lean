@@ -659,7 +659,7 @@ lemma fibrePower_ext_iff {t t' : T ⟶ (X.fibrePower κ).left} :
   -- their projections agree.
   have h_over :
       (homMk t h_hom : Over.mk (t' ≫ (X.fibrePower κ).hom) ⟶ X.fibrePower κ) = homMk t' :=
-    Pi.hom_ext _ _ fun i ↦ OverMorphism.ext (by simpa using h_proj i)
+    Pi.hom_ext _ _ fun i ↦ OverMorphism.ext (h_proj i)
   exact congrArg (fun f ↦ f.left) h_over
 
 variable {t : Spec ⟨O⟩ ⟶ (X.fibrePower (NonzeroTorsion 𝔪 D.Index ⊕ Fin ν)).left}

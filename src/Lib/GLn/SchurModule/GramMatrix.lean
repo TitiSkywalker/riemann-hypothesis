@@ -114,10 +114,10 @@ lemma weylGram_mul_fockPairing :
     refine ext_iff_mulVec.2 fun ξ ↦ funext fun k ↦ ?_
     have h_expand : rowSubst g (nablaBasis ℂ n κ k) =
         ∑ j : WeylIndexFamily n κ, schur κ g k j • nablaBasis ℂ n κ j := by
-      simp [← sum_schur_smul_nablaBasis FitsRanks.refl, detPow]
+      simp [detPow]
     calc ((T * schur κ g) *ᵥ ξ) k
       _ = fockPairing ℂ (rowSubst (fun τ : Φ ↦ (g τ)ᵀ) (toPoly n κ ξ)) (nablaBasis ℂ n κ k) := by
-        simp [← mulVec_mulVec, hT, toPoly_schur FitsRanks.refl, detPow]
+        simp [← mulVec_mulVec, hT, detPow]
       _ = fockPairing ℂ (toPoly n κ ξ) (rowSubst g (nablaBasis ℂ n κ k)) :=
         fockPairing_rowSubst _ _ _
       _ = ((schur κ g * T) *ᵥ ξ) k := by
@@ -334,7 +334,7 @@ lemma weylNormSq_weylEval_permArray (e : ∀ τ : Φ, n τ ≃ Fin (rankAt n τ)
     rw [star_weylEval]
     congr 1
     ext x
-    simp [hy_def, permArray, apply_ite]
+    simp [hy_def, permArray]
   have h_form : star (weylEval n κ y) ⬝ᵥ weylGramOver *ᵥ weylEval n κ y = 1 := by
     rw [h_star, ← eval_toPoly, toPoly_weylEval]
     exact eval_weylKernel_permArray e
@@ -389,7 +389,7 @@ lemma exists_tightFrame : ∃ η : ColumnFilling n κ → WeylIndexFamily n κ �
       rw [← fillingMatrix_transpose_mul_self, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose]
     have h_single : w T * w T ≤ w ⬝ᵥ w :=
       Finset.single_le_sum (fun S _ ↦ mul_self_nonneg (w S)) (Finset.mem_univ T)
-    have h_le : η T ⬝ᵥ weylGram n κ *ᵥ η T ≤ hk ^ 2 := by nlinarith [sq_nonneg (hk - w T)]
+    have h_le : η T ⬝ᵥ weylGram n κ *ᵥ η T ≤ hk ^ 2 := by linarith [sq_nonneg (hk - w T)]
     simpa [weylNormSq, dotProduct, mulVec] using (Int.cast_le (R := ℝ)).2 h_le
 
 omit [DecidableEq Φ] [∀ τ : Φ, DecidableEq (n τ)] in

@@ -236,7 +236,7 @@ lemma exists_isFullMark (hp_lt : p < D.x₁) (h_exceptional : D.IsExceptional p)
   · exact
       { star_notMem := by grind [star_star]
         isExceptional := h_exceptional
-        induced_by_aPlace := by grind
+        induced_by_aPlace := by aesop
         isSmallNonsplit := ⟨hp_lt, by simp [h_exceptional.chiK_eq_neg_one]⟩ }
   -- As `o₀` is odd, `-p ^ o₀ * τ` is an a-place that induces the conjugate prime.
   have h_aPlace : D.placeOfInt (-p ^ D.o₀ p) * τ ∈ D.aPlaces :=
@@ -356,7 +356,7 @@ lemma IsMarked.notMem_bPlaces (h : D.IsMarked Λ) (σ : D.Φ)
   -- Modulo `q₀` an a-place has class `1` and a b-place has class `-1`, so `(-p) ^ i ≡ -1`.
   set c : (ZMod P.q₀)ˣ := P.placeClass (P.q₀.dvd_mul_right _) (D.placeOfInt (-p))
   have h_neg : -c ^ i = 1 := by
-    simpa [aPlaces, placeClass_of_mem_bPlaces, h_bPlace, c] using h_aPlace
+    simpa [aPlaces, placeClass_of_mem_bPlaces, h_bPlace] using h_aPlace
   -- Raising this to the odd order `o₀` of `-p` gives `1 ≡ -1` modulo `q₀`.
   have h_order : c ^ D.o₀ p = 1 := by rw [o₀, pow_orderOf_eq_one]
   have h_eq : (1 : (ZMod P.q₀)ˣ) = -1 :=
@@ -463,7 +463,7 @@ lemma IsMarked.maxCompactAt_le_levelX (h : D.IsMarked Λ) (hl : l ∈ Λ) :
     refine inf_supportedOn_le_principalLevel fun w hw ↦ ?_
     obtain rfl : w = l := hw
     exact ⟨h_notMem w (h.natCast_mem_asIdeal hl),
-      h_notMem (star w) (by simpa [mem_star_place] using h.natCast_mem_asIdeal hl)⟩
+      h_notMem (star w) (by simpa using h.natCast_mem_asIdeal hl)⟩
   exact h_le.trans (D.principalLevel_le_levelX 0)
 
 /-- The operator `p ^ A_𝔩 • T_{𝔩,𝔯}` on `D.SourceForm`, as an endomorphism over `embValRing`; here

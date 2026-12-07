@@ -108,7 +108,7 @@ lemma surjective_doubleCoset_mk_mul :
     (eq ..).1 (out_eq' ..).symm
   lift k to K using hk
   obtain ⟨l, h_out'⟩ := QuotientGroup.mk_out_eq_mul (K'.subgroupOf K) k⁻¹
-  exact ⟨(mk Γ K g, ↑k⁻¹), ((eq ..).2 ⟨γ, hγ, l, l.2, by simp [h_out, h_out', mul_assoc]⟩).symm⟩
+  exact ⟨(mk Γ K g, ↑k⁻¹), ((eq ..).2 ⟨γ, hγ, l, l.2, by simp [h_out, h_out']⟩).symm⟩
 
 /-- The set of left Γ-invariant functions G → W whose stabiliser under right translation is open. -/
 def smoothInvariants : Set (G → W) :=

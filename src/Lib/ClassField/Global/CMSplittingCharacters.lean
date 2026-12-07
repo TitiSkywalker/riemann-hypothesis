@@ -468,8 +468,7 @@ lemma isRealTimesNorm_of_finPart_eq_one [SplittingChar E] {r : (𝔸 E)ˣ} (hr :
   -- Some `b ∈ E^×` fixed by conjugation has these signs, and `r / b` is `v v̄` for the idele `v`
   -- with the square roots of the positive reals `r_w / b_w` at infinity.
   have h_real (w : InfinitePlace E) : (((r : 𝔸 E).1 w).re : ℂ) = (r : 𝔸 E).1 w := by
-    have h_conj : conj ((r : 𝔸 E).1 w) = (r : 𝔸 E).1 w := by
-      simpa using congrFun (congrArg (fun y : (𝔸 E)ˣ ↦ (y : 𝔸 E).1) hr) w
+    have h_conj : conj ((r : 𝔸 E).1 w) = (r : 𝔸 E).1 w := congrFun (congrArg (fun y : (𝔸 E)ˣ ↦ (y : 𝔸 E).1) hr) w
     exact conj_eq_iff_re.mp h_conj
   obtain ⟨s, h_prod, h_r_sign⟩ := exists_signs_of_upsilon_eq_one h_real hr_fin h_one
   -- some `b ∈ E^×` has the signs `s`, and `b u ū = 1` for a finite idele `u`
@@ -533,7 +532,7 @@ lemma isRealTimesNorm_of_upsilon_eq_one [SplittingChar E] {x : (𝔸 E)ˣ} (hx :
     _ = (b * a).map (toAdele (E := E)) * (ρ * ζ * star (ρ * ζ)) := by
       rw [h_r]
       apply Units.ext
-      simp only [y, Units.val_mul, Units.coe_map, MonoidHom.coe_ofClass, Units.coe_star, map_mul,
+      simp only [y, Units.val_mul, Units.coe_map, Units.coe_star, map_mul,
         star_mul']
       ring
 

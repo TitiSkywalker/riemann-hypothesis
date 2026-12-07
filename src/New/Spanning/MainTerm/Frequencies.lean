@@ -137,7 +137,7 @@ lemma norm_sub_lt_one_of_squareIndex_eq {z w : ℂ} (h_index : squareIndex z = s
     have h_double : |2 * a - 2 * b| < 1 := Int.abs_sub_lt_one_of_floor_eq_floor h_floor
     rw [← mul_sub, abs_mul, abs_two] at h_double
     linarith
-  exact norm_lt_one_of_abs_lt (by simpa using h_half h_re) (by simpa using h_half h_im)
+  exact norm_lt_one_of_abs_lt (h_half h_re) (h_half h_im)
 
 /-- The corner `squareCorner m = m.1 / 2 + (m.2 / 2) * I` lies in the square with index `m`, where
 `squareIndex z = (⌊2 * z.re⌋, ⌊2 * z.im⌋)`. -/

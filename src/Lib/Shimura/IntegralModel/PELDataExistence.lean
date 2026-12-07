@@ -160,9 +160,9 @@ lemma exists_star_eq_neg_and_im_pos {E : Type} [Field E] [CMBase E]
   · -- The terms in `z - star z` agree; what is left follows from `c s + μ a = 1` and `γ ^ 2 = -1`.
     have h_one_E : ((c • (s : F) + algebraMap (𝓞 F) F μ * a : F) : E) = 1 := by
       rw [h_one, OneMemClass.coe_one]
-    have hγ_sq_E : (γ : E) * γ = -1 := by simpa using congrArg (algebraMap (𝓞 E) E) hγ_sq
+    have hγ_sq_E : (γ : E) * γ = -1 := congrArg (algebraMap (𝓞 E) E) hγ_sq
     linear_combination (norm := skip) h_one_E - ((μ • a : F) : E) * hγ_sq_E
-    simp [smul_def, mul_sub, sub_eq_zero]
+    simp [smul_def, sub_eq_zero]
     ring!
 
 /-- For an embedding `σ` of `E ⊇ QuadField d`, some CM type picks `σ` at its base place and, at

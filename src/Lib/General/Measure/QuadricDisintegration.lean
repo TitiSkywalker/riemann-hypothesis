@@ -544,7 +544,7 @@ lemma lintegral_form_eq_lintegral_flatChart (hT : Tᴴ = T)
   have h_point (b a : skewAdjoint A) : ![s b (scale a), t] ⊕ᵥ w = flatChart T b ((t, w), a) := by
     have h_coord : s b (scale a) =
         (star t.val)⁻¹ʳ * element * (skewUnit⁻¹.val * b - star w ⬝ᵥ T *ᵥ w) + t * a := by
-      simp only [s, starInv, shift, scale, ← coe_star, inverse_unit, star_inv, val_mul]
+      simp only [s, starInv, shift, scale, ← coe_star, inverse_unit, val_mul]
       linear_combination t * a * Units.inv_mul (star t)
     rw [h_coord, flatChart]
   have h_scale : skewMeasure.map scale = (P.modulus ↑(t * star t) ^ (2⁻¹ : ℝ))⁻¹ • skewMeasure := by

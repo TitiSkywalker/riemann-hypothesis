@@ -312,7 +312,7 @@ lemma exists_forall_diagonalPeriodForm_ne_zero :
           (fun x ↦ F (G.reindex (.refl (D.Y 0 ⊕ Unit)) D.gridSigns_true_zero.symm (.sum (x, 1)) *
             (g₀, 1))) =
         diagonalPeriodForm 1 zero_le g₀ (conjForm D.gridKernel_zero_true_eq_star y) F := by
-    simp [petersson, periodPairing]
+    simp [periodPairing]
     rfl
   exact (h_period _).trans (h_zero φ hφ)
 

@@ -382,7 +382,7 @@ lemma schrodingerAct_schrodingerAct (y y' : n → 𝔸f E) (f : (n → 𝔸f E) 
       rw [← star_mul, idem_mul_self]
     rw [ht, idem_conjClosure_eq_add_star hS]
     simp only [star_smul, star_add, star_neg, star_star, star_mul, star_half, smul_dotProduct,
-      dotProduct_smul, add_dotProduct, dotProduct_add, add_smul, smul_add, smul_eq_mul]
+      dotProduct_smul, add_dotProduct, dotProduct_add, add_smul, smul_eq_mul]
     linear_combination
       -(half * (star y' ⬝ᵥ y)) * idem_mul_self S - (half * (star y' ⬝ᵥ y)) * h_idem_star -
         (2 * half * (star y' ⬝ᵥ y)) * idem_mul_star hS +
@@ -414,7 +414,7 @@ lemma semichar_smul_schrodingerAct (y : n → 𝔸f E) (Ψ : (n → 𝔸f E) →
     -- is self-adjoint.
     rw [ht, idem_conjClosure_eq_add_star hS]
     simp only [star_smul, star_add, star_star, star_mul, star_pow, star_half, smul_dotProduct,
-      dotProduct_smul, add_dotProduct, dotProduct_add, add_smul, smul_add, smul_eq_mul]
+      dotProduct_smul, add_dotProduct, dotProduct_add, add_smul, smul_eq_mul]
     linear_combination
       (traceOneAdele * idem S * (star y ⬝ᵥ y) + idem S * (star y ⬝ᵥ x)) * two_mul_half (E := E) -
         (half * idem S * (star y ⬝ᵥ y)) * traceOneAdele_add_star (E := E) -
@@ -471,7 +471,7 @@ lemma schrodingerAct_idem (y : n → 𝔸f E) :
   -- part at `S`.
   have h_exp (x : n → 𝔸f E) :
       half * star (idem S • y) ⬝ᵥ idem S • (x + (x + idem S • y)) = 0 := by
-    simp only [star_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul]
+    simp only [star_smul, smul_dotProduct, dotProduct_smul]
     linear_combination (half * (star y ⬝ᵥ (x + (x + idem S • y)))) * idem_mul_star hS
   have h_part (x : n → 𝔸f E) : Ψ (x + idem S • y) = Ψ (x + y) := by
     rw [← hΨ.idem_smul (x + idem S • y), ← hΨ.idem_smul (x + y), smul_add, smul_add, smul_smul,
@@ -589,8 +589,7 @@ lemma _root_.New.Space.mem_range_schrodingerCombination {S : Set (FinPlace E)}
       have h_split : star (idem S • t⁻¹.val • x) ⬝ᵥ (y₂ : n → 𝔸f E) =
           star (idem S • t⁻¹.val • x) ⬝ᵥ (y₁ : n → 𝔸f E) +
             star (idem S • x) ⬝ᵥ star t⁻¹.val • (-(y₁ : n → 𝔸f E) + y₂) := by
-        simp only [star_smul, smul_dotProduct, dotProduct_smul, dotProduct_add, dotProduct_neg,
-          smul_eq_mul]
+        simp only [star_smul, smul_dotProduct, dotProduct_smul, dotProduct_add, dotProduct_neg]
         ring
       rw [h_split, map_add_eq_mul, selfDualAddChar_eq_one_of_mem h_int, mul_one]
     have h_integral_eq_sum : ∫ y in (stdLattice E n : Set (n → 𝔸f E)),
@@ -612,7 +611,7 @@ lemma _root_.New.Space.mem_range_schrodingerCombination {S : Set (FinPlace E)}
       refine fun h_mem ↦ hx ?_
       have h_t : t.val • idem S • t⁻¹.val • x ∈ stdLattice E n := smul_mem_stdLattice ht h_mem
       rwa [smul_smul, smul_smul, mul_right_comm, Units.mul_inv, one_mul] at h_t
-    simp [cosetIndicator, h_term, hx, h_not]
+    simp [h_term, hx, h_not]
 
 end IsSchwartzBruhat
 

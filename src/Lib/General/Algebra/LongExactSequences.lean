@@ -383,10 +383,10 @@ lemma Comparison.pull_hom_covariant (hS : S.ShortExact) (hS' : S'.ShortExact) {�
   constructor
   · -- τ commutes with the first maps of the complexes
     simp [covariant, pull_apply, mapExactFunctor_comp, mapExactFunctor_mk₀,
-      comp_assoc (h₂₃ := rfl), τ.comm₁₂]
+      τ.comm₁₂]
   · -- τ commutes with the second maps of the complexes
     simp [covariant, pull_apply, mapExactFunctor_comp, mapExactFunctor_mk₀,
-      comp_assoc (h₂₃ := rfl), τ.comm₂₃]
+      τ.comm₂₃]
   · -- the extension class is natural
     simp [covariant, pull_apply, mapExactFunctor_comp, mapExactFunctor_extClass,
       comp_assoc (h₂₃ := rfl), ShortExact.extClass_naturality (h₂ := hS')]

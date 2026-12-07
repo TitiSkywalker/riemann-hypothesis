@@ -156,7 +156,7 @@ theorem homSlice_zero_planeDatum (σ' : b ⊕ r' ≃ n') (v : PairFock E s' t')
       stdRowDatum σ' 𝔠.semilocalChar (y * N.dualI) w = N.stdDatum 0 w := by
     simp [h_zero w hw, IntegralFrame.stdDatum]
   simpa [localDatum, ← Pi.zero_def] using 𝔠.readsAt.homSlice_localDatum A V' (G := 0)
-    (stdRowDatum_mem σ' 𝔠.semilocalChar) 0 v fun w hw ↦ h_std w (by simpa using hw)
+    (stdRowDatum_mem σ' 𝔠.semilocalChar) 0 v fun w hw ↦ h_std w (hw)
 
 /-- A shortcut for instance search, for the Haar measures on `maxCompact E t` below. -/
 local instance : LocallyCompactSpace (maxCompact E t) := inferInstance
@@ -201,7 +201,7 @@ theorem integrable_theta_cone [IsBaseAdapted X]
         h_decay _ _ ((hφ q).trans_lt enorm_lt_top).ne
       _ ≤ _ := by grw [ENNReal.toReal_mono enorm_ne_top (hφ q), toReal_enorm]
   have h_cont : Continuous (Function.uncurry kernel) := by
-    simp only [kernel, pairTheta]
+    simp only [kernel]
     fun_prop
   -- The bound is integrable; the integrand is measurable as the kernel is continuous.
   refine ((hφ_int.comp_snd _).norm.const_mul D).mono' ?_ (.of_forall fun p ↦ h_bound p.1 p.2)
@@ -538,8 +538,7 @@ theorem baseChange_mul_lineValue_eq_coneKernel_mul (h_factor : LineValueFactors 
           finTateIntegrand 𝔠 x (ideleParts E α).2) := by
   intro K
   obtain ⟨⟨α₁, α₂⟩, rfl⟩ := (ideleParts E).symm.surjective α
-  have h_parts : (ideleParts E).symm (α₁, α₂) = realIdele α₁ * finIdeleIncl α₂ := by
-    simpa using (realIdele_mul_finIdeleIncl_ideleParts ((ideleParts E).symm (α₁, α₂))).symm
+  have h_parts : (ideleParts E).symm (α₁, α₂) = realIdele α₁ * finIdeleIncl α₂ := (realIdele_mul_finIdeleIncl_ideleParts ((ideleParts E).symm (α₁, α₂))).symm
   have h_value :
       lineValue 𝔠.character A X f g β (realIdele α₁ * finIdeleIncl α₂ * K : (𝔸 E)ˣ) h k =
         κ β * lineFinFactor 𝔠 1 α₂ * stdKernelForm 𝔠 W V σ y g h (lineTermReal A X β α₁

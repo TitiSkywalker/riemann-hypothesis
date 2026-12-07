@@ -118,7 +118,7 @@ private lemma matrixToVec_fromRows_comp_inr {R m₁ m₂ k : Type*} (A : Matrix 
 @[simp]
 lemma ratCoordMatrix_flipSpace : (flipSpace V).ratCoordMatrix g.neg = V.ratCoordMatrix g := by
   simp [ratCoordMatrix_eq, ← star_mul, flipSpace_x, ← smul_eq_diagonal_mul, ← map_inv,
-    ← smul_eq_mul_diagonal, Matrix.mul_assoc, ← mul_smul]
+    ← smul_eq_mul_diagonal, ← mul_smul]
 
 /-! ### Compatibility of the joining map with `θ`, translations and the Weil action -/
 
@@ -198,7 +198,7 @@ lemma arrowProduct_twistedPairWeil (g' : G E ε') (g'' : G E ε'') :
       tripleWeil a b (g, g', g'') (arrowProduct f f') := by
   -- `flipCoords_map_omega` moves the first action through the flip; `omega_boxProd` joins the two
   -- Weil actions.
-  simp [pairWeil, flipCoords_map_omega, arrowProduct, ← mul_smul, tripleWeil]
+  simp [pairWeil, flipCoords_map_omega, arrowProduct, tripleWeil]
   rw [omega_boxProd (g₁ := .onHom (g', g.neg)) (g₂ := .onHom (g', g''))]
   · -- The scalars on the two sides are the same product of character values.
     module
@@ -212,7 +212,7 @@ Hom(V, V′) with θ(ϱ(x) u) = 0 for every point x is zero. -/
 private lemma eq_zero_of_forall_theta_rho_eq_zero {u : (V.hom V').finitePart}
     (h : ∀ x : ι' × ι → 𝔸 E, (V.hom V').θ ((V.hom V').ϱ x u) = 0) : u = 0 :=
   -- `θ (ϱ x f)` is the value `f x` (`theta_rho`), and data are determined by their values.
-  Subtype.ext ((V.hom V').data_ext fun x ↦ by simpa [theta_rho] using h x)
+  Subtype.ext ((V.hom V').data_ext fun x ↦ by simpa using h x)
 
 /-- The induced map `New.Seesaw.arrowTensor` on the tensor product of the finite parts is
 injective. -/
@@ -277,8 +277,8 @@ lemma arrowTensor_map_liftWeilFin (p : Gf E ι) (q : Gf E ι') (r : Gf E ι'') :
       tripleWeil a b ((1, p), (1, q), 1, r) (arrowTensor t) := by
   -- Both sides are linear in `t`; on pure tensors this is `arrowProduct_twistedPairWeil`.
   induction t with
-  | tmul u u' => simp [arrowProduct_twistedPairWeil, arrowTensor, tripleWeil]
-  | add u u' hu hu' => simp_all [arrowTensor]
+  | tmul u u' => simp [arrowProduct_twistedPairWeil, arrowTensor]
+  | add u u' hu hu' => simp_all
 
 /-- The theta functional of `tripleWeil a b (g, g', k) f` is unchanged when `g` is multiplied on the
 left by a rational point `γ` of `U(V)` and `g'` by a rational point `δ` of `U(V')`. -/

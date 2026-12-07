@@ -108,7 +108,7 @@ lemma trace_formAdjoint (Y : Matrix n n ℂ) : (formAdjoint ε ε Y).trace = con
 
 lemma formAdjoint_intDiagonal (w : n → ℤ) : formAdjoint ε ε (intDiagonal w) = intDiagonal w := by
   have h_comm : signMatrix ε * (intDiagonal w)ᴴ = intDiagonal w * signMatrix ε := by
-    simp [signMatrix, diagonal_conjTranspose, mul_comm]
+    simp [signMatrix, mul_comm]
   rw [formAdjoint, h_comm, Matrix.mul_assoc, signMatrix_mul_self, Matrix.mul_one]
 
 lemma formAdjoint_one : formAdjoint ε ε (1 : Matrix n n ℂ) = 1 := by
@@ -138,7 +138,7 @@ lemma formAdjoint_inclMatrix [Fintype X] [DecidableEq X] {τ : X → n} (hτ : �
   ext x i
   rcases eq_or_ne i (τ x) with rfl | hi
   · simp [formAdjoint, signMatrix, inclMatrix, one_apply, hτ]
-  · simp [formAdjoint, signMatrix, inclMatrix, one_apply, hi, hi.symm]
+  · simp [formAdjoint, signMatrix, inclMatrix, hi, hi.symm]
 
 end Adjoint
 

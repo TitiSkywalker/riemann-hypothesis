@@ -285,7 +285,7 @@ lemma exists_arrowProduct_eq_smul_finHeisenbergOp {ι ι' ι'' : Type} [Fintype 
     rintro ⟨a | b, l⟩
     · have hc_mem : -c ∈ Ô E := neg_mem (SetLike.coe_mem (normNegOne (E := E) : Ô E))
       simpa [selfOrConj, z] using star_mem_weightedTranslations hc_mem ht₁ id (l, a)
-    · simpa [selfOrConj, z] using ht₂ (b, l)
+    · simpa [selfOrConj] using ht₂ (b, l)
   have hz_source : (fun i : ι' × ι ↦ c * star (z (.inl i.2, i.1))) = t₁ := by
     funext i
     calc c * star (-c * star (t₁ i)) = -(star c * c) * t₁ i := by

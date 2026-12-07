@@ -108,7 +108,7 @@ lemma one_add_inv_pow_ten_pow_le [S.IsAdmissible] :
       ≤ rexp (S.b⁻¹ ^ 10) ^ Core.numInfPlaces E := by grw [add_comm, add_one_le_exp]
     _ = rexp (Core.numInfPlaces E * S.b⁻¹ ^ 10) := (Real.exp_nat_mul _ _).symm
     _ ≤ rexp (S.b / 1000 * S.b⁻¹ ^ 10) := by grw [S.numInfPlaces_le_div]
-    _ = rexp u := by simp [u, field]
+    _ = rexp u := by simp [field]
     _ ≤ 1 + S.b⁻¹ ^ 9 := by linarith [le_abs_self (rexp u - 1), abs_of_nonneg hu]
 
 /-- For `0 ≤ u ≤ 1 / 1000` one has `(1 + u⁶) ((1 + u⁹)² (1 + u⁶) + u¹⁰) ≤ 1 + u⁴`. With `u = b⁻¹`
@@ -215,7 +215,7 @@ lemma scaledSiegelConst_mul_decayConst_le [S.IsAdmissible] :
       𝔰.openCellConst ^ Core.numInfPlaces E) * S.decayConst = c * A ^ Core.numInfPlaces E := by
     rw [scaledSiegelConst, unipotentOrder, Nat.cast_pow]
     simp only [siegelConst, decayConst, show 𝔰.k - 𝔰.n ^ 7 = K by lia, prod_mul_distrib, prod_pow,
-      prod_div_distrib, prod_const, card_univ, h_kappa, h_disc, h_vol, A, c, x, D, mul_pow, div_pow]
+      prod_div_distrib, prod_const, card_univ, h_kappa, h_disc, h_vol, A, c, x, D, mul_pow]
     ring
   have h_right : card S.BesselCoord * S.identitySecondMoment * S.unipotentCovolume ^ 2 =
       c * B ^ Core.numInfPlaces E := by
@@ -224,7 +224,7 @@ lemma scaledSiegelConst_mul_decayConst_le [S.IsAdmissible] :
       | zero => simp
       | succ n ih => grind [sum_range_succ]
     simp only [identitySecondMoment, sourceDim, unipotentCovolume, h_sum, h_disc, h_vol,
-      Nat.cast_mul, B, c, D, mul_pow, div_pow, div_div_eq_mul_div]
+      Nat.cast_mul, B, c, D, div_pow, div_div_eq_mul_div]
     ring
   -- At one place, `A` is `B` times factors that do not depend on `k`.
   have hQ : 1 ≤ Q :=
@@ -237,7 +237,7 @@ lemma scaledSiegelConst_mul_decayConst_le [S.IsAdmissible] :
     simp only [A, B, h_x]
     generalize x⁻¹ ^ 𝔰.n ^ 7 = y
     simp only [x, Q, D, Shape.openCellConst, Shape.scaledVolumeRatio, sphereDensity, one_pow,
-      mul_pow, div_pow]
+      div_pow]
     field_simp [(volU_pos _).ne']
     ring
   -- Those factors are at most `b ^ n⁹`: `2 / s²` is at most `b`, `s / s^(2ϱ)` at most `1` and

@@ -180,7 +180,7 @@ lemma devissage_induction {l n : ℕ} [hl : Fact l.Prime] {z : G} {m j : ℕ} (h
   have hW_base : (B.submodule W hW_stable).FiniteKilledFixedInj l P z m :=
     ⟨inferInstance, fun x ↦ Subtype.ext (mem_W.1 x.property).2,
       fun g hg x ↦ Subtype.ext ((mem_W.1 x.property).1 ⟨g, hg⟩),
-      fun x y hxy ↦ Subtype.ext (h_inj (by simpa using Subtype.ext_iff.1 hxy))⟩
+      fun x y hxy ↦ Subtype.ext (h_inj (Subtype.ext_iff.1 hxy))⟩
   have hb_mem : b ∈ W :=
     mem_W.2 ⟨fun g ↦ hb_fixed ⟨_, P.mem_map_of_mem _ g.property⟩, by simp [← hb_order]⟩
   have hb_ne : b ≠ 0 := fun hb ↦ hl.out.ne_one (by rw [← hb_order, hb, addOrderOf_zero])
@@ -543,7 +543,7 @@ lemma apply_diagonalPermModule_eq_of_affine [Fact l.Prime] (h_mul : IsMultiplica
   let P : Subgroup H := ((MonoidHom.fst G (Perm V)).domRestrict H).ker
   have hP_pow : ∀ g ∈ P, g ^ l = 1 := by
     rintro ⟨⟨g, σ⟩, h_affine⟩ (rfl : g = 1)
-    simpa [Subtype.ext_iff] using
+    simpa using
       perm_pow_eq_one_of_map_sub hV_killed fun x y ↦ by simpa using h_affine x y
   have h_st (g : G) : (t g)⁻¹ * s g ∈ P := inv_mul_cancel g
   -- by definition the two modules are the restrictions, along `s` and `t`, of the `H`-module of

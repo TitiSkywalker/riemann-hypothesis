@@ -439,7 +439,7 @@ lemma LatticeForm.HasShiftBound.of_isPosRiemann_sub (h_ample : IsAmpleType B χ)
       refine (mul (hζ.thetaShift_mem hf (u - t)) (h_ample'.thetaShift_mem hg u)).imp_right
         fun h_per l hl ↦ ?_
       have hζ_ne : ζ l ≠ 0 := hζ.ne_zero hl
-      simp [h_per, u, hu₀, riemannForm_swap _ l, hl, exp_sub, exp_add, exp_neg, mul_sub, mul_add,
+      simp [h_per, u, hu₀, riemannForm_swap _ l, hl, exp_add, exp_neg, mul_sub, mul_add,
         field]
     have h_size (y : torsionPoints L) :
         (B' + (B + -B')).sizeAt v (B'.thetaShift (u - t) f * (B + -B').thetaShift u g) y =

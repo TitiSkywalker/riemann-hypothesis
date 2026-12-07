@@ -54,7 +54,7 @@ lemma card_eq_pow_length [PadicIntegerRing R ℓ] [AddCommGroup X] [Module R X]
         (LinearMap.exact_subtype_mkQ N), length_eq_one R (M ⧸ N)]
     -- #M = #(M ⧸ N) * #N, and the induction hypothesis gives #N
     rw [N.card_eq_card_quotient_mul_card, h_card, ih (length_ne_top_iff.2 hN).lt_top]
-    simp [h_length, pow_succ, mul_comm]
+    simp [h_length, pow_succ]
 
 /-- The residue field of an ℓ-adic integer ring R is finite: it is the quotient of R by a nonzero
 ideal. -/

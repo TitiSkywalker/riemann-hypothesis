@@ -687,7 +687,7 @@ lemma smul_mem_baseLattice_of_trace_int {d : 𝓞 E} (h_diff : d ∈ differentId
         (fun y : n → 𝔸f E ↦ V.xFin⁻¹ • y) ∘ Pi.map fun _ : n ↦ algebraMap E (𝔸f E) := by
       funext ξ i
       -- `-coe_units_inv` keeps the inverse of the point in the form that `map_inv` produces.
-      simp [-coe_units_inv, xFin, ← map_inv, mulVec, vecAtPoint, dotProduct, snd_sum,
+      simp [xFin, ← map_inv, mulVec, vecAtPoint, dotProduct, snd_sum,
         Units.smul_def]
     rw [h_factor]
     exact (MulAction.surjective V.xFin⁻¹).denseRange.comp
@@ -717,7 +717,7 @@ lemma inner_archCoords_two_div_smul (d : E) (x : EuclideanSpace ℂ (InfinitePla
     (ξ : n → E) : ⟪x, V.archCoords ((2 / d) • ξ)⟫ = ∑ w : InfinitePlace E,
       2 * (∑ i : n, star ((V.vecAtPoint ξ i).1 w) * (x ⟨w, i⟩ / star (Φ w d))).re := by
   have h_term (z v e : ℂ) : ⟪z, 2 / e * v⟫ = 2 * (star v * (z / star e)).re := by
-    simp [inner, div_eq_mul_inv]
+    simp [div_eq_mul_inv]
     ring
   have h_smul : V.archCoords ((2 / d) • ξ) =
       WithLp.toLp 2 fun p : InfinitePlace E × n ↦ 2 / Φ p.1 d * (V.vecAtPoint ξ p.2).1 p.1 := by

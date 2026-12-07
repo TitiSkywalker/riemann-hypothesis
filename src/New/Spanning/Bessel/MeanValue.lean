@@ -90,7 +90,7 @@ theorem lintegral_fixerHaar_eq_inv {φ : 𝔰.G₁ → ℝ≥0∞} (hφ : Measur
     mem_besselS_of_mem_besselFixer (mem_besselFixer_of_mem_besselH (toBesselH_mem h⁻¹))
   rw [← ((measurePreserving_conj_bessel mem_besselU0_iff_apply besselS_le_normalizer_besselU0
     h_mem).comp (measurePreserving_inv 𝔰.besselHaar₀)).lintegral_comp (by fun_prop)]
-  simp [mul_assoc]
+  simp
 
 /-! ### Tuples dual to the frame -/
 
@@ -442,7 +442,7 @@ theorem dualFrameOfGram_mul_eq_gramSection_mul {Z : 𝔰.FrameMatrix} (hZ : Z �
   · rw [dualFrameOfGram_apply_eStar]
     induction b using lastCases <;>
       simp [Matrix.mul_apply, inclMatrix, one_apply, sum_univ_castSucc, diagLast, diagonal_apply,
-        eq_comm, (castSucc_lt_last _).ne]
+        eq_comm]
 
 /-- The measure on `G₁` that is the law of `s γ_Z`, for `Z` in the open cell and `s` in the fixer
 `R°` of the frame, under `dZ ds` with the density `2 ^ (-ϱ) π ^ k 𝗀(Z) ^ (k - 1) / (k - 1)!`. Here

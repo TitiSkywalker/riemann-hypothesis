@@ -689,7 +689,7 @@ lemma scalarFin_scalingGenerator_pow_mem_levelX_iff {P : Parameters} (D : Data P
   have h_entry (u : FinPlace D.E) :
       ((scalarFin (D.X j) (D.scalingGenerator w) ^ i).atPlace u).val - 1 =
         Matrix.diagonal fun _ ↦ (D.scalingGenerator w).val u ^ i - 1 := by
-    simp [← map_pow, scalarFin_atPlace, ← diagonal_one, diagonal_sub]
+    simp [← map_pow, ← diagonal_one, diagonal_sub]
   simp only [h_entry, h_lt]
   -- The congruence at `w` is the condition on the right; at the other `u ∣ π` the scaling is `1`.
   refine ⟨fun h_cong ↦ ?_, fun h_cong u hu b ↦ ?_⟩
@@ -843,7 +843,7 @@ lemma coe_mem_levelSpace_sup_zpowers {P : Parameters} (D : Data P) {z : unitary 
     have h_apply :
         (algFormRep D.columnCount (D.lastEntry 0) (scalarFin (D.X 0) z) φ.val).val g = F g := by
       rw [h_fixed]
-    simpa using h_apply
+    exact h_apply
   refine mem_levelSpace.2 fun k ↦ ?_
   ext g a
   have h_eq : F (g * k) = F g := sup_le h_level (zpowers_le.2 h_scalar) k.property g
@@ -980,8 +980,7 @@ field `D.E`, let `x` and `b` be the scales of `D` and `a = x b`, so that
 conjugates of the values have squared norm at most `B`. -/
 lemma span_isShort_eq_top {P : Parameters} (D : Data P) :
     span ℂ {φ : D.SourceForm | IsShort (D.errorUnit.exp / 4 ^ D.f) φ.val} = ⊤ := by
-  have h_boxes : boxes D.columnCount (Fintype.card (D.X 0)) ≤ D.f * D.a := by
-    simpa using sum_le_card_nsmul univ _ D.a fun τ _ ↦ D.sum_height_mul_columnCount_le τ
+  have h_boxes : boxes D.columnCount (Fintype.card (D.X 0)) ≤ D.f * D.a := sum_le_card_nsmul univ _ D.a fun τ _ ↦ D.sum_height_mul_columnCount_le τ
   -- The base in `h_bound` is `shortBasisConst` for the rank `D.k` of `X_0` and the natural number
   -- `D.q₁ * P.d`, which lies in the different of `E`; `D.errorUnit` bounds its logarithm.
   have h_const : (shortBasisConst D.E (D.X 0) (D.q₁ * P.d) : ℝ) =

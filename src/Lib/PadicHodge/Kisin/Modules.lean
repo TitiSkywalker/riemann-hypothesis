@@ -545,7 +545,7 @@ lemma apply_eq_of_mem_fracSpan (f f' : L.Functional) (h_values : basisValues f =
       (Set.range (DiagTensor.mk 1 ∘ finBasis ℤ_[p] (Rep.of (overZp L.ρ)))) := by
     simpa [basisValues, funext_iff] using h_values
   have h_smul : f (r • x) = f' (r • x) := f.eqOn_span h_eqOn (ainfLattice_eq_span_basis.le hrx)
-  simpa [smul_right_inj, show r ≠ 0 by simpa using hr] using h_smul
+  simpa [show r ≠ 0 by simpa using hr] using h_smul
 
 /-- An element g of Γ, embedded in ℤ × Γ, acts on A_inf through `toGp g`. -/
 @[simp]

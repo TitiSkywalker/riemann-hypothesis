@@ -154,7 +154,7 @@ lemma New.monomial_mul_bind₁_mem_of_weight_le {K ι : Type} [Field K] [Fintype
     monomial α 1 * bind₁ (fun u : ι ↦ X u ^ κ u - g u) (monomial γ 1) ∈ N := by
   set cost : (ι →₀ ℕ) →+ ℝ := weight (fun u : ι ↦ (κ u : ℝ))⁻¹ with h_cost
   have h_mono : Monotone cost := fun α β h_exp ↦ by
-    simp only [h_cost, weight_eq_sum, nsmul_eq_mul, Pi.inv_apply]
+    simp only [h_cost, weight_eq_sum, Pi.inv_apply]
     gcongr with u
     exact h_exp u
   let b (α γ : ι →₀ ℕ) : MvPolynomial ι K :=
@@ -173,11 +173,11 @@ lemma New.monomial_mul_bind₁_mem_of_weight_le {K ι : Type} [Field K] [Fintype
     ring
   rw [cost_eq] at ih h_le
   rw [h_split]
-  refine add_mem (ih β (by simp) _ (by simpa [add_assoc, add_comm, add_left_comm] using h_le)) ?_
+  refine add_mem (ih β (by simp) _ (by simpa [add_assoc, add_left_comm] using h_le)) ?_
   suffices g u ∈ N.comap (LinearMap.mulRight K (b β γ)) by simpa
   refine New.mem_of_forall_monomial_mem fun δ hδ ↦ ?_
   have h_lt : cost (δ + β) < 1 + cost β := by simpa using hg u δ hδ
-  simpa [b, ← mul_assoc] using ih (δ + β) h_lt γ (by linarith)
+  simpa [b] using ih (δ + β) h_lt γ (by linarith)
 
 /-- Combinatorial Nullstellensatz with multiplicity. Give the variable `u` the cost `1 / κ u`; the
 cost of a monomial is its `weight`. Take at least `∏ κ u` distinct points `z t` at which each

@@ -87,8 +87,7 @@ lemma eq_of_mem_principalUnits {a b : ZMod m} (hm : B m = 1)
   obtain ⟨μ_inj, μ_range⟩ : Injective (rootPowHom Ω m).val ∧
       ∀ y : DiscreteUnits Ω, y ∈ (rootPowHom Ω m).val.range ↔ m • y = 0 := (rootPowHom Ω m).prop
   have h_root : m • (rootPowHom Ω m).val (a - b) = 0 := (μ_range _).mp ⟨a - b, rfl⟩
-  have h_pow : (((rootPowHom Ω m).val (a - b)).toMul : Ω) ^ m = 1 := by
-    simpa using congr_arg (fun z : DiscreteUnits Ω ↦ (z.toMul : Ω)) h_root
+  have h_pow : (((rootPowHom Ω m).val (a - b)).toMul : Ω) ^ m = 1 := congr_arg (fun z : DiscreteUnits Ω ↦ (z.toMul : Ω)) h_root
   have h_eq_one : (((rootPowHom Ω m).val (a - b)).toMul : Ω) = 1 :=
     eq_of_val_sub_lt_one hm h_pow (one_pow m) (mem_principalUnits_iff.mp h_mem)
   exact sub_eq_zero.mp (μ_inj ((DiscreteUnits.ext h_eq_one).trans (map_zero _).symm))
@@ -670,7 +669,7 @@ private lemma sum_commutatorLog_add_ofZMod_eq_of_isJacobiFamily
   apply μ_inj
   simp only [map_sum, rootPowHom_commutatorLog_of_isJacobiFamily hJ (h_level _),
     rootPowHom_commutatorLog_of_isJacobiFamily hJ h_level_r]
-  simpa only [D, map_sub, map_sum, sum_sub_distrib, sub_sub_sub_comm, sub_eq_sub_iff_sub_eq_sub]
+  simpa only [D, map_sub, map_sum, sum_sub_distrib, sub_eq_sub_iff_sub_eq_sub]
     using h_conj
 
 /-- Let `lⁿ • y` be a Jacobi family at level `M`, with `N lⁿ ∣ M`, and let every prime of `I` divide
@@ -745,7 +744,7 @@ private lemma cyclotomicPowDirichlet_sub_one_smul_sum_eq_zero_of_isJacobiFamily
   have hτ_cyc : τ ∈ cycloGalGroup (N * l ^ n) := decompGroup_le_cycloGalGroup hpB hp_one hτ.left
   have hl : B.valuation (l ^ n : ℕ) = 1 :=
     (hp_one.of_dvd (dvd_mul_left _ _)).coprime_of_modEq_one.valuation_eq_one hpB
-  have hτ_r : galUnitsRep τ r - r = (rootPowHom Ω (l ^ n)).val 1 := by simpa using τ_r
+  have hτ_r : galUnitsRep τ r - r = (rootPowHom Ω (l ^ n)).val 1 := τ_r
   have h_exponent {x : QZ} (hx : (N * l ^ n) • x = 0) :
       a • (floorDiff c x : ZMod (l ^ n)) - commutatorLog (l ^ n) γ (y x) τ =
         floorDiff c (a • x) := by
@@ -900,7 +899,7 @@ private lemma sum_mul_commutatorLog_eq_of_isJacobiFamily {q : Nat.Primes}
     simpa only [hτ_cyc x hx u] using
       nsmul_galUnitsRep_sub_eq_zero_of_isJacobiFamily hJ_q (h_level (v * u)) τ _ zmod_eq_natCast_val
   have h_dist : IsOfFinAddOrder (l ^ n • (∑ b : ZMod q, Y b - y ((q : ℕ) • x))) := by
-    simpa [Y, smul_sub, smul_sum] using
+    simpa [smul_sub, smul_sum] using
       hJ_q.isOfFinAddOrder_sum_sub (h_level 0) q (dvd_mul_right _ _)
         hq_one.coprime_of_modEq_one.symm
   have h_image : (rootPowHom Ω (l ^ n)).val

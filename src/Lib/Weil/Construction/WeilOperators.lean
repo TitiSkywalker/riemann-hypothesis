@@ -170,7 +170,7 @@ lemma weilOp_inv_mul_weilOp_mul_weilOp : weilOp B (g * h)⁻¹ * weilOp B g * we
     calc (weilOp B (g * h)⁻¹ * weilOp B g * weilOp B h) vacElem 0
       _ = B.Δ g * B.Δ h * B.Δ (g * h)⁻¹ *
             P (g * h)⁻¹ (P g (P h vacElem vacElem) vacElem) vacElem 0 := by
-        simp only [weilOp, P, mul_def, comp_apply, _root_.smul_apply, flip_apply,
+        simp only [weilOp, mul_def, comp_apply, _root_.smul_apply, flip_apply,
           map_smul, smul_apply]
         ring
       _ = B.Δ g * B.Δ h * B.Δ (g * h)⁻¹ *
@@ -547,8 +547,7 @@ lemma OrthogonalSum.isVacuum [LocallyCompactSpace W₁] [LocallyCompactSpace W�
         -- The convolution integral over the product is the product of the two convolutions.
         rw [integral_map (by fun_prop) (by fun_prop), S.vac_equiv, S.vac_equiv, mul_mul_mul_comm,
           ← h₁.twisted_conv, ← h₂.twisted_conv]
-        simp [← map_sub, ← map_add, vac_equiv, beta_equiv, ← integral_prod_mul, mul_comm,
-          mul_assoc, mul_left_comm]
+        simp [← map_sub, ← map_add, vac_equiv, beta_equiv, ← integral_prod_mul, mul_assoc, mul_left_comm]
       integrable := by
         rw [integrable_map_measure (by fun_prop) (by fun_prop)]
         simpa [Function.comp_def, vac_equiv] using h₁.integrable.mul_prod h₂.integrable }

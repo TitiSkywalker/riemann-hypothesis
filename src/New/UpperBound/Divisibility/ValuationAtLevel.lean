@@ -88,7 +88,7 @@ lemma norm_detCharAt_diagN_le {i : ℕ} (hi : i ≤ 2 * D.m) (k j : ℕ) (S : Fi
   grw [norm_detCharAt_diagN_anti (n' := D.InitIndex j) bot_le, ← atPlaces_embedGL (diagN ..)]
   suffices ‖ιₚ ((D.chainChar ϑ i).baseChange.1 (detOn D.nonInducedPlaces (D.diagPoint j S).1))‖ ≤
       ∏ τ : D.Φ, if star (D.inducedPlace τ) ∈ S then (D.N : ℝ) ^ (2 * D.b) else 1 by
-    simpa [detCharAt, -atPlaces_embedGL, -prod_ite_mem] using this
+    simpa [detCharAt, -atPlaces_embedGL] using this
   erw [D.hasWeight_liftChar.norm_padic_eq_prod ιₚ _ (unitary _).one_mem.2,
     ← G.detFin_of_mem_supportedOn (s := 1) isConjDisjoint (embedGL_mem_supportedOn _)]
   exact prod_le_prod₀ (by simp) fun τ _ ↦ by simpa using h_place τ
@@ -181,7 +181,7 @@ lemma schrodingerOpAt_directDatum_mem_raises (x : D.Translations) {j : ℕ} (hj 
     then 1 else 0
   have hΘ : (D.homX j).schrodingerOp 𝔪.places (𝔪.liftFn Ψ) (D.translateDatum x j).1 = Θ.1 := by
     simp only [Θ, IsSplitLevel.schrodingerOpAt, directDatum, lastColDatum]
-    simp [Ψ, liftFn_eq_residueDatum, ← Rows.liftFn_eq_residueDatum hS, hS]
+    simp [liftFn_eq_residueDatum, ← Rows.liftFn_eq_residueDatum hS, hS]
     rfl
   have hΨ (T : D.X (j + 1) × D.X j → 𝔪.ResidueRing) : Ψ T ∈ integralAway 1 := by
     unfold Ψ
@@ -396,7 +396,7 @@ lemma liftInPairs_gluedDoubleLiftDatum (v : ∀ j : ℕ, (D.homX j).finitePart) 
       D.isSplitLevel_piNPlaces]
   simp only [map_sum, LinearMap.sum_apply, LinearMap.smul_apply, LinearMap.comp_apply, smul_sum,
     TensorChain.liftInPairs_tmul, lastColDatum, charDatum, h_first, h_second]
-  simp [ρ.self_inv_apply, gluedFactor, smul_smul, Units.smul_def]
+  simp [gluedFactor, smul_smul, Units.smul_def]
 
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.univ in
@@ -421,7 +421,7 @@ lemma doubleLiftChain_gluedDoubleLiftDatum_eq_smul_chain : ∃ c : ℂ,
       ∏ l ∈ range (2 * i + 2), (D.upCommutationFactor ϑ l : ℂ), ?_, fun v φ h_ram ↦ ?_⟩
   · -- Only the numbers `gluedFactor` can have negative valuation.
     have h_upCommutationFactor_le (j : ℕ) : ‖ιₚ (D.upCommutationFactor ϑ j)‖ ≤ 1 := by
-      simpa [upCommutationFactor, div_le_one₀, field] using
+      simpa [upCommutationFactor, div_le_one₀] using
         norm_detCharAt_diagN_anti (D.n_mono j.le_succ)
     have h_gluedFactor_le (i : ℕ) (hi : i ∈ range (D.ϱ + 1)) :
         ‖ιₚ (D.gluedFactor ϑ i)‖ ≤ D.N ^ (2 * D.f * D.b) :=
@@ -468,7 +468,7 @@ lemma omega_schrodingerOpAtN_directDatum (ϑ : D.TameChar) (j : ℕ) (v : (D.hom
   -- Move the points `δ_j = diagPointN j` and `δ_{j+1}` into the function; the factor is the same
   -- on both sides. After `simp` the goal is an equation of two operators applied to `v`.
   ext1
-  simp [schrodingerOpAtN, liftKernel_ω, directDatum, lastColDatum, pairWeilFinite_schrodingerOpAt,
+  simp [schrodingerOpAtN, liftKernel_ω, lastColDatum, pairWeilFinite_schrodingerOpAt,
     smul_left_cancel_iff, -coe_units_inv]
   dsimp [schrodingerOpAt, comp_def]
   -- The integral pair `(a, b)` passes through the operator and acts on its function.

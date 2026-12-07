@@ -677,8 +677,7 @@ lemma CMLattice.exists_exponentSeries_tsum_of_ramified {ϖ : ℂ_[p]} {Y : (valR
   set P : (valRingCp p)⟦X⟧ := primePowerSeries (valRingCp p) p Set.univ
   have hY_sq_congr : PowerSeries.C (piPrimeInt d) ∣ Y ^ 2 - P ^ 2 :=
     C_dvd_sq_sub_primePowerSeries_univ_sq hY hq
-  have h_coeff : coeff 2 (P ^ 2) = 1 := by
-    simpa using coeff_primePowerSeries_univ_sq (R := valRingCp p) hp_ne_two 0 0
+  have h_coeff : coeff 2 (P ^ 2) = 1 := coeff_primePowerSeries_univ_sq (R := valRingCp p) hp_ne_two 0 0
   have hY_two : piPrimeInt d ∣ 1 - coeff 2 (Y ^ 2) := by
     rw [dvd_sub_comm, ← h_coeff, ← map_sub]
     exact C_dvd_iff_dvd_coeff.1 hY_sq_congr 2

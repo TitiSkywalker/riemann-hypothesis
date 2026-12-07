@@ -617,7 +617,7 @@ lemma kTypeChar_diagTorusK_eq_trace_schur {κ : ℤˣ → ℕ → ℕ} {e : ℤ�
       simp [coeffMap, mul_vecMulVec, vecMulVec_mul, vecMulVec_mulVec, ← dotProduct_mulVec,
         weightMinors_unitary_inv, conj_mul', h_coeff]
     rw [kTypeNormSq, ← integral_complex_ofReal,
-      ← show coeffMap (scalar _ z) = z by simp [coeffMap, ← smul_one_eq_diagonal, h_one],
+      ← show coeffMap (scalar _ z) = z by simp [coeffMap, h_one],
       ← h_mean coeffMap]
     simp [h_normSq]
   have h_trace (k : maxCompactU ε) : ν.kTypeChar k = (R k).trace := by
@@ -625,7 +625,7 @@ lemma kTypeChar_diagTorusK_eq_trace_schur {κ : ℤˣ → ℕ → ℕ} {e : ℤ�
   have h_blocks (τ : ℤˣ) :
       (blocks (diagTorusK x) τ : Matrix (m τ) (m τ) ℂ) = diagonal fun a : m τ ↦ (x a : ℂ) := by
     ext
-    simp [m, blocks, toParabolic, blockHom, toSquareBlock_def, diagTorus, diagonal_apply,
+    simp [blocks, toParabolic, blockHom, toSquareBlock_def, diagTorus, diagonal_apply,
       Subtype.val_inj]
   rw [h_trace]
   simp [R, weylRep, Units.smul_def, GeneralLinearGroup.val_det_apply, h_blocks, m, prod_zpow]
@@ -796,9 +796,9 @@ lemma exists_conj_diagTorusK (k : maxCompactU ε) :
     refine e.eq_symm_apply.1 (ext fun ⟨s, i, hi⟩ ⟨t, j, hj⟩ ↦ ?_)
     by_cases hst : s = t
     · subst hst
-      simp [e, sigmaFiberEquiv, toSquareBlock_def]
+      simp [e, toSquareBlock_def]
     · have h_off : X.1 i j = 0 := mem_blockDiagAlg.1 hX i j (by rwa [hi, hj])
-      simp [e, hH, sigmaFiberEquiv, blockDiagonal'_apply_ne, hst, h_off]
+      simp [e, hH, blockDiagonal'_apply_ne, hst, h_off]
   have h_eigenvalues : e (blockDiagonal' fun t ↦ diagonal fun i ↦ ((h_herm t).eigenvalues i : ℂ)) =
       diagonal fun i ↦ (θ i : ℂ) := by
     simp [e, θ, submatrix_diagonal_equiv, blockDiagonal'_diagonal]
@@ -895,7 +895,7 @@ lemma New.weyl_dimension_formula {n : Type} [Fintype n] [DecidableEq n] {l : HCP
         (nhdsWithin 0 {0}ᶜ) (nhds (Complex.I * (a i - a j))) := by
       simpa [exp_int_mul, mul_comm _ Complex.I, ← mul_sub, x] using
         ((h_exp (a i)).sub (h_exp (a j))).tendsto_slope_zero
-    simpa [Δ, prod_mul_distrib] using
+    simpa [prod_mul_distrib] using
       tendsto_finsetProd univ fun i _ ↦ tendsto_finsetProd {j | l j < l i} fun j _ ↦ h_slope i j
   -- The limits of the two sides of `h_swap` agree, and at the identity `χ Λ 1 = Λ.kTypeNormSq⁻¹`.
   have h_cont : Continuous fun t ↦ χ Λ (x δ t) := by fun_prop

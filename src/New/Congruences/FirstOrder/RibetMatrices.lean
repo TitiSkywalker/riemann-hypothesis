@@ -272,8 +272,7 @@ lemma polyAction_rowValue_coordRows (x : Y) (m : ι → O) :
         (Fintype.linearCombination O (fun (i : ι) (y : Y) ↦ u y (gen i) - 1) m x) := by
   rw [rowValue_apply, Fintype.linearCombination_apply, Finset.sum_apply, map_sum, map_sum]
   refine sum_congr rfl fun i _ ↦ ?_
-  simp only [coordRows_apply, smul_one_mul, AlgHom.map_smul_of_tower, Pi.smul_apply, map_smul,
-    map_sub, map_one, polyAction_single, one_smul]
+  simp only [coordRows_apply, smul_one_mul, AlgHom.map_smul_of_tower, Pi.smul_apply, map_sub, map_one, polyAction_single, one_smul]
 
 /-- If the `z g` are coordinates of the `u · g - 1` in the `u · gen i - 1`, then the element of the
 row of `z g` acts under `u x` as `g - 1`. -/
@@ -514,7 +513,7 @@ lemma exists_mem_tiedRows_polyActionAtZero_eq {r ι : Type} [Fintype r] [Decidab
       _ = A := by rw [hc₁, one_smul]
   refine ⟨(MonoidAlgebra.single γ (1 : MvPolynomial J O) - 1) • normaliserRow z γ a c₁,
     sub_one_smul_normaliserRow_mem_tiedRows u hz γ a c₁ γ, fun j ↦ ?_⟩
-  simp [normaliserRow, polyActionAtZero_single, hργ, h_one, mul_add, sub_mul, map_smul, sub_smul]
+  simp [normaliserRow, polyActionAtZero_single, hργ, h_one, mul_add, sub_mul, map_smul]
 
 /-- Let `u x` (`x : Y`) be matrix representations of the group `G` over `O`, with
 `u x g - 1 = ∑ z g i (u x (gen i) - 1)` for all `g` and `x` (`AreCoordinates`). Let the matrices

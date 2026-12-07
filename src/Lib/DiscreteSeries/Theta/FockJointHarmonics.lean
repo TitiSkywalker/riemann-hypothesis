@@ -255,7 +255,7 @@ theorem DiscreteSeries.inner_polarisation_eq_zero [DecidableEq R] [DecidableEq C
   have inner_pol (s : ℤˣ) {a b : R} (hab : ε a = ε b) :
       ⟪T.polarisation P b a (-s), T.polarisation P a b s⟫_ℂ = N s a b := by
     have sign_eq (c : C) : T.varSign (b, c) = T.varSign (a, c) := by simp only [pairSign, hab]
-    simp only [polarisation, sum_inner, sign_eq, N]
+    simp only [polarisation, sum_inner, sign_eq]
     refine sum_congr rfl fun d hd ↦ (inner_sum ..).trans (sum_congr rfl fun c hc ↦ ?_)
     have hcd : T.varEquiv (a, c) ≠ T.varEquiv (b, d) := by
       grind [T.varEquiv.injective.eq_iff, neg_units_ne_self]

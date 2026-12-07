@@ -531,8 +531,7 @@ lemma normSqAt_goodProjTranslate_le {P : Parameters} {D : Data P} {σ : ℂ ≃+
   classical
   -- The coefficients of the central idempotent `σ e₀` have norm at most `1`, since `|𝖦| σ e₀` is
   -- the character of a representation of dimension at most `|𝖦|`.
-  have h_coeff (t : D.chosenGL) : ‖σ (D.e₀.coeff t)‖ ≤ 1 := by
-    simpa using (D.isCentralProj_e₀.map σ).norm_coeff_le_one t
+  have h_coeff (t : D.chosenGL) : ‖σ (D.e₀.coeff t)‖ ≤ 1 := (D.isCentralProj_e₀.map σ).norm_coeff_le_one t
   -- So each value is a sum of `|𝖦|` terms, each of norm at most `|𝖦| * √(exp B)`.
   have h_value (g : Gf D.E (D.Y D.m)) :
       √(weylNormSq (σ ∘ D.lowerChainAtLevel TameChar.one (D.goodProjTranslate s z).val g)) ≤

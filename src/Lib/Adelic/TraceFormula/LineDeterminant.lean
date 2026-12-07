@@ -62,7 +62,7 @@ lemma trace_restrictGenEigenspace_pow_mul (h : Commute A T) (μ : ℂ) (l : ℕ)
   | succ l ih =>
     have h_comm : Commute A (A ^ l * T) := (Commute.self_pow A l).mul_right h
     rw [pow_succ' μ, mul_assoc, ← ih, ← trace_restrictGenEigenspace_mul h_comm]
-    simp only [restrictGenEigenspace, pow_succ', mul_assoc]
+    simp only [pow_succ', mul_assoc]
 
 /-- Let `T` commute with `A` and let the finite set `S` contain all eigenvalues of `A`. Then the
 trace of `A ^ l * T` is the sum over `μ ∈ S` of `μ ^ l` times the trace of `T` on the generalised
@@ -191,11 +191,11 @@ lemma det_one_add_smul_of_isIdempotentElem {e : End ℂ B} (he : IsIdempotentEle
     simpa only [h_range x hx] using Submodule.smul_mem _ (1 + c) hx
   have h_restrict : (1 + c • e).restrict h_stable = (1 + c) • 1 := by
     ext x
-    simpa using h_range x x.2
+    exact h_range x x.2
   have h_quotient : (range e).mapQ (range e) (1 + c • e) h_stable = 1 := by
     ext x
     simp
-  simp [det_eq_det_mul_det (range e) _ h_stable, h_restrict, h_quotient, det_smul]
+  simp [det_eq_det_mul_det (range e) _ h_stable, h_restrict, h_quotient]
 
 end GenEigenspace
 
@@ -256,11 +256,11 @@ lemma restrict (h : LineRelation d c A Tp Tm e) {H : Submodule ℂ B} (hA : ∀ 
   c_pos := h.c_pos
   idem := by
     ext x
-    simpa using LinearMap.congr_fun h.idem.eq x
+    exact LinearMap.congr_fun h.idem.eq x
   adjoint x y := by simpa only [Submodule.coe_inner, restrict_apply] using h.adjoint x y
   mul_eq := by
     ext x
-    simpa using LinearMap.congr_fun h.mul_eq x
+    exact LinearMap.congr_fun h.mul_eq x
   commute_plus := restrict_commute h.commute_plus hA h_plus
   commute_minus := restrict_commute h.commute_minus hA h_minus
 

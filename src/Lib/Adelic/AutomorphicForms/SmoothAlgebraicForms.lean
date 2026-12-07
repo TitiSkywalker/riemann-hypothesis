@@ -547,7 +547,7 @@ lemma IsHCParam.prod_formalDegree (h : IsHCParam κ e l) :
       ∫ x : Φ → USign (1 : n → ℤˣ), ∏ w : Φ, (‖(l w).dsCoeff (x w).val‖ : ℂ) ^ 2 := by
     simp [formalDegree, ← integral_fintype_prod_eq_prod, ← integral_complex_ofReal, volume_pi]
   refine inv_injective (ofReal_injective ?_)
-  simpa [← prod_inv_distrib] using h_split.trans h_mean
+  simpa using h_split.trans h_mean
 
 end New
 

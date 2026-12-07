@@ -83,7 +83,7 @@ lemma stickelbergerChar_eq_one_of_mem_inertiaAbove (p : D.CriticalPair) (δ : �
   -- The class of `g` is the local Artin symbol of a unit `x` at `v`.
   obtain ⟨x, hx_unit, hx⟩ := hA.exists_localArtin_eq (inv_mem hg) 0
   have hx_one : ((p.hasWeight.zpow (-δ : ℤˣ)).toAlgebraic 0 0).character (locIdele v x) = 1 :=
-    charUnramifiedAt_zpow_neg_of_notMem_badPlaces p δ hv x (by simpa using hx_unit)
+    charUnramifiedAt_zpow_neg_of_notMem_badPlaces p δ hv x (hx_unit)
   ext
   rw [CriticalPair.stickelbergerChar, avatar_localArtin _ hA
     (.inl (not_isChosen_of_notMem_badPlaces hv).1) hx,
@@ -372,7 +372,7 @@ lemma ellVal_le_of_norm_eq_mul_pow {x x₀ r : PadicAlgCl ℓ} {i : ℕ} {c : EN
   obtain hr | hr := le_total ‖r‖ 1
   · have h_eq : ellVal x = ellVal x₀ + i * ellVal r := by
       rw [ellVal_congr_norm (y := x₀ * r ^ i) (by simp [hx]), ← ellVal_pow]
-      simpa using ellVal_val_mul (⟨x₀, hx₀_int⟩ : intQpBar ℓ) ((⟨r, hr⟩ : intQpBar ℓ) ^ i)
+      exact ellVal_val_mul (⟨x₀, hx₀_int⟩ : intQpBar ℓ) ((⟨r, hr⟩ : intQpBar ℓ) ^ i)
     rw [h_eq, ENNReal.add_le_add_iff_left (ellVal_eq_top_iff.not.2 hx₀)] at h_le
     calc ellVal r ≤ i * ellVal r :=
           le_mul_of_one_le_left zero_le (mod_cast Nat.one_le_iff_ne_zero.2 hi)

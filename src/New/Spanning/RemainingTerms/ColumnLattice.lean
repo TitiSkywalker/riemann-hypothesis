@@ -205,7 +205,7 @@ lemma exists_int_eq_sum_re {E : Type} [Field E] [CMType E] [HasPrimitiveRoot5040
       simpa [sq] using congrArg (fun y : 𝓞 E ↦ Φ v y) hi
     obtain h_eq_I | h_eq_neg_I : Φ v i = Complex.I ∨ Φ v i = -Complex.I :=
       sq_eq_sq_iff_eq_or_eq_neg.1 h_sq
-    · simp [t, h_eq_I, Complex.ext_iff]
+    · simp [t, h_eq_I]
     · simp [t, h_eq_neg_I, Complex.ext_iff, neg_eq_self]
   have h_int : IsIntegral ℤ (∑ v : InfinitePlace E, t v) := .sum _ fun v _ ↦ by
     unfold t
@@ -270,6 +270,6 @@ theorem exists_isAddFundamentalDomain_columnLattice {E : Type} [Field E] [CMType
   obtain ⟨n, hn⟩ : ∃ n : ℤ, ∑ v : InfinitePlace E, (Φ v (∑ l : ι, (qᴴ * q') l l)).re = n :=
     exists_int_eq_sum_re h_int
   refine ⟨n, .trans ?_ hn⟩
-  simp [e, Fintype.sum_sigma, mul_apply, Finset.sum_add_distrib]
+  simp [e, Fintype.sum_sigma, mul_apply]
 
 end New.Filling

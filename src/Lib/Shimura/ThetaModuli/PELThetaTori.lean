@@ -575,7 +575,7 @@ lemma riemannForm_intAction_rescaledBeta (u w : V) :
       x.automorphyForm.riemannForm u (x.intAction (star D.rescaledBeta) w) := by
     simp [reindex_equiv x.realEquiv, intAction, riemannForm_eq, polarisationForm,
       ← map_star_complex,
-      ← Pi.smul_def, -smul_eq_mul, ← coe_star_ringOfIntegers, -mul_re, Matrix.mulVec_smul]
+      ← Pi.smul_def, -smul_eq_mul, -mul_re, Matrix.mulVec_smul]
   rw [h_adj u w, h_star, map_sub, map_one, _root_.sub_apply, one_apply_eq_self, map_sub]
 
 /-- The multiplier χ is a semicharacter of every subgroup of the lattice over `D.lagrangian`. -/
@@ -738,7 +738,7 @@ lemma mem_lagrangian_of_bicharacter_sq
     refine fourierChar_eq_one_iff.mp (Circle.coe_eq_one.mp ?_)
     calc (Real.fourierChar (2 * τ * x.automorphyForm.riemannForm l (x.torsionLift s)) : ℂ)
         = x.automorphyForm.riemannPhase l (τ • x.torsionLift s) ^ 2 := by
-          simp [RealComplexForm.riemannPhase, ← Complex.exp_nat_mul, mul_assoc, mul_left_comm]
+          simp [← Complex.exp_nat_mul, mul_assoc, mul_left_comm]
       _ = 1 := h_sq_phase
   -- `(2 τ + 1) r = m` and `2 τ r = n` for `r = riemannForm l (x.torsionLift s)`; subtract.
   have h_odd : (2 * τ + 1) * x.automorphyForm.riemannForm l (x.torsionLift s) = m := by
@@ -951,7 +951,7 @@ lemma exists_thetaCoord_sign_smul (m : ℤˣ) :
     -- With `a = x.torsionLift t`, both sides unfold to `χ(a)⁻¹ exp(-B(a, a) / 2 - B(a, -z))` times
     -- `θ(-z + a)` (the right side by `h_reflect`, `χ(-a) = χ(a)` and `B(-a, z) = B(a, -z)`).
     simp only [thetaCoord, normalizedShift, LinearMap.smul_apply, Pi.smul_apply, thetaShift_apply,
-      smul_eq_mul, h_reflect]
+      h_reflect]
     simp [canonicalMultiplier, field]
 
 attribute [irreducible] thetaCoord bicharacter

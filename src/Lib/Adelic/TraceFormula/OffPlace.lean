@@ -145,6 +145,6 @@ lemma exists_atPlace_eq_of_convIndicator_ne_zero
       simp [convIndicator_single, h_coset, -mul_inv_rev]
   | zero => simp
   | add u u' _ _ hu hu' => simp [mapDomain_add, add_mul, hu, hu']
-  | smul c u _ hu => simp [mapDomain_smul, hu]
+  | smul c u _ hu => simp [hu]
 
 end New

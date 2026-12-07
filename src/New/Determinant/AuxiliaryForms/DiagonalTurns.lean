@@ -186,13 +186,13 @@ abbrev rightPath (q : Bool → GridPath 0 D.m j (j + 1)) : TwoGridPath D.m :=
 of the `Y`) and the old edges of the corner, from `Y^j_j` and `Ỹ^j_j` to the nodes that it keeps. -/
 lemma edges_downPath (q : Bool → GridPath 0 D.m j (j + 1)) : (downPath q).edges =
     (D.diagonalCorner j).oldEdges ((q false).edges false ∪ (q true).edges true) := by
-  simp [TwoGridPath.edges, GridPath.edges, insert_comm]
+  simp [TwoGridPath.edges, GridPath.edges]
 
 /-- The path through `(j + 1, j + 1)` has the edges of the halves `q b` in the grids `b` and the new
 edges of the corner, from the nodes that it keeps to `Y^(j+1)_(j+1)` and `Ỹ^(j+1)_(j+1)`. -/
 lemma edges_rightPath (q : Bool → GridPath 0 D.m j (j + 1)) : (rightPath q).edges =
     (D.diagonalCorner j).newEdges ((q false).edges false ∪ (q true).edges true) := by
-  simp [TwoGridPath.edges, GridPath.edges, insert_comm]
+  simp [TwoGridPath.edges, GridPath.edges]
 
 /-- The integral `I^S(Ψ; z, p)` over the group of `S = Y^(j+1)_j`, on the path through `(j, j)`. The
 halves `q b` are monotone paths from `(0, m)` to `(j, j + 1)`, and `formMap` carries a form along
@@ -519,7 +519,7 @@ lemma periodPairing_columnLineKernel_eq (hj : j < D.m) {ϑ : D.MFoldTwist}
   have h_swap : ∫ g, ∑ v', ψ (v' * v).trace * F v' g ∂(D.gridSpace 0 true j (j + 1)).quotMeasure =
       ∑ v', ψ (v' * v).trace * ∫ g, F v' g ∂(D.gridSpace 0 true j (j + 1)).quotMeasure := by
     simp [integral_finsetSum _ fun v' _ ↦ (h_int v').const_mul _, integral_const_mul]
-  simp only [periodPairing, LinearMap.mk₂_apply, h_line, sum_mul, mul_assoc, integral_const_mul]
+  simp only [periodPairing, h_line, sum_mul, mul_assoc, integral_const_mul]
   -- Both weights have the comparison map `D.subdiagMap j`.
   exact congrArg (c * ·) h_swap
 

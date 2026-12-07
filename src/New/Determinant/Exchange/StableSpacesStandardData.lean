@@ -334,7 +334,7 @@ lemma IntegralFrame.match_mem_of_isPrimitiveMatrix_vanishing
   let l (r : Matrix b b R) : Matrix b b V.O := if r = 1 then 1 else r.map (surjInv h_surj)
   have hl (r : Matrix b b R) : (l r).map π = r := by
     ext i j
-    by_cases hr : r = 1 <;> simp [l, hr, one_apply, apply_ite π, surjInv_eq h_surj]
+    by_cases hr : r = 1 <;> simp [l, hr, one_apply, surjInv_eq h_surj]
   let f (r : Matrix b b R) : Matrix n b F → ℂ := η r.det • S (V.ϖ.inv • (l r).map Subtype.val)
   have h_avg : ∑ r, f r ∈ P := by
     refine h_kill _ (sum_mem fun r _ ↦ M.smul_mem _ (h_shear_mem _)) ?_
@@ -647,7 +647,7 @@ lemma New.Exchange.IsEquivariantLift.exists_linear_partialMean
     { toFun Ψ := A.partialMean B D T (𝒟 Ψ) x
       map_add' Ψ Φ := by
         simpa using partialMean_add hD (h_lift.isAutFunction Ψ.2) (h_lift.isAutFunction Φ.2) x
-      map_smul' := by simp [partialMean, centreCoeff, ← quotMean_const_mul, mul_left_comm] }
+      map_smul' := by simp [partialMean, centreCoeff, mul_left_comm] }
   obtain ⟨L, hL₀ : L ∘ₗ M.subtype = L₀⟩ := L₀.exists_extend
   have hL (Ψ : Matrix m b (LocProd 𝔠.ramifiedPlaces) → ℂ) (hΨ : Ψ ∈ M) :
       L Ψ = A.partialMean B D T (𝒟 Ψ) x := LinearMap.congr_fun hL₀ ⟨Ψ, hΨ⟩
@@ -666,7 +666,7 @@ lemma New.Exchange.IsEquivariantLift.exists_linear_partialMean
       Matrix.mul_assoc]
   obtain ⟨h_mem, h_mean⟩ := h_lift.partialMean_shear A B D T hΨ h_mat
     (by simp [h_coord, Matrix.mul_assoc]) x
-  simp only [Matrix.mul_assoc N, Matrix.map_mul, Matrix.mul_assoc (N.map _)] at h_mem h_mean ⊢
+  simp only [Matrix.map_mul, Matrix.mul_assoc (N.map _)] at h_mem h_mean ⊢
   -- the shift `ν` fixes the partial mean
   rw [hL _ h_mem, hL _ hΨ, h_mean,
     ← partialMean_lineShift_symm_mul hD (h_lift.isAutFunction hΨ) (e • N) (ν⁻¹ * x),
@@ -828,7 +828,7 @@ theorem New.Exchange.IsEquivariantLift.apply_eq_zero_of_areMatched
     · simp [hτ, conjTranspose_nonsing_inv]
     · simp [Q, e, ← coe_snd, ← Matrix.map_mul, sub_mul, hC', mul_add, add_mul, smul_smul, mul_sub]
   have Q_eq : Q = siegelBracket T q₀.1 := by
-    simp [Q, e, S, hq₀, siegelBracket, τ, mul_comm, smul_smul, Units.smul_def, mul_sub, add_mul,
+    simp [Q, e, hq₀, siegelBracket, τ, mul_comm, smul_smul, Units.smul_def, mul_sub, add_mul,
       mul_add]
   have Q_herm : (Q.map snd)ᴴ = Q.map snd := by
     simp [Q, e, ← conjTranspose_map _ snd_star, siegelBracket, hτ, hT, mul_assoc,

@@ -231,7 +231,7 @@ lemma map_pullbackAlong {f : G ⟶ M} :
 
 /-- The class of a composite `f ≫ g` is the Yoneda product of the classes. -/
 lemma homClass_comp (g : F ⟶ G) : homClass (f ≫ g) = comp (F := G) (homClass f) (homClass g) := by
-  simp [comp_of]
+  simp
 
 /-- An exact functor sends the extension class of a short exact sequence `S` to the extension class
 of the image sequence. -/

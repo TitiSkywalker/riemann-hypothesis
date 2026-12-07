@@ -567,7 +567,7 @@ lemma IsTest.isRadical_span_idempotent {A : Type*} [CommRing A] (h : IsTest A) {
   rw [← he.ker_toSpanSingleton_one_sub_eq_span]
   intro x ⟨n, hn⟩
   refine h.isReduced.eq_zero _ ⟨n + 1, ?_⟩
-  have hn_zero : x ^ n * (1 - e) = 0 := by simpa using hn
+  have hn_zero : x ^ n * (1 - e) = 0 := hn
   calc (LinearMap.toSpanSingleton A A (1 - e)) x ^ (n + 1)
       = x ^ (n + 1) * (1 - e) ^ (n + 1) := by
         rw [LinearMap.toSpanSingleton_apply, smul_eq_mul, mul_pow]

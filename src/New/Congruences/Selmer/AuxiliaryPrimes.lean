@@ -130,14 +130,14 @@ lemma New.Selmer.exists_discreteLog {E : Type*} [Field E] [NumberField E] {P : F
     refine (v.mem_unitGroup_iff ..).mpr ?_
     have h_cancel : v t.val * WithZero.exp (-(v t.val).log) = 1 := by
       rw [WithZero.exp_neg, WithZero.exp_log (by simp), mul_inv_cancel₀ (by simp)]
-    simpa [v_uniformizer, ← WithZero.exp_zsmul] using h_cancel
+    simpa [v_uniformizer] using h_cancel
   -- `unitPart` divides out the power of the uniformizer; `residueUnit` is the residue of the result
   let unitPart : (LocField P)ˣ →* (LocInt P).unitGroup :=
     .mk' (fun t ↦ ⟨t * uniformizer P ^ (v t.val).log, h_unit_mem t⟩) <| by
       intro t t'
       have h_log : (v (t * t').val).log = (v t.val).log + (v t'.val).log := by simp
       ext1
-      simp only [Subgroup.coe_mul, h_log, zpow_add]
+      simp only [h_log, zpow_add]
       exact mul_mul_mul_comm ..
   let residueUnit : (LocField P)ˣ →* (IsLocalRing.ResidueField (LocInt P))ˣ :=
     (LocInt P).unitGroupToResidueFieldUnits.comp unitPart

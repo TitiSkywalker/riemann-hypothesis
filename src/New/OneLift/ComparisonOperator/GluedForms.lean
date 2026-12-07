@@ -160,7 +160,7 @@ lemma idem_mul_mem_of_inv_mul_mem (x : Matrix n r (𝔸f E))
       (idem (O.levelModulus 2).places * (L.point⁻¹.val.val * x) k j) ∈ Ô E :=
     sum_mem fun k _ ↦ mul_mem (h_int k) (hx k j)
   simpa [mul_assoc, mul_left_comm _ (idem _), ← mul_sum, ← mul_apply,
-    ← Matrix.mul_assoc, hw, hπ] using mem_Ô.1 h_sum w
+    hw, hπ] using mem_Ô.1 h_sum w
 
 omit [DecidableEq N] in
 /-- Let `ϖ` generate the product of the chosen places, with class `V.genResidue` modulo `ϖ²`, let
@@ -192,8 +192,7 @@ lemma liftFn_datum_point_inv_mul (x : n × r → 𝔸f E) :
   simp only [liftFn_apply, vecToMatrix, Function.comp_apply, DividedLattice.reducedInverse,
     Matrix.map,
     smul_of, ← ext_iff, of_apply, Pi.smul_apply, smul_eq_mul, Matrix.smul_apply, Gf.coe_inv,
-    Prod.forall, factor_reduction, modulusResidue_reduction, mul_apply, MulMemClass.mk_mul_mk,
-    ← map_mul, ← map_sum]
+    Prod.forall, factor_reduction, modulusResidue_reduction, mul_apply, ← map_mul, ← map_sum]
   split
   next h_inv_mul =>
     have hx : ∀ (i : n) (j : r), idem (O.levelModulus 2).places * x (i, j) ∈ Ô E :=
@@ -370,8 +369,7 @@ lemma normalizedDescent_productForm [DecidableEq m] [Fintype a] [WeilData E]
     -- with the same support conditions as on the right; compare the values on the support.
     ext x
     simp [← ite_and, ← submatrix_map, columnDatum, reduceAt_liftMod_congruenceGroup,
-      hL.indicator_eq_sum, IsBlockNormalised,
-      O.hasWeight.hasWeight_rankTwist.apply_det_eq_prod O.apart.1 O.tame_eq_one,
+      hL.indicator_eq_sum, O.hasWeight.hasWeight_rankTwist.apply_det_eq_prod O.apart.1 O.tame_eq_one,
       Pi.single_apply, -elim_inl, -elim_inr]
     refine sum_congr rfl fun Y _ ↦ ite_congr rfl (fun h_supp ↦ ?_) fun _ ↦ rfl
     exact V.prod_twist_det_eq_inv_mul_charOfTamePart x Y h_supp.2
@@ -408,8 +406,7 @@ lemma normalizedDescent_stdClassSum_productForm [DecidableEq m] [Fintype a] [Wei
   -- `g` are linear.
   change (.proj g ∘ₗ O.normalizedDescent) _ = _
   simp [kernelClassSum, map_classSum, ← classSum_sum, mul_classSum,
-    ↓V.normalizedDescent_productForm hL hb,
-    mul_sum]
+    ↓V.normalizedDescent_productForm hL hb]
 
 end DividedSplitting
 

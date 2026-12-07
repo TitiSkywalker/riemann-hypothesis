@@ -191,8 +191,7 @@ theorem lintegral_eq_det_mul_comp_mul_mul [Fintype n]
   have h_det : L.det = ‖P.det‖ ^ (2 * card n) * ‖Q.det‖ ^ (2 * card ι) :=
     det_mulLeft_mulRight_real P Q
   have h_ne : L.det ≠ 0 := h_det.trans_ne (by positivity)
-  simp [lintegral_eq_abs_det_mul_comp volume h_ne hK, h_det, L, ENNReal.ofReal_mul,
-    ENNReal.ofReal_pow]
+  simp [lintegral_eq_abs_det_mul_comp volume h_ne hK, h_det, L, ENNReal.ofReal_pow]
 
 /-! ### Hermitian coordinates -/
 

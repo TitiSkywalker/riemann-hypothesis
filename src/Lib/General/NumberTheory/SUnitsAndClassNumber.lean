@@ -143,7 +143,7 @@ lemma exists_valuation_eq_exp_mul (hS : S.Finite) :
       w.valuation K x.val = Valued.v ((a ^ classNumber K).val w) :=
     exists_valuation_eq_of_mem_sup (pow_classNumber_mem_principal_sup a)
   have h_val (w : FinPlace K) : w.valuation K x.val = exp (classNumber K * e₀ w) := by
-    simp [hx w (Set.notMem_empty w), ha, ← exp_nsmul, ← exp_zsmul]
+    simp [hx w (Set.notMem_empty w), ha, ← exp_nsmul]
   have hx_unit : x ∈ S.unit K := fun w hw ↦ by simp [h_val, e₀, Function.extend_apply', hw]
   exact ⟨⟨x, hx_unit⟩, by simp [h_val, e₀]⟩
 

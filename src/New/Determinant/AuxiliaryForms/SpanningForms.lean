@@ -146,7 +146,7 @@ lemma norm_mul_det_flipScalar_zpow_le_one {ϑ : D.MFoldTwist} {p : ℕ} [Fact p.
       ⟨k, star a, star_mem_Ô (generator_inv_mul_normQ_mul_star_mem ϑ), .inr ⟨h, rfl⟩⟩]
   calc _ = ‖adeleExtension (weightEmbedding ιₚ τ) (c ^ (D.m * k))‖ := by
         obtain ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ := hlc <;>
-        · simp [a, Modulus.flipScalar, weightEmbedding, scalarFin, coe_divStar, WeilData.α,
+        · simp [a, Modulus.flipScalar, scalarFin, coe_divStar, WeilData.α,
             ← inv_pow, adeleExtension_star, hp.norm_natCast_eq_one, -Nat.cast_prod]
           ring
     _ ≤ 1 := norm_adeleExtension_le_one _ (pow_mem hc _)
@@ -184,8 +184,8 @@ lemma exists_norm_mul_lastPathPairing_le_one : ∃ N ≠ (0 : ℕ),
           simp [N, log_prod, log_mul, NeZero.ne, -Nat.cast_natAbs]
       _ ≤ _ := by
           grw [hL_le]
-          simpa using D.le_of_hasLogBound
-  refine ⟨∏ τ, N τ, by simp [N, NeZero.ne, prod_eq_zero_iff], h_log,
+          exact D.le_of_hasLogBound
+  refine ⟨∏ τ, N τ, by simp [NeZero.ne, prod_eq_zero_iff], h_log,
     fun {ϑ p _ _} hp g v' v hv' hv ↦ ?_⟩
   let f (τ : D.Φ) : 𝔸f D.E →+* ℂ_[p] := adeleExtension (weightEmbedding ιₚ τ)
   let u' : Gf D.E Unit := ((gridModulus ϑ).flipScalar ^ D.m)⁻¹
@@ -198,7 +198,7 @@ lemma exists_norm_mul_lastPathPairing_le_one : ∃ N ≠ (0 : ℕ),
       (fun τ ↦ (U.block (D.gridDiagEquiv D.m) (g⁻¹, u')).1.map (f τ)) *ᵥ ιₚ ∘ v
   have hw' : ∀ i, ‖w' i‖ ≤ 1 := (pi_norm_le_iff_of_nonneg one_pos.le).1 hv'
   have hw : ∀ i, ‖w i‖ ≤ 1 := by
-    simpa [w, u', weylGauge, lastPathBlockPoint, ← map_inv, pi_norm_le_iff_of_nonneg] using hv
+    simpa [u', weylGauge, lastPathBlockPoint, ← map_inv, pi_norm_le_iff_of_nonneg] using hv
   -- Elements of norm at most `1` form a subring, which contains the entries of `w'` and `w`.
   have h_int : ‖w' ⬝ᵥ D.lastPathBranching.map (↑) *ᵥ w‖ ≤ 1 :=
     NormedField.valuation.integer.sum_mem fun i _ ↦

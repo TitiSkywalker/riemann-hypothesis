@@ -475,7 +475,7 @@ lemma exists_local_norm_eq
   · -- `z ≡ 1` modulo `a`, and `a` reduces to `0` at `u`
     have h_red : reduceAt u a ∣ reduceAt u ((z : Ô E') - 1) := map_dvd (reduceAt u) hz_one
     rw [ha_red u, zero_dvd_iff, reduceAt_eq_zero] at h_red
-    simpa using h_red
+    exact h_red
   · -- read the norm equation `∏ (τ ^ i) z = 1 + a` at `u`
     simpa [iterate_adeleMap_apply hs, a] using congrArg (fun b : Ô E' ↦ evalAt u (b : 𝔸f E')) hz
 
@@ -562,7 +562,7 @@ private lemma cocyclesSplit_comap_proIwahori {τ : Gal(E'/E)} (hτ : τ ≠ 1) (
     rwa [Subgroup.mem_comap, h_retract]
   · -- `embedAtSplit hu t` is `1` off the places above `w`
     rw [← idem_compl, idem_smul_eq_iff_mem_trivialOn]
-    simpa [Gf.trivialOn, Gf.supportedOn, Subgroup.mem_iInf] using h_supp t
+    simpa [Gf.supportedOn, Subgroup.mem_iInf] using h_supp t
   · -- above `w`, being trivial means lying in the kernel of `ρ`, and `t⁻¹ * ρ δ * σ t = 1`
     rw [idem_smul_eq_iff_mem_trivialOn, ← h_ker, MonoidHom.mem_ker, map_mul, map_mul, map_inv,
       hρ_gal, h_retract, mul_assoc, ht_eq, inv_mul_cancel]

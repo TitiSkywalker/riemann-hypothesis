@@ -113,7 +113,7 @@ lemma isTameAtLevel_gal {K L : Type*} [Field K] [Field L] [Algebra K L] (σ : Ga
     intro i ⟨hi_pos, hi_lt⟩ P _ h_triv
     have h_id : σ ^ i = 1 := by
       ext y
-      simpa [eq_bot_of_prime P, sub_eq_zero, ← AlgEquiv.coe_pow] using h_triv y
+      simpa [eq_bot_of_prime P, sub_eq_zero] using h_triv y
     exact absurd h_id (pow_ne_one_of_lt_orderOf hi_pos.ne' hi_lt)
 
 lemma isTameAtLevel_one : IsTameAtLevel 1 1 m :=
@@ -135,7 +135,7 @@ lemma IsTameAtLevel.of_sq_eq_one_of_isUnit_sub (hσ : σ ^ 2 = 1) (hx : IsUnit (
   · -- `σ` is not trivial modulo any prime, since `x - σ x` is a unit
     intro i ⟨hi_pos, hi_lt⟩ P _ h_triv
     obtain rfl : i = 1 := by omega
-    have h_mem : x - σ x ∈ P := sub_mem_comm_iff.mp (by simpa using h_triv x)
+    have h_mem : x - σ x ∈ P := sub_mem_comm_iff.mp (h_triv x)
     exact P.mem_of_dvd hx.dvd h_mem
 
 lemma isFixedPt_prod_range_pow_apply (hσ : σ ^ p = 1) : IsFixedPt σ (∏ i ∈ range p, (σ ^ i) x) :=
@@ -203,7 +203,7 @@ lemma IsProfiniteRing.of_addEquiv_pi (hR : IsProfiniteRing R) (coords : B ≃+ (
     refine ⟨L, fun M hM ↦ ?_, fun L' hL' ↦ ?_⟩
     · -- each coordinate converges, and `n` is finite
       filter_upwards [eventually_all.mpr fun k ↦ (hL k (L k)).mpr rfl M hM] with N hN
-      exact pi_dvd_iff.mpr fun k ↦ by simpa using hN k
+      exact pi_dvd_iff.mpr fun k ↦ hN k
     · funext k
       refine ((hL k (L' k)).mp fun M hM ↦ ?_).symm
       exact (hL' M hM).mono fun N hN ↦ by simpa using pi_dvd_iff.mp hN k
@@ -249,7 +249,7 @@ lemma IsTameAtLevel.of_semiconj (h_tame : IsTameAtLevel σ p m) (f : R →+* B) 
   exact h_tame.mem_of_forall_sub_mem hi (P.comap f) h_comap
 
 lemma span_natCast_le_comap (σ : R →+* R) (N : ℕ) : span {(N : R)} ≤ (span {(N : R)}).comap σ := by
-  simp [span_le]
+  simp
 
 /-- The ring endomorphism of `R ⧸ (N)` induced by `σ`, for a natural number `N`. -/
 def quotientNatMap (σ : R →+* R) (N : ℕ) : R ⧸ span {(N : R)} →+* R ⧸ span {(N : R)} :=
@@ -270,7 +270,7 @@ lemma IsProfiniteRing.exists_algHom_semiconj (hR : IsProfiniteRing R) (σ : R �
   let I (N : ℕ) : Ideal R := span {(N : R)}
   replace hR (x : ℕ → R) :
       ∃! L : R, ∀ M : ℕ, M ≠ 0 → ∀ᶠ N : ℕ in hyperfilter ℕ, mk (I M) (x N) = mk (I M) L := by
-    simpa [I, ← eq_zero_iff_dvd, sub_eq_zero] using hR x
+    simpa [← eq_zero_iff_dvd, sub_eq_zero] using hR x
   choose Λ hΛ_lim hΛ_uniq using fun x : ∀ N : ℕ, R ⧸ I N ! ↦ hR fun N ↦ (x N).out
   have hΛ_op {F : R → R → R} (G : ∀ M : ℕ, R ⧸ I M → R ⧸ I M → R ⧸ I M)
       (hG : ∀ {M : ℕ}, Semiconj₂ (mk (I M)) F (G M)) (x y : ∀ N : ℕ, R ⧸ I N !) :
@@ -440,7 +440,7 @@ lemma IsTameAtLevel.exists_fixed_det_notMem (h_tame : IsTameAtLevel σ p m) {c :
     -- The rows of the transpose are sums, so the multilinear `det` expands into a sum over the
     -- choices `f j` of one summand `s (f j) • (G (f j))ᵀ j` for each row `j`.
     have h_rows : (∑ i, s i • (G i).val)ᵀ = fun j : n ↦ ∑ i, s i • (G i).valᵀ j :=
-      funext₂ fun j l ↦ by simp [Matrix.sum_apply, Finset.sum_apply]
+      funext₂ fun j l ↦ by simp [Matrix.sum_apply]
     rw [h_rows]
     change detRowAlternating (fun j : n ↦ ∑ i, s i • (G i).valᵀ j) ∈ P
     rw [← AlternatingMap.coe_multilinearMap, MultilinearMap.map_sum]
@@ -468,8 +468,7 @@ lemma IsTameAtLevel.exists_fixed_eq_one_add_smul (h_tame : IsTameAtLevel σ p m)
   obtain ⟨e, w, he⟩ := h_tame.exists_dvd_sum_sub_one
   -- `τ` maps `1 + m • v` to `1 + m • (Y + τ v)`, so `τ^[i] 1 = 1 + m • Z i`
   have h_step (v : Matrix n n R) : τ (1 + m • v) = 1 + m • (Y + τ v) := by
-    simp [hτ, hY, Matrix.map_add, Matrix.map_smul, h_tame.apply_eq_self, mul_add, add_mul,
-      smul_add, add_assoc]
+    simp [hτ, hY, Matrix.map_add, Matrix.map_smul, h_tame.apply_eq_self, mul_add, smul_add, add_assoc]
   let Z (i : ℕ) : Matrix n n R := (fun v : Matrix n n R ↦ Y + τ v)^[i] 0
   have hZ (i : ℕ) : τ^[i] 1 = 1 + m • Z i := by
     induction i with
@@ -514,7 +513,7 @@ lemma IsTameAtLevel.hilbert90_gl_of_isArtinianRing (h_tame : IsTameAtLevel σ p 
     | zero => simp [twistedNorm]
     | succ i ih =>
       rw [iterate_succ_apply', ih, hτ_apply]
-      simp [twistedNorm_succ', Matrix.map_mul, Matrix.map_map, mul_assoc,
+      simp [twistedNorm_succ', Matrix.map_map, mul_assoc,
         (Function.Commute.self_iterate σ i).comp_eq]
   have hτ_period (v : Matrix n n R) : τ^[p] v = v := by simp [hτ, hc, h_tame.pow_eq_one]
   obtain ⟨g, ⟨hg, W, hW⟩, hmax⟩ := exists_maximalFor_of_wellFoundedGT

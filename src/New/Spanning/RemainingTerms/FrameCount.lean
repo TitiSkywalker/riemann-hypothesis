@@ -212,7 +212,7 @@ lemma norm_coeff_le_norm_sum_frameVector {y : 𝔰.G₁} (h_box : y ∈ frameBox
       _ ≤ _ := by gcongr
   have h_entry (i k : Fin (𝔰.ϱ + 1)) : ‖T i k‖ ≤ S.b ^ (7 * 𝔰.n + 37 * 𝔰.n) :=
     calc ‖T i k‖ ≤ S.b ^ (7 * 𝔰.n) * ‖frameVector y k‖ := by
-          simpa [Pi.single_apply] using h_image (Pi.single k 1) i
+          simpa using h_image (Pi.single k 1) i
       _ ≤ _ := by
         grw [pow_add, h_box k]
         rfl

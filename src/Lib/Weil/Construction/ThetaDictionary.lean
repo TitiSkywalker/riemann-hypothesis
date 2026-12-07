@@ -509,7 +509,7 @@ lemma dualLattice_fockForm_le_realLattice {χ : (InfinitePlace E × n → ℂ) �
   obtain ⟨k, hk⟩ : ∃ k : ℤ, (fockForm _).riemannForm a (realImage y) = k :=
     ha (realImage y) (mem_realLattice.2 ⟨y, hy, rfl⟩)
   rw [ratPhase, ratRiemannForm, h_rat, hk, exp_eq_one_iff]
-  exact ⟨k, by simp [mul_comm, mul_left_comm]⟩
+  exact ⟨k, by simp [mul_comm]⟩
 
 /-- Suppose that the linear map `b` multiplies the coordinates at the place `w` by
 `conj (Φ w traceOne)`, where `traceOne` is `c₀ : E` with `c₀ + c̄₀ = 1`. The theta functions for

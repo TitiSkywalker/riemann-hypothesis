@@ -230,9 +230,8 @@ lemma radicalPoint_hermitianPart (c : Matrix r Unit (𝔸 E)) (b : Matrix Unit U
   -- `b` enters the matrix only through `b + bᴴ`.
   have h_sum : (hermitianPart b).val + (hermitianPart b).valᴴ = b + bᴴ := by
     simp [coe_hermitianPart, star_toAdele]
-    match_scalars <;> grind
-  exact G.ext_adeleMatrix (by simp only [radicalPoint, radicalElement, G.adeleMatrix_ofMatrix,
-    h_sum])
+    match_scalars <;> aesop
+  exact G.ext_adeleMatrix (by simp only [radicalPoint, radicalElement, h_sum])
 
 /-- The coordinates `radicalPoint X` embed a column and a hermitian scalar as a closed subset of
 the adelic unitary group of `V'`. -/
@@ -256,7 +255,7 @@ lemma isClosedEmbedding_radicalPoint : Topology.IsClosedEmbedding (radicalPoint 
   refine Prod.ext h_iBlock (Subtype.ext ?_)
   simp only [blocks, radicalPoint, h_kBlock, coe_hermitianPart]
   simp [hb_eq, Matrix.mul_assoc, star_toAdele, star_j, conjTranspose_stdForm]
-  match_scalars <;> grind
+  match_scalars <;> aesop
 
 /-- The group law of the radical in coordinates: the columns add, and the hermitian scalars add
 with a correction, the hermitian part of the product of `j` (the chosen element of `E` with
@@ -268,7 +267,7 @@ lemma radicalPoint_mul (x q : RadicalCoord E r) :
   have h_part : x.2 + hermitianPart z + q.2 = hermitianPart (x.2.val + z + q.2.val) := by
     ext : 1
     simp [coe_hermitianPart, IsHermitian.eq x.2.prop, IsHermitian.eq q.2.prop]
-    match_scalars <;> grind
+    match_scalars <;> aesop
   rw [h_part, radicalPoint_hermitianPart, radicalPoint, radicalPoint, radicalElement_mul]
 
 /-- The radical of the stabiliser of the line of `X`, as a subgroup of the adelic unitary group of
@@ -372,12 +371,12 @@ lemma eq_one_of_levi_mem_radical {p : (𝔸 E)ˣ × G E t}
   have h_mat : (lineLevi X (a, g)).adeleMatrix = (X.radicalElement c b).adeleMatrix := by rw [h_eq]
   have ha : a = 1 := by
     simpa [lineLevi, Splitting.levi, radicalElement, ← ext_iff, Matrix.one_apply, Matrix.mul_assoc,
-      G.adeleMatrix_ofMatrix, Matrix.mul_add, coord_mul_frame_mul, coord_mul_frame, Matrix.add_mul,
+      G.adeleMatrix_ofMatrix, coord_mul_frame_mul, coord_mul_frame, Matrix.add_mul,
       Matrix.mul_sub, Matrix.sub_mul] using congrArg (X.kCoord * · * X.kAdelic) h_mat
   have hg : g.adeleMatrix = 1 := by
     simpa [lineLevi, Splitting.levi, radicalElement, Matrix.mul_assoc, G.adeleMatrix_ofMatrix,
       Matrix.mul_add,
-      coord_mul_frame_mul, coord_mul_frame, Matrix.add_mul, Matrix.mul_sub, Matrix.sub_mul]
+      coord_mul_frame_mul, coord_mul_frame, Matrix.mul_sub, Matrix.sub_mul]
       using congrArg (X.iCoord * · * X.iAdelic) h_mat
   exact Prod.ext ha (G.ext_adeleMatrix (hg.trans G.adeleMatrix_one.symm))
 

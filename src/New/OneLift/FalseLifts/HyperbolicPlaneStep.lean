@@ -110,7 +110,7 @@ lemma projOn_homSlice_zero (D : W'.Splitting W p) [IsBaseAdapted D] {S : Set (Fi
     {φ : 𝒮 (W'.hom V)} (hφ : ((W'.hom V).projOn S) φ = φ) :
     projOn (W.hom V) S (D.homSlice V 0 φ) = D.homSlice V 0 φ := by
   have h_coord : finCoord (0 : n × p → 𝔸 E) = 0 := by simp [finCoord, funext_iff]
-  simpa [hφ, slice_zero, homSlice, boxIndicator, h_coord] using
+  simpa [hφ, slice_zero, boxIndicator, h_coord] using
     ((isAdapted_homSource D V).omega_projOn_adelic_of_isMixedLaw isMixedLaw_slice 0 φ
       (S := S)).symm
 
@@ -422,7 +422,7 @@ lemma DescentsVanish.of_isEmpty {S : Set (FinPlace E)} (h_vanish : DescentsVanis
     (D : W'.Splitting W p) [IsBaseAdapted D] [IsEmpty p] : DescentsVanish W' V a S Y := by
   refine fun φ hφ ↦ funext fun g ↦ ?_
   have h_whole (ψ : 𝒮 (W'.hom V)) : θ (W.hom V) (D.homSlice V 0 ψ) = θ (W'.hom V) ψ := by
-    simp [univ_eq_empty, mulVec_eq_sum, homSlice, zeroTerm_apply]
+    simp [univ_eq_empty, mulVec_eq_sum, zeroTerm_apply]
   simpa only [lift_pairThetaKer_swap_apply, h_whole, Fintype.card_eq_zero, pow_zero, mul_one,
     Pi.zero_apply] using h_vanish.integral_homSlice_eq_zero D hφ g
 

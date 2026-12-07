@@ -68,8 +68,7 @@ lemma mul_sumDegreeOf_le (u : D.X 0) :
     D.k * D.sumDegreeOf u ≤ Module.finrank ℂ D.SourceForm * (D.f * D.a) := by
   let J : Type := StdClasses (D.levelX 0) × WeylIndex (D.X 0) D.columnCount
   have h_rank : Module.finrank ℂ D.SourceForm = Fintype.card J := by
-    simp [J, finrank_levelSpace_smoothFormRep, classAut_levelX_zero_eq_bot, -Fintype.card_pi,
-      -MonoidHom.coe_range]
+    simp [J, finrank_levelSpace_smoothFormRep, classAut_levelX_zero_eq_bot, -Fintype.card_pi]
   calc D.k * D.sumDegreeOf u
       = ∑ c : D.X 0, D.sumDegreeOf c := by simp [D.sumDegreeOf_eq _ u, D.card_X, n]
     _ = ∑ i : J, ∑ τ : D.Φ, ∑ c : D.X 0, tableauWeight i.2 τ c := sum_comm_cycle.symm
@@ -165,7 +164,7 @@ lemma colengthDvd_integralFormsAt_diagPointN :
     simpa using levelSpace_smoothFormRep_apply hφ δ c.out k
   have h_rep : φ.val (r c) =
       (stdSpace D.E (D.X 0)).weightRep D.columnCount (D.lastEntry 0) (γ c.out) (φ.val c.out) := by
-    simpa [r] using levelSpace_smoothFormRep_apply hφ (γ c.out) c.out 1
+    simpa using levelSpace_smoothFormRep_apply hφ (γ c.out) c.out 1
   calc
     _ = weylGauge D.columnCount (D.lastEntry 0) (r c * (k.val * D.diagPointN 0)) (φ.val (r c)) := by
       rw [h_class, h_rep, mul_assoc, mul_assoc, mul_assoc, weylGauge_embFin, weylGauge_embFin]
@@ -221,7 +220,7 @@ lemma colengthDvd_comap_upOperator_pow (i : ℕ) :
   | zero =>
     rw [zero_add, mul_one]
     exact D.colengthDvd_integralFormsAt_diagPointN.comap .id D.integralFormsAt_one_le
-      fun φ _ hφ ↦ by simpa using hφ
+      fun φ _ hφ ↦ hφ
   | succ i ih =>
     rw [mul_add_one, pow_add (D.N : embValRing)]
     refine ih.trans (D.colengthDvd_integralFormsAt_diagPointN.comap _ (fun φ hφ ↦ ?_) fun _ _ h ↦ h)

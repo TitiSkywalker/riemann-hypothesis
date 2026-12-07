@@ -305,14 +305,14 @@ lemma star_one_add_neighbourScale_mul (hπ : IsSplitSquarefree P (N : E) π) :
           (1 + star (idem P) * (star (↑π⁻¹ : 𝔸f E) - 1))) := by
       simp only [h_factor, star_add, star_sub, star_mul', star_one, star_star]
       ring
-    _ = 1 := by simp [h_inv, idem_mul_self, star_idem_mul_self, π.mul_inv, star_mul_star_inv π]
+    _ = 1 := by simp [h_inv, idem_mul_self, star_idem_mul_self, star_mul_star_inv π]
 
 lemma normNegOne_mem : (normNegOne (E := E) : 𝔸f E) ∈ Ô E :=
   SetLike.coe_mem _
 
 lemma neighbourAxis_mem (i : PairIndex X X'') : neighbourAxis X X'' P i ∈ Ô E := by
   rcases i with (i | i) | (i | i) <;>
-    simp [neighbourAxis, zero_mem, one_mem, star_mem_Ô, mul_mem, idem_mem_Ô]
+    simp [neighbourAxis, zero_mem, one_mem, star_mem_Ô, mul_mem]
 
 /-- The entries of `γ = 1 + A ρ ρ*`, where `A = neighbourScale P π` and
 `ρ = neighbourAxis X X'' P`. -/
@@ -432,7 +432,7 @@ lemma isNeighbourVector_col_neighbourMatrix [DecidableEq X] [DecidableEq X'']
     (hπ : IsSplitSquarefree P (N : E) π) (hκ : IsScalingAtM N β δ κ) (m : PairIndex X X'') :
     IsNeighbourVector π δ (neighbourCoeff X X'' P π m) ((neighbourMatrix X X'' P π).col m) := by
   have h_one (i : PairIndex X X'') : (if i = m then 1 else 0) ∈ Ô E := by
-    split_ifs <;> simp [one_mem, zero_mem]
+    split_ifs <;> simp [one_mem]
   have hϖ_mem : -(idem P + (1 - idem P) * (↑π⁻¹ : 𝔸f E)) ∈ Ô E :=
     neg_mem (add_mem (idem_mem_Ô _) hπ.one_sub_idem_mul_inv_mem)
   have h_entry (i : PairIndex X X'') : (neighbourMatrix X X'' P π).col m i =

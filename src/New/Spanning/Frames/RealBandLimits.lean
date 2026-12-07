@@ -87,7 +87,7 @@ lemma IsCutBessel.continuous_normalizedCellIntegral (hF : IsCutBessel F rep ρ s
     have chart_eq (c : ℂˣ) : cellChart 𝔰 𝔰.ϱ c =
         cellBoost 𝔰 (c / (min 1 ‖(c : ℂ)‖ : ℝ)) (one_le_norm_div_min c.ne_zero) :=
       dite_eq_left ⟨rfl, c.ne_zero⟩
-    simp only [continuous_U_iff_matrix, chart_eq]
+    simp only [chart_eq]
     fun_prop (disch := simp [ne_of_gt])
   -- The inverse partial products of `p` have norm at most L < L + 1, the size of `Γ`.
   have heads : ∀ᶠ c in nhds p, Γ.IsHead 𝔰.ϱ c := by

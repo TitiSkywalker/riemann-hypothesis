@@ -228,7 +228,7 @@ open Matrix Variety QuotientAddGroup
 variable {E n : Type} [Field E] [NumberField E] {x y : n → 𝔸f E} {h : Matrix n n (𝔸f E)}
 
 lemma torsionClass_eq_iff : torsionClass x = torsionClass y ↔ ∀ i : n, x i - y i ∈ Ô E :=
-  eq_iff_sub_mem.trans (by aesop)
+  eq_iff_sub_mem.trans (by tauto)
 
 @[simp]
 lemma torsionClass_eq_zero : torsionClass x = 0 ↔ ∀ i : n, x i ∈ Ô E :=

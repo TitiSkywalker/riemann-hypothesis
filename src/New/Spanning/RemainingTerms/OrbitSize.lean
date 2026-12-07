@@ -154,7 +154,7 @@ lemma prod_pairingBoundSq_eq :
   rw [pairingBoundConst, termDiscNorm, ← prod_pow, ← prod_div_distrib]
   refine prod_congr rfl fun v _ ↦ ?_
   rw [pairingBoundSq, gramDiscReal_realFrameGram_ratToInf]
-  simp only [div_eq_mul_inv, mul_inv, mul_pow, pow_add, inv_pow]
+  simp only [div_eq_mul_inv, mul_inv, mul_pow, pow_add]
   ring
 
 /-- Let the data be admissible, with size parameter `b = S.b`, let `n = ϱ + 1` be the number of

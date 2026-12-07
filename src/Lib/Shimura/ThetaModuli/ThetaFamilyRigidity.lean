@@ -573,7 +573,7 @@ lemma eq_zero_of_pairing_eq_zero (hx : x.HasSpanningCoords) {l : ℕ} [hl : Fact
   have h_pow_fibre : l ^ m • z₀ = 0 := by
     apply hp.isGroupBaseChange.pointEquiv.injective
     -- closes with `h_pow_zero`, once simp has put the goal in its form
-    simpa [z₀]
+    simpa
   have h_fibre : z₀ = 0 :=
     (nsmul_eq_zero_iff_of_coprime (hl.out.coprime_pow_of_not_dvd h_not_dvd)).mp
       ⟨h_card_fibre, h_pow_fibre⟩

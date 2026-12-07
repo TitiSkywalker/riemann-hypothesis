@@ -148,7 +148,7 @@ def inclX : G E (1 : X → ℤˣ) →* G E ε :=
 identity on the string. -/
 lemma ratCoordMatrix_inclX (h : G E 1) :
     V.ratCoordMatrix (Y.inclX h) = gradedBlocks Y.indexEquiv Y.indexEquiv h.adeleMatrix 1 := by
-  simp [Space.ratCoordMatrix, inclX, U.reindex, U.sum, blockGL, G.toUnitary, G.adeleMatrix]
+  simp [Space.ratCoordMatrix, inclX, U.reindex, U.sum, blockGL, G.adeleMatrix]
 
 /-- The Bessel (Fourier–Jacobi) subgroup: the `g` whose matrix in rational coordinates sends each
 string vector of weight `≥ 0` to itself plus a combination of string vectors of higher weight.
@@ -526,7 +526,7 @@ lemma submatrix_inl_ratCoordMatrix_unitary {g : G E ε} (hg : g ∈ Y.besselGrou
       -- The string contributes nothing, since dual string indices have opposite weights and g has
       -- no entry from X to a string index of weight ≤ 0.
       simp [← ext_iff, Matrix.mul_apply, reindex_equiv Y.indexEquiv, Y.gram_eq, gradedGram,
-        Matrix.mul_assoc, Matrix.one_apply]
+        Matrix.one_apply]
       grind -funext [star_zero, sum_eq_zero]
     _ = _ := by
       rw [show (V.ratCoordMatrix g)ᴴ * V.J.map toAdele * V.ratCoordMatrix g = V.J.map toAdele from
