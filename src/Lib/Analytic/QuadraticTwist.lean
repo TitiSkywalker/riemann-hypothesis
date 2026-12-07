@@ -1,6 +1,6 @@
 module
 
-public import Lib.Analytic.DirichletTheta
+public import Lib.Analytic.PolyaVinogradov
 public import Lib.Analytic.EntireLFunction
 public import Aesop.BuiltinRules
 public import Batteries.Classes.RatCast

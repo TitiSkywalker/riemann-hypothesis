@@ -1,15 +1,15 @@
-# Stage 05 — modularize
+# Stage 06 — merge
 
-This branch is stage 05 of Treant's performance run on this project: Each file lists the modules it uses as `public import`s instead of importing its library's aggregate header; a file whose `variable` embeds a proof is shared, not copied into every consumer. It is built on `treant/04-speedup_trials; the whole run is [the default branch's README](https://github.com/TitiSkywalker/riemann-hypothesis/blob/main/README.md).
+This branch is stage 06 of Treant's performance run on this project: The folded code is elaborated by its hosts, so the common-module cost rises slightly while the tree total falls. It is built on `treant/05-modularize; the whole run is [the default branch's README](https://github.com/TitiSkywalker/riemann-hypothesis/blob/main/README.md).
 
 ## What changed
 
-802 `Lib`/`New` files turned into `module` files, 53 repair edits in 28 files (−2,637 / +49,034).
+1 wrapper module folded into what it wraps (3 files, −605 / +544).
 
 | | |
 |---|---|
-| operation | `modularize` |
-| edits | 802 `Lib`/`New` files turned into `module` files, 53 repair edits in 28 files (−2,637 / +49,034) |
+| operation | `merge` |
+| edits | 1 wrapper module folded into what it wraps (3 files, −605 / +544) |
 
 ## Effect
 
@@ -17,10 +17,10 @@ Whole tree, one thread per module, `perf stat -e instructions:u`.
 
 | tree | instructions | vs previous stage | cumulative |
 |---|---|---|---|
-| stage 04 (`treant/04-speedup_trials`) | 79.689 | — | -5.78% |
-| stage 05 (`treant/05-modularize`) | 79.689T | **-3.63%** | **-5.78%** |
+| stage 05 (`treant/05-modularize`) | 79.679 | — | -5.79% |
+| stage 06 (`treant/06-merge`) | 79.679T | **-0.01%** | **-5.79%** |
 
-Import loading 6.8901T; elaboration 72.799T. Per-module peak RSS over the modules common to every stage: mean 3.82 GiB, p50 3.78 GiB, p99 4.34 GiB, max 7.75 GiB, aggregate 3,063 GiB. Build disk 6.20 GB.
+Import loading 6.8815T; elaboration 72.797T. Per-module peak RSS over the modules common to every stage: mean 3.82 GiB, p50 3.78 GiB, p99 4.35 GiB, max 7.75 GiB, aggregate 3,062 GiB. Build disk 6.20 GB.
 
 ## Verification
 
@@ -28,11 +28,11 @@ The build gate is green and nothing was restored. The statement guard of `Main` 
 
 ## The diff
 
-`git diff treant/04-speedup_trials..treant/05-modularize` — see the commit.
+`git diff treant/05-modularize..treant/06-merge` — see the commit.
 
 ## Where this sits
 
-Previous stage: `treant/04-speedup_trials`. Next stage: `treant/06-merge`. Whole run: [the default branch's README](https://github.com/TitiSkywalker/riemann-hypothesis/blob/main/README.md).
+Previous stage: `treant/05-modularize`. Next stage: `treant/07-imports`. Whole run: [the default branch's README](https://github.com/TitiSkywalker/riemann-hypothesis/blob/main/README.md).
 
 ## The project's README
 
