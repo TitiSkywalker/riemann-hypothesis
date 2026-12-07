@@ -1,6 +1,8 @@
 module
 
 public import Lib.General.LinearAlgebra.MatricesNearIdentity
+public import Lib.Adelic.Adeles.AdditiveCharacter
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
 public import Lib.DiscreteSeries.Theta.FockDualPair
 public import Lib.Weil.Fock.WeightedNorms
 public import Aesop.BuiltinRules

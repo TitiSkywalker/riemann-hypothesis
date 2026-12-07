@@ -1,8 +1,6 @@
 module
 
 public import Lib.Cohomology.Etale.Basic
-public import Aesop.BuiltinRules
-public import Aesop.Main
 public import Init.Classical
 public import Init.Coe
 public import Init.Core
@@ -33,9 +31,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughProjectives
-public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
 
 @[expose] public section
 

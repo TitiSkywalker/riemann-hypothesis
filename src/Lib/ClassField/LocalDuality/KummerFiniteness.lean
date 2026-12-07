@@ -2,10 +2,8 @@ module
 
 public import Lib.ClassField.GaloisCohomology.TateIndexFormula
 public import Lib.ClassField.GaloisCohomology.KummerCyclicClasses
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Logic
-public import Batteries.Tactic.Init
+import Lib.Adelic.QuotientMeasure.Basic
+import Lib.ClassField.Places.LocalFields
 public import Init.BinderNameHint
 public import Init.Classical
 public import Init.Coe
@@ -45,9 +43,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Lean.Meta.Tactic.NormCast
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 

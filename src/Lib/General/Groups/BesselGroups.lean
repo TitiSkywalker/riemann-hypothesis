@@ -1,7 +1,6 @@
 module
 
 public import Lib.General.Groups.CongruenceSubgroups
-public import Aesop.BuiltinRules
 public import Init.ByCases
 public import Init.Classical
 public import Init.Coe
@@ -32,12 +31,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Analysis.Complex.Exponential
-public import Mathlib.Analysis.Complex.Trigonometric
-public import Mathlib.Combinatorics.SimpleGraph.Basic
-public import Mathlib.Data.Matrix.ColumnRowPartitioned
-public import Mathlib.Tactic.Widget.Calc
 
 @[expose] public section
 

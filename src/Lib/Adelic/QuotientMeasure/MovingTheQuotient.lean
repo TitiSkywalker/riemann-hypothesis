@@ -1,7 +1,6 @@
 module
 
 public import Lib.Adelic.QuotientMeasure.Basic
-public import Aesop.BuiltinRules
 public import Init.Coe
 public import Init.Core
 public import Init.Data.Function

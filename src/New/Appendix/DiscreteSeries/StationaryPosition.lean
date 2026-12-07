@@ -47,6 +47,8 @@ public import Lib.General.Algebra.ResidueSums
 public import Lib.General.Groups.CongruenceSubgroups
 public import Lib.General.LinearAlgebra.MatricesNearIdentity
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Lib.GLn.SchurModule.Basic
+public import Lib.PadicComparison.Descent.TestCategory
 public import Lib.Speed
 public import Mathlib.LinearAlgebra.Lagrange
 public import Mathlib.LinearAlgebra.Vandermonde

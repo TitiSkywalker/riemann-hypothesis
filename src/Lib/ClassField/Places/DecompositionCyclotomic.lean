@@ -2,7 +2,6 @@ module
 
 public import Lib.General.Topology
 public import Lib.ClassField.Places.ProfiniteGalois
-public import Aesop.BuiltinRules
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -30,15 +29,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.NumberTheory.Cyclotomic.Basic
-public import Mathlib.NumberTheory.Multiplicity
-public import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic
-public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-public import Mathlib.Tactic.ENatToNat
-public import Mathlib.Tactic.Monotonicity.Lemmas
 
 @[expose] public section
 

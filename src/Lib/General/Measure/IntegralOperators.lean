@@ -1,8 +1,6 @@
 module
 
 public import Lib.Adelic.QuotientMeasure.Basic
-public import Aesop.BuiltinRules
-public import Aesop.Main
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -25,18 +23,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
-public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
-public import Mathlib.MeasureTheory.Integral.Pi
-public import Mathlib.Tactic.GRewrite.Elab
-public import Mathlib.Tactic.Linarith.Frontend
-public import Mathlib.Tactic.Linarith.Lemmas
-public import Mathlib.Tactic.Monotonicity.Lemmas
-public import Mathlib.Tactic.Ring.Common
-public import Mathlib.Topology.Algebra.IsOpenUnits
-public import Mathlib.Topology.Sheaves.Presheaf
 
 @[expose] public section
 

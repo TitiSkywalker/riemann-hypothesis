@@ -1,6 +1,8 @@
 module
 
 public import Lib.ClassField.GaloisCohomology.KummerCyclicClasses
+public import Lib.Adelic.Hecke.ClassSums
+public import Lib.ClassField.Places.LocalFields
 public import Lib.ClassField.Places.Ideles
 public import Lib.GaloisRep.Hilbert90.UnitaryGroups
 public import Aesop.BuiltinRules

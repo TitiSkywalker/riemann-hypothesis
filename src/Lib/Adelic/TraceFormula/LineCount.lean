@@ -1,7 +1,6 @@
 module
 
 public import Lib.General.Groups.BesselGroups
-public import Aesop.BuiltinRules
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -23,19 +22,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.TacticsExtra
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.LinearAlgebra.Matrix.Swap
-public import Mathlib.RingTheory.Etale.Weakly
-public import Mathlib.RingTheory.Flat.TorsionFree
-public import Mathlib.RingTheory.Henselian
-public import Mathlib.RingTheory.RegularLocalRing.Defs
-public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.RingTheory.TotallySplit
-public import Mathlib.Tactic.NormNum.Result
-public import Mathlib.Tactic.Ring.Common
-public import Mathlib.Tactic.Set
 
 @[expose] public section
 

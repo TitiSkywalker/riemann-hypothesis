@@ -1,8 +1,7 @@
 module
 
-public import Lib.General.Algebra.MultivariatePolynomials
+import Lib.General.Algebra.MultivariatePolynomials
 public import Lib.PadicComparison.Descent.TestCategory
-public import Aesop.BuiltinRules
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -38,13 +37,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Data.Finset.Functor
-public import Mathlib.GroupTheory.Nilpotent
-public import Mathlib.Order.Filter.AtTopBot.Interval
-public import Mathlib.Tactic.Algebra.Lemmas
 
 @[expose] public section
 

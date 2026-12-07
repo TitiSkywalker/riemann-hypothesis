@@ -3,8 +3,8 @@ module
 public import Lib.General.Geometry.GeometricPoints
 public import Lib.LocalGL.Green.TauFunctions
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
-public import Aesop.BuiltinRules
-public import Batteries.Util.ExtendedBinder
+import Lib.GLn.SchurModule.Basic
+import Lib.PadicComparison.Descent.TestCategory
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -25,11 +25,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Mathlib.Algebra.Module.Card
-public import Mathlib.Algebra.MvPolynomial.Cardinal
-public import Mathlib.RingTheory.Localization.Cardinality
-public import Mathlib.Topology.Baire.BaireMeasurable
-public import Mathlib.Topology.Baire.LocallyCompactRegular
 
 @[expose] public section
 

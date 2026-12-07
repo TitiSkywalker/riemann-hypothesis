@@ -1,7 +1,6 @@
 module
 
 public import Lib.Adelic.QuotientMeasure.Basic
-public import Aesop.BuiltinRules
 public import Init.Classical
 public import Init.Core
 public import Init.Data.Cast
@@ -24,10 +23,6 @@ public import Init.NotationExtra
 public import Init.Prelude
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.RingTheory.Flat.TorsionFree
-public import Mathlib.RingTheory.SimpleRing.Principal
 
 @[expose] public section
 

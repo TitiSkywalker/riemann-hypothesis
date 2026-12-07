@@ -1,7 +1,7 @@
 module
 
-public import Lib.DiscreteSeries.FlenstedJensen.Defs
-public import Aesop.BuiltinRules
+public import Lib.Speed
+import Mathlib
 public import Init.ByCases
 public import Init.Classical
 public import Init.Coe
@@ -31,7 +31,6 @@ public import Init.Notation
 public import Init.Prelude
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Mathlib.LinearAlgebra.Lagrange
 
 @[expose] public section
 

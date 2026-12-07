@@ -1,8 +1,6 @@
 module
 
 public import Lib.General.Groups.ProfiniteCharacters
-public import Aesop.BuiltinRules
-public import Aesop.Main
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -25,10 +23,6 @@ public import Init.Prelude
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.CategoryTheory.Shift.Basic
-public import Mathlib.GroupTheory.IndexNormal
 
 @[expose] public section
 

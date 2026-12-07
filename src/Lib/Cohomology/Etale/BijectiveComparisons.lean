@@ -1,8 +1,6 @@
 module
 
 public import Lib.General.Algebra.LongExactSequences
-public import Aesop.BuiltinRules
-public import Aesop.Main
 public import Init.Classical
 public import Init.Coe
 public import Init.Core
@@ -41,18 +39,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.GroupWithZero.Action.Hom
-public import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
-public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
-public import Mathlib.AlgebraicTopology.SimplexCategory.Defs
-public import Mathlib.CategoryTheory.EffectiveEpi.Comp
-public import Mathlib.CategoryTheory.ExtremalEpi
-public import Mathlib.CategoryTheory.Subfunctor.Equalizer
-public import Mathlib.Tactic.CongrM
-public import Mathlib.Tactic.Polynomial.Basic
 
 @[expose] public section
 

@@ -2,10 +2,6 @@ module
 
 public import New.UpperBound.ElementaryDivisors.PieriCone
 public import New.UpperBound.ElementaryDivisors.RootLemma
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Logic
-public import Batteries.Tactic.Init
 public import Init.BinderNameHint
 public import Init.BinderPredicates
 public import Init.ByCases
@@ -67,30 +63,9 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Lean.Meta.Tactic.NormCast
-public import Lib.GLn.SchurModule.Basic
-public import Lib.General.Groups.BesselGroups
-public import Lib.General.Groups.CongruenceSubgroups
-public import Lib.General.Measure.IntegralOperators
-public import Lib.LocalGL.Green.CuspidalFunctions
+import Lib.General.Measure.IntegralOperators
+import Lib.LocalGL.Green.CuspidalFunctions
 public import Lib.Speed
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Bool
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Module.ZLattice.Basic
-public import Mathlib.Algebra.MvPolynomial.Expand
-public import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
-public import Mathlib.Analysis.BoxIntegral.UnitPartition
-public import Mathlib.Analysis.Complex.Exponential
-public import Mathlib.Analysis.Convex.Measure
-public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-public import Mathlib.RingTheory.Bialgebra.Basic
-public import Mathlib.RingTheory.Coalgebra.IsFrobenius
-public import Mathlib.RingTheory.Henselian
-public import Mathlib.RingTheory.HopfAlgebra.Basic
-public import Mathlib.RingTheory.RegularLocalRing.Defs
-public import Mathlib.Tactic.DefEqTransformations
 
 @[expose] public section
 

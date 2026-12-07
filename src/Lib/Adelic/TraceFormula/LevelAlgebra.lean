@@ -1,7 +1,6 @@
 module
 
 public import Lib.Adelic.Hecke.Basic
-public import Aesop.BuiltinRules
 public import Init.BinderPredicates
 public import Init.Coe
 public import Init.Core
@@ -14,7 +13,6 @@ public import Init.Grind.Tactics
 public import Init.Notation
 public import Init.Prelude
 public import Init.SimpLemmas
-public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 

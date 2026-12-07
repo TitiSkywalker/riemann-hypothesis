@@ -1,9 +1,6 @@
 module
 
 public import Lib.Adelic.QuotientMeasure.Basic
-public import Aesop.BuiltinRules
-public import Batteries.Tactic.Congr
-public import Batteries.Tactic.PermuteGoals
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -23,9 +20,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 

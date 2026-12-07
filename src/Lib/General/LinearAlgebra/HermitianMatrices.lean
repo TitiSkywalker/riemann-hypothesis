@@ -1,11 +1,7 @@
 module
 
-public import Lib.General.Analysis.GaussianIntegral
+import Lib.General.Analysis.GaussianIntegral
 public import Lib.General.Groups.CongruenceSubgroups
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Data.Fin.Lemmas
-public import Batteries.Logic
 public import Init.ByCases
 public import Init.Classical
 public import Init.Coe
@@ -36,13 +32,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Order.Archimedean.Real.Hom
-public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
-public import Mathlib.Analysis.Matrix.LDL
-public import Mathlib.CategoryTheory.Category.Basic
 
 @[expose] public section
 

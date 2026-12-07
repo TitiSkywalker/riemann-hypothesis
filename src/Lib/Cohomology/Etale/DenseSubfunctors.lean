@@ -1,8 +1,6 @@
 module
 
 public import Lib.Cohomology.Etale.BijectiveComparisons
-public import Aesop.BuiltinRules
-public import Aesop.Main
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -31,18 +29,6 @@ public import Init.NotationExtra
 public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Homology.CommSq
-public import Mathlib.CategoryTheory.Abelian.CommSq
-public import Mathlib.CategoryTheory.Limits.FunctorCategory.BinaryBiproducts
-public import Mathlib.CategoryTheory.Limits.Types.Multicoequalizer
-public import Mathlib.CategoryTheory.Types.Set
-public import Mathlib.Order.CompleteLattice.MulticoequalizerDiagram
-public import Mathlib.Tactic.FunProp.Elab
-public import Mathlib.Tactic.NormNum.Result
-public import Mathlib.Tactic.Ring.Common
 
 @[expose] public section
 

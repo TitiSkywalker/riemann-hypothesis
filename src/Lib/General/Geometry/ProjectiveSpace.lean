@@ -1,8 +1,6 @@
 module
 
 public import Lib.General.Geometry.LineBundles
-public import Aesop.BuiltinRules
-public import Aesop.Main
 public import Init.ByCases
 public import Init.Classical
 public import Init.Coe
@@ -30,24 +28,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
-public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
-public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
-public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Scheme
-public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf
-public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Topology
-public import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
-public import Mathlib.RingTheory.GradedAlgebra.HomogeneousLocalization
-public import Mathlib.RingTheory.GradedAlgebra.RingHom
-public import Mathlib.RingTheory.Henselian
-public import Mathlib.RingTheory.RegularLocalRing.Defs
-public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.RingTheory.TotallySplit
-public import Mathlib.Tactic.Basic
-public import Mathlib.Tactic.Set
 
 @[expose] public section
 

@@ -1,8 +1,7 @@
 module
 
-public import Lib.Base
-public import Aesop.BuiltinRules
-public import Aesop.Main
+public import Lib.Speed
+import Mathlib
 public import Init.BinderPredicates
 public import Init.Coe
 public import Init.Core
@@ -22,25 +21,6 @@ public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
 public import Init.WF
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Group.Pi.Units
-public import Mathlib.Analysis.CStarAlgebra.Classes
-public import Mathlib.Analysis.CStarAlgebra.Matrix
-public import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
-public import Mathlib.MeasureTheory.Constructions.Pi
-public import Mathlib.MeasureTheory.Function.L1Space.Integrable
-public import Mathlib.MeasureTheory.Function.LocallyIntegrable
-public import Mathlib.MeasureTheory.Integral.IntegrableOn
-public import Mathlib.RingTheory.WittVector.IsPoly
-public import Mathlib.Tactic.Basify
-public import Mathlib.Tactic.ENatToNat
-public import Mathlib.Tactic.Linter.Style
-public import Mathlib.Tactic.Polynomial.Basic
-public import Mathlib.Tactic.ReduceModChar
-public import Mathlib.Topology.Algebra.Group.Matrix
-public import Mathlib.Topology.Algebra.Group.Units
-public import Mathlib.Topology.Separation.CompletelyRegular
 
 @[expose] public section
 

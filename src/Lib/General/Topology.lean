@@ -1,8 +1,7 @@
 module
 
-public import Lib.Base
-public import Aesop.BuiltinRules
-public import Aesop.Main
+public import Lib.Speed
+import Mathlib
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -26,25 +25,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Data.ZMod.Units
-public import Mathlib.NumberTheory.Padics.PadicIntegers
-public import Mathlib.NumberTheory.Padics.ProperSpace
-public import Mathlib.NumberTheory.Padics.RingHoms
-public import Mathlib.RingTheory.RegularLocalRing.Defs
-public import Mathlib.RingTheory.WittVector.IsPoly
-public import Mathlib.RingTheory.ZMod.UnitsCyclic
-public import Mathlib.Tactic.Basify
-public import Mathlib.Tactic.NormNum.Result
-public import Mathlib.Tactic.Polynomial.Basic
-public import Mathlib.Tactic.ReduceModChar
-public import Mathlib.Topology.Algebra.ClopenNhdofOne
-public import Mathlib.Topology.Algebra.Group.ClosedSubgroup
-public import Mathlib.Topology.Algebra.Module.Compact
-public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.Separation.Connected
-public import Mathlib.Topology.Sheaves.Presheaf
 
 @[expose] public section
 

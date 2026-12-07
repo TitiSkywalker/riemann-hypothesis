@@ -1,6 +1,7 @@
 module
 
 public import Lib.LocalGL.Green.CuspidalFunctions
+public import Lib.General.NumberTheory.FrobeniusOrbits
 public import Lib.LocalGL.Shintani.CosetRootChoice
 public import Lib.Adelic.Unitary.ComponentsAndBlockSums
 public import Aesop.BuiltinRules

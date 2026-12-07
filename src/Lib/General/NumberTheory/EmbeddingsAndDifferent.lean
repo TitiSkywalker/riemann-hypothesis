@@ -1,6 +1,7 @@
 module
 
 public import Lib.Adelic.Adeles.AdditiveCharacter
+public import Lib.Base
 public import Aesop.BuiltinRules
 public import Init.Classical
 public import Init.Coe

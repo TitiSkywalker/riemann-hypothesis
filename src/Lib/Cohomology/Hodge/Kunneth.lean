@@ -2,7 +2,7 @@ module
 
 public import Lib.Cohomology.LerayHirsch
 public import Lib.Cohomology.Hodge.DepthVanishing
-public import Aesop.BuiltinRules
+public import Lib.PadicComparison.Descent.AlmostDescent
 public import Init.Classical
 public import Init.Coe
 public import Init.Core
@@ -22,7 +22,6 @@ public import Init.Prelude
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Std.Tactic.BVDecide.Normalize.Prop
 
 @[expose] public section
 

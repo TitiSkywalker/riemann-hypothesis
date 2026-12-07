@@ -1,8 +1,6 @@
 module
 
 public import Lib.DiscreteSeries.Haar.CayleyChart
-public import Aesop.BuiltinRules
-public import Batteries.Logic
 public import Init.ByCases
 public import Init.Classical
 public import Init.Core
@@ -21,9 +19,6 @@ public import Init.Notation
 public import Init.NotationExtra
 public import Init.Prelude
 public import Init.SimpLemmas
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Data.Matrix.ColumnRowPartitioned
 
 @[expose] public section
 

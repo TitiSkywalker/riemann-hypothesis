@@ -1,10 +1,6 @@
 module
 
 public import Lib.Adelic.Unitary.Defs
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Logic
-public import Batteries.Tactic.Init
 public import Init.ByCases
 public import Init.Classical
 public import Init.Coe
@@ -27,30 +23,6 @@ public import Init.NotationExtra
 public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Azumaya.Basic
-public import Mathlib.Algebra.Category.FGModuleCat.Basic
-public import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
-public import Mathlib.Algebra.Category.ModuleCat.Projective
-public import Mathlib.Algebra.Central.Matrix
-public import Mathlib.Algebra.Module.StablyFree.Basic
-public import Mathlib.Algebra.Order.PUnit
-public import Mathlib.Analysis.Fourier.FiniteAbelian.Orthogonality
-public import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
-public import Mathlib.CategoryTheory.Monoidal.Subcategory
-public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
-public import Mathlib.RepresentationTheory.Character
-public import Mathlib.RepresentationTheory.FDRep
-public import Mathlib.RepresentationTheory.Invariants
-public import Mathlib.RepresentationTheory.Maschke
-public import Mathlib.RingTheory.Coalgebra.IsFrobenius
-public import Mathlib.RingTheory.HopfAlgebra.Basic
-public import Mathlib.RingTheory.SimpleModule.IsAlgClosed
-public import Mathlib.RingTheory.Smooth.StandardSmooth
-public import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
-public import Mathlib.RingTheory.TotallySplit
-public import Mathlib.Tactic.Basic
-public import Mathlib.Tactic.Linarith.Lemmas
 
 @[expose] public section
 

@@ -1,8 +1,6 @@
 module
 
 public import Lib.Cohomology.Etale.BijectiveComparisons
-public import Aesop.BuiltinRules
-public import Aesop.Main
 public import Init.Classical
 public import Init.Coe
 public import Init.Core
@@ -24,7 +22,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Mathlib.RingTheory.Flat.Basic
 
 @[expose] public section
 

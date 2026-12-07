@@ -1,9 +1,6 @@
 module
 
 public import Lib.General.Measure.IntegralOperators
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Logic
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -42,16 +39,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Lean.Meta.Tactic.NormCast
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Order.Chebyshev
-public import Mathlib.Algebra.Ring.IsFormallyReal
-public import Mathlib.Analysis.InnerProductSpace.Calculus
-public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
-public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
-public import Mathlib.Tactic.CancelDenoms.Core
-public import Mathlib.Tactic.FieldSimp.Lemmas
 
 @[expose] public section
 

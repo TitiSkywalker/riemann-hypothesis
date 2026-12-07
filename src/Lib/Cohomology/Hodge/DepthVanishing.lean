@@ -1,12 +1,7 @@
 module
 
 public import Lib.Cohomology.Hodge.Site
-public import Lib.PadicComparison.Descent.AlmostDescent
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Data.BinaryHeap.WF
-public import Batteries.Logic
-public import Batteries.Tactic.Init
+import Lib.PadicComparison.Descent.AlmostDescent
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -51,11 +46,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.RingTheory.Etale.StandardEtale
-public import Mathlib.RingTheory.Regular.Category
-public import Mathlib.RingTheory.Regular.Flat
-public import Mathlib.RingTheory.Regular.RegularSequence
 
 @[expose] public section
 

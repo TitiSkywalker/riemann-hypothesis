@@ -1,6 +1,8 @@
 module
 
 public import Lib.General.Geometry.GaloisCovers
+public import Lib.GLn.SchurModule.Basic
+public import Lib.PadicComparison.Descent.TestCategory
 public import Lib.LocalGL.Shintani.CosetDescent
 public import Aesop.BuiltinRules
 public import Aesop.Main

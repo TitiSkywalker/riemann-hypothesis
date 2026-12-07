@@ -3,10 +3,6 @@ module
 public import Lib.Adelic.Adeles.Basic
 public import Lib.General.Groups.CongruenceSubgroups
 public import Lib.Adelic.QuotientMeasure.Basic
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Classes.RatCast
-public import Batteries.Logic
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -35,12 +31,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Analysis.Complex.Circle
-public import Mathlib.Analysis.Normed.Field.UnitBall
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import Mathlib.Dynamics.FixedPoints.Topology
-public import Mathlib.Tactic.FieldSimp.Lemmas
 
 @[expose] public section
 

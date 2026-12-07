@@ -1,7 +1,6 @@
 module
 
 public import Lib.General.LinearAlgebra.MatrixPolynomials
-public import Aesop.BuiltinRules
 public import Init.Coe
 public import Init.Core
 public import Init.Data.Int.Basic

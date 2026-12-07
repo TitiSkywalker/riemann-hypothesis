@@ -1,9 +1,7 @@
 module
 
-public import Lib.Base
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Logic
+public import Lib.Speed
+import Mathlib
 public import Init.ByCases
 public import Init.Classical
 public import Init.Coe
@@ -31,25 +29,6 @@ public import Init.NotationExtra
 public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Module.LinearMap.Polynomial
-public import Mathlib.Algebra.MvPolynomial.Derivation
-public import Mathlib.Algebra.MvPolynomial.PDeriv
-public import Mathlib.RingTheory.MvPolynomial.Homogeneous
-public import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
-public import Mathlib.RingTheory.MvPowerSeries.Basic
-public import Mathlib.RingTheory.MvPowerSeries.Derivative
-public import Mathlib.RingTheory.WittVector.IsPoly
-public import Mathlib.Tactic.Basify
-public import Mathlib.Tactic.Linter.Style
-public import Mathlib.Tactic.NormNum.Result
-public import Mathlib.Tactic.Polynomial.Basic
-public import Mathlib.Tactic.ReduceModChar
-public import Mathlib.Tactic.Ring.Common
-public import Mathlib.Tactic.Set
-public import Mathlib.Tactic.Widget.Calc
 
 @[expose] public section
 

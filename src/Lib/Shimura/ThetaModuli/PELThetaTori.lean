@@ -2,6 +2,8 @@ module
 
 public import Lib.Shimura.Uniformisation.AdelicFrames
 public import Lib.Shimura.ThetaModuli.FlatClosure
+public import Lib.General.Algebra.MultivariatePolynomials
+public import Lib.General.LinearAlgebra.MatrixPolynomials
 public import Lib.Shimura.ThetaNormality.NormalGeneration
 public import Aesop.BuiltinRules
 public import Batteries.Classes.RatCast

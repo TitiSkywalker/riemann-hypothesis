@@ -1,8 +1,6 @@
 module
 
 public import Lib.ClassField.Places.GaloisDefs
-public import Aesop.BuiltinRules
-public import Aesop.Main
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -31,28 +29,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Lean.Meta.Tactic.NormCast
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Order.Floor.Ring
-public import Mathlib.Algebra.Order.Star.Int
-public import Mathlib.Algebra.Order.ToIntervalMod
-public import Mathlib.FieldTheory.Galois.IsGaloisGroup
-public import Mathlib.GroupTheory.Divisible
-public import Mathlib.RepresentationTheory.Intertwining
-public import Mathlib.RepresentationTheory.Invariants
-public import Mathlib.RingTheory.DedekindDomain.AdicValuation
-public import Mathlib.RingTheory.Ideal.Quotient.ChineseRemainder
-public import Mathlib.Tactic.FunProp.Elab
-public import Mathlib.Tactic.Linarith.Frontend
-public import Mathlib.Tactic.Linarith.Lemmas
-public import Mathlib.Tactic.Linter.Style
-public import Mathlib.Tactic.Qify
-public import Mathlib.Tactic.Ring.Common
-public import Mathlib.Tactic.Set
-public import Mathlib.Topology.Algebra.Group.TopologicalAbelianization
-public import Mathlib.Topology.Instances.AddCircle.Defs
 
 @[expose] public section
 

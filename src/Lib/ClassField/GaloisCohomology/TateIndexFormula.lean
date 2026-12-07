@@ -1,9 +1,6 @@
 module
 
 public import Lib.ClassField.Places.DecompositionCyclotomic
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Logic
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -36,17 +33,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Ring.IsFormallyReal
-public import Mathlib.GroupTheory.FiniteAbelian.Basic
-public import Mathlib.GroupTheory.IndexNSmul
-public import Mathlib.GroupTheory.Nilpotent
-public import Mathlib.LinearAlgebra.Dimension.Torsion.Basic
-public import Mathlib.LinearAlgebra.Eigenspace.Zero
-public import Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal
-public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
-public import Mathlib.RingTheory.TotallySplit
-public import Mathlib.Tactic.FieldSimp.Lemmas
 
 @[expose] public section
 

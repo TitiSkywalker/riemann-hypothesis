@@ -1,9 +1,6 @@
 module
 
 public import Lib.DiscreteSeries.Haar.GramCoordinates
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Logic
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -23,8 +20,6 @@ public import Init.Notation
 public import Init.NotationExtra
 public import Init.Prelude
 public import Init.SimpLemmas
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 
 @[expose] public section
 

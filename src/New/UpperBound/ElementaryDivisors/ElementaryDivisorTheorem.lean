@@ -2,7 +2,11 @@ module
 
 public import New.Reduction.Lattices.Colength
 public import New.UpperBound.ElementaryDivisors.Depth
+public import Lib.General.Algebra.MultivariatePolynomials
 public import New.UpperBound.ElementaryDivisors.DefectCount
+public import Lib.General.Measure.IntegralOperators
+public import Lib.General.NumberTheory.FrobeniusOrbits
+public import Lib.LocalGL.Green.CuspidalFunctions
 public import New.UpperBound.ElementaryDivisors.AveragingMap
 public import Aesop.BuiltinRules
 public import Batteries.Classes.RatCast

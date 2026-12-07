@@ -1,11 +1,7 @@
 module
 
 public import Lib.LocalGL.Green.CuspidalFunctions
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Classes.RatCast
-public import Batteries.Data.Nat.Basic
-public import Batteries.Logic
+import Lib.General.NumberTheory.FrobeniusOrbits
 public import Init.ByCases
 public import Init.Classical
 public import Init.Coe
@@ -43,17 +39,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
 public import Init.TacticsExtra
-public import Lean.Meta.Tactic.NormCast
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.NumberTheory.MulChar.Duality
-public import Mathlib.NumberTheory.MulChar.Lemmas
-public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-public import Mathlib.Tactic.GRewrite.Elab
-public import Mathlib.Tactic.Monotonicity.Lemmas
-public import Mathlib.Tactic.Qify
-public import Mathlib.Tactic.Zify
 
 @[expose] public section
 

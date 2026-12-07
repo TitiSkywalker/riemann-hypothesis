@@ -1,9 +1,6 @@
 module
 
 public import Lib.General.Measure.IdempotentKernel
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Tactic.Init
 public import Init.BinderNameHint
 public import Init.BinderPredicates
 public import Init.Classical
@@ -26,23 +23,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.CategoryTheory.Category.Basic
-public import Mathlib.Dynamics.Ergodic.Action.Basic
-public import Mathlib.Dynamics.Ergodic.Action.Regular
-public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-public import Mathlib.MeasureTheory.Group.Integral
-public import Mathlib.MeasureTheory.Group.ModularCharacter
-public import Mathlib.MeasureTheory.Integral.Average
-public import Mathlib.MeasureTheory.Measure.Haar.Unique
-public import Mathlib.Probability.IdentDistrib
-public import Mathlib.RingTheory.PiTensorProduct
-public import Mathlib.Tactic.FunProp.Elab
-public import Mathlib.Tactic.Set
-public import Mathlib.Topology.Algebra.ProperAction.Torsor
-public import Mathlib.Topology.Compactness.Paracompact
-public import Mathlib.Topology.Metrizable.Urysohn
-public import Mathlib.Topology.Separation.CompletelyRegular
 
 @[expose] public section
 

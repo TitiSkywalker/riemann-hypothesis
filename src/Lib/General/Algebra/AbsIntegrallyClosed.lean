@@ -1,7 +1,7 @@
 module
 
-public import Lib.Base
-public import Aesop.BuiltinRules
+public import Lib.Speed
+import Mathlib
 public import Init.Classical
 public import Init.Coe
 public import Init.Core
@@ -25,11 +25,6 @@ public import Init.NotationExtra
 public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
-public import Mathlib.RingTheory.WittVector.IsPoly
-public import Mathlib.Tactic.Basify
-public import Mathlib.Tactic.ReduceModChar
 
 @[expose] public section
 

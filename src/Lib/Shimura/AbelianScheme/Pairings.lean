@@ -3,9 +3,8 @@ module
 public import Lib.Cohomology.Etale.Basic
 public import Lib.General.Geometry.ProjectiveSpace
 public import Lib.Shimura.AbelianScheme.Basic
-public import Lib.Adelic.Unitary.Defs
-public import Lib.General.NumberTheory.EmbeddingsAndDifferent
-public import Aesop.BuiltinRules
+import Lib.Adelic.QuotientMeasure.Basic
+import Lib.General.Measure.IdempotentKernel
 public import Init.Classical
 public import Init.Coe
 public import Init.Core
@@ -28,7 +27,6 @@ public import Init.NotationExtra
 public import Init.Prelude
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Mathlib.AlgebraicGeometry.AffineSpace
 
 @[expose] public section
 

@@ -1,12 +1,8 @@
 module
 
-public import Lib.General.Topology
-public import Lib.Adelic.Adeles.AdditiveCharacter
+import Lib.General.Topology
+import Lib.Adelic.Adeles.AdditiveCharacter
 public import Lib.General.Analysis.FourierTransforms
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Logic
-public import Batteries.Tactic.Init
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -32,11 +28,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.RingTheory.Coalgebra.IsFrobenius
-public import Mathlib.RingTheory.HopfAlgebra.Basic
 
 @[expose] public section
 

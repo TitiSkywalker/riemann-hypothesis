@@ -1,13 +1,8 @@
 module
 
-public import Lib.General.NumberTheory.FrobeniusOrbits
-public import Lib.General.LinearAlgebra.MatrixPolynomials
+import Lib.General.NumberTheory.FrobeniusOrbits
+import Lib.General.LinearAlgebra.MatrixPolynomials
 public import Lib.LocalGL.Green.HallAlgebra
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Logic
-public import Batteries.Tactic.Init
-public import Batteries.Tactic.PermuteGoals
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -46,15 +41,6 @@ public import Init.Prelude
 public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
-public import Mathlib.LinearAlgebra.Eigenspace.Zero
-public import Mathlib.LinearAlgebra.Lagrange
-public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
-public import Mathlib.LinearAlgebra.Semisimple
-public import Mathlib.RingTheory.Artinian.Instances
 
 @[expose] public section
 

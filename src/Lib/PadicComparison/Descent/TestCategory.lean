@@ -2,8 +2,6 @@ module
 
 public import Lib.Cohomology.Etale.Basic
 public import Lib.PadicHodge.PeriodRings.Ainf
-public import Aesop.BuiltinRules
-public import Aesop.Main
 public import Init.BinderPredicates
 public import Init.Classical
 public import Init.Coe
@@ -31,10 +29,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.GroupWithZero.Action.Regular
-public import Mathlib.RingTheory.Etale.Weakly
-public import Mathlib.RingTheory.Regular.IsSMulRegular
 
 @[expose] public section
 

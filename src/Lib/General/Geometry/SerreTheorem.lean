@@ -2,6 +2,8 @@ module
 
 public import Lib.General.Algebra.MultivariatePolynomials
 public import Lib.Shimura.ThetaGroup
+public import Lib.Adelic.Unitary.Defs
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
 public import Lib.Shimura.ThetaNormality.NormalGeneration
 public import Aesop.BuiltinRules
 public import Init.BinderPredicates

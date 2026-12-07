@@ -2,7 +2,11 @@ module
 
 public import Lib.General.Analysis.HolomorphicIntegrals
 public import Lib.Shimura.AbelianScheme.Pairings
+public import Lib.Adelic.Unitary.Defs
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Lib.GLn.SchurModule.Basic
+public import Lib.PadicComparison.Descent.TestCategory
 public import Aesop.BuiltinRules
 public import Aesop.Main
 public import Batteries.Logic

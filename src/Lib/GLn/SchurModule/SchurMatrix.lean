@@ -1,13 +1,7 @@
 module
 
-public import Lib.General.Groups.CongruenceSubgroups
+import Lib.General.Groups.CongruenceSubgroups
 public import Lib.GLn.SchurModule.MinorBasis
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Data.Nat.Basic
-public import Batteries.Logic
-public import Batteries.Tactic.Init
-public import Batteries.Tactic.PermuteGoals
 public import Init.ByCases
 public import Init.Classical
 public import Init.Coe
@@ -59,19 +53,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Order.Ring.Opposite
-public import Mathlib.Algebra.Order.Star.Int
-public import Mathlib.Algebra.TrivSqZeroExt.Basic
-public import Mathlib.Data.Finset.Slice
-public import Mathlib.LinearAlgebra.Vandermonde
-public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
-public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
-public import Mathlib.RingTheory.Flat.TorsionFree
-public import Mathlib.Tactic.Basic
-public import Mathlib.Tactic.FunProp.Elab
 
 @[expose] public section
 

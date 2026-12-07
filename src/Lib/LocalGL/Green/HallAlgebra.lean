@@ -2,10 +2,6 @@ module
 
 public import Lib.General.Groups.BesselGroups
 public import Lib.General.Groups.CharacterTheory
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Logic
-public import Batteries.Tactic.Congr
 public import Init.BinderPredicates
 public import Init.ByCases
 public import Init.Classical
@@ -57,15 +53,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Module.PID
-public import Mathlib.Algebra.Polynomial.Module.FiniteDimensional
-public import Mathlib.RingTheory.Etale.Weakly
-public import Mathlib.Tactic.ClearExcept
-public import Mathlib.Tactic.NthRewrite
-public import Mathlib.Tactic.SimpIntro
 
 @[expose] public section
 

@@ -1,10 +1,6 @@
 module
 
 public import Lib.General.LinearAlgebra.MatrixPolynomials
-public import Aesop.BuiltinRules
-public import Aesop.Main
-public import Batteries.Logic
-public import Batteries.Tactic.Init
 public import Init.BinderNameHint
 public import Init.Classical
 public import Init.Coe
@@ -34,12 +30,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.Algebra.Divisibility.Prod
-public import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
-public import Mathlib.RingTheory.Coalgebra.IsFrobenius
-public import Mathlib.RingTheory.HopfAlgebra.Basic
-public import Mathlib.Tactic.Basic
 
 @[expose] public section
 

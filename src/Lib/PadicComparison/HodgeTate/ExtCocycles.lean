@@ -1,8 +1,6 @@
 module
 
 public import Lib.Cohomology.Hodge.Site
-public import Aesop.BuiltinRules
-public import Aesop.Main
 public import Init.Coe
 public import Init.Core
 public import Init.Data.Function
@@ -21,12 +19,6 @@ public import Init.PropLemmas
 public import Init.SimpLemmas
 public import Init.SizeOf
 public import Init.Tactics
-public import Std.Data.DTreeMap.Internal.Balancing
-public import Std.Data.DTreeMap.Internal.Operations
-public import Std.Tactic.BVDecide.Normalize.Prop
-public import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
-public import Mathlib.RingTheory.Flat.Equalizer
-public import Mathlib.RingTheory.PiTensorProduct
 
 @[expose] public section
 
