@@ -1,8 +1,49 @@
-import New.Reduction.Data.Existence
-import New.Reduction.MainInequality
-import New.Reduction.Zeros.Criterion
-import New.Reduction.Zeros.PrimeNumberTheorem
-import Statements
+module
+
+public import New.Reduction.Zeros.Criterion
+public import New.Reduction.Zeros.PrimeNumberTheorem
+public import New.Reduction.Data.Existence
+public import New.Reduction.MainInequality
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Basic
+public import Init.Data.Int.DivMod.Bootstrap
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Order
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Coprime
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Dvd
+public import Init.Data.Nat.Gcd
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lean.Meta.Tactic.NormCast
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.Speed
+public import Statements
+
+@[expose] public section
 
 /-!
 # The one-sided bound, and the theorem in half-plane form

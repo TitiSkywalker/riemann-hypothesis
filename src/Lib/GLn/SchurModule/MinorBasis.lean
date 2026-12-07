@@ -1,4 +1,74 @@
-import Lib.GLn.SchurModule.Basic
+module
+
+public import Lib.GLn.SchurModule.Basic
+public import Aesop.BuiltinRules
+public import Batteries.Data.Fin.Lemmas
+public import Batteries.Data.Nat.Basic
+public import Batteries.Tactic.Congr
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Package
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Nat.Simproc
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Order.PackageFactories
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Homo.Fin
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSemiringAdapter
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Envelope
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Nat
+public import Init.GrindInstances.Ring.Int
+public import Init.GrindInstances.Ring.Nat
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Init.WF
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Order.Sub.Prod
+public import Mathlib.Algebra.Polynomial.Bivariate
+public import Mathlib.CategoryTheory.Category.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Basic
+public import Mathlib.Data.Finsupp.Pointwise
+public import Mathlib.Order.Grade
+public import Mathlib.Tactic.ENatToNat
+public import Mathlib.Tactic.GRewrite.Elab
+public import Mathlib.Tactic.Monotonicity.Lemmas
+public import Mathlib.Topology.Sheaves.Presheaf
+
+@[expose] public section
 
 /-!
 # A basis of minor products for Borel semi-invariants over any ring, by induction on rows
@@ -381,7 +451,7 @@ section Interlacing
 open MvPolynomial Finset Finsupp Algebra MonomialOrder
 
 /-- The map `aevalTower g y` is `eval₂` with the coefficient map `g`. -/
-private lemma MvPolynomial.aevalTower_apply {S R A σ : Type*} [CommSemiring S] [CommSemiring R]
+lemma MvPolynomial.aevalTower_apply {S R A σ : Type*} [CommSemiring S] [CommSemiring R]
     [CommSemiring A] [Algebra S R] [Algebra S A] (g : R →ₐ[S] A) (y : σ → A)
     (p : MvPolynomial σ R) : aevalTower g y p = eval₂ (g : R →+* A) y p :=
   rfl
@@ -391,7 +461,7 @@ namespace New.GL
 /-- Let the exponents `n` and `γ` agree outside the columns `i` and `i + 1` and have the same sum
 `n i + n (i + 1) = γ i + γ (i + 1)`, in the pointwise form that a comparison of coefficients
 gives. If `n i ≤ γ i` and `n ≠ γ`, then `γ` is below `n` for `columnOrder`. -/
-private lemma columnOrder_lt_of_forall_add_ite_eq {γ n : ℕ →₀ ℕ} {i : ℕ}
+lemma columnOrder_lt_of_forall_add_ite_eq {γ n : ℕ →₀ ℕ} {i : ℕ}
     (h_eq : ∀ a : ℕ, (if i + 1 = a then n i else 0) + ((if i = a then n (i + 1) else 0) + n a) =
       (if i + 1 = a then γ i else 0) + ((if i = a then γ (i + 1) else 0) + γ a))
     (h_le : n i ≤ γ i) (h_ne : n ≠ γ) : γ ≺[columnOrder] n := by

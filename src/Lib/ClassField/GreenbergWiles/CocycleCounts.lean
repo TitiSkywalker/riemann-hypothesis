@@ -1,4 +1,42 @@
-import Lib.ClassField.GreenbergWiles.SplitPrimeReciprocity
+module
+
+public import Lib.ClassField.GreenbergWiles.SplitPrimeReciprocity
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Batteries.Tactic.PermuteGoals
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Lemmas
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Coprime
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.MetaTypes
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Tactic.ClearExcept
+
+@[expose] public section
 
 /-!
 # Counts of trivialised Galois cocycles for projective modules and central scalars
@@ -130,7 +168,7 @@ Frobenius `frob i`: `ζ ^ b y i = frob i r / r` whenever `r ^ l = y`, for the ro
 `New.rootPowHom`. Let `U` fix `z r / r ^ n` whenever `r ^ l` is such an `N`-unit and every
 `frob i` fixes `r` (written additively in `New.DiscreteUnits Ω`). If all symbols of
 `y` vanish, then `z y / y ^ n` is the `l`-th power of an `N`-unit. -/
-private lemma exists_act_sub_nsmul_eq_nsmul_of_symbol_eq_zero {G K : Type} [Group G]
+lemma exists_act_sub_nsmul_eq_nsmul_of_symbol_eq_zero {G K : Type} [Group G]
     [TopologicalSpace G] [Field K] [EmbeddedNumberField K] [MulSemiringAction G Ω]
     [IsProGalois G K Ω] {l N : ℕ} [Fact l.Prime] {U : OpenNormalSubgroup G} {ι : Type}
     (frob : ι → G) (b : fixedSUnits N U →+ ι → ZMod l)
@@ -159,7 +197,7 @@ private lemma exists_act_sub_nsmul_eq_nsmul_of_symbol_eq_zero {G K : Type} [Grou
 the kernel of the coboundary map `coboundaryMap V.ρ`), the map from (`N`-units) `× ℤ` to `V` given
 by `(y, k) ↦ ∑ (i, δ), b (δ y) i • δ⁻¹ (a i) + k • c` is `G ⧸ U`-equivariant, where `W` is the
 action of `G ⧸ U` on `V`. -/
-private noncomputable def symbolIntertwiningMap {G K R : Type} [Group G] [TopologicalSpace G]
+noncomputable def symbolIntertwiningMap {G K R : Type} [Group G] [TopologicalSpace G]
     [Field K] [EmbeddedNumberField K] [MulSemiringAction G Ω] [IsProGalois G K Ω] [CommRing R]
     {l N : ℕ} [Fact l.Prime] {V : DiscreteModule R G} {U : OpenNormalSubgroup G}
     [Module (ZMod l) V] [NeZero N] {ι : Type} [Fintype ι]
@@ -187,7 +225,7 @@ private noncomputable def symbolIntertwiningMap {G K R : Type} [Group G] [Topolo
 `h_fix` be as in `exists_act_sub_nsmul_eq_nsmul_of_symbol_eq_zero`. Then every `G ⧸ U`-equivariant
 `x` from (`N`-units) `× ℤ` to `V` is given by symbols: it lies in the range of
 `symbolIntertwiningMap W hW b`. -/
-private lemma mem_range_symbolIntertwiningMap {G K R : Type} [Group G] [TopologicalSpace G]
+lemma mem_range_symbolIntertwiningMap {G K R : Type} [Group G] [TopologicalSpace G]
     [Field K] [EmbeddedNumberField K] [MulSemiringAction G Ω] [IsProGalois G K Ω] [CommRing R]
     {l N : ℕ} [Fact l.Prime] {V : DiscreteModule R G} {U : OpenNormalSubgroup G}
     [Module (ZMod l) V] [NeZero N] {ι : Type} [Fintype ι]
@@ -245,7 +283,7 @@ private lemma mem_range_symbolIntertwiningMap {G K R : Type} [Group G] [Topologi
 /-- Let `l` kill `V`, let `z - n` be injective on `V`, and let `z` raise the `l`-th roots of unity
 in `Ω` (`New.Ω`, the algebraic closure of `ℚ`) to the power `n`. Then every `ℤ`-linear `x` from
 (`N`-units) `× ℤ` to `V` that commutes with `z` kills the torsion. -/
-private lemma torsion_le_ker_of_map_act_eq {G K R : Type} [Group G] [TopologicalSpace G]
+lemma torsion_le_ker_of_map_act_eq {G K R : Type} [Group G] [TopologicalSpace G]
     [Field K] [EmbeddedNumberField K] [MulSemiringAction G Ω] [IsProGalois G K Ω] [CommRing R]
     {l N : ℕ} [Fact l.Prime] {V : DiscreteModule R G} {U : OpenNormalSubgroup G}
     [Module (ZMod l) V] {z : G} {n : ℕ}
@@ -268,7 +306,7 @@ private lemma torsion_le_ker_of_map_act_eq {G K R : Type} [Group G] [Topological
 symbol relations gives, for each `a : V`, a trivialised cocycle with value `∑ δ, δ (f (i, δ) • a)`
 at each `γ i`. If `(a, c)` lies in the kernel, then `c = 0` and some trivialised cocycle takes the
 value `a i` at each `γ i`. -/
-private lemma exists_mem_trivialisedCocycles_of_mem_ker {G K R : Type} [Group G]
+lemma exists_mem_trivialisedCocycles_of_mem_ker {G K R : Type} [Group G]
     [TopologicalSpace G] [Field K] [EmbeddedNumberField K] [MulSemiringAction G Ω]
     [IsProGalois G K Ω] [CommRing R] {l N : ℕ} [Fact l.Prime] {V : DiscreteModule R G}
     {U : OpenNormalSubgroup G} [Module (ZMod l) V] [NeZero N] [Finite V] {ι : Type}
@@ -511,7 +549,7 @@ by `U`, every `g` fixing `l • x` fixes `z x - x`. Let `U ≤ Q` in `B`, with `
 roots of unity, and let `W` be a `B`-module that is finite, killed by `l`, fixed by `Q`, with
 `z - 1` injective, and projective over `B/Q` in Higman's sense. Then `W` has exactly
 `#W ^ (#(ι × G/B) + 1)` trivialised cocycles. -/
-private lemma New.IsLargeLevel.SplitPlaces.card_trivialised_restrict_of_isHigmanProjective
+lemma New.IsLargeLevel.SplitPlaces.card_trivialised_restrict_of_isHigmanProjective
     {K R ι : Type} [Field K] [EmbeddedNumberField K] [CommRing R] {l N : ℕ} [Fact l.Prime]
     [NeZero N] {I : Set Gal(Ω/K)} [Fintype ι] [IsTotallyComplex K]
     {U : OpenNormalSubgroup Gal(Ω/K)} (S : SplitPlaces l N I U ι) {z : Gal(Ω/K)}
@@ -545,7 +583,7 @@ roots of unity, and let `K` be totally complex. Suppose that for every short exa
 injective, the induced map on trivialised cocycles of `W` and `W₂` is onto. Then every such `W` has
 exactly `#W ^ (#ι + 1)` trivialised cocycles: the ratio of the two counts is multiplicative, and `1`
 on projective modules. -/
-private lemma New.IsLargeLevel.SplitPlaces.card_trivialised_eq_of_map_range_eq_top
+lemma New.IsLargeLevel.SplitPlaces.card_trivialised_eq_of_map_range_eq_top
     {K R ι : Type} [Field K] [EmbeddedNumberField K] [CommRing R] {l N : ℕ} [Fact l.Prime]
     [NeZero N] {I : Set Gal(Ω/K)} [Fintype ι] [IsTotallyComplex K]
     {U : OpenNormalSubgroup Gal(Ω/K)} (S : SplitPlaces l N I U ι) {z : Gal(Ω/K)}
@@ -574,7 +612,7 @@ private lemma New.IsLargeLevel.SplitPlaces.card_trivialised_eq_of_map_range_eq_t
   exact cast_injective (eq_of_div_eq_one hone)
 
 /-- A trivialised cocycle `p = (trivialisation, cocycle)` is determined by its trivialisation. -/
-private lemma New.DiscreteModule.trivialisedCocycles.fst_injective {R G X : Type} [CommRing R]
+lemma New.DiscreteModule.trivialisedCocycles.fst_injective {R G X : Type} [CommRing R]
     [Group G] [TopologicalSpace G] [MulAction G X] [Nonempty X] {I : Set G}
     (W : DiscreteModule R G) :
     Injective fun p : W.trivialisedCocycles X I ↦ (p : (X → W) × (G → W)).fst := by
@@ -589,7 +627,7 @@ by `l`, fixed by `U` and on which `ρ z - 1` is injective. Suppose each has betw
 trivialised cocycles, and those projective over `G ⧸ U` in Higman's sense have at least `#F ^ k`.
 Then along a short exact sequence `W₁ → W → W₂` with `W` such a module, every trivialised cocycle
 of `W₂` lifts to `W`. -/
-private lemma New.DiscreteModule.trivialisedCocycles.map_range_eq_top_of_hasFewCocycles
+lemma New.DiscreteModule.trivialisedCocycles.map_range_eq_top_of_hasFewCocycles
     {R G X : Type} [CommRing R] [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [CompactSpace G] [MulAction G X] {I : Set G} {l k : ℕ} [Fact l.Prime]
     {U : OpenNormalSubgroup G} {z : G} (hcentral : ∀ g : G, ⁅z, g⁆ ∈ U)
@@ -628,7 +666,7 @@ private lemma New.DiscreteModule.trivialisedCocycles.map_range_eq_top_of_hasFewC
 the conjugation-stable set `I`. Let `π : W → W₂` be onto, with `I` fixing `W` and `l` killing `W₂`,
 and let `πB` be `π` as a map of `B`-modules. If every trivialised cocycle of `W₂` for `B` lifts to
 `W`, then so does every trivialised cocycle of `W₂` for `G`. -/
-private lemma New.DiscreteModule.trivialisedCocycles.map_range_eq_top_of_restrictTo
+lemma New.DiscreteModule.trivialisedCocycles.map_range_eq_top_of_restrictTo
     {R G X : Type} [CommRing R] [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [MulAction G X] [Nonempty X] {I : Set G} {B : OpenSubgroup G} [Fintype (G ⧸ B.toSubgroup)]
     (hI : ∀ g ∈ I, g ∈ B ∧ ∀ t : G, t⁻¹ * g * t ∈ I) {l : ℕ} (hcop : l.Coprime B.toSubgroup.index)
@@ -660,7 +698,7 @@ private lemma New.DiscreteModule.trivialisedCocycles.map_range_eq_top_of_restric
 /-- Let `P` be an open subgroup of index prime to `l` that contains all commutators `⁅z, g⁆`. Then
 some open subgroup `B ≥ P` normalises `P` and contains `z`, and both the index of `P` in `B` and the
 index of `B` are prime to `l`. -/
-private lemma OpenSubgroup.exists_le_normal_mem_coprime_index {G : Type} [Group G]
+lemma OpenSubgroup.exists_le_normal_mem_coprime_index {G : Type} [Group G]
     [TopologicalSpace G] [IsTopologicalGroup G] (P : OpenSubgroup G) {l : ℕ}
     (hcop : l.Coprime P.toSubgroup.index) {z : G} (hcentral : ∀ g : G, ⁅z, g⁆ ∈ P) :
     ∃ B : OpenSubgroup G,

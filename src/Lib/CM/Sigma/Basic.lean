@@ -1,5 +1,107 @@
-import Lib.General.NumberTheory.ImaginaryQuadraticField
-import Lib.Shimura.ComplexTheta.DimensionFormula
+module
+
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.Shimura.ComplexTheta.DimensionFormula
+public import Aesop.BuiltinRules
+public import Batteries.Classes.RatCast
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Fold
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Basic
+public import Init.Data.Int.DivMod.Bootstrap
+public import Init.Data.Int.DivMod.Lemmas
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Linear
+public import Init.Data.Int.Order
+public import Init.Data.List.Basic
+public import Init.Data.List.FinRange
+public import Init.Data.List.Lemmas
+public import Init.Data.List.Nat.Pairwise
+public import Init.Data.List.Notation
+public import Init.Data.List.OfFn
+public import Init.Data.List.Perm
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Coprime
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Gcd
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Rat.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Ring.Int
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Sym.Lemmas
+public import Init.Tactics
+public import Init.TacticsExtra
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+public import Mathlib.Analysis.Complex.UpperHalfPlane.FunctionsBoundedAtInfty
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
+public import Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Topology
+public import Mathlib.Analysis.Meromorphic.Order
+public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import Mathlib.GroupTheory.IndexNSmul
+public import Mathlib.NumberTheory.Bernoulli
+public import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
+public import Mathlib.NumberTheory.ModularForms.ArithmeticSubgroups
+public import Mathlib.NumberTheory.ModularForms.Basic
+public import Mathlib.NumberTheory.ModularForms.BoundedAtCusp
+public import Mathlib.NumberTheory.ModularForms.Cusps
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Defs
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
+public import Mathlib.NumberTheory.ModularForms.LevelOne.Basic
+public import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
+public import Mathlib.NumberTheory.ModularForms.Petersson
+public import Mathlib.NumberTheory.ModularForms.QExpansion
+public import Mathlib.NumberTheory.ModularForms.SlashActions
+public import Mathlib.NumberTheory.ModularForms.SlashInvariantForms
+public import Mathlib.RingTheory.MvPowerSeries.Basic
+public import Mathlib.RingTheory.PowerSeries.Basic
+public import Mathlib.Topology.Compactification.OnePoint.Basic
+public import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
+
+@[expose] public section
 
 /-!
 # Sigma and Weierstrass functions, lattice invariants and lattices with complex multiplication
@@ -761,6 +863,7 @@ open UpperHalfPlane ModularForm ModularFormClass EisensteinSeries PeriodPair Rea
 open scoped MatrixGroups
 
 namespace New
+open scoped MatrixGroups
 
 /-- The area of the period parallelogram is |ω₂|²·|Im(ω₁/ω₂)|. -/
 lemma area_eq_norm_sq_mul_abs_im (L : PeriodPair) :

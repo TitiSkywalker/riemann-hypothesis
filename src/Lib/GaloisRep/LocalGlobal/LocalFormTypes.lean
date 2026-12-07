@@ -1,6 +1,49 @@
-import Lib.Adelic.AutomorphicForms.HeckeEigenforms
-import Lib.General.LinearAlgebra.BlockEmbeddings
-import Lib.LocalGL.Shintani.LiftingGreenCharacters
+module
+
+public import Lib.LocalGL.Shintani.LiftingGreenCharacters
+public import Lib.General.LinearAlgebra.BlockEmbeddings
+public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Homo.Extra
+public import Init.Grind.Homo.Fin
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Local GL_N(E_w)-action on forms, parahoric types and labels at a split place
@@ -251,7 +294,7 @@ omit [IsCMField E] in
 /-- Let block `0` of the blocks `b` be the image of `e` (`h_block`). Then the map from the
 parabolic subgroup of `b` to `GL ρ (ResField w)` that takes block `0`, renumbered along `e`, is
 onto: a matrix `x` extends by the identity matrix outside block `0`. -/
-private lemma surjective_reindexGL_comp_blockHom_zero {e : ρ ↪ n} {b : n → Fin (s + 1)}
+lemma surjective_reindexGL_comp_blockHom_zero {e : ρ ↪ n} {b : n → Fin (s + 1)}
     (h_block : ∀ i : n, b i = 0 ↔ i ∈ Set.range e) :
     Surjective
       ((reindexGL ((Equiv.subtypeEquivRight h_block).trans e.toEquivRange.symm)).toMonoidHom.comp
@@ -263,7 +306,7 @@ private lemma surjective_reindexGL_comp_blockHom_zero {e : ρ ↪ n} {b : n → 
 
 /-- Over a perfect field, `a * ∏ l, (X - C (x l))` is separable when `a` is squarefree, the `x l`
 are distinct and none of them is a root of `a`. -/
-private lemma _root_.Polynomial.separable_mul_prod_X_sub_C_of_squarefree {F : Type*} [Field F]
+lemma _root_.Polynomial.separable_mul_prod_X_sub_C_of_squarefree {F : Type*} [Field F]
     [PerfectField F] {s : ℕ} {a : F[X]} {x : Fin s → F} (ha : Squarefree a) (hx : Injective x)
     (h_root : ∀ l : Fin s, ¬a.IsRoot (x l)) : (a * ∏ l : Fin s, (X - C (x l))).Separable := by
   refine (PerfectField.separable_iff_squarefree.mpr ha).mul (separable_prod_X_sub_C_iff.mpr hx)

@@ -1,5 +1,60 @@
-import Lib.GaloisRep.Main.QuadraticStep
-import Lib.Shimura.HeckeTower.Model
+module
+
+public import Lib.Shimura.HeckeTower.Model
+public import Lib.GaloisRep.Main.QuadraticStep
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Bootstrap
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Coprime
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Gcd
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Existence of PEL data at levels good at all safe places, with the form ξ and a Lagrangian
@@ -189,7 +244,7 @@ lemma exists_cmBase_restrict_ne {d : ℕ} {E : Type} [Field E] [NumberField E] [
     grind [mk_embedding, mk_eq_iff]
 
 /-- On integers, the map `𝓞 (QuadField d) → 𝓞 E` induced by the inclusion is the algebra map. -/
-private lemma mapRingHom_algebraMap_eq {d : ℕ} {E : Type} [Field E] [NumberField E]
+lemma mapRingHom_algebraMap_eq {d : ℕ} {E : Type} [Field E] [NumberField E]
     [HasQuadSubfield d E] :
     RingOfIntegers.mapRingHom (algebraMap (QuadField d) E) = algebraMap (𝓞 (QuadField d)) (𝓞 E) :=
   rfl
@@ -276,7 +331,7 @@ lemma coprime_card_of_le_torsionBySet {E : Type} [Field E] [NumberField E] {m : 
 /-- Let `ξ` be purely imaginary (`star ξ = -ξ`) and lie in the inverse different, and let `r : ℕ`.
 The pairing `ψf (r ^ 2 ξ yᴴ x)` on `Fin n → 𝔸f E` is alternating and the `r`-torsion vectors are
 isotropic for it, so they lie in a subgroup `Λ` that is its own annihilator. -/
-private lemma exists_lagrangian_xiForm {E : Type} [Field E] [NumberField E] [IsCMField E]
+lemma exists_lagrangian_xiForm {E : Type} [Field E] [NumberField E] [IsCMField E]
     {n r : ℕ} {ξ : E} (hξ_star : star ξ = -ξ)
     (hξ_int : ∀ u ∈ Ô E, ψf E (u * algebraMap E (𝔸f E) ξ) = 1) :
     ∃ Λ : AddSubgroup (Fin n → 𝔸f E),
@@ -295,7 +350,7 @@ private lemma exists_lagrangian_xiForm {E : Type} [Field E] [NumberField E] [IsC
 
 /-- The vectors `x` that pair trivially with every integral vector under `ψf (ξ zᴴ x)`: the dual of
 the integral vectors for this pairing. -/
-private noncomputable def dualOfIntegral {E : Type} [Field E] [NumberField E] [IsCMField E] (n : ℕ)
+noncomputable def dualOfIntegral {E : Type} [Field E] [NumberField E] [IsCMField E] (n : ℕ)
     (ξ : E) : AddSubgroup (Fin n → 𝔸f E) :=
   ofSub {x : Fin n → 𝔸f E | ∀ z : Fin n → 𝔸f E, torsionClass z = 0 → ψf E (xiForm ξ x z) = 1}
     ⟨0, by simp [xiForm]⟩
@@ -303,7 +358,7 @@ private noncomputable def dualOfIntegral {E : Type} [Field E] [NumberField E] [I
 
 /-- Let `m` lie in the different of `E` with `m ξ = s c - 1`. Then `(s c - 1) r ^ 2` kills the image
 in `AdelicTorsion E (Fin n)` of the dual of the integral vectors for `ψf (r ^ 2 ξ zᴴ x)`. -/
-private lemma map_dualOfIntegral_le_torsionBySet {E : Type} [Field E] [NumberField E] [IsCMField E]
+lemma map_dualOfIntegral_le_torsionBySet {E : Type} [Field E] [NumberField E] [IsCMField E]
     {n s r : ℕ} {ξ : E} {c m : 𝓞 E} (hm : m ∈ differentIdeal ℤ (𝓞 E))
     (hmξ : algebraMap (𝓞 E) E (s * c - 1) = m • ξ) :
     (dualOfIntegral n ((r : E) ^ 2 * ξ)).map torsionClass.toAddMonoidHom ≤
@@ -320,14 +375,14 @@ private lemma map_dualOfIntegral_le_torsionBySet {E : Type} [Field E] [NumberFie
 
 /-- A purely imaginary `ξ` (`star ξ = -ξ`) has real part `0` under every embedding `Φ v` of the
 CM type. -/
-private lemma re_Φ_eq_zero_of_star_eq_neg {E : Type} [Field E] [CMBase E] {ξ : E}
+lemma re_Φ_eq_zero_of_star_eq_neg {E : Type} [Field E] [CMBase E] {ξ : E}
     (hξ_star : star ξ = -ξ) (v : InfinitePlace E) : (Φ v ξ).re = 0 := by
   have h_conj : (Φ v (star ξ)).re = (Φ v (-ξ)).re := by rw [hξ_star]
   exact self_eq_neg.mp (by simpa using h_conj)
 
 /-- If `Φ v` and `Φ v₀` restrict to different embeddings of `QuadField d`, the two restrictions
 are complex conjugate. -/
-private lemma conjugate_comp_eq_of_comp_ne {d : ℕ} {E : Type} [Field E] [CMBase E]
+lemma conjugate_comp_eq_of_comp_ne {d : ℕ} {E : Type} [Field E] [CMBase E]
     [HasQuadSubfield d E] {v : InfinitePlace E}
     (h_ne : (Φ v).comp (algebraMap (QuadField d) E) ≠ (Φ v₀).comp (algebraMap (QuadField d) E)) :
     ComplexEmbedding.conjugate ((Φ v).comp (algebraMap (QuadField d) E)) =
@@ -340,7 +395,7 @@ private lemma conjugate_comp_eq_of_comp_ne {d : ℕ} {E : Type} [Field E] [CMBas
 
 /-- A finite place `w` whose norm divides `s` does not contain a natural number `N` prime to `s`:
 otherwise `N` and the norm of `w`, which lies in `w`, would be coprime elements of `w`. -/
-private lemma natCast_notMem_of_coprime {E : Type} [Field E] [NumberField E] {s N : ℕ}
+lemma natCast_notMem_of_coprime {E : Type} [Field E] [NumberField E] {s N : ℕ}
     (w : FinPlace E) (h_dvd : w.q ∣ s) (h_coprime : s.Coprime N) :
     (N : 𝓞 E) ∉ w.asIdeal :=
   w.isPrime.notMem_of_isCoprime_of_mem (h_coprime.of_dvd_left h_dvd).cast w.asIdeal.absNorm_mem
@@ -362,7 +417,7 @@ structure IsSafeGoodPEL (d n : ℕ) {E : Type} [Field E] [CMBase E]
 `QuadField d` differs from that of `Φ v₀`. Then for a finite set `B` of places some `N ≠ 0` lies in
 no place of `B`, and every nonzero level `𝔑` divisible by `N` carries PEL data of rank `n` that are
 good at every place safe for `𝔑` (`IsSafeGoodPEL`). -/
-private lemma exists_forall_dvd_exists_isSafeGoodPEL (n : ℕ) {d : ℕ} {E : Type} [Field E] [CMBase E]
+lemma exists_forall_dvd_exists_isSafeGoodPEL (n : ℕ) {d : ℕ} {E : Type} [Field E] [CMBase E]
     [HasQuadSubfield d E] [NeZero n] [HasPrimitiveRoot5040 E]
     (h_restrict : ∀ v : InfinitePlace E, v ≠ v₀ →
       (Φ v).comp (algebraMap (QuadField d) E) ≠ (Φ v₀).comp (algebraMap (QuadField d) E))

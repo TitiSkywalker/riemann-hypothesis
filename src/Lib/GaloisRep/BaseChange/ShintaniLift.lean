@@ -1,5 +1,40 @@
-import Lib.GaloisRep.BaseChange.PrimeDegreeTransfer
-import Lib.LocalGL.Shintani.LiftingGreenCharacters
+module
+
+public import Lib.LocalGL.Shintani.LiftingGreenCharacters
+public import Lib.GaloisRep.BaseChange.PrimeDegreeTransfer
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.RingTheory.Frobenius
+
+@[expose] public section
 
 /-!
 # Base change at an inert place carries a label to its Shintani lift
@@ -153,7 +188,7 @@ include h_unique hμ_trivial h_residue h_degree
 
 omit h_unique hμ_trivial h_residue h_degree in
 /-- The Galois action on `GL n` of the residue field applies the automorphism to the entries. -/
-private lemma galActionGL_apply {k k' : Type} [Field k] [Field k'] [Algebra k k'] [Finite k]
+lemma galActionGL_apply {k k' : Type} [Field k] [Field k'] [Algebra k k'] [Finite k]
     [Finite k'] (φ : Gal(k'/k)) (x : GL n k') :
     galActionGL k k' n φ x = Matrix.GeneralLinearGroup.map (φ : k' →+* k') x :=
   rfl
@@ -209,7 +244,7 @@ include hμ in
 /-- Let `u` be the only place of `E'` above `w`, and let `φ`, the Frobenius of the residue
 extension at `u`, be nontrivial. Then some `σ ≠ 1` in `Gal(E'/E)` fixes `u`, lies outside the
 inertia group of `u`, and induces `φ` on the residue field of `u`. -/
-private lemma exists_ne_one_and_frobeniusAlgEquivOfAlgebraic_apply_eq
+lemma exists_ne_one_and_frobeniusAlgEquivOfAlgebraic_apply_eq
     {φ : Gal(ResField u/ResField w)}
     (hφ : φ = frobeniusAlgEquivOfAlgebraic (ResField w) (ResField u)) (hφ_ne : φ ≠ 1) :
     ∃ σ : Gal(E'/E), σ ≠ 1 ∧ u.comap σ = u ∧ σ ∉ Ideal.inertia Gal(E'/E) u.asIdeal ∧

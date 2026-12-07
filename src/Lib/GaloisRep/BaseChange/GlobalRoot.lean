@@ -1,7 +1,49 @@
-import Lib.ClassField.Global.CMSplittingCharacters
-import Lib.ClassField.Global.ExistenceTheorem
-import Lib.GaloisRep.BaseChange.CommutingHeckeFamilies
-import Lib.General.NumberTheory.CMFields
+module
+
+public import Lib.General.NumberTheory.CMFields
+public import Lib.GaloisRep.BaseChange.CommutingHeckeFamilies
+public import Lib.ClassField.Global.CMSplittingCharacters
+public import Lib.ClassField.Global.ExistenceTheorem
+public import Aesop.BuiltinRules
+public import Batteries.Classes.RatCast
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.GetElem
+public import Init.Grind.AC
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Init.TacticsExtra
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unitary
+
+@[expose] public section
 
 /-!
 # Idele Hasse principle, unitary roots and rationality of adelic roots up to coboundary
@@ -701,7 +743,7 @@ theorem Polynomial.mapRingHom_pow_apply {R : Type*} [Semiring R] (f : R →+* R)
       pow_succ', RingHom.mul_def]
 
 /-- The finite idele of `y` in `Lˣ` is the image of `y` in the finite adeles. -/
-private lemma New.coe_principalIdele {L : Type*} [Field L] [NumberField L] (y : Lˣ) :
+lemma New.coe_principalIdele {L : Type*} [Field L] [NumberField L] (y : Lˣ) :
     ((principalIdele y : (𝔸f L)ˣ) : 𝔸f L) = algebraMap L (𝔸f L) y :=
   rfl
 
@@ -711,7 +753,7 @@ polynomials modulo `q`, and `T c = z * σ c`. Here `θ (f̄(v)) = star (θ f)`, 
 norm in `kerCompNorm E' μ`, and `q` divides `(X * N̄(v) - N) ^ m` for the twisted norm `N` of `z`.
 For `l = p`, or `l = 1` when `σ` fixes `q`, some `y` in `Lˣ` and `c` with `θ c` a unit make
 `star (θ c) * (y * θ (T^[l] c))` self-adjoint. -/
-private lemma New.IsStep.exists_isSelfAdjoint_principalIdele_of_dvd_pow {E E' : Type} [Field E]
+lemma New.IsStep.exists_isSelfAdjoint_principalIdele_of_dvd_pow {E E' : Type} [Field E]
     [CMType E] [Field E'] [NumberField E'] [IsCMField E'] [Algebra E E'] {p : ℕ}
     {μ : (𝔸f E)ˣ →* ℂˣ} [hμ : IsStep (E := E) E' μ]
     {σ : Gal(E'/E)} (hp : p.Prime) (hσ_pow : σ ^ p = 1) (hσ : σ ≠ 1) {q v : E'[X]}
@@ -797,7 +839,7 @@ the root of `q` in `𝔸f (E'[X] / (q))`, and `T c = z * σ c` with all `θ q z`
 some unit `y` and `c` with `θ q c` a unit make `star (θ q c) * (y * θ q (T^[period of q] c))`
 self-adjoint, then some `y q`, `c₀ q` make `y q * θ q (T c)` a unit and `star (θ q c)` times it
 self-adjoint at all `q`, for every `c` with `θ q c = θ q (c₀ q)` for all `q`. -/
-private lemma New.exists_isSelfAdjoint_principalIdele_of_forall_minimalPeriod {E E' : Type}
+lemma New.exists_isSelfAdjoint_principalIdele_of_forall_minimalPeriod {E E' : Type}
     [Field E] [Field E'] [NumberField E'] [IsCMField E'] [Algebra E E'] {P : E'[X]}
     [∀ q : primeFactors P, Fact (Irreducible q.val)]
     [∀ q : primeFactors P, IsCMField (AdjoinRoot q.val)]
@@ -836,7 +878,7 @@ and some `c` that is a unit mod `q` make `star c · y · T^[k] c` self-adjoint m
 the length of the `τ`-orbit of `q`. Then some `w` over `E'` and adelic `c` make `x = w * T c`
 satisfy, at each adelic unitary `γ` killed by the radical of `P`: `x(γ)` is a unit, and
 `a * x(γ)ᴴ = x(γ)` implies `a * c(γ)ᴴ = c(γ)`. -/
-private lemma New.exists_isUnit_aeval_and_isRootQuotient_of_isSelfAdjoint {E E' n : Type} [Field E]
+lemma New.exists_isUnit_aeval_and_isRootQuotient_of_isSelfAdjoint {E E' n : Type} [Field E]
     [Field E'] [NumberField E'] [IsCMField E'] [Algebra E E'] [Fintype n] [DecidableEq n]
     {P v v' : E'[X]} (hv : v' * P + v * X = 1) [∀ q : primeFactors P, Fact (Irreducible q.val)]
     [∀ q : primeFactors P, IsCMField (AdjoinRoot q.val)]

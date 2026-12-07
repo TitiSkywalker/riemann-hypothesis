@@ -1,4 +1,11 @@
-import New.Spanning.Unfolding.TermStructure
+module
+
+public import New.Spanning.Unfolding.TermStructure
+public import Init.Prelude
+public import Lib.Adelic.Adeles.Basic
+public import Lib.General.Groups.BesselGroups
+
+@[expose] public section
 
 /-!
 # Denominators: bases of `A⁺ / I_γ` and `γ A⁺ / I_γ`

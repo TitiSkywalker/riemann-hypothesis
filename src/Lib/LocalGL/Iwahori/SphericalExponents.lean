@@ -1,4 +1,76 @@
-import Lib.LocalGL.Iwahori.HeckeDegrees
+module
+
+public import Lib.LocalGL.Iwahori.HeckeDegrees
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Batteries.Tactic.PermuteGoals
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Fin.Package
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Int.Package
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Nat.MinMax
+public import Init.Data.NeZero
+public import Init.Data.Option.Instances
+public import Init.Data.Order.Classes
+public import Init.Data.Order.PackageFactories
+public import Init.Data.RArray
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.AC
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Homo.Extra
+public import Init.Grind.Homo.Fin
+public import Init.Grind.Lemmas
+public import Init.Grind.Module.Basic
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSemiringAdapter
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Envelope
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Nat
+public import Init.GrindInstances.Ring.Int
+public import Init.GrindInstances.Ring.Nat
+public import Init.MetaTypes
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Omega.Logic
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Exponents that survive on spherical vectors, and a Hecke operator on parahoric eigenvectors
@@ -109,41 +181,41 @@ lemma sum_by_last_nonzero_coord [CompactSpace 𝒪[F]] (a : Fin N → ℂ) (I : 
 
 /-- For `m ≤ j` the permutation matrix of the swap `(m j)` lies in `blockParahoric (min m)`: it
 only moves indices from `m` on, which all have the level `m`. -/
-private lemma permGL_swap_mem_blockParahoric_min {j : Fin N} (hj : m ≤ j) :
+lemma permGL_swap_mem_blockParahoric_min {j : Fin N} (hj : m ≤ j) :
     permGL (swap m j) ∈ blockParahoric (F := F) (min m) := by
   refine ⟨permGL_mem_intGL _, ?_⟩
   simp
   grind [one_pos]
 
 /-- The group of level `update (min m) m N` lies in `blockParahoric (min m)`. -/
-private lemma mem_blockParahoric_min_of_mem_update {k : GL (Fin N) F}
+lemma mem_blockParahoric_min_of_mem_update {k : GL (Fin N) F}
     (hk : k ∈ blockParahoric (update (min m) m N)) : k ∈ blockParahoric (min m) := by
   grind
 
 /-- An element of the group of level `update (min m) m N` has row `m` in `𝔭` off the diagonal. -/
-private lemma v_apply_lt_one_of_mem_blockParahoric_update {k : GL (Fin N) F}
+lemma v_apply_lt_one_of_mem_blockParahoric_update {k : GL (Fin N) F}
     (hk : k ∈ blockParahoric (update (min m) m N)) {r : Fin N} (hr : r ≠ m) : v (k m r) < 1 := by
   grind
 
 /-- Reduction modulo `𝔭` on `blockParahoric (min m)`, a homomorphism to `GL_N(𝓀[F])`. -/
-private def reduceParahoric (m : Fin N) :
+def reduceParahoric (m : Fin N) :
     blockParahoric (F := F) (N := N) (min m) →* GL (Fin N) 𝓀[F] :=
   (intGL.map (residue _)).comp ((blockParahoric (F := F) (N := N) (min m)).inclusion fun _ h ↦ h.1)
 
 /-- Column `m` of the reduction modulo `𝔭` of an element of `blockParahoric (min m)`. -/
-private def residueCol (m : Fin N) (p : blockParahoric (F := F) (N := N) (min m)) : Fin N → 𝓀[F] :=
+def residueCol (m : Fin N) (p : blockParahoric (F := F) (N := N) (min m)) : Fin N → 𝓀[F] :=
   (reduceParahoric m p).val.col m
 
 /-- Column `m` of a product: the reduction of `k` times column `m` of the reduction of `p` is column
 `m` of the reduction of `k * p`. -/
-private lemma reduceParahoric_mulVec_residueCol (k p : blockParahoric (F := F) (N := N) (min m)) :
+lemma reduceParahoric_mulVec_residueCol (k p : blockParahoric (F := F) (N := N) (min m)) :
     reduceParahoric m k *ᵥ residueCol m p = residueCol m (k * p) := by
   ext i
   simp [residueCol, map_mul, mulVec, dotProduct, mul_apply]
 
 /-- Let `x` be fixed by the `p ∈ blockParahoric (min m)` with column `m` in `𝔭` off the diagonal.
 Then `ρ u x` depends only on column `m` of `u` modulo `𝔭`. -/
-private lemma apply_eq_of_residueCol_eq
+lemma apply_eq_of_residueCol_eq
     (hx : ∀ p ∈ blockParahoric (min m), (∀ r ≠ m, v (p r m) < 1) → ρ p x = x)
     {u t : blockParahoric (F := F) (N := N) (min m)} (h_eq : residueCol m u = residueCol m t) :
     ρ u x = ρ t x := by
@@ -158,17 +230,17 @@ private lemma apply_eq_of_residueCol_eq
   simpa [Representation.inv_apply_eq_iff] using h_fix
 
 /-- The vector `ρ p x` at `c = residueCol m p`, and `0` at the `c` that are not of this form. -/
-private def colVector (m : Fin N) (x : ρ) : (Fin N → 𝓀[F]) → ρ :=
+def colVector (m : Fin N) (x : ρ) : (Fin N → 𝓀[F]) → ρ :=
   (residueCol m).extend (fun p ↦ ρ p x) 0
 
 /-- At column `m` of the reduction of `p`, `colVector m x` is `ρ p x`. -/
-private lemma colVector_residueCol
+lemma colVector_residueCol
     (hx : ∀ p ∈ blockParahoric (min m), (∀ r ≠ m, v (p r m) < 1) → ρ p x = x)
     (p : blockParahoric (F := F) (N := N) (min m)) :
     colVector m x (residueCol m p) = ρ p x :=
   Function.FactorsThrough.extend_apply (fun _ _ h_eq ↦ apply_eq_of_residueCol_eq hx h_eq) _ p
 
-private lemma colVector_eq_zero_of_not_exists {c : Fin N → 𝓀[F]}
+lemma colVector_eq_zero_of_not_exists {c : Fin N → 𝓀[F]}
     (hc : ¬∃ p : blockParahoric (F := F) (N := N) (min m), residueCol m p = c) :
     colVector m x c = 0 :=
   Function.extend_apply' _ _ c hc
@@ -176,7 +248,7 @@ private lemma colVector_eq_zero_of_not_exists {c : Fin N → 𝓀[F]}
 /-- Let `c` be a column of integers whose entry `c j` is a unit and whose entries below `j` lie in
 `𝔭`. The identity matrix with column `j` replaced by `c` lies in the Iwahori subgroup
 `blockParahoric (min N)`. -/
-private lemma exists_mem_blockParahoric_updateCol {c : Fin N → 𝒪[F]} {j : Fin N}
+lemma exists_mem_blockParahoric_updateCol {c : Fin N → 𝒪[F]} {j : Fin N}
     (hc_unit : 1 ≤ v (c j : F)) (hc_below : ∀ r > j, v (c r : F) < 1) :
     ∃ u : GL (Fin N) F, u ∈ blockParahoric (min N) ∧
       u.val = updateCol (1 : Matrix (Fin N) (Fin N) F) j (fun r : Fin N ↦ (c r : F)) := by
@@ -196,7 +268,7 @@ open scoped Classical in
 residue-field column `c`, `colVector m x c` is `ρ p x` when `c = residueCol m p`, and `0` when `c`
 has no such form. Then `φ (colVector m x c)` depends only on the last non-zero coordinate `j` of
 `c`: it is `φ (ρ (permGL (swap m j)) x)` if `j ≥ m`, and `0` if `c` vanishes from `m` on. -/
-private lemma map_colVector_eq_sum
+lemma map_colVector_eq_sum
     (hx : ∀ p ∈ blockParahoric (min m), (∀ r ≠ m, v (p r m) < 1) → ρ p x = x)
     (hφ : ∀ k ∈ blockParahoric (min N), ∀ z : ρ, φ (ρ k z) = φ z) (c : Fin N → 𝓀[F]) :
     φ (colVector m x c) =
@@ -227,7 +299,7 @@ private lemma map_colVector_eq_sum
 
 /-- `blockParahoric (min m)` permutes the vectors `colVector m x c` through its action on the
 columns `c`. -/
-private lemma apply_colVector
+lemma apply_colVector
     (hx : ∀ p ∈ blockParahoric (min m), (∀ r ≠ m, v (p r m) < 1) → ρ p x = x)
     (k : blockParahoric (F := F) (N := N) (min m)) (c : Fin N → 𝓀[F]) :
     ρ k (colVector m x c) = colVector m x (reduceParahoric m k *ᵥ c) := by
@@ -245,7 +317,7 @@ open scoped Classical in
 carries the sum of the `colVector m x c` (`ρ p x` if `c` is column `m` mod `𝔭` of
 `p ∈ blockParahoric (min m)`, else `0`) over the `c` that are non-zero on `I` to the sum over the
 `c` that are non-zero at `i` (over all `c` if `I` is empty). -/
-private lemma apply_sum_colVector
+lemma apply_sum_colVector
     (hx : ∀ p ∈ blockParahoric (min m), (∀ r ≠ m, v (p r m) < 1) → ρ p x = x)
     (k : blockParahoric (F := F) (N := N) (min m)) (I : Finset (Fin N)) (i : Fin N)
     (h_row : ∀ a ∈ I, ∀ r ≠ a, reduceParahoric m k i r = 0) :

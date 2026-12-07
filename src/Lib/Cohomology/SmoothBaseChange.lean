@@ -1,5 +1,30 @@
-import Lib.Cohomology.ProjectiveLine.ConstantLineFormula
-import Lib.PadicComparison.Duality.GoodPairs
+module
+
+public import Lib.Cohomology.ProjectiveLine.ConstantLineFormula
+public import Lib.PadicComparison.Duality.GoodPairs
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.NeZero
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Charted varieties, and smooth base change from a valuation ring to its fraction field
@@ -191,7 +216,7 @@ lemma ComparedTheory.mem_of_isClosedClass_of_isCharting [PreValuationRing A]
 
 /-- Let `A` be a valuation ring of `Ω` (a `ClosurePlace`) with the prime `p` in its maximal ideal.
 Then `A` has rank one: for every nonzero `a ∈ A`, the maximal ideal lies in the radical of `(a)`. -/
-private lemma maximalIdeal_le_radical_span {A : ClosurePlace} {p : ℕ} [Fact p.Prime]
+lemma maximalIdeal_le_radical_span {A : ClosurePlace} {p : ℕ} [Fact p.Prime]
     (hp : A.valuation p < 1) (a : A⁰) : IsLocalRing.maximalIdeal A ≤ radical (span {(a : A)}) := by
   -- `A` comes from `PadicAlgCl p`, whose valuation has rank one: a nonzero `a` divides a power of
   -- any nonunit.
@@ -211,7 +236,7 @@ private lemma maximalIdeal_le_radical_span {A : ClosurePlace} {p : ℕ} [Fact p.
 and `ℓ` a unit in `A`. For a functor `X` on tests over `A`, restriction of the mod `ℓ` cohomology
 from tests over `A` to tests over `Ω` (`New.Variety.TestOver.restrictScalars`) is bijective on
 `ℤ[X]` exactly when `ℤ[X] / ℤ[offClosedFibre X]` has no cohomology. -/
-private lemma isBijective_restrict_restrictScalars_iff {A : ClosurePlace} {p : ℕ} [Fact p.Prime]
+lemma isBijective_restrict_restrictScalars_iff {A : ClosurePlace} {p : ℕ} [Fact p.Prime]
     (hp : A.valuation p < 1) [InvertsPrime A ℓ] {X : TestOver A ⥤ Type 1} :
     (Comparison.restrict (TestOver.restrictScalars A Ω)
       (locConstAlong (𝟭 (TestOver A)))).IsBijective

@@ -1,6 +1,37 @@
-import Lib.General.Geometry.GeometricPoints
-import Lib.LocalGL.Green.TauFunctions
-import Lib.Shimura.Uniformisation.HolomorphicFamilies
+module
+
+public import Lib.General.Geometry.GeometricPoints
+public import Lib.LocalGL.Green.TauFunctions
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Aesop.BuiltinRules
+public import Batteries.Util.ExtendedBinder
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Order.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.GetElem
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Mathlib.Algebra.Module.Card
+public import Mathlib.Algebra.MvPolynomial.Cardinal
+public import Mathlib.RingTheory.Localization.Cardinality
+public import Mathlib.Topology.Baire.BaireMeasurable
+public import Mathlib.Topology.Baire.LocallyCompactRegular
+
+@[expose] public section
 
 /-!
 # Complex points over countable rings, Zariski generic members and Galois coverings

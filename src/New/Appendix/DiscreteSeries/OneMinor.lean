@@ -1,5 +1,51 @@
-import Lib.DiscreteSeries.FlenstedJensen.CasimirEigenfunction
-import New.Appendix.DiscreteSeries.MinorSecondOrder
+module
+
+public import New.Appendix.DiscreteSeries.MinorSecondOrder
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lib.DiscreteSeries.FlenstedJensen.CasimirEigenfunction
+public import Lib.DiscreteSeries.FlenstedJensen.Defs
+public import Lib.DiscreteSeries.Holomorphic.HighestVectorExtension
+public import Lib.DiscreteSeries.Holomorphic.MaximalCompactMinors
+public import Lib.General.Analysis.GaussianIntegral
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.HermitianMatrices
+public import Lib.General.LinearAlgebra.MatricesNearIdentity
+public import Lib.General.LinearAlgebra.MinorProducts
+public import Lib.Speed
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Star.UnitaryStarAlgAut
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.Combinatorics.SimpleGraph.Basic
+public import Mathlib.LinearAlgebra.Matrix.Hermitian
+public import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+
+@[expose] public section
 
 /-!
 # One minor near the identity
@@ -552,7 +598,7 @@ lemma principalMinor_conj_eq_det (hk : kᴴ * k = 1) :
 /-- For `δ, κ, ζ ≥ 0` and `ζ ≤ x + κ`, the error terms of
 `exists_principalMinor_conj_reducedExp_eq_cexp` satisfy `δ κ² + 18 δ κ ζ + 10⁴ δ ζ² ≤ 10⁵ δ (x² +
 κ²)`. -/
-private lemma mul_sq_add_add_le_mul_sq_add_sq {x κ : ℝ} (hδ : 0 ≤ δ) (hκ : 0 ≤ κ) (hζ : 0 ≤ ζ)
+lemma mul_sq_add_add_le_mul_sq_add_sq {x κ : ℝ} (hδ : 0 ≤ δ) (hκ : 0 ≤ κ) (hζ : 0 ≤ ζ)
     (hζ_le : ζ ≤ x + κ) :
     δ * κ ^ 2 + 18 * δ * κ * ζ + 10 ^ 4 * δ * ζ ^ 2 ≤ 10 ^ 5 * δ * (x ^ 2 + κ ^ 2) :=
   calc δ * κ ^ 2 + 18 * δ * κ * ζ + 10 ^ 4 * δ * ζ ^ 2

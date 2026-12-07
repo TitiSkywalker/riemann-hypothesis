@@ -1,5 +1,28 @@
-import Lib.General.Algebra.AdicCompletion
-import Lib.General.Algebra.FittingIdealsAndLengths
+module
+
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.Algebra.FittingIdealsAndLengths
+public import Aesop.BuiltinRules
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Dvd
+public import Init.Data.Subtype.Order
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Mathlib.Algebra.Ring.Subring.IntPolynomial
+
+@[expose] public section
 
 /-!
 # Coefficient rings of ℓ-adic lattices, and length versus cardinality of modules

@@ -1,5 +1,63 @@
-import Lib.Cohomology.Hodge.Site
-import Lib.PadicComparison.Descent.AlmostDescent
+module
+
+public import Lib.Cohomology.Hodge.Site
+public import Lib.PadicComparison.Descent.AlmostDescent
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Data.BinaryHeap.WF
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.List.Basic
+public import Init.Data.List.Lemmas
+public import Init.Data.List.Nat.TakeDrop
+public import Init.Data.List.OfFn
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Nat.Simproc
+public import Init.Data.Order.Lemmas
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.GetElem
+public import Init.Grind.Cases
+public import Init.Grind.Config
+public import Init.Grind.Ext
+public import Init.Grind.Homo.Fin
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Ring.Int
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.RingTheory.Etale.StandardEtale
+public import Mathlib.RingTheory.Regular.Category
+public import Mathlib.RingTheory.Regular.Flat
+public import Mathlib.RingTheory.Regular.RegularSequence
+
+@[expose] public section
 
 /-!
 # Vanishing of Hodge cohomology with supports below the depth, and Zariski descent
@@ -84,29 +142,29 @@ lemma depth_vanishing (H : ℕ → ModuleCat A → ModuleCat A) {I : Ideal A} {l
     exact ((h_regular n M r hr_reg h_quot).pow j).right_eq_zero_of_smul hj
 
 /-- The flat algebras over a commutative ring `R`, as a property of commutative `R`-algebras. -/
-private abbrev flatAlgebras (R : Type) [CommRing R] : ObjectProperty (CommAlg R) :=
+abbrev flatAlgebras (R : Type) [CommRing R] : ObjectProperty (CommAlg R) :=
   fun B ↦ Module.Flat R B
 
 /-- For a flat `R`-algebra `B` and `b ∈ B`, the maps from `B` to flat `R`-algebras that send `b`
 to a unit. -/
-private def flatUnitLocus {R : Type} [CommRing R] (B : (flatAlgebras R).FullSubcategory)
+def flatUnitLocus {R : Type} [CommRing R] (B : (flatAlgebras R).FullSubcategory)
     (b : B.1) : Subfunctor (reprBy B) where
   obj _ := {x | IsUnit (x.1.1 b)}
   map a _ := .map a.1.hom
 
 /-- The localization `B[1/b]` of a flat `R`-algebra `B`, again a flat `R`-algebra. -/
-private abbrev flatAway {R : Type} [CommRing R] (B : (flatAlgebras R).FullSubcategory) (b : B.1) :
+abbrev flatAway {R : Type} [CommRing R] (B : (flatAlgebras R).FullSubcategory) (b : B.1) :
     (flatAlgebras R).FullSubcategory :=
   ⟨.of _ (Away b), B.2.trans ..⟩
 
 /-- The localization map `B → B[1/b]`, as a member of `flatUnitLocus B b`. -/
-private abbrev flatToAway {R : Type} [CommRing R] (B : (flatAlgebras R).FullSubcategory) (b : B.1) :
+abbrev flatToAway {R : Type} [CommRing R] (B : (flatAlgebras R).FullSubcategory) (b : B.1) :
     (flatUnitLocus B b).toFunctor.obj (flatAway B b) :=
   ⟨⟨⟨B.1.toAway b⟩⟩, algebraMap_isUnit b⟩
 
 /-- `B[1/b]` represents the maps from a flat `R`-algebra `B` that send `b` to a unit: for every
 flat `D`, composing with `B → B[1/b]` maps `Hom(B[1/b], D)` bijectively onto them. -/
-private lemma bijective_pointMap_flatToAway {R : Type} [CommRing R]
+lemma bijective_pointMap_flatToAway {R : Type} [CommRing R]
     (B : (flatAlgebras R).FullSubcategory) (b : B.1) (D : (flatAlgebras R).FullSubcategory) :
     Bijective ((pointMap (flatToAway B b)).app D) := by
   refine pointMap_bijective_of_existsUnique _ _ (fun D' y hy ↦ ?_) D
@@ -119,7 +177,7 @@ private lemma bijective_pointMap_flatToAway {R : Type} [CommRing R]
 /-- For a pair `c`, consider the comma category of pairs `(S, s)` of a type `S` and a map
 `s : S → (c ⟶ d)` to the points of h_c at some `d`. This is the subfunctor of `(S, s) ↦ S` of the
 `t ∈ S` whose ring map `s t` sends `g` to a unit. -/
-private def commaUnitLocus (g : c.baseAlg) :
+def commaUnitLocus (g : c.baseAlg) :
     Subfunctor (Comma.fst (𝟭 Type) (coyoneda.obj ⟨c⟩) ⋙ uliftFunctor) where
   obj X := {t | IsUnit ((X.hom t.1).1 g)}
   map a _ h := congr(IsUnit (($a.w _).1 g)).mpr (h.map a.right.1.1)
@@ -128,7 +186,7 @@ private def commaUnitLocus (g : c.baseAlg) :
 exact sequences whose first term lies in `Q`) of functors on the comma category of pairs `(S, s)`,
 and let `Q` contain `ℤ[commaUnitLocus g]` for every `g`. Then `Q` contains `relFreeAb` of the
 union of the loci `commaUnitLocus (f i)`. -/
-private lemma IsClosedClass.relFreeAb_iSup_commaUnitLocus {f : ι → c.baseAlg}
+lemma IsClosedClass.relFreeAb_iSup_commaUnitLocus {f : ι → c.baseAlg}
     (Q : (Comma (𝟭 Type) (coyoneda.obj ⟨c⟩) ⥤ Ab.{1}) → Prop) (hQ : IsClosedClass Q)
     (h_freeAb : ∀ g : c.baseAlg, Q (freeAb.obj (commaUnitLocus g).toFunctor)) :
     Q (relFreeAb (iSup (commaUnitLocus ∘ f))) := by
@@ -250,7 +308,7 @@ lemma DepthVanishing.subsingleton_of_isWeaklyRegular {f : ι → c.baseAlg} (l :
   have V_eq : V.whisker ψ = someUnitLocus f := by
     ext
     simp [V, Subfunctor.whisker]
-    rfl
+    all_goals rfl
   rw [← V_eq]
   -- the group embeds into a product of copies of `HN n A`, which vanishes
   refine ⟨fun x y ↦ ?_⟩

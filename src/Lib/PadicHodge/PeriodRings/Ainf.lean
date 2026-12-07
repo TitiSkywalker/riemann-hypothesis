@@ -1,4 +1,55 @@
-import Lib.PadicHodge.PeriodRings.AxTheorem
+module
+
+public import Lib.PadicHodge.PeriodRings.AxTheorem
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Classes.RatCast
+public import Batteries.Tactic.Init
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Lemmas
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Rat.Basic
+public import Init.Data.Rat.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.CharP.Pi
+public import Mathlib.Algebra.Order.Star.Rat
+public import Mathlib.FieldTheory.Finite.GaloisField
+public import Mathlib.FieldTheory.IsAlgClosed.Classification
+public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basis
+public import Mathlib.LinearAlgebra.TensorAlgebra.Basis
+public import Mathlib.RingTheory.Algebraic.Cardinality
+public import Mathlib.RingTheory.PiTensorProduct
+public import Mathlib.RingTheory.PicardGroup
+public import Mathlib.RingTheory.WittVector.Compare
+public import Mathlib.RingTheory.WittVector.DiscreteValuationRing
+public import Mathlib.Topology.Algebra.Module.Cardinality
+
+@[expose] public section
 
 /-!
 # The ring A_inf, the elements ε, μ, τ, ξ, the kernel of θ and adic completeness
@@ -102,7 +153,7 @@ instance {G : Type*} [AddCommMonoid G] [Module ℚ≥0 G] : PerfectRing (Multipl
 
 /-- The untilt of the reduction modulo `p` of a sequence `y` of successive `p`-th roots in `O_C` is
 the zeroth term of `y`. -/
-private lemma untilt_mapMonoidHom_idealQuotientMk (y : Perfection OC p) :
+lemma untilt_mapMonoidHom_idealQuotientMk (y : Perfection OC p) :
     PreTilt.untilt (O := OC) (p := p)
         (mapMonoidHom p (Ideal.Quotient.mk (Ideal.span {(p : OC)})).toMonoidHom y) =
       coeffMonoidHom OC p 0 y :=
@@ -218,16 +269,16 @@ lemma OFlat.exists_coeff_root_near (n : ℕ) (w : OFlat) {d : ℕ} (b : OFlat) {
 
 /-- The sequence `s` with `s 0 = 0` and `s (m + 1) = a m (s m)`, for a family of maps `a m` of
 `O^♭`. -/
-private def OFlat.iterateSeq (a : ℕ → OFlat → OFlat) : ℕ → OFlat
+def OFlat.iterateSeq (a : ℕ → OFlat → OFlat) : ℕ → OFlat
   | 0 => 0
   | m + 1 => a m (OFlat.iterateSeq a m)
 
-private lemma OFlat.coeff_add_pow_pow (x : OFlat) (m n : ℕ) :
+lemma OFlat.coeff_add_pow_pow (x : OFlat) (m n : ℕ) :
     x.coeff (m + n) ^ p ^ n = x.coeff m := coeffMonoidHom_pow_p_pow' x m n
 
 /-- For a polynomial `f` over `O^♭`, the `n`-th coordinate of `f (x)` depends only on the `n`-th
 coordinate of `x`. -/
-private lemma OFlat.coeff_eval_eq_of_coeff_eq {f : OFlat[X]} {x y : OFlat} {n : ℕ}
+lemma OFlat.coeff_eval_eq_of_coeff_eq {f : OFlat[X]} {x y : OFlat} {n : ℕ}
     (h_coeff : x.coeff n = y.coeff n) : (f.eval x).coeff n = (f.eval y).coeff n := by
   rw [← eval₂_hom, h_coeff, eval₂_hom]
 
@@ -834,7 +885,7 @@ lemma OFlat.isHausdorff_and_shiftDiff_surjective (h : ¬IsUnit t) :
 /-- Let `a ∈ A_inf` be killed by `θ ∘ φ ^ j` for every `j`, write `x₀` for the constant coefficient
 in `O^♭` of `x ∈ A_inf`, and let `μ₀ = a₀ * c` with `c ∈ O^♭`. Then `c ^ p ^ n` divides `μ₀` for
 every `n`. -/
-private lemma pow_pow_dvd_constantCoeff_mu_of_eq_mul (n : ℕ) (a : Ainf)
+lemma pow_pow_dvd_constantCoeff_mu_of_eq_mul (n : ℕ) (a : Ainf)
     (ha : ∀ j : ℕ, theta (frobEnd^[j] a) = 0) (c : OFlat)
     (h_eq : constantCoeff mu = constantCoeff a * c) : c ^ p ^ n ∣ constantCoeff mu := by
   -- Induction on `n`: `a = ξ * b`, and `φ b` satisfies the hypotheses with `c ^ p` in place of `c`.

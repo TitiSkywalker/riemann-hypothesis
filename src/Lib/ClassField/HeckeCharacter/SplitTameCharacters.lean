@@ -1,5 +1,45 @@
-import Lib.Adelic.Adeles.SemilocalProducts
-import Lib.Weil.DualPair.Defs
+module
+
+public import Lib.Adelic.Adeles.SemilocalProducts
+public import Lib.Weil.DualPair.Defs
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.List.Basic
+public import Init.Data.Order.Classes
+public import Init.Data.Order.Lemmas
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Splitting character on U(1), characters tamely ramified at split places, theta integrals
@@ -322,7 +362,7 @@ lemma evalPlaces_mem_O : ∀ x ∈ Ô E, evalPlaces P x ∈ O :=
 lemma isUnit_iff_residueAt_ne_zero {u : O} : IsUnit u ↔ ∀ i : P, residueAt i u ≠ 0 := by
   simp [residueAt, ResField, Subtype.ext_iff, isUnit_iff_exists_inv, Classical.skolem, funext_iff,
     mem_O_locProd, forall_and]
-  rfl
+  all_goals rfl
 
 /-- The residue at `i` of an integral `u` is zero exactly when the component `u i` has valuation
 below `1`. -/

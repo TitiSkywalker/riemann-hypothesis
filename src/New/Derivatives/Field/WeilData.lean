@@ -1,6 +1,66 @@
-import Lib.ClassField.Global.CMSplittingCharacters
-import Lib.ClassField.HeckeCharacter.AlgebraicValues
-import New.Derivatives.Field.PrimeDecomposition
+module
+
+public import New.Derivatives.Field.PrimeDecomposition
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Coprime
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Dvd
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Adeles.IdeleModulus
+public import Lib.ClassField.Global.CMSplittingCharacters
+public import Lib.ClassField.HeckeCharacter.AlgebraicValues
+public import Lib.ClassField.HeckeCharacter.Basic
+public import Lib.ClassField.Places.Ideles
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.Speed
+public import Lib.Weil.Construction.FiniteMultiplier
+public import Lib.Weil.Construction.WeilData
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Ring.IsFormallyReal
+public import Mathlib.Analysis.Complex.Circle
+public import Mathlib.Analysis.Normed.Field.UnitBall
+public import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
+public import Mathlib.Tactic.FieldSimp.Lemmas
+
+@[expose] public section
 
 /-!
 # Weil data of the CM field E = K(ζ) and the number s₀

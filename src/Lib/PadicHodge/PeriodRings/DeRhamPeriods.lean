@@ -1,5 +1,36 @@
-import Lib.ClassField.Places.DecompositionCyclotomic
-import Lib.PadicHodge.PeriodRings.CrystallineRings
+module
+
+public import Lib.ClassField.Places.DecompositionCyclotomic
+public import Lib.PadicHodge.PeriodRings.CrystallineRings
+public import Aesop.BuiltinRules
+public import Batteries.Classes.RatCast
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.GroupWithZero.Action.Hom
+public import Mathlib.LinearAlgebra.SModEq.Pow
+public import Mathlib.Topology.Separation.CompletelyRegular
+
+@[expose] public section
 
 /-!
 # The cyclotomic action on μ, the period t, and the de Rham field B_dR
@@ -141,7 +172,7 @@ lemma Amax.exists_sub_mul_frobEnd_eq {u : Amax} (hp_dvd : (p : Amax) ∣ u) (w :
 
 /-- The Frobenius `frobEnd` of `Amax` is the action of the Frobenius element `(ofAdd 1, 1)` of
 `FrobGal`. -/
-private lemma frobEnd_eq_smul (x : Amax (p := p)) :
+lemma frobEnd_eq_smul (x : Amax (p := p)) :
     frobEnd x = ((Multiplicative.ofAdd 1, 1) : FrobGal) • x :=
   rfl
 
@@ -366,7 +397,7 @@ lemma BdR.smul_algebraMap_padicAlgCl (g : Gp p) (x : PadicAlgCl p) : g • (x : 
   rw [← hσ, hσ_eq]
 
 /-- An element of `A_inf` that divides `μ` becomes a unit in `B = B⁺[1/μ]`. -/
-private lemma isUnit_coe_Bmax_of_dvd_mu {a : Ainf} (ha : a ∣ mu) : IsUnit (a : Bmax (p := p)) := by
+lemma isUnit_coe_Bmax_of_dvd_mu {a : Ainf} (ha : a ∣ mu) : IsUnit (a : Bmax (p := p)) := by
   simpa only [one_smul] using isUnit_smul_of_dvd_mu 1 ha
 
 /-- For every `β` in `B_dR` there are `y` in `B` and `x` in `B_dR⁺` with `x = y - β` in `B_dR`:

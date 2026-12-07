@@ -1,4 +1,32 @@
-import Lib.Weil.Fock.Basic
+module
+
+public import Lib.Weil.Fock.Basic
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Init.ByCases
+public import Init.Classical
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Analysis.Distribution.TemperateGrowth
+
+@[expose] public section
 
 /-!
 # Moments on Fock space, approximation by polynomial vectors, bounds for functionals
@@ -63,10 +91,10 @@ Lebesgue measure divided by π^|ι|. -/
 noncomputable def fockMoment : ENNReal := ∫⁻ y : ι → ℂ,
   (1 + ‖y‖ₑ) ^ N * ‖v y‖ₑ ∂normalizedVolume ι
 
-private lemma integrable_fockVector (f : fockSpace ε) : Integrable (⇑f) (normalizedVolume ι) :=
+lemma integrable_fockVector (f : fockSpace ε) : Integrable (⇑f) (normalizedVolume ι) :=
   f.prop.1
 
-private lemma enorm_eq_lintegral_enorm (f : fockSpace ε) :
+lemma enorm_eq_lintegral_enorm (f : fockSpace ε) :
     ‖f‖ₑ = ∫⁻ x : ι → ℂ, ‖f x‖ₑ ∂normalizedVolume ι := by
   rw [← ofReal_norm, Heisenberg.IsVacuum.norm_eq_integral_norm f,
     ofReal_integral_norm_eq_lintegral_enorm (integrable_fockVector f)]
@@ -257,13 +285,13 @@ lemma pow_mul_realVac_mul_realVac_mul_exp_le (y w : ι → ℂ) :
   grw [h_sq, pow_mul_realVac_le N h_tri (by positivity) (by positivity)]
 
 /-- The monomial `∏ j, X (p j)` of a word `p : Fin k → ι`. -/
-private noncomputable def prodX {k : ℕ} (p : Fin k → ι) : MvPolynomial ι ℂ := ∏ j, .X (p j)
+noncomputable def prodX {k : ℕ} (p : Fin k → ι) : MvPolynomial ι ℂ := ∏ j, .X (p j)
 
 /-- The `n`-th partial sum of the exponential series of the reproducing kernel, as an operator:
 `∑_{k < n} (1 / k!) ∑_{p : Fin k → ι} ⟨w_p, ·⟩ w_p`, where `w_p` is the polynomial vector of
 `prodX p`, and `⟨a, ·⟩` is the continuous linear functional `fockInner a`, linear in the second
 slot. -/
-private noncomputable def partialKernelOp (ε : ι → ℤˣ) (n : ℕ) : fockSpace ε →L[ℂ] fockSpace ε :=
+noncomputable def partialKernelOp (ε : ι → ℤˣ) (n : ℕ) : fockSpace ε →L[ℂ] fockSpace ε :=
   ∑ k ∈ range n, ∑ p : Fin k → ι,
     (k.factorial⁻¹ : ℂ) • (fockInner (polyVector ε (prodX p))).smulRight (polyVector ε (prodX p))
 
@@ -271,7 +299,7 @@ private noncomputable def partialKernelOp (ε : ι → ℤˣ) (n : ℕ) : fockSp
 `w`, is `e(w) e(y)` times the tail `exp s - ∑_{k < n} sᵏ / k!` of the exponential series at
 `s = ζ(y)* ζ(w)`, with `e` the Gaussian and `ζ = holomorphicCoord ε`. Here it is multiplied by
 `v y`. -/
-private lemma smul_one_sub_partialKernelOp_apply (v : fockSpace ε) (n : ℕ) (y w : ι → ℂ) :
+lemma smul_one_sub_partialKernelOp_apply (v : fockSpace ε) (n : ℕ) (y w : ι → ℂ) :
     (v y • (1 - partialKernelOp ε n) (realHeisenbergOp y vacVector)) w =
       v y * realVac w * realVac y *
         (NormedSpace.exp (Star.star (holomorphicCoord ε y) ⬝ᵥ holomorphicCoord ε w) -
@@ -314,7 +342,7 @@ private lemma smul_one_sub_partialKernelOp_apply (v : fockSpace ε) (n : ℕ) (y
 /-- Domination of the partial sums: with `ζ = holomorphicCoord ε`, `e = realVac` the Gaussian and
 `s = ζ(y)* ζ(w)`, the weighted `n`-th partial sum `(1 + ‖w‖)^N v(y) e(w) e(y) ∑_{k < n} sᵏ / k!` has
 norm at most `exp((m + N)²) (1 + ‖y‖)^(m + N) |v(y)| (1 + ‖w‖)^(-m)`, for every `n` and `m`. -/
-private lemma norm_smul_mul_sum_le (N m n : ℕ) (v : fockSpace ε) (y w : ι → ℂ) :
+lemma norm_smul_mul_sum_le (N m n : ℕ) (v : fockSpace ε) (y w : ι → ℂ) :
     ‖(1 + ‖w‖) ^ N • (v y * realVac w * realVac y *
         ∑ k ∈ range n, (Star.star (holomorphicCoord ε y) ⬝ᵥ holomorphicCoord ε w) ^ k /
           k.factorial)‖ ≤
@@ -409,7 +437,7 @@ lemma one_add_enorm_mulVec_le {p : Type*} [Fintype p] (A : Matrix ι p ℂ) (y :
 
 /-- The Weil operator of `u` as an integral: `realWeil u v` is `realMultiplier u` times
 `∫ v(y) realHeisenbergOp (u y) vacVector dy`. This is the definition of the Weil representation. -/
-private lemma realWeil_eq_integral (u : USign ε) (v : fockSpace ε) :
+lemma realWeil_eq_integral (u : USign ε) (v : fockSpace ε) :
     realWeil u v = realMultiplier u • ∫ y : ι → ℂ,
       v y • realHeisenbergOp ((u : Matrix ι ι ℂ) *ᵥ y) (vacVector : fockSpace ε)
         ∂normalizedVolume ι := by

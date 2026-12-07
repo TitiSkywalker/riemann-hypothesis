@@ -1,8 +1,89 @@
-import Lib.ClassField.HeckeCharacter.SplitTameCharacters
-import Lib.Weil.CompactLift.ThetaKernelDefs
-import Lib.Weil.DualPair.GaloisLaw
-import New.Derivatives.Vacuum.ShortVectors
-import New.UpperBound.Seesaw.AdmissibleCombinations
+module
+
+public import New.UpperBound.Seesaw.AdmissibleCombinations
+public import New.Derivatives.Vacuum.ShortVectors
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Init.TacticsExtra
+public import Lib.Adelic.Adeles.AdditiveCharacter
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Reduction.FirstMinimumShortBases
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.Unitary.Defs
+public import Lib.Adelic.Unitary.RationalPoints
+public import Lib.CM.Sigma.Basic
+public import Lib.ClassField.HeckeCharacter.AlgebraicValues
+public import Lib.ClassField.HeckeCharacter.Basic
+public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+public import Lib.DiscreteSeries.Theta.FockDualPair
+public import Lib.GLn.SchurModule.Basic
+public import Lib.GLn.SchurModule.GramMatrix
+public import Lib.GLn.SchurModule.SchurMatrix
+public import Lib.GLn.SchurModule.SchurNorm
+public import Lib.General.Algebra.IntegralPowerSeries
+public import Lib.General.Analysis.GaussianIntegral
+public import Lib.General.Analysis.HolomorphicIntegrals
+public import Lib.General.Analysis.MeanValueAndTaylor
+public import Lib.General.Analysis.PackingAndSobolev
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.MatrixNormBounds
+public import Lib.General.Measure.HaarNormalisation
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Lib.Speed
+public import Lib.Weil.CompactLift.ThetaKernelDefs
+public import Lib.Weil.Construction.AdelicRepresentation
+public import Lib.Weil.Construction.FiniteMultiplier
+public import Lib.Weil.Construction.HeisenbergModel
+public import Lib.Weil.Construction.ThetaJets
+public import Lib.Weil.Construction.VacuumProjections
+public import Lib.Weil.Construction.WeilData
+public import Lib.Weil.DualPair.Defs
+public import Lib.Weil.DualPair.FiniteAction
+public import Lib.Weil.DualPair.GaloisLaw
+public import Lib.Weil.DualPair.WeilAction
+public import Lib.Weil.Fock.Basic
+public import Lib.Weil.MixedModel.NamedData
+public import Lib.Weil.MixedModel.RealTheta
+public import Lib.Weil.MixedModel.SchwartzBruhat
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
+
+@[expose] public section
 
 /-!
 # Galois conjugates of jets of theta functions and archimedean bounds for jets

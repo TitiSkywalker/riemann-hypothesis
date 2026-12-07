@@ -1,4 +1,30 @@
-import Lib.ClassField.Local.ArtinMap
+module
+
+public import Lib.ClassField.Local.ArtinMap
+public import Aesop.BuiltinRules
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # The global Artin map: product of local symbols, continuity, splitting and norms
@@ -38,12 +64,12 @@ variable {Γ K : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [EmbeddedNumbe
 
 /-- The character χ, as a homomorphism on Γ, takes at g the value of `abelianLift χ` at the class
 of g. -/
-private lemma QZChar.toHom_eq_abelianLift [IsTopologicalGroup Γ] (χ : QZChar Γ) (g : Γ) :
+lemma QZChar.toHom_eq_abelianLift [IsTopologicalGroup Γ] (χ : QZChar Γ) (g : Γ) :
     toHom χ g = abelianLift χ (g : TopologicalAbelianization Γ) :=
   rfl
 
 /-- g lies in the kernel of χ exactly when `abelianLift χ` kills the class of g. -/
-private lemma QZChar.mem_ker_iff_abelianLift_eq_one [IsTopologicalGroup Γ] (χ : QZChar Γ) (g : Γ) :
+lemma QZChar.mem_ker_iff_abelianLift_eq_one [IsTopologicalGroup Γ] (χ : QZChar Γ) (g : Γ) :
     g ∈ ker χ ↔ abelianLift χ (g : TopologicalAbelianization Γ) = 1 :=
   Iff.rfl
 

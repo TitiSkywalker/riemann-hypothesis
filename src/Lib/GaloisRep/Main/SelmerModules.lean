@@ -1,7 +1,34 @@
-import Lib.Adelic.Adeles.LocalFactors
-import Lib.ClassField.Global.AlbertBrauerHasseNoether
-import Lib.Cyclotomic.Voronoi
-import Lib.General.Algebra.FittingIdealsAndLengths
+module
+
+public import Lib.Cyclotomic.Voronoi
+public import Lib.General.Algebra.FittingIdealsAndLengths
+public import Lib.ClassField.Global.AlbertBrauerHasseNoether
+public import Lib.Adelic.Adeles.LocalFactors
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.NeZero
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+
+@[expose] public section
 
 /-!
 # Selmer modules, Tate twists, components of cocycles and places above a prime

@@ -1,6 +1,31 @@
-import Lib.Adelic.TraceFormula.TestFunction
-import Lib.Shimura.HeckeTower.HeckeData
-import Lib.Weil.Unramified.SplitHecke
+module
+
+public import Lib.Shimura.HeckeTower.HeckeData
+public import Lib.Weil.Unramified.SplitHecke
+public import Lib.Adelic.TraceFormula.TestFunction
+public import Aesop.BuiltinRules
+public import Batteries.Tactic.Init
+public import Init.BinderNameHint
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Int.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Test functions with a deeper level at an auxiliary place

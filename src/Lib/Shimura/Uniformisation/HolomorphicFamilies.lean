@@ -1,8 +1,50 @@
-import Lib.GLn.SchurModule.Basic
-import Lib.General.Geometry.ProjectiveSpace
-import Lib.PadicComparison.Descent.TestCategory
-import Lib.Shimura.AbelianScheme.TangentCoordinates
-import Lib.Shimura.ComplexTheta.AppellHumbertData
+module
+
+public import Lib.GLn.SchurModule.Basic
+public import Lib.General.Geometry.ProjectiveSpace
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.PadicComparison.Descent.TestCategory
+public import Lib.Shimura.AbelianScheme.TangentCoordinates
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.DualNumber
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Analytic.Polynomial
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.RingTheory.Complex
+public import Mathlib.RingTheory.DualNumber
+public import Mathlib.Tactic.DefEqTransformations
+
+@[expose] public section
 
 /-!
 # Holomorphic families of complex points, jets, uniformisations and theta coordinates

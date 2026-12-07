@@ -1,4 +1,39 @@
-import Lib.General.Geometry.ProjectiveSpace
+module
+
+public import Lib.General.Geometry.ProjectiveSpace
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.NeZero
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
+public import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
+public import Mathlib.RingTheory.PicardGroup
+public import Mathlib.RingTheory.Valuation.RankOne
+public import Mathlib.Tactic.FieldSimp.Lemmas
+public import Mathlib.Tactic.Widget.Calc
+
+@[expose] public section
 
 /-!
 # Dense families of complex points: reduced closures, separation of maps, and arcs

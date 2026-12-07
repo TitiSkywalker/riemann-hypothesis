@@ -1,4 +1,31 @@
-import Lib.PadicHodge.Kisin.KummerChartExistence
+module
+
+public import Lib.PadicHodge.Kisin.KummerChartExistence
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Tactic.Trans
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.NeZero
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+
+@[expose] public section
 
 /-!
 # W(𝔪^♭), the diagonal tensor module W(C^♭) ⊗ T and the Artin–Schreier sequence
@@ -73,19 +100,19 @@ lemma teichmuller_mem_wittOfMaxIdeal {x : OFlat} (hx : ¬IsUnit x) :
     | n + 1 => by simp
 
 /-- An element `σ` of `Gp p` acts on `O^♭` as the map of tilts induced by its action on `O_C`. -/
-private lemma smul_oFlat_eq_tiltMap (σ : Gp p) (x : OFlat) :
+lemma smul_oFlat_eq_tiltMap (σ : Gp p) (x : OFlat) :
     σ • x = tiltMap (MulSemiringAction.toRingHom (Gp p) OC σ) x :=
   pow_one _
 
 /-- The `n`-th coordinate of `O^♭ = PreTilt OC p` is multiplicative (stated for `O^♭`, which is the
 perfection of `O_C / p` only by definition). -/
-private lemma coeff_oFlat_mul (n : ℕ) (a b : OFlat) :
+lemma coeff_oFlat_mul (n : ℕ) (a b : OFlat) :
     Perfection.coeff (ModP OC p) p n (a * b) =
       Perfection.coeff (ModP OC p) p n a * Perfection.coeff (ModP OC p) p n b :=
   map_mul (Perfection.coeff (ModP OC p) p n) a b
 
 /-- The `n`-th coordinate of `O^♭` is additive on differences. -/
-private lemma coeff_oFlat_sub (n : ℕ) (a b : OFlat) :
+lemma coeff_oFlat_sub (n : ℕ) (a b : OFlat) :
     Perfection.coeff (ModP OC p) p n (a - b) =
       Perfection.coeff (ModP OC p) p n a - Perfection.coeff (ModP OC p) p n b :=
   map_sub (Perfection.coeff (ModP OC p) p n) a b
@@ -109,7 +136,7 @@ lemma eventually_coeff_smul_eq (x : OFlat) (g : Gp p) (n : ℕ) :
   simpa [mem_span_singleton, valRingCp.dvd_iff_norm_le, dist_eq_norm] using h_dist.le
 
 /-- For the valuation topology on `C^♭`, the orbit map `g ↦ g • y` of each `y` is continuous. -/
-private lemma continuous_smul_cFlat (y : CFlat) :
+lemma continuous_smul_cFlat (y : CFlat) :
     letI : Valued CFlat (ValuationRing.ValueGroup OFlat CFlat) :=
       mk' (ValuationRing.valuation OFlat CFlat)
     Continuous fun g : Gp p ↦ g • y := by
@@ -387,32 +414,32 @@ lemma TateTwist.pow_smul_eq_zero {m : ℕ}
   | h_add d e hd he => rw [nsmul_add, hd, he, add_zero]
 
 /-- The map `x ↦ x ⊗ 1` from `W(C^♭)` onto `W(C^♭) ⊗ ℤ_p/p^m(1)`. -/
-private def TateTwist.oneTmul (m : ℕ) (x : WittCFlat) :
+def TateTwist.oneTmul (m : ℕ) (x : WittCFlat) :
     DiagTensor (Rep.of (charRep (QuotSpan ((p : ℤ_[p]) ^ m)) χ)) :=
   .mk x 1
 
-private lemma TateTwist.oneTmul_surjective (m : ℕ) :
+lemma TateTwist.oneTmul_surjective (m : ℕ) :
     Function.Surjective (TateTwist.oneTmul (Γ := Γ) m) :=
   flip_mk_surjective _ mk_surjective
 
-private lemma TateTwist.oneTmul_sub_oneTmul {m : ℕ} (x y : WittCFlat) :
+lemma TateTwist.oneTmul_sub_oneTmul {m : ℕ} (x y : WittCFlat) :
     TateTwist.oneTmul (Γ := Γ) m x - TateTwist.oneTmul m y = TateTwist.oneTmul m (x - y) :=
   (LinearMap.map_sub₂ ..).symm
 
 /-- The Frobenius `φ` acts on `x ⊗ 1` through its first factor. -/
-private lemma TateTwist.phi_smul_oneTmul {m : ℕ} (x : WittCFlat) :
+lemma TateTwist.phi_smul_oneTmul {m : ℕ} (x : WittCFlat) :
     φ • TateTwist.oneTmul (Γ := Γ) m x = TateTwist.oneTmul m (frobenius x) :=
   (DiagTensor.smul_mk ..).trans (by simp [TateTwist.oneTmul, phi_smul_wittCFlat])
 
 /-- A constant `1 ⊗ c`, for `c` in `ℤ_p`, is `c ⊗ 1`. -/
-private lemma TateTwist.mk_one_mk_eq_oneTmul {m : ℕ} (c : ℤ_[p]) :
+lemma TateTwist.mk_one_mk_eq_oneTmul {m : ℕ} (c : ℤ_[p]) :
     .mk 1 (mk (span {(p : ℤ_[p]) ^ m}) c) =
       TateTwist.oneTmul (Γ := Γ) m (algebraMap ℤ_[p] WittCFlat c) :=
   includeRight.commutes c
 
 /-- `x ⊗ 1` lies in `W(𝔪^♭) • (1 ⊗ 1)` exactly when `x` is congruent modulo `p ^ m` to an element
 of `W(𝔪^♭)`. -/
-private lemma TateTwist.oneTmul_mem_smallPart_iff {m : ℕ} (x : WittCFlat) :
+lemma TateTwist.oneTmul_mem_smallPart_iff {m : ℕ} (x : WittCFlat) :
     TateTwist.oneTmul (Γ := Γ) m x ∈ smallPart m ↔
       ∃ a ∈ wittOfMaxIdeal, (p : WittCFlat) ^ m ∣ x - algebraMap Ainf WittCFlat a := by
   -- `y ⊗ 1 = x ⊗ 1` means `x ≡ y` modulo `p ^ m`

@@ -1,5 +1,54 @@
-import Lib.General.Analysis.HolomorphicIntegrals
-import Lib.Shimura.ComplexTheta.AppellHumbertData
+module
+
+public import Lib.General.Analysis.HolomorphicIntegrals
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderNameHint
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Azumaya.Basic
+public import Mathlib.Algebra.Central.End
+public import Mathlib.Algebra.Module.StablyFree.Basic
+public import Mathlib.Algebra.Module.ZLattice.Summable
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+public import Mathlib.Tactic.Linarith.Preprocessing
+
+@[expose] public section
 
 /-!
 # Theta functions on complex tori: dimension formula, base points, multipliers
@@ -250,27 +299,27 @@ lemma IsAppellHumbert.finite_dualLattice_quotient :
 
 /-- The form `T u v = (i / 2) (C (i u) v + i C u v)`, which is minus the part of `C` that is
 complex-linear in the first variable. -/
-private def linearPartForm (C : RealComplexForm V) : RealComplexForm V :=
+def linearPartForm (C : RealComplexForm V) : RealComplexForm V :=
   (I / 2) • (C ∘L .lsmul ℝ ℂ I + I • C)
 
 omit [IsFullRankLattice L] hB hp in
 /-- The twisted translates of a theta function `f`, `(u, z) ↦ thetaShift B u f z`, form a continuous
 function of two variables. -/
-private lemma continuous_uncurry_thetaShift (f : B.thetaSpace χ) :
+lemma continuous_uncurry_thetaShift (f : B.thetaSpace χ) :
     Continuous ↿(fun u : V ↦ B.thetaShift u f) :=
   .mul (by fun_prop) ((differentiable_of_mem_thetaSpace f.prop).continuous.comp (by fun_prop))
 
 /-- For tuples `s`, `t` of theta functions, the function
 `x ↦ exp (T b b / 2) * ∑ i, conj ((thetaShift x (s i)) 0) * (thetaShift x (t i)) b` on `V`, with `T`
 the form `linearPartForm B`. Its mean over `V ⧸ L` pairs `s` with `t`. -/
-private def pairingIntegrand {n : ℕ} (s t : Fin n → B.thetaSpace χ) (b : V) : V → ℂ :=
+def pairingIntegrand {n : ℕ} (s t : Fin n → B.thetaSpace χ) (b : V) : V → ℂ :=
   fun x : V ↦
     (linearPartForm B b b / 2).exp *
       ∑ i : Fin n, conj (B.thetaShift x (s i) 0) * B.thetaShift x (t i) b
 
 omit [IsFullRankLattice L] hp in
 /-- The integrand `pairingIntegrand s t b` is continuous and periodic under `L`. -/
-private lemma isContPeriodic_pairingIntegrand {n : ℕ}
+lemma isContPeriodic_pairingIntegrand {n : ℕ}
     (s t : Fin n → B.thetaSpace χ) (b : V) :
     IsContPeriodic L.toAddSubgroup (pairingIntegrand s t b) := by
   refine ⟨?_, fun l hl x ↦ ?_⟩
@@ -289,12 +338,12 @@ private lemma isContPeriodic_pairingIntegrand {n : ℕ}
 
 /-- The mean over `V ⧸ L` of `pairingIntegrand s t b`; at `b = 0` it is the inner product of the
 tuples `s` and `t` of theta functions. -/
-private def pairingMean {n : ℕ} (s t : Fin n → B.thetaSpace χ) (b : V) : ℂ :=
+def pairingMean {n : ℕ} (s t : Fin n → B.thetaSpace χ) (b : V) : ℂ :=
   quotMean L.toAddSubgroup (pairingIntegrand s t b)
 
 omit hp in
 /-- The mean `pairingMean s t` is holomorphic in `b`. -/
-private lemma differentiable_pairingMean {n : ℕ} (s t : Fin n → B.thetaSpace χ) :
+lemma differentiable_pairingMean {n : ℕ} (s t : Fin n → B.thetaSpace χ) :
     Differentiable ℂ (pairingMean s t) := by
   -- `T = linearPartForm B` is symmetric, so `b ↦ T b b` is holomorphic; `fun_prop` below uses
   -- `T_symm` and `shift_cont`.
@@ -327,7 +376,7 @@ private lemma differentiable_pairingMean {n : ℕ} (s t : Fin n → B.thetaSpace
 omit hp in
 /-- Swapping the tuples and the sign of `b` conjugates `pairingMean`, the mean over `V ⧸ L` of
 `pairingIntegrand s t b`. -/
-private lemma pairingMean_neg {n : ℕ} (s t : Fin n → B.thetaSpace χ) (b : V) :
+lemma pairingMean_neg {n : ℕ} (s t : Fin n → B.thetaSpace χ) (b : V) :
     pairingMean t s (-b) = conj (pairingMean s t b) := by
   -- After translating the mean by `b`, the integrands agree up to conjugation: the theta values
   -- match, and so do the exponents, written here as they appear after unfolding.
@@ -359,7 +408,7 @@ private lemma pairingMean_neg {n : ℕ} (s t : Fin n → B.thetaSpace χ) (b : V
 omit hp in
 /-- Liouville's theorem applied to the mean `m = pairingMean`: if `m s t 0 = 0`, then `m t s`
 vanishes everywhere. -/
-private lemma pairingMean_eq_zero_of_eq_zero {n : ℕ}
+lemma pairingMean_eq_zero_of_eq_zero {n : ℕ}
     {s t : Fin n → B.thetaSpace χ} (h_zero : pairingMean s t 0 = 0) (b : V) :
     pairingMean t s b = 0 := by
   -- `exp (-m s t (-b) * m t s b) = exp (-‖m t s b‖ ^ 2)` is entire and bounded by `1`, so it keeps

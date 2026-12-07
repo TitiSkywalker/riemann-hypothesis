@@ -1,4 +1,34 @@
-import Lib.PadicComparison.Primitive.PeriodCoefficients
+module
+
+public import Lib.PadicComparison.Primitive.PeriodCoefficients
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Tactic.Congr
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Bool
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # The perfect projective line glued from two perfect discs has the cohomology of a point
@@ -181,7 +211,7 @@ lemma oneSub_comp_gluing :
 
 /-- In `O^♭[ℚ]`, the monomial of the absolute value `mabs s` is `T^t` for the rational
 `t = s.nnabs`. -/
-private lemma of_mabs_eq_single_nnabs (s : Multiplicative ℚ) :
+lemma of_mabs_eq_single_nnabs (s : Multiplicative ℚ) :
     of OFlat ℚ (mabs s) = single ((s.nnabs : ℚ≥0) : ℚ) (1 : OFlat) :=
   rfl
 
@@ -253,14 +283,14 @@ lemma hasFlatBaseChange_freeAb_tiltPointsSum (B : ULift.{1} Bool → CommAlg OFl
 
 /-- The projection of a pair `(y₀, y₁)` of elements of `O^♭[ℚ≥0]` to `y₀` (for `false`) or to
 `y₁` (for `true`). -/
-private def pairProj (b : Bool) :
+def pairProj (b : Bool) :
     ModuleCat.of OFlat (monoidAlg ℚ≥0 × monoidAlg ℚ≥0) ⟶ ModuleCat.of OFlat (monoidAlg ℚ≥0) :=
   ModuleCat.ofHom (cond b (.snd ..) (.fst ..))
 
 /-- The `O^♭`-linear maps that describe the gluing map in degree `0`. A pair `(y₀, y₁)` of
 elements of `O^♭[ℚ≥0]` goes to the value `y₀(0)` in the ring `O^♭` of the point, and to
 `y₀(T⁻¹) - y₁(T)` in the ring `O^♭[ℚ]` of the torus. -/
-private def glueLinear : ∀ b : ULift.{1} Bool,
+def glueLinear : ∀ b : ULift.{1} Bool,
     ModuleCat.of OFlat (monoidAlg ℚ≥0 × monoidAlg ℚ≥0) ⟶
       (asModules (𝟭 (CommAlg OFlat))) (pointOrTorus b)
   | ⟨false⟩ => pairProj false ≫ (asModules (𝟭 (CommAlg OFlat))).map (evalZero _)
@@ -270,7 +300,7 @@ private def glueLinear : ∀ b : ULift.{1} Bool,
 
 /-- The map `(y₀, y₁) ↦ (y₀(0), y₀(T⁻¹) - y₁(T))` from pairs of elements of `O^♭[ℚ≥0]` to pairs
 in `O^♭ × O^♭[ℚ]` is bijective. -/
-private lemma bijective_glueLinear :
+lemma bijective_glueLinear :
     Bijective fun x : monoidAlg ℚ≥0 × monoidAlg ℚ≥0 ↦
       (glueLinear ⟨false⟩ x, glueLinear ⟨true⟩ x) := by
   -- The inverse sends `(a, w)` to `(a + w₋, a - w₊)`, where `w₊` and `w₋(T⁻¹)` are the parts of

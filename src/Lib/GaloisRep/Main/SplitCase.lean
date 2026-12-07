@@ -1,6 +1,45 @@
-import Lib.GaloisRep.Main.AttachedRepresentations
-import Lib.GaloisRep.Main.SeedRepresentation
-import Lib.GaloisRep.WeightCongruence
+module
+
+public import Lib.GaloisRep.Main.AttachedRepresentations
+public import Lib.GaloisRep.Main.SeedRepresentation
+public import Lib.GaloisRep.WeightCongruence
+public import Aesop.BuiltinRules
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Lemmas
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Homo.Fin
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Attached Galois representations in odd rank: the split case
@@ -352,7 +391,7 @@ lemma New.GaloisRep.isCompatibleAt_of_isApproximatingMonoid {ℓ : ℕ} {E : Typ
 the integral points trivial at `S` have their part off `x` (the point times the inverse of its
 component at `x`, placed at `x`) in `H`. It avoids `x` and its conjugate, and also `w` and its
 conjugate when `w` is apart from them and `H` contains `maxCompactAt _ w`. -/
-private lemma New.GaloisRep.exists_inf_trivialOn_le_offPartComap {E : Type} {a : ℕ} [Field E]
+lemma New.GaloisRep.exists_inf_trivialOn_le_offPartComap {E : Type} {a : ℕ} [Field E]
     [CMType E] {x : FinPlace E} (x_split : x.IsSplit) (H : OpenSubgroup (Gf E (Fin a))) :
     ∃ S : Finset (FinPlace E),
       x ∉ S ∧
@@ -374,7 +413,7 @@ private lemma New.GaloisRep.exists_inf_trivialOn_le_offPartComap {E : Type} {a :
 
 /-- The level `K` with its character `χ` has the type `ϑ` at the split place `v`, lies in `H` away
 from `v` and `x`, and is spherical off the finite set `U`, which contains `v` and avoids `x`. -/
-private structure New.GaloisRep.IsTypeLevel {E : Type} {a : ℕ} [Field E] [CMType E]
+structure New.GaloisRep.IsTypeLevel {E : Type} {a : ℕ} [Field E] [CMType E]
     {v : FinPlace E} (v_split : v.IsSplit) (ϑ : localCongruence (Fin a) v 0 →* ℂ) (x : FinPlace E)
     (H : Subgroup (Gf E (Fin a))) (K : Subgroup (Gf E (Fin a))) (χ : K →* ℂ)
     (U : Finset (FinPlace E)) : Prop where
@@ -406,7 +445,7 @@ private structure New.GaloisRep.IsTypeLevel {E : Type} {a : ℕ} [Field E] [CMTy
 /-- Let `v` and `x` be split places with `v` apart from `x` and its conjugate, `H` an open subgroup,
 and `ϑ` a character of the matrices `≡ 1` modulo `v` that is trivial on those `≡ 1` modulo `v ^ 2`.
 Then there is a level of type `ϑ` at `v` that lies in `H` away from `v` and `x`. -/
-private lemma New.GaloisRep.exists_isTypeLevel {E : Type} {a : ℕ} [Field E] [CMType E]
+lemma New.GaloisRep.exists_isTypeLevel {E : Type} {a : ℕ} [Field E] [CMType E]
     {v x : FinPlace E} (v_split : v.IsSplit) (x_split : x.IsSplit) (x_ne : x ≠ v)
     (star_x_ne : star x ≠ v) (H : OpenSubgroup (Gf E (Fin a)))
     {ϑ : localCongruence (Fin a) v 0 →* ℂ}
@@ -433,7 +472,7 @@ private lemma New.GaloisRep.exists_isTypeLevel {E : Type} {a : ℕ} [Field E] [C
 
 /-- For a level `K` with character `χ` that is spherical off `U`, the forms of type `χ` and weight
 `μ` are spanned by those that are Hecke eigenforms off `U` (`New.IsSphericalOff`). -/
-private lemma New.GaloisRep.IsTypeLevel.levelSpace_le_span {E : Type} {a : ℕ} [Field E]
+lemma New.GaloisRep.IsTypeLevel.levelSpace_le_span {E : Type} {a : ℕ} [Field E]
     [CMType E] {v x : FinPlace E} {v_split : v.IsSplit} {ϑ : localCongruence (Fin a) v 0 →* ℂ}
     {H K : Subgroup (Gf E (Fin a))} {χ : K →* ℂ} {U : Finset (FinPlace E)}
     (hK : IsTypeLevel v_split ϑ x H K χ U) (μ : Weight E) :
@@ -460,7 +499,7 @@ with `κ` at the infinite places that induce `u` or its conjugate and be free at
 integers `-∑_{j < h < a} (μ_h + 1)` satisfy `New.HasNoSmallRelations`). Then a continuous
 representation has characteristic polynomials `Q` at most Frobenius elements and, if `u` and its
 conjugate are off `U`, satisfies the spherical clause at `u` with the jumps of `κ`. -/
-private lemma New.GaloisRep.exists_rep_of_free_weight {ℓ : ℕ} {E : Type} {a D : ℕ} [ThePrime ℓ]
+lemma New.GaloisRep.exists_rep_of_free_weight {ℓ : ℕ} {E : Type} {a D : ℕ} [ThePrime ℓ]
     [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasPrimitiveRoot5040 E]
     [HasQuadSubfield D E] (ha : Odd a) {z u v x : FinPlace E} {θ θ' : Ω →+* PadicAlgCl ℓ}
     (hv : IsPlaceApart D z u u v θ') (hx : IsPlaceApart D z v u x θ)
@@ -508,7 +547,7 @@ polynomials `Q i` at most Frobenius elements. Let the monoid `N` of an approxima
 each split place `w` prime to `ℓ` with `w` and its conjugate off `U`, the pairs formed by the
 coefficients of the Hecke polynomial of `f` and of the `Q i w`, with the sign changed. Then some `R`
 is attached to `P`, and the pairs of the traces of `R` and of the `r i` lie in `N`. -/
-private lemma New.GaloisRep.exists_attached_of_coeff_mem {ℓ : ℕ} {E : Type} {a : ℕ} [ThePrime ℓ]
+lemma New.GaloisRep.exists_attached_of_coeff_mem {ℓ : ℕ} {E : Type} {a : ℕ} [ThePrime ℓ]
     [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [NeZero a]
     {s : Set.Ioi (0 : ℝ) → ℕ} {t : (η : Set.Ioi 0) → Fin (s η) → PadicAlgCl ℓ}
     {N : Submonoid (PadicAlgCl ℓ × ((η : Set.Ioi 0) × Fin (s η) → PadicAlgCl ℓ))}

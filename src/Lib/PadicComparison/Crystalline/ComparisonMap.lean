@@ -1,5 +1,47 @@
-import Lib.PadicComparison.Crystalline.DividedPowerEnvelope
-import Lib.PadicComparison.Primitive.PeriodCoefficients
+module
+
+public import Lib.PadicComparison.Crystalline.DividedPowerEnvelope
+public import Lib.PadicComparison.Primitive.PeriodCoefficients
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Lemmas
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Prod
+public import Init.Data.Rat.Basic
+public import Init.Data.Rat.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Data.NNRat.Floor
+public import Mathlib.RingTheory.RootsOfUnity.CyclotomicUnits
+
+@[expose] public section
 
 /-!
 # Crystalline comparison: bijectivity on étale charts and spanning of period cohomology
@@ -355,7 +397,7 @@ open AddMonoidAlgebra Algebra TensorProduct AlgebraMonoidAlgebra in
 /-- Let G be a commutative monoid that is a module over ℚ≥0, T an étale algebra over the monoid
 algebra A_inf[G] (and an A_inf-algebra through it), and b = O^♭[G] ⊗_{A_inf[G]} T, assumed perfect.
 Then there is an A_inf-algebra map k : T → W(b) that induces a bijection of p-adic completions. -/
-private lemma exists_isCompletionBijective_witt_tensor (G : Type) [AddCommMonoid.{0} G]
+lemma exists_isCompletionBijective_witt_tensor (G : Type) [AddCommMonoid.{0} G]
     [Module ℚ≥0 G] (T : CommAlg Ainf[G]) [Etale Ainf[G] T] [Algebra Ainf T]
     [IsScalarTower Ainf Ainf[G] T]
     (h_perf : PerfectRing (CommAlgCat.of OFlat (OFlat[G] ⊗[Ainf[G]] T)) p) :
@@ -523,7 +565,7 @@ lemma CrysPeriodAlgebra.p_mul_teichmuller_sub_one_dvd {p : ℕ} [ThePrime p] [h 
   rwa [h_pow_num, h_pow_den] at h_dvd_pow
 
 /-- The split of c ∈ ℚ≥0 into its fractional part c − ⌊c⌋, in [0, 1), and its integral part ⌊c⌋. -/
-private def _root_.NNRat.equivIcoProdNat : ℚ≥0 ≃ Set.Ico (0 : ℚ≥0) 1 × ℕ where
+def _root_.NNRat.equivIcoProdNat : ℚ≥0 ≃ Set.Ico (0 : ℚ≥0) 1 × ℕ where
   toFun c := (⟨c - ⌊c⌋₊, by simp [tsub_lt_iff_left, floor_le, lt_floor_add_one]⟩, ⌊c⌋₊)
   invFun := fun (a, n) ↦ a + n
   left_inv := by aesop_cat (add simp floor_le)
@@ -531,24 +573,24 @@ private def _root_.NNRat.equivIcoProdNat : ℚ≥0 ≃ Set.Ico (0 : ℚ≥0) 1 �
 
 /-- For t in a p-torsion-free p-complete A_max-algebra A, the element t − v of A[ℚ≥0], where
 `single a 1` stands for v^a. -/
-private abbrev lineGen {A : CrysTest Amax} (t : A.obj) : A.obj[ℚ≥0] := single 0 t - single 1 1
+abbrev lineGen {A : CrysTest Amax} (t : A.obj) : A.obj[ℚ≥0] := single 0 t - single 1 1
 
 /-- The divided power envelope of A[ℚ≥0] along t − v (`lineGen`). -/
-private abbrev lineEnvelope {A : CrysTest Amax} (t : A.obj) : CrysTest Amax :=
+abbrev lineEnvelope {A : CrysTest Amax} (t : A.obj) : CrysTest Amax :=
   Envelope _ {lineGen t}
 
 /-- The map from A to the envelope `lineEnvelope t`. -/
-private abbrev lineEnvelope.incl {A : CrysTest Amax} (t : A.obj) : A ⟶ lineEnvelope t :=
+abbrev lineEnvelope.incl {A : CrysTest Amax} (t : A.obj) : A ⟶ lineEnvelope t :=
   ⟨CommAlgCat.ofHom (Algebra.algHom ..)⟩
 
 /-- The character a ↦ v^a of ℚ≥0 in the envelope `lineEnvelope t`. -/
-private abbrev lineEnvelope.var {A : CrysTest Amax} (t : A.obj) :
+abbrev lineEnvelope.var {A : CrysTest Amax} (t : A.obj) :
     Multiplicative ℚ≥0 →* (lineEnvelope t).obj :=
   (algebraMap A.obj[ℚ≥0] (lineEnvelope t).obj).toMonoidHom.comp (of A.obj ℚ≥0)
 
 /-- In the envelope `lineEnvelope t`, the variable v and t agree modulo 𝔡, because t − v has
 divided powers there. -/
-private lemma pdQuotientMk_lineEnvelope_var_ofAdd_one {A : CrysTest Amax} (t : A.obj) :
+lemma pdQuotientMk_lineEnvelope_var_ofAdd_one {A : CrysTest Amax} (t : A.obj) :
     pdQuotientMk (lineEnvelope t).obj (lineEnvelope.var t (.ofAdd 1)) =
       pdQuotientMk (lineEnvelope t).obj (algebraMap A.obj (lineEnvelope t).obj t) := by
   have h_sub_mem : algebraMap A.obj (lineEnvelope t).obj t - lineEnvelope.var t (.ofAdd 1) ∈
@@ -558,7 +600,7 @@ private lemma pdQuotientMk_lineEnvelope_var_ofAdd_one {A : CrysTest Amax} (t : A
 
 /-- The point of the root systems of t modulo 𝔡 at the envelope `lineEnvelope t`: the variable v
 modulo 𝔡, and the map from A. -/
-private abbrev lineEnvelope.point [CrysPeriodAlgebra] {A : CrysTest Amax} (t : A.obj) :
+abbrev lineEnvelope.point [CrysPeriodAlgebra] {A : CrysTest Amax} (t : A.obj) :
     (TimesBNat.incl _ ⋙ compatibleRootsAt (pdReduction integersToPdQuotient) ⟨⟦t⟧⟩)
       (lineEnvelope t) :=
   ⟨(⟨(pdQuotientMk _).toMonoidHom.comp (lineEnvelope.var t)⟩, ⟨lineEnvelope.incl t⟩),
@@ -568,7 +610,7 @@ private abbrev lineEnvelope.point [CrysPeriodAlgebra] {A : CrysTest Amax} (t : A
 of t modulo 𝔡: for every p-torsion-free p-complete A_max-algebra B, a map f : A → B with a
 character of ℚ≥0 in B/𝔡(B) whose value at 1 is f(t) modulo 𝔡 comes from exactly one map from the
 envelope to B. -/
-private lemma bijective_pointMap_lineEnvelope_point [CrysPeriodAlgebra]
+lemma bijective_pointMap_lineEnvelope_point [CrysPeriodAlgebra]
     {A : CrysTest Amax} (t : A.obj) (B : CrysTest Amax) :
     Bijective (pointMap (lineEnvelope.point t) B) := by
   let z : A[ℚ≥0] := lineGen t
@@ -610,7 +652,7 @@ private lemma bijective_pointMap_lineEnvelope_point [CrysPeriodAlgebra]
 /-- Let t ∈ A be a unit modulo 𝔡(A), E = `lineEnvelope t` with the map i from A and the variable
 v, and γ an endomorphism of E that fixes A (`hγ_fix`) and multiplies v^a by [ε^a] for every
 a ∈ ℚ≥0 (`hγ_v`). Then B_max ⊗ − (`crysPeriodCoeff`) turns i and γ into a Koszul-exact pair. -/
-private lemma koszulExact_lineEnvelope {p : ℕ} [ThePrime p] [h : CrysPeriodAlgebra]
+lemma koszulExact_lineEnvelope {p : ℕ} [ThePrime p] [h : CrysPeriodAlgebra]
     {A : CrysTest Amax} {t : A.obj} (ht : IsUnit (pdQuotientMk A.obj t))
     (γ : lineEnvelope t ⟶ lineEnvelope t)
     (hγ_fix : (lineEnvelope.incl t ≫ γ).hom.hom = (lineEnvelope.incl t).hom.hom)
@@ -1017,14 +1059,14 @@ variable {C C' C'' : Type 1} [Category.{0} C] [Category.{0} C'] [Category.{0} C'
 
 /-- For an adjunction L ⊣ U, a functor φ into the source of U and a functor Θ to A-algebras, the
 map of A-modules Θ(L(U(φ c))) → Θ(φ c) induced by the counit, natural in c. -/
-private def counitCoeff :
+def counitCoeff :
     (φ ⋙ U) ⋙ (L ⋙ Θ) ⋙ asModules (𝟭 (CommAlg A)) ⟶ asModules (φ ⋙ Θ) :=
   φ.whiskerLeft (whiskerRight adj.counit (asModules Θ))
 
 /-- Let L ⊣ U. If restriction along φ, via v : Y'' ⟶ Y ∘ U ∘ φ, is bijective on the cohomology of Y
 ∘ U with coefficients G ∘ Θ, then the comparison along U ∘ φ given by the counit is bijective on the
 cohomology of Y with coefficients G ∘ Θ ∘ L. -/
-private lemma coeffCompBijective_counitCoeff (G : ModuleCat A ⥤ ModuleCat K) {Y : C' ⥤ Type 1}
+lemma coeffCompBijective_counitCoeff (G : ModuleCat A ⥤ ModuleCat K) {Y : C' ⥤ Type 1}
     {Y'' : C'' ⥤ Type 1} (v : Y'' ⟶ (φ ⋙ U) ⋙ Y)
     (hv : (Comparison.restrict φ (moduleCoeff (asModules Θ ⋙ G))).IsBijective
       (freeAbMap (Y := U ⋙ Y) v)) :
@@ -1062,7 +1104,7 @@ def toCrysPoints :
 /-- Completed base change along S → A_max: the functor sending a p-torsion-free p-complete
 S-algebra D to the p-adic completion of A_max ⊗_S D. As A_max is flat over S, this completion is
 again p-torsion-free. -/
-private def crysBaseChange [Module.Flat S Amax] : CrysTest S ⥤ CrysTest Amax :=
+def crysBaseChange [Module.Flat S Amax] : CrysTest S ⥤ CrysTest Amax :=
   lift (fun B ↦ IsCompleteTorsionFree B.1) (ι _ ⋙ algBaseChange Amax ⋙ algCompletion Amax p)
     fun D ↦
       isCompleteTorsionFree_completion fun _ _ h_smul ↦
@@ -1070,14 +1112,14 @@ private def crysBaseChange [Module.Flat S Amax] : CrysTest S ⥤ CrysTest Amax :
 
 /-- The map from A_max ⊗_S D to its p-adic completion (`crysBaseChange` of D), natural in the
 p-torsion-free p-complete S-algebra D. -/
-private def toCrysBaseChange [Module.Flat S Amax] :
+def toCrysBaseChange [Module.Flat S Amax] :
     ((ι _ ⋙ algBaseChange Amax) ⋙ 𝟭 (CommAlg Amax) : CrysTest S ⥤ CommAlg Amax) ⟶
       crysBaseChange ⋙ ι _ :=
   (ι _ ⋙ algBaseChange _).whiskerLeft (algCompletion.of ..)
 
 /-- Completed base change along S → A_max (`crysBaseChange`) is left adjoint to restriction of
 scalars, between p-torsion-free p-complete S-algebras and A_max-algebras. -/
-private def crysBaseChangeAdj [Module.Flat S Amax] :
+def crysBaseChangeAdj [Module.Flat S Amax] :
     crysBaseChange (S := S) ⊣ CrysTest.restrictScalars S := by
   -- Maps from the completion of `Amax ⊗ A` to the complete algebra `B` are maps from `Amax ⊗ A`.
   have bij_cpl (A : CrysTest S) (B : CrysTest Amax) :
@@ -1106,7 +1148,7 @@ algebra. Let N be a functor to abelian groups on p-torsion-free p-complete S-alg
 flat base change (`New.Variety.HasFlatBaseChange`). Let L D be the p-adic completion of A_max ⊗_S D
 (`crysBaseChange`). Suppose that B_max ⊗ H^m(N, L D) is a finite B_max-module in every degree m.
 Then the map H^n(N, A_max ⊗_S D) → H^n(N, L D) induced by the completion is bijective. -/
-private lemma bijective_pullₗ_toCrysBaseChange [IsDomain S] [IsDiscreteValuationRing S]
+lemma bijective_pullₗ_toCrysBaseChange [IsDomain S] [IsDiscreteValuationRing S]
     [Module.Flat S Amax] (hS : IsCompleteTorsionFree S) (hp : Irreducible (p : S))
     {N : CrysTest S ⥤ Ab} (hN : HasFlatBaseChange N)
     (h_fin : ∀ m : ℕ, Module.Finite Bmax

@@ -1,4 +1,54 @@
-import New.Spanning.RemainingTerms.FrameParts
+module
+
+public import New.Spanning.RemainingTerms.FrameParts
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Init.TacticsExtra
+public import Lean.Meta.Tactic.NormCast
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Witt.WittTheorem
+public import Lib.ClassField.Places.Ideles
+public import Lib.DiscreteSeries.Bruhat.FloorGroups
+public import Lib.General.Groups.BesselGroups
+public import Lib.General.LinearAlgebra.IntegralLattices
+public import Lib.General.Measure.HaarModulus
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+public import Lib.Speed
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Counting frames over a lattice of small discriminant
@@ -64,7 +114,7 @@ lemma encard_le_of_colouring {E : Type} [Field E] [CMType E] [HasPrimitiveRoot50
   exact h_class B hB a ha h_pairs
 
 /-- For `b ≥ 3` we have `1 + 2 b ^ m ≤ b ^ m'` whenever `m < m'`. -/
-private lemma one_add_two_mul_pow_le_pow {b : ℝ} (hb : 3 ≤ b) {m m' : ℕ} (h_lt : m < m') :
+lemma one_add_two_mul_pow_le_pow {b : ℝ} (hb : 3 ≤ b) {m m' : ℕ} (h_lt : m < m') :
     1 + 2 * b ^ m ≤ b ^ m' := by
   calc 1 + 2 * b ^ m ≤ b ^ (m + 1) := by
         nlinarith [pow_succ b m, one_le_pow₀ (a := b) (n := m) (by linarith)]
@@ -79,11 +129,11 @@ section Moves
 variable {c : S.Classes} {u γ : S.G E}
 
 /-- A move fixes the standard frame. -/
-private lemma mem_besselU0_of_mem_classUnipotent₀ (hu : u ∈ S.classUnipotent₀ c) : u ∈ besselU0 :=
+lemma mem_besselU0_of_mem_classUnipotent₀ (hu : u ∈ S.classUnipotent₀ c) : u ∈ besselU0 :=
   (Subgroup.mem_inf.1 hu).2
 
 /-- A move for the class `c` keeps the set of terms over `(c, s, c')`. -/
-private lemma mul_mem_termsOver_of_mem_classUnipotent₀ (hu : u ∈ S.classUnipotent₀ c)
+lemma mul_mem_termsOver_of_mem_classUnipotent₀ (hu : u ∈ S.classUnipotent₀ c)
     {s : S.ResidueGL}
     {c' : S.Classes} (hγ : γ ∈ S.termsOver c s c') : u * γ ∈ S.termsOver c s c' := by
   -- That `h_c⁻¹ u h_c` lies in the principal level says that `u` is a term over `(c, 1, c)`.
@@ -91,7 +141,7 @@ private lemma mul_mem_termsOver_of_mem_classUnipotent₀ (hu : u ∈ S.classUnip
   simpa using termsOver.mul h_over hγ
 
 /-- A move keeps the cell rank of an element. -/
-private lemma HasCellRank.mul_of_mem_classUnipotent₀ {j : Fin (𝔰.ϱ + 2)}
+lemma HasCellRank.mul_of_mem_classUnipotent₀ {j : Fin (𝔰.ϱ + 2)}
     (h_cellRank : S.HasCellRank j γ) (hu : u ∈ S.classUnipotent₀ c) :
     S.HasCellRank j (u * γ) := by
   have h_stable : S.HasCellRank j (u⁻¹⁻¹ * γ * 1) ↔ S.HasCellRank j γ :=
@@ -154,7 +204,7 @@ lemma IsFrameSet.encard_range_frameProducts_le (hB : S.IsFrameSet c B) :
 
 omit [S.IsAdmissible] in
 /-- There are `ϱ + 2` cell ranks, and `ϱ + 2 ≤ b ^ (2 f)` with `f` the number of infinite places. -/
-private lemma varrho_add_two_le_b_pow : ((𝔰.ϱ + 2 : ℕ) : ℝ) ≤ S.b ^ (2 * numInfPlaces E) :=
+lemma varrho_add_two_le_b_pow : ((𝔰.ϱ + 2 : ℕ) : ℝ) ≤ S.b ^ (2 * numInfPlaces E) :=
   calc ((𝔰.ϱ + 2 : ℕ) : ℝ) ≤ S.b ^ 2 := by
         have h_succ : ((𝔰.ϱ + 1 : ℕ) : ℝ) ≤ S.b := S.succ_le_b
         push_cast at h_succ ⊢
@@ -227,7 +277,7 @@ order `j`, the same shared vectors and the same part in the anisotropic space `X
 the frames of `h_c⁻¹ γ h_c'` and `h_c⁻¹ γ' h_c''` are congruent modulo `d = S.frameModulus j Z`,
 then some `u ∈ S.classUnipotent₀ c`, a move for `c`, carries the frame of `γ` to the frame of
 `γ'`. -/
-private lemma exists_frameImage_mul_eq_of_sub_mem {γ γ' : S.G E} {c' c'' : S.Classes}
+lemma exists_frameImage_mul_eq_of_sub_mem {γ γ' : S.G E} {c' c'' : S.Classes}
     (hγ : S.frameProducts γ = Z) (hγ' : S.frameProducts γ' = Z)
     (hZ_int : ∀ a b : Fin (𝔰.ϱ + 1), IsIntegral ℤ (Z a b)) (h_minor : leadingMinor Z j ≠ 0)
     (h_shared : S.sharedVectors j γ' = S.sharedVectors j γ)
@@ -482,7 +532,7 @@ lemma IsFrameSet.encard_le_of_le_termLattice (hB : S.IsFrameSet c B)
 `L_γ^M` contain a lattice `L` of corank `l` and discriminant at most `b ^ (n³ f)`, number at most
 `b ^ ((366 n⁴ + 2 n³ (ϱ + l n + n ϱ)) f)`; here `n = ϱ + 1` is the length of the frame and `f` the
 number of infinite places. -/
-private lemma IsFrameSet.encard_le_of_frameProducts_eq (hB : S.IsFrameSet c B)
+lemma IsFrameSet.encard_le_of_frameProducts_eq (hB : S.IsFrameSet c B)
     (h_cellRank : ∀ p ∈ B, S.HasCellRank j p.2) {p₀ : S.Classes × S.G E} (hp₀ : p₀ ∈ B)
     (hZ : ∀ p ∈ B, S.frameProducts p.2 = S.frameProducts p₀.2) (hy : HasLeftInv y)
     (h_rank : r + l = 𝔰.k) {a : GL (Fin r) (𝔸f E)}

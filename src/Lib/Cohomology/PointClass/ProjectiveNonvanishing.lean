@@ -1,7 +1,51 @@
-import Lib.Cohomology.Hodge.FixedPointFormula
-import Lib.Cohomology.PointClass.ProjectiveSpace
-import Lib.Cohomology.ProjectiveLine.TiltedLineFormula
-import Lib.PadicComparison.HodgeTate.Map
+module
+
+public import Lib.Cohomology.Hodge.FixedPointFormula
+public import Lib.Cohomology.PointClass.ProjectiveSpace
+public import Lib.PadicComparison.HodgeTate.Map
+public import Lib.Cohomology.ProjectiveLine.TiltedLineFormula
+public import Aesop.BuiltinRules
+public import Batteries.Tactic.Congr
+public import Batteries.Tactic.Init
+public import Batteries.Tactic.PermuteGoals
+public import Batteries.Tactic.Trans
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Bool
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Norm
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.RingTheory.DualNumber
+
+@[expose] public section
 
 /-!
 # The Hodge–Tate map does not kill point classes of the projective line and space
@@ -126,7 +170,7 @@ Hodge–Tate pairs, the pull-back of `ω` followed by one contraction
 (`New.Variety.HodgeTatePair.contractionPow 1`) is the pull-back of the class of the extension
 `0 → T → Bˣ → Tˣ → 0` (`New.Variety.thickeningOver.shortExact_oneSubMu`) along the coordinate
 `New.Variety.Gm.ofCoord`. -/
-private lemma pull_mk₀_comp_contractionPow_one_eq_pull_extClass_oneSubMu
+lemma pull_mk₀_comp_contractionPow_one_eq_pull_extClass_oneSubMu
     (ω : HodgeTest.sqZeroExt ⋙ freeAb.obj (unimodular (k := k) (d := 1)).toFunctor ⟶ hodgeCoeff)
     (hω : ∀ (c : HodgeTest k)
         (v : (unimodular (k := k) (d := 1)).toFunctor.obj (HodgeTest.sqZeroExt.obj c)),
@@ -193,7 +237,7 @@ private lemma pull_mk₀_comp_contractionPow_one_eq_pull_extClass_oneSubMu
     -- After unfolding `contraction`, both sides read `f b + mulMu (f a * f w)`, through maps of
     -- pairs that agree by definition.
     simp [contraction]
-    rfl
+    all_goals rfl
 
 /-- The Hodge–Tate map on `[dT / T]` in dimension one: `λ₁ [dT / T]` is the image under
 `New.Variety.restrictToPairs` of a degree-two class on `p`-adic tests. This class is the Yoneda
@@ -359,7 +403,7 @@ lemma projSpace.exists_relative_point_class :
 
 /-- The Teichmüller lift is natural in the test: for a map `f : c ⟶ d` of `p`-adic tests,
 `thickeningOver.map f` sends `[x]` to `[tilt.map f x]`. -/
-private lemma thickeningOver.teichmullerLift_map {c d : PadicTest} (f : c ⟶ d) (x : tilt.obj c) :
+lemma thickeningOver.teichmullerLift_map {c d : PadicTest} (f : c ⟶ d) (x : tilt.obj c) :
     teichmullerLift d (tilt.map f x) = thickeningOver.map f (teichmullerLift c x) := by
   -- `with_unfolding_all`: only then is `thickeningOver.map f` seen as a map of localizations,
   -- which sends `[x]` to `[tilt.map f x]` by `WittVector.map_teichmuller`.
@@ -443,7 +487,7 @@ lemma pullbackAlong_tensorPoint_comp_eq_self {N F : AbFunctor PadicTest} [HasFla
 (`New.Variety.hodgeTateMap_symbolClass`): the boundary class of the pair `(𝔸¹, 𝔸¹ ∖ 0)` times the
 class of the extension `0 → T → Bˣ → Tˣ → 0` of `New.Variety.thickeningOver.shortExact_oneSubMu`,
 pulled back along `New.Variety.Gm.ofCoord`. -/
-private def unitsExtClass :
+def unitsExtClass :
     H (genericOver ⋙ relFreeAb (unimodular (k := k) (d := 1))) genericCoeff 2 :=
   ((relFreeAb.shortExact (unimodular (k := k) (d := 1))).2.map_of_exact
       (restrictAlong genericOver)).extClass.comp
@@ -454,7 +498,7 @@ private def unitsExtClass :
 `New.Variety.unitsExtClass` along that coordinate (`h_compare`). If `j'` lifts `j` followed by `s`
 and the inclusion of the chart (`hj'`), then the pull-back of `unitsExtClass` along `j` is the
 pull-back along `j'` of the image of `ξT` in `ℤ[ℙ¹]`. -/
-private lemma projSpace.map_unitsExtClass_eq_map_of_comp_eq {B : AbFunctor PadicTest}
+lemma projSpace.map_unitsExtClass_eq_map_of_comp_eq {B : AbFunctor PadicTest}
     {s : relFreeAb (unimodular (k := k) (d := 1)) ⟶
       relFreeAb ((offPoints {affinePoint 0 0}).preimage (pointMap (stdChart k 1 0).point))}
     (h_section : s ≫ relFreeAb.map _ cutsOutLocus_stdChart_zero_X.preimage_fieldLocus_not.le =
@@ -504,7 +548,7 @@ discs (`hA_twist`). Let `(j, y, ω)` cancel `New.Variety.unitsExtClass` in the s
 `ξT` be a class on tests relative to the complement of `[1 : 0]` whose restriction to the chart `0`
 is the pull-back of `unitsExtClass` along the coordinate (`h_compare`). Then the pull-back of
 `unitsExtClass` along `j` is the pull-back along some `j'` of the image of `ξT` in `ℤ[ℙ¹]`. -/
-private lemma projSpace.exists_map_eq_map_of_isTodaCancellation
+lemma projSpace.exists_map_eq_map_of_isTodaCancellation
     (A : tilt ⋙ reprBy (monoidAlg ℚ≥0) ⟶ thickeningOver ⋙ affineSpace k 1)
     (hA_inv : ∀ (c : PadicTest) (t : monoidAlg ℚ ⟶ tilt c),
       (A c ⟨discToTorus coeHom ≫ t⟩).down 0 * (A c ⟨discToTorus (-coeHom) ≫ t⟩).down 0 = 1)
@@ -590,7 +634,7 @@ private lemma projSpace.exists_map_eq_map_of_isTodaCancellation
 to a unit for the multiplication of `R[1/p]` (`h_unit`). If the pull-back of `unitsExtClass` along
 `j` is the pull-back of `η` along `j'` (`h_pull`), then for `N` with flat values and `x` in
 `H^n(N, R[1/p])`, the product `x × η` vanishes only if `x = 0`. -/
-private lemma eq_zero_of_cup_eq_zero_of_isTodaCancellation {B K : AbFunctor PadicTest}
+lemma eq_zero_of_cup_eq_zero_of_isTodaCancellation {B K : AbFunctor PadicTest}
     {q : freeAb twoDiscs ⟶ genericOver ⋙ relFreeAb (unimodular (k := k) (d := 1))}
     {ε : freeAb (onePointFunctor PadicTest) ⟶ genericCoeff}
     {j : B ⟶ genericOver ⋙ relFreeAb (unimodular (k := k) (d := 1))}

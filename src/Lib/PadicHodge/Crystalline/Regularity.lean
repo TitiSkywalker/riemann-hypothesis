@@ -1,4 +1,33 @@
-import Lib.PadicHodge.Crystalline.FixedRatios
+module
+
+public import Lib.PadicHodge.Crystalline.FixedRatios
+public import Aesop.BuiltinRules
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+import all Mathlib.LinearAlgebra.TensorProduct.Pi
+
+@[expose] public section
 
 /-!
 # Regularity of B_max, closure of admissibility, and crystalline descent from inertia
@@ -311,7 +340,7 @@ lemma IsAdmissible.of_jointly_injective : IsAdmissible ρ' F := by
 end
 
 /-- The action of `g` in `G_p` on `Bmax ⊗ T` is the action of the pair `(1, g)` of `FrobGal`. -/
-private lemma tensorAction_gp_eq_tensorAction_frobGal (g : Gp p) (f : End R T)
+lemma tensorAction_gp_eq_tensorAction_frobGal (g : Gp p) (f : End R T)
     (x : Bmax ⊗[ℤ_[p]] T) :
     tensorAction Bmax g f x = tensorAction Bmax ((1, g) : FrobGal) f x := rfl
 

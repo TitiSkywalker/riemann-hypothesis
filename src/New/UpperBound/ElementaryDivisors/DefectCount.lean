@@ -1,7 +1,98 @@
-import Lib.General.Measure.IntegralOperators
-import Lib.LocalGL.Green.CuspidalFunctions
-import New.UpperBound.ElementaryDivisors.PieriCone
-import New.UpperBound.ElementaryDivisors.RootLemma
+module
+
+public import New.UpperBound.ElementaryDivisors.PieriCone
+public import New.UpperBound.ElementaryDivisors.RootLemma
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderNameHint
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Bool
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Basic
+public import Init.Data.Int.DivMod.Bootstrap
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Int.Package
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Nat.Simproc
+public import Init.Data.NeZero
+public import Init.Data.Order.Classes
+public import Init.Data.Order.Lemmas
+public import Init.Data.Order.PackageFactories
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Homo.Fin
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ordered.Linarith
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSemiringAdapter
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Envelope
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Nat
+public import Init.GrindInstances.Ring.Int
+public import Init.GrindInstances.Ring.Nat
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Omega.Logic
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lean.Meta.Tactic.NormCast
+public import Lib.GLn.SchurModule.Basic
+public import Lib.General.Groups.BesselGroups
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.Measure.IntegralOperators
+public import Lib.LocalGL.Green.CuspidalFunctions
+public import Lib.Speed
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Bool
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.Algebra.MvPolynomial.Expand
+public import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
+public import Mathlib.Analysis.BoxIntegral.UnitPartition
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.RingTheory.Bialgebra.Basic
+public import Mathlib.RingTheory.Coalgebra.IsFrobenius
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.Tactic.DefEqTransformations
+
+@[expose] public section
 
 /-!
 # The dimension of the forms of bounded defect

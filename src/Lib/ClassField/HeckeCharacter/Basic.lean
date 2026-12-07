@@ -1,6 +1,47 @@
-import Lib.ClassField.GaloisCohomology.KummerCyclicClasses
-import Lib.ClassField.Places.Ideles
-import Lib.GaloisRep.Hilbert90.UnitaryGroups
+module
+
+public import Lib.ClassField.GaloisCohomology.KummerCyclicClasses
+public import Lib.ClassField.Places.Ideles
+public import Lib.GaloisRep.Hilbert90.UnitaryGroups
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.AC
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Tactics
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.NumberTheory.MulChar.Duality
+public import Mathlib.Tactic.CongrM
+public import Mathlib.Tactic.NthRewrite
+public import Mathlib.Topology.Algebra.Star.Unitary
+
+@[expose] public section
 
 /-!
 # Characters of U(1) of a CM field: existence, weights and conjugates
@@ -179,13 +220,13 @@ def integralU1 {E : Type*} [Field E] [NumberField E] [IsCMField E] (S : Finset (
 
 /-- Membership in `integralU1 S`: the finite part of `u` is integral and reduces to `1` modulo every
 place of `S`. -/
-private lemma mem_integralU1_iff {S : Finset (FinPlace E)} {u : unitary (𝔸 E)} :
+lemma mem_integralU1_iff {S : Finset (FinPlace E)} {u : unitary (𝔸 E)} :
     u ∈ integralU1 S ↔
       ∃ h : (u : 𝔸 E).snd ∈ Ô E, ∀ w : FinPlace E, w ∈ S → reduceAt w ⟨(u : 𝔸 E).snd, h⟩ = 1 :=
   Iff.rfl
 
 variable {E : Type*} [Field E] [NumberField E] in
-private lemma reduceAt_eq_one_iff {w : FinPlace E} {x : Ô E} :
+lemma reduceAt_eq_one_iff {w : FinPlace E} {x : Ô E} :
     reduceAt w x = 1 ↔ Valued.v (x.val w - 1) < 1 := by
   rw [← sub_eq_zero, ← map_one (reduceAt w), ← map_sub, reduceAt_eq_zero]
   simp

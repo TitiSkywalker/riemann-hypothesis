@@ -1,8 +1,39 @@
-import Lib.General.Geometry.SmoothnessCriterion
-import Lib.Shimura.Deformation.TangentBound
-import Lib.Shimura.GoodReduction.MultiplicativeNorm
-import Lib.Shimura.IntegralModel.BallImmersion
-import Lib.Shimura.ThetaModuli.FamilyFromPoints
+module
+
+public import Lib.General.Geometry.SmoothnessCriterion
+public import Lib.Shimura.GoodReduction.MultiplicativeNorm
+public import Lib.Shimura.Deformation.TangentBound
+public import Lib.Shimura.ThetaModuli.FamilyFromPoints
+public import Lib.Shimura.IntegralModel.BallImmersion
+public import Aesop.BuiltinRules
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Int.Basic
+public import Init.Data.List.Basic
+public import Init.Data.List.Lemmas
+public import Init.Data.List.Notation
+public import Init.Data.Nat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Existence of the universal theta family over a smooth projective base
@@ -87,7 +118,7 @@ def HasPeakCharts {E : Type} [Field E] [CMBase E] {D : PEL E} {S : Scheme} {A : 
 `x.torsionLift ω` to `V`, divided by the nonzero coordinate `i ω`, and let their residues be
 homogeneous coordinates, for `c ω`, of the closed point of `α`. Then the charts of the `c ω` cover
 that point in the pattern of the largest theta constants (`New.Variety.ThetaNull.HasPeakCharts`). -/
-private lemma hasPeakCharts_of_hasGoodReduction {E V : Type} [Field E] [CMBase E]
+lemma hasPeakCharts_of_hasGoodReduction {E V : Type} [Field E] [CMBase E]
     [FinComplexSpace V] {D : PEL E} {g : GL D.Index (𝔸f E)} {ℓ : Matrix D.Index D.Index ℂ}
     (x : ThetaTorus D g ℓ V) {v : Valuation ℂ NNReal}
     (h_good : HasGoodReduction x.automorphyForm x.multiplier v D.paddedNorm)
@@ -323,7 +354,7 @@ lemma exists_hasThetaFibres (M : Submonoid (𝓞 E)) [IsLocalization M R] (hR_go
       (Spec.preimage (C.complexPoint b ≫ C.toIntegers)).hom c = Φ v₀ c.val := by
     -- after unfolding, both sides are the embedding of `𝓞 E` in `ℂ` through `R`
     simp [complexPoint, toIntegers]
-    rfl
+    all_goals rfl
   choose i v α hα h_spec h_good using C.exists_arc_isGoodAt hR_good h_dense
   let t (z : C.scheme.left) : Spec (.of (ResidueField (v z).valuationSubring)) ⟶ C.scheme.left :=
     specMap (residue (v z).valuationSubring) ≫ α z

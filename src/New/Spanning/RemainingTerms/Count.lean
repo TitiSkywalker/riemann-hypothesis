@@ -1,5 +1,39 @@
-import New.Spanning.RemainingTerms.Gain
-import New.Spanning.RemainingTerms.LatticesOfCorank
+module
+
+public import New.Spanning.RemainingTerms.LatticesOfCorank
+public import New.Spanning.RemainingTerms.Gain
+public import Aesop.BuiltinRules
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lean.Meta.Tactic.NormCast
+public import Lib.Adelic.Adeles.Basic
+public import Lib.DiscreteSeries.Bruhat.FloorGroups
+public import Lib.General.Groups.BesselGroups
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.General.LinearAlgebra.IntegralLattices
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+public import Lib.Speed
+
+@[expose] public section
 
 /-!
 # The sum over pairs of near terms

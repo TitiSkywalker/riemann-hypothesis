@@ -1,4 +1,43 @@
-import Lib.Cohomology.Etale.FilteredLimits
+module
+
+public import Lib.Cohomology.Etale.FilteredLimits
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Util.ExtendedBinder
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.RArray
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Config
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.RingTheory.Localization.Pi
+public import Mathlib.Tactic.WLOG
+
+@[expose] public section
 
 /-!
 # The space of places of residue fields and its properness over the base
@@ -513,7 +552,7 @@ lemma isProperOver_placeSpace {Z : CommRingCat ⥤ Type 1} {D P : CommRingCat} {
 that kills `q`. There are a valuation ring `V` of `κ(q)` over `D` and a map `φ : V → R` such that
 `V` is the subring of `κ(q)` on which `x` is finite, and `x` is the class of
 `prodValuationRing → O ⊆ V → R` for every valuation ring `O ⊆ V` over `D`. -/
-private lemma exists_valuationSubring_eq_finiteValueSubring {x : placeSpace z ⟨R⟩}
+lemma exists_valuationSubring_eq_finiteValueSubring {x : placeSpace z ⟨R⟩}
     (hq : x ∈ (killingPlaces z q).obj ⟨R⟩) :
     ∃ (V : ValuationSubring q.ResidueField) (_ : ∀ d : D, ↑(baseRingMap s ξ d) ∈ V) (φ : V →+* R),
       finiteValueSubring z ⟨x, hq⟩ = V.toSubring ∧

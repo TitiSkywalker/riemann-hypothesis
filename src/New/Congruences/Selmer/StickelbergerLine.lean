@@ -1,5 +1,53 @@
-import New.Congruences.Selmer.OneSystem
-import New.Congruences.Selmer.StickelbergerSystems
+module
+
+public import New.Congruences.Selmer.StickelbergerSystems
+public import New.Congruences.Selmer.OneSystem
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Conv
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Order
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Coprime
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.ClassField.Places.DecompositionCompletion
+public import Lib.ClassField.Places.GaloisDefs
+public import Lib.Cohomology.Etale.Basic
+public import Lib.GaloisRep.Main.SelmerModules
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.NumberTheory.GaussValuation
+public import Lib.General.NumberTheory.PadicLimitsValuation
+public import Lib.PadicHodge.PeriodRings.AxTheorem
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Algebra.Order.Star.Rat
+public import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
+public import Mathlib.RingTheory.Valuation.Extension
+public import Mathlib.Tactic.FieldSimp.Lemmas
+public import Mathlib.Topology.Algebra.Valued.LocallyCompact
+
+@[expose] public section
 
 /-!
 # Stickelberger systems on a line

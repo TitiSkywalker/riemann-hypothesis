@@ -1,5 +1,54 @@
-import Lib.LocalGL.Green.LabelCharacters
-import New.Reduction.Data.LevelAndTwists
+module
+
+public import New.Reduction.Data.LevelAndTwists
+public import Aesop.BuiltinRules
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Basic
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Bitwise.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Nat.MinMax
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Ring.Int
+public import Init.GrindInstances.Ring.Nat
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Hecke.ClassSums
+public import Lib.Cohomology.Etale.Basic
+public import Lib.General.Geometry.GaloisCovers
+public import Lib.General.Groups.BesselGroups
+public import Lib.General.Groups.CharacterTheory
+public import Lib.General.NumberTheory.FrobeniusOrbits
+public import Lib.LocalGL.Green.LabelCharacters
+public import Lib.LocalGL.Green.TauFunctions
+public import Lib.Speed
+public import Std.Data.DTreeMap.Internal.Balancing
+
+@[expose] public section
 
 /-!
 # Good labels, index types of hermitian spaces, the group 𝖦 and idempotent e₀

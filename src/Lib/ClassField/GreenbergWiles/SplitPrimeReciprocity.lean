@@ -1,4 +1,39 @@
-import Lib.ClassField.GreenbergWiles.SelmerLevels
+module
+
+public import Lib.ClassField.GreenbergWiles.SelmerLevels
+public import Aesop.BuiltinRules
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.NeZero
+public import Init.Data.Prod
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Lean.Meta.Tactic.NormCast
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Trivialised cocycles and power residue relations at split primes
@@ -442,7 +477,7 @@ lemma exists_kummer_root (h_cyc : ∀ g : G, cyclotomicCharMod Ω m g = 1) (χ :
 
 /-- A Kummer map for `U`: an additive map `κ` from the `U`-invariants of `Ωˣ` to the characters
 `U → ℤ/m` with `ζ ^ κ x q = q r / r` whenever `r ^ m = x`. -/
-private def IsKummerMap (κ : (unitsModule U.toOpenSubgroup.toSubgroup).H0 →+
+def IsKummerMap (κ : (unitsModule U.toOpenSubgroup.toSubgroup).H0 →+
       Z1 (Representation.trivial ℤ U.toOpenSubgroup.toSubgroup (ZMod m))) : Prop :=
   ∀ (x : ↥(unitsModule U.toOpenSubgroup.toSubgroup).H0) (r : DiscreteUnits Ω), m • r = ↑x →
     ∀ q : ↥U.toOpenSubgroup.toSubgroup, (rootPowHom Ω m).val ((κ x).val q) = unitsRep q r - r
@@ -450,7 +485,7 @@ private def IsKummerMap (κ : (unitsModule U.toOpenSubgroup.toSubgroup).H0 →+
 /-- The split family `s` over the field of `U`: the index `(i, g)` names the place
 `g⁻¹ • s.valuationSubring i`, the prime of the field of `U` below it, and the Frobenius
 `g⁻¹ (s.φ i) g`, where `g` is the chosen representative of the coset. -/
-private noncomputable abbrev liftToFixedField :
+noncomputable abbrev liftToFixedField :
     IsLargeLevel.SplitPlaces m N ((↑) ⁻¹' I : Set U.toOpenSubgroup.toSubgroup) ⟨⊤, normal_top⟩
       (ι × G ⧸ U.toOpenSubgroup.toSubgroup) :=
   s.liftToSubgroup U.1 ⟨⊤, normal_top⟩ le_rfl le_top (fun g _ ↦ s.cyclotomicCharMod_eq_one _ g.2) _
@@ -459,7 +494,7 @@ private noncomputable abbrev liftToFixedField :
 /-- For `θ = (i, g)`, the Kummer character of an element `x` of the field of `U` takes at
 `g⁻¹ (γ i) g` the value `cyclotomicCharMod Ω m g⁻¹` times the order of `x` at the prime
 `(liftToFixedField s).v θ`. -/
-private lemma kummer_conj_liftToFixedField {γ : ι → G}
+lemma kummer_conj_liftToFixedField {γ : ι → G}
     (hγ : ∀ i : ι, IsTameGeneratorFor m (s.valuationSubring i) (γ i))
     {κ : (unitsModule U.toOpenSubgroup.toSubgroup).H0 →+
       Z1 (Representation.trivial ℤ U.toOpenSubgroup.toSubgroup (ZMod m))}
@@ -479,7 +514,7 @@ private lemma kummer_conj_liftToFixedField {γ : ι → G}
 /-- For `θ = (i, g)`, the Kummer character of an `N`-unit `x` takes at the Frobenius
 `(liftToFixedField s).φ θ` the value `cyclotomicCharMod Ω m g⁻¹` times the symbol `b` of `g x` at
 `i`. -/
-private lemma IsLargeLevel.SplitPlaces.kummer_frob_liftToFixedField
+lemma IsLargeLevel.SplitPlaces.kummer_frob_liftToFixedField
     {κ : (unitsModule U.toOpenSubgroup.toSubgroup).H0 →+
       Z1 (Representation.trivial ℤ U.toOpenSubgroup.toSubgroup (ZMod m))} (hκ : IsKummerMap κ)
     {b : IsLargeLevel.fixedSUnits N U →+ ι → ZMod m}
@@ -499,7 +534,7 @@ private lemma IsLargeLevel.SplitPlaces.kummer_frob_liftToFixedField
 
 /-- A trivialised cocycle `(f, z)` for the places above `N` and infinity vanishes at each
 element of `U` that fixes such a place, since `U` acts trivially on `V`. -/
-private lemma snd_trivialisedCocycles_eq_zero_of_smul_eq
+lemma snd_trivialisedCocycles_eq_zero_of_smul_eq
     (h_triv : V.TrivialOn U.toOpenSubgroup.toSubgroup)
     {P : (PlaceAboveLevel N → V) × (G → V)} (hP : P ∈ V.trivialisedCocycles (PlaceAboveLevel N) I)
     (y : PlaceAboveLevel N) (q : U.toOpenSubgroup.toSubgroup) (h_fix : (q : G) • y = y) :
@@ -509,7 +544,7 @@ private lemma snd_trivialisedCocycles_eq_zero_of_smul_eq
 
 /-- A trivialised cocycle `(f, z)` for the places above `N` and infinity vanishes at each complex
 conjugation in `U`: it fixes the infinite place of `Ω` that it conjugates. -/
-private lemma snd_trivialisedCocycles_eq_zero_of_isComplexConj
+lemma snd_trivialisedCocycles_eq_zero_of_isComplexConj
     (h_triv : V.TrivialOn U.toOpenSubgroup.toSubgroup)
     {P : (PlaceAboveLevel N → V) × (G → V)} (hP : P ∈ V.trivialisedCocycles (PlaceAboveLevel N) I)
     (q : U.toOpenSubgroup.toSubgroup) (h_cc : IsComplexConj q) :
@@ -523,7 +558,7 @@ private lemma snd_trivialisedCocycles_eq_zero_of_isComplexConj
 
 /-- A trivialised cocycle `(f, z)` for the places above `N` and infinity vanishes on the
 decomposition groups in `U` of the primes above `N`. -/
-private lemma snd_eq_zero_of_mem_decompGroup (h_triv : V.TrivialOn U.toOpenSubgroup.toSubgroup)
+lemma snd_eq_zero_of_mem_decompGroup (h_triv : V.TrivialOn U.toOpenSubgroup.toSubgroup)
     {P : (PlaceAboveLevel N → V) × (G → V)} (hP : P ∈ V.trivialisedCocycles (PlaceAboveLevel N) I)
     (u : FinPlace (fixedFieldOf (K := K) U.toOpenSubgroup.toSubgroup)) (hu : ↑N ∈ u.asIdeal)
     (q : U.toOpenSubgroup.toSubgroup)
@@ -535,7 +570,7 @@ private lemma snd_eq_zero_of_mem_decompGroup (h_triv : V.TrivialOn U.toOpenSubgr
 
 /-- Part (b) of `New.IsLargeLevel.SplitPlaces.power_residue_reciprocity`: a trivialised cocycle
 `(f, z)` for the places above `N` and infinity, with `z` zero at all `γ i`, vanishes on `U`. -/
-private lemma IsLargeLevel.SplitPlaces.snd_eq_zero_of_snd_generators_eq_zero {γ : ι → G}
+lemma IsLargeLevel.SplitPlaces.snd_eq_zero_of_snd_generators_eq_zero {γ : ι → G}
     (hγ : ∀ i : ι, IsTameGeneratorFor m (s.valuationSubring i) (γ i))
     (h_triv : V.TrivialOn U.toOpenSubgroup.toSubgroup)
     {P : (PlaceAboveLevel N → V) × (G → V)} (hP : P ∈ V.trivialisedCocycles (PlaceAboveLevel N) I)
@@ -565,7 +600,7 @@ private lemma IsLargeLevel.SplitPlaces.snd_eq_zero_of_snd_generators_eq_zero {γ
 element `x` of `F` with an `m`-th root `r`. Let `r` be fixed by the complex conjugations in `U`, by
 the decomposition groups above `N`, and by the elements of `U` in `I`. Then
 `∑ θ, ord(x) • χ (S.φ θ) = 0`, where `S = liftToFixedField s` and the order is taken at `S.v θ`. -/
-private lemma IsLargeLevel.SplitPlaces.sum_ord_smul_kummer_frob_eq_zero [Fintype ι]
+lemma IsLargeLevel.SplitPlaces.sum_ord_smul_kummer_frob_eq_zero [Fintype ι]
     {κ : (unitsModule U.toOpenSubgroup.toSubgroup).H0 →+
       Z1 (Representation.trivial ℤ U.toOpenSubgroup.toSubgroup (ZMod m))} (hκ : IsKummerMap κ)
     (y : DiscreteUnits Ω) (y_unit : y ∈ sUnits N)
@@ -616,7 +651,7 @@ private lemma IsLargeLevel.SplitPlaces.sum_ord_smul_kummer_frob_eq_zero [Fintype
 cocycle `(f, z)` for the places above `N` and infinity, each `N`-unit `y` gives the relation
 `∑ b (g y) i • g⁻¹ z (γ i) = 0`, summed over `i` and `g ∈ G / U`. It is Artin's law for the
 character `κ y` and the idele of an `x` in the field of `U` whose Kummer character is `l ∘ z`. -/
-private lemma IsLargeLevel.SplitPlaces.sum_symbol_smul_snd_generators_eq_zero {γ : ι → G}
+lemma IsLargeLevel.SplitPlaces.sum_symbol_smul_snd_generators_eq_zero {γ : ι → G}
     (hγ : ∀ i : ι, IsTameGeneratorFor m (s.valuationSubring i) (γ i)) [Fintype ι]
     (h_triv : V.TrivialOn U.toOpenSubgroup.toSubgroup)
     {κ : (unitsModule U.toOpenSubgroup.toSubgroup).H0 →+
@@ -686,7 +721,7 @@ the field of `U` be a local `m`-th power above `N`, a unit at the other primes o
 family `liftToFixedField s`, and of order `cyclotomicCharMod Ω m g * f (i, g)` at its prime of index
 `(i, g)`. Then `z = κ x • a` is trivialised at the places above `N` and infinity, and its
 corestriction to `G` has the values `z (γ i) = ∑ g, g (f (i, g) • a)`. -/
-private lemma IsLargeLevel.SplitPlaces.exists_mem_trivialisedCocycles_of_valuation {γ : ι → G}
+lemma IsLargeLevel.SplitPlaces.exists_mem_trivialisedCocycles_of_valuation {γ : ι → G}
     (hγ : ∀ i : ι, IsTameGeneratorFor m (s.valuationSubring i) (γ i)) [Fintype ι]
     (h_triv : V.TrivialOn U.toOpenSubgroup.toSubgroup)
     [IsTotallyComplex (fixedFieldOf U.toOpenSubgroup.toSubgroup)]
@@ -769,7 +804,7 @@ totally complex. A family `f` that satisfies the relations of the symbols `b` gi
 the converse half of Kummer theory for `κ` (`New.exists_kummer_chars`) at the primes above `N`: an
 idele whose Artin symbol is killed by `κ u` for all `N`-units `u` is principal times an `m`-th power
 above `N` that is a unit off `N`. -/
-private lemma IsLargeLevel.SplitPlaces.exists_mem_trivialisedCocycles_of_sum_symbol_mul_eq_zero
+lemma IsLargeLevel.SplitPlaces.exists_mem_trivialisedCocycles_of_sum_symbol_mul_eq_zero
     {γ : ι → G} (hγ : ∀ i : ι, IsTameGeneratorFor m (s.valuationSubring i) (γ i)) [Fintype ι]
     (h_triv : V.TrivialOn U.toOpenSubgroup.toSubgroup)
     [IsTotallyComplex (fixedFieldOf U.toOpenSubgroup.toSubgroup)]

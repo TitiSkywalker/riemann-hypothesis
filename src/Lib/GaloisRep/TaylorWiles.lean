@@ -1,5 +1,48 @@
-import Lib.GaloisRep.LocalGlobal.LocalFormTypes
-import Lib.GaloisRep.Main.AllRanks
+module
+
+public import Lib.GaloisRep.LocalGlobal.LocalFormTypes
+public import Lib.GaloisRep.Main.AllRanks
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Dvd
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.AC
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Init.TacticsExtra
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Auxiliary places, base level, integral Hecke algebra and operators at the auxiliary places
@@ -552,7 +595,7 @@ def residueRep : (∀ j : J, GL (Fin (card n)) (ResField (Q.place j))) →* D.in
 
 variable {D Q j}
 
-private lemma residueRep_apply_coe (g : ∀ j : J, GL (Fin (card n)) (ResField (Q.place j)))
+lemma residueRep_apply_coe (g : ∀ j : J, GL (Fin (card n)) (ResField (Q.place j)))
     (y : ↥(formsOfLevel Q.place)) :
     ((D.residueRep Q g).val y : V.forms κ) =
       D.repOff (liftResidue ((reindexResidueGL Q).toMonoidHom g)) y :=
@@ -635,7 +678,7 @@ omit [ThePrime ℓ] [PadicIso ℓ] [Fintype J] in
 /-- An element `k` of the principal level at the places `Q.place` has its component at `w j`,
 reindexed along the chosen ordering of `n`, in the pro-p Iwahori group: it is integral and reduces
 to `1`. -/
-private lemma reindexGL_atPlace_mem_proIwahori_of_mem_levelOf {k : Gf E n}
+lemma reindexGL_atPlace_mem_proIwahori_of_mem_levelOf {k : Gf E n}
     (hk : k ∈ levelOf Q.place ⊥) : reindexGL (equivFin n) (k.atPlace (Q.place j)) ∈ proIwahori := by
   obtain ⟨m, hm⟩ := mem_stdLevel_iff.1 (levelOf_le_stdLevel hk) (Q.place j)
   obtain ⟨hk_Kf, hk_red⟩ := mem_levelOf.1 hk

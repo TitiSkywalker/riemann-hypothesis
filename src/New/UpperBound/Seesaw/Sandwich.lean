@@ -1,6 +1,48 @@
-import Lib.Weil.DualPair.FiniteAction
-import Lib.Weil.Periods.GradedLattice
-import New.UpperBound.Seesaw.StandardLines
+module
+
+public import New.UpperBound.Seesaw.StandardLines
+public import Aesop.BuiltinRules
+public import Batteries.Tactic.Congr
+public import Batteries.Tactic.Init
+public import Init.BinderNameHint
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Sum.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Adeles.StrongApproximation
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.Unitary.Defs
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.Speed
+public import Lib.Weil.DualPair.FiniteAction
+public import Lib.Weil.Periods.GradedLattice
+public import Lib.Weil.Periods.Grading
+public import Lib.Weil.Periods.PointLattice
+public import Lib.Weil.Unramified.SplitHecke
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.Tactic.Linter.Style
+
+@[expose] public section
 
 /-!
 # Bounds for the lattices of points on graded spaces

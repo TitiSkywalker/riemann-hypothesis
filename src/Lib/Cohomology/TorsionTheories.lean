@@ -1,8 +1,43 @@
-import Lib.Adelic.Unitary.Defs
-import Lib.Cohomology.Etale.RelativeChains
-import Lib.Cohomology.LerayHirsch
-import Lib.General.Algebra.CohomologyBaseChange
-import Lib.PadicComparison.HodgeTate.ExtCocycles
+module
+
+public import Lib.Adelic.Unitary.Defs
+public import Lib.Cohomology.Etale.RelativeChains
+public import Lib.Cohomology.LerayHirsch
+public import Lib.General.Algebra.CohomologyBaseChange
+public import Lib.PadicComparison.HodgeTate.ExtCocycles
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Tensoring degree-two classes; cohomology theories with ℓ-torsion coefficients
@@ -342,7 +377,7 @@ lemma Comparison.HasUniversalPoints.on_elements {E' : C' ⥤ Type 1} {u : E' ⟶
     ext
     exact h_uniq g'.1 ⟨hg'_x, congrArg (·.1) hg'_comp⟩
 
-private lemma bijective_map_id (G : AbFunctor C) (b : C) :
+lemma bijective_map_id (G : AbFunctor C) (b : C) :
     Bijective fun v : G.obj b ↦ G.map (𝟙 b) v := by
   rw [G.map_id]
   exact bijective_id
@@ -441,6 +476,7 @@ lemma bijective_totalH_iff_isBijective {α : N' ⟶ c.functor ⋙ N} :
 
 alias ⟨_, Comparison.IsBijective.bijective_totalH⟩ := bijective_totalH_iff_isBijective
 
+set_option backward.proofsInPublic true in
 /-- The additive isomorphism from total Ext(N ⊗ ℤ[X], F) to total Ext between the pull-backs of N
 and F to the category of elements of X: restrict there, then precompose with
 n ↦ n ⊗ [tautological point]. -/

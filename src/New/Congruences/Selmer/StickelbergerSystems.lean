@@ -1,6 +1,59 @@
-import Lib.GaloisRep.Main.AttachedRepresentations
-import Lib.General.NumberTheory.GaussValuation
-import New.Congruences.Selmer.AuxiliaryPrimes
+module
+
+public import New.Congruences.Selmer.AuxiliaryPrimes
+public import Aesop.BuiltinRules
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.List.Basic
+public import Init.Data.List.Lemmas
+public import Init.Data.List.Notation
+public import Init.Data.Nat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.ClassField.HeckeCharacter.Basic
+public import Lib.ClassField.Local.ArtinMap
+public import Lib.ClassField.Places.DecompositionCompletion
+public import Lib.ClassField.Places.GaloisDefs
+public import Lib.ClassField.Places.Ideles
+public import Lib.ClassField.Places.ProfiniteGalois
+public import Lib.GaloisRep.Hilbert90.UnitaryGroups
+public import Lib.GaloisRep.Main.AttachedRepresentations
+public import Lib.GaloisRep.Main.SelmerModules
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.NumberTheory.GaussValuation
+public import Lib.PadicHodge.PeriodRings.AxTheorem
+public import Lib.Speed
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.FieldTheory.Galois.Profinite
+public import Mathlib.NumberTheory.Padics.Complex
+public import Mathlib.NumberTheory.Padics.PadicNumbers
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Tactic.NormNum.Result
+public import Mathlib.Tactic.NthRewrite
+public import Mathlib.Tactic.Ring.Common
+public import Mathlib.Tactic.Widget.Calc
+public import Mathlib.Topology.Sheaves.Presheaf
+
+@[expose] public section
 
 /-!
 # Stickelberger systems

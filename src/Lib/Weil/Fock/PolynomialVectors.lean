@@ -1,6 +1,41 @@
-import Lib.DiscreteSeries.Theta.FockDualPair
-import Lib.General.LinearAlgebra.MatricesNearIdentity
-import Lib.Weil.Fock.WeightedNorms
+module
+
+public import Lib.General.LinearAlgebra.MatricesNearIdentity
+public import Lib.DiscreteSeries.Theta.FockDualPair
+public import Lib.Weil.Fock.WeightedNorms
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.Deriv.Star
+
+@[expose] public section
 
 /-!
 # Polynomial vectors in Fock space: inner product, density and Weil derivative
@@ -34,7 +69,7 @@ Known; see `Lib.Weil.Fock.OscillatorPair` for sources.
 /-- A sesquilinear form B on complex polynomials vanishes if B(1, 1) = 0 and multiplication by each
 variable X_j on either side moves to the derivative ∂_j on the other side:
 B(Q, P X_j) = B(∂_j Q, P) and B(Q X_j, P) = B(Q, ∂_j P). -/
-private lemma MvPolynomial.sesqForm_apply_eq_zero_of_mul_X_eq_pderiv {σ : Type*}
+lemma MvPolynomial.sesqForm_apply_eq_zero_of_mul_X_eq_pderiv {σ : Type*}
     (B : MvPolynomial σ ℂ →ₗ⋆[ℂ] MvPolynomial σ ℂ →ₗ[ℂ] ℂ) (h_one : B 1 1 = 0)
     (h_right : ∀ (j : σ) (P Q : MvPolynomial σ ℂ),
       B Q (P * MvPolynomial.X j) = B (MvPolynomial.pderiv j Q) P)
@@ -86,7 +121,7 @@ D_c = `New.Fock.heisenbergDeriv` ε (c e_j) (v_{D_c P} is the derivative at t = 
 `New.Fock.realHeisenbergOp` (t c e_j) v_P) on the right of the matrix coefficient ⟨v_Q, ω₀(u) ·⟩
 becomes the derivative in the direction −c times column j of u on the left: ⟨v_Q, ω₀(u) v_{D_c
 P}⟩ = conj ⟨ω₀(u) v_P, v_{D' Q}⟩, where D' = `New.Fock.heisenbergDeriv` ε (−c u e_j). -/
-private lemma fockMatrixCoeff_heisenbergDeriv_single (u : USign ε) (P Q : MvPolynomial ι ℂ) (j : ι)
+lemma fockMatrixCoeff_heisenbergDeriv_single (u : USign ε) (P Q : MvPolynomial ι ℂ) (j : ι)
     (c : ℂ) :
     fockMatrixCoeff u Q (heisenbergDeriv ε (Pi.single j c) P) =
       star (fockInner (realWeil u P) (polyVector ε (heisenbergDeriv ε (-c • col u j) Q))) := by
@@ -212,7 +247,7 @@ variable {ι : Type} [Fintype ι] {ε : ι → ℤˣ}
 det(P₊ + P₋γ(t)) has derivative tr(P₋Y) at 0. Here P₊ = `New.Fock.posProj` ε is the projection
 on the coordinates of sign 1 and P₋ = 1 − P₊; the determinant is the minor of γ(t) on the
 coordinates of sign −1 (`New.Fock.principalMinor_sign_eq_det`). -/
-private lemma hasDerivAt_det_posProj_add_mul [DecidableEq ι] {γ : ℝ → USign ε}
+lemma hasDerivAt_det_posProj_add_mul [DecidableEq ι] {γ : ℝ → USign ε}
     {Y : Matrix ι ι ℂ} (hγ_zero : γ 0 = 1)
     (hγ : HasDerivAt (fun t : ℝ ↦ ((γ t : GL ι ℂ) : Matrix ι ι ℂ)) Y 0) :
     HasDerivAt (fun t : ℝ ↦ (posProj ε + (1 - posProj ε) * ((γ t : GL ι ℂ) : Matrix ι ι ℂ)).det)
@@ -221,7 +256,7 @@ private lemma hasDerivAt_det_posProj_add_mul [DecidableEq ι] {γ : ℝ → USig
 
 /-- For a curve γ in U(ε) with γ(0) = 1 whose matrix has derivative Y at 0, the matrix Y is
 skew-adjoint for the signs: conj(Y_ji) ε_j = −ε_i Y_ij for all indices i, j. -/
-private lemma star_mul_sign_eq_neg_sign_mul_of_hasDerivAt [DecidableEq ι]
+lemma star_mul_sign_eq_neg_sign_mul_of_hasDerivAt [DecidableEq ι]
     {γ : ℝ → USign ε} {Y : Matrix ι ι ℂ} (hγ_zero : γ 0 = 1)
     (hγ : HasDerivAt (fun t : ℝ ↦ ((γ t : GL ι ℂ) : Matrix ι ι ℂ)) Y 0) (i j : ι) :
     star (Y j i) * ε j = -(ε i * Y i j) := by
@@ -238,7 +273,7 @@ private lemma star_mul_sign_eq_neg_sign_mul_of_hasDerivAt [DecidableEq ι]
 
 /-- For a curve γ in U(ε) with γ(0) = 1 whose matrix has derivative Y at 0, and a polynomial P,
 the curve t ↦ `New.Fock.realWeil`(γ(t))v_P in the Fock space is differentiable at 0. -/
-private lemma differentiableAt_realWeil_polyVector [DecidableEq ι] {γ : ℝ → USign ε}
+lemma differentiableAt_realWeil_polyVector [DecidableEq ι] {γ : ℝ → USign ε}
     {Y : Matrix ι ι ℂ} (hγ_zero : γ 0 = 1)
     (hγ : HasDerivAt (fun t : ℝ ↦ ((γ t : GL ι ℂ) : Matrix ι ι ℂ)) Y 0) (P : MvPolynomial ι ℂ) :
     DifferentiableAt ℝ (fun t : ℝ ↦ realWeil (γ t) (polyVector ε P)) 0 := by
@@ -276,7 +311,7 @@ private lemma differentiableAt_realWeil_polyVector [DecidableEq ι] {γ : ℝ �
 /-- The polynomial vector of A_a B_b 1 = `New.Fock.glOp` ε a b 1 (A_a = X_a or −∂_a, B_b = ∂_b or
 X_b by the signs) takes at 0 the value −1 if a = b has sign −1, and 0 otherwise: minus the (b, a)
 entry of 1 − `New.Fock.posProj` ε. -/
-private lemma valueAt_zero_polyVector_glOp_one [DecidableEq ι] (a b : ι) :
+lemma valueAt_zero_polyVector_glOp_one [DecidableEq ι] (a b : ι) :
     valueAt 0 (polyVector ε (glOp ε a b 1)) = -(1 - posProj ε) b a := by
   aesop (add simp [glOp, raiseOp, lowerOp, realVac, posProj, one_apply, diagonal])
 
@@ -285,7 +320,7 @@ curve γ in U(ε) with γ(0) = 1 whose matrix has derivative Y at 0. Here `hD` s
 is the derivative at 0 of the matrix coefficient ⟨v_Q, ω₀(γ(t))v_P⟩ for all polynomials Q, P. Then
 ⟨v_Q, D(A_j P)⟩ = Σ_i Y_ij ε_i ⟨v_{B_i Q}, v_P⟩ + ε_j ⟨v_{B_j Q}, D P⟩, with
 A_a = `New.Fock.raiseOp` ε a and B_a = `New.Fock.lowerOp` ε a. -/
-private lemma fockInner_raiseOp_eq_of_hasDerivAt [DecidableEq ι] {γ : ℝ → USign ε}
+lemma fockInner_raiseOp_eq_of_hasDerivAt [DecidableEq ι] {γ : ℝ → USign ε}
     {Y : Matrix ι ι ℂ} (hγ_zero : γ 0 = 1)
     (hγ : HasDerivAt (fun t : ℝ ↦ ((γ t : GL ι ℂ) : Matrix ι ι ℂ)) Y 0)
     {D : MvPolynomial ι ℂ → fockSpace ε}
@@ -314,7 +349,7 @@ private lemma fockInner_raiseOp_eq_of_hasDerivAt [DecidableEq ι] {γ : ℝ → 
 curve γ in U(ε) with γ(0) = 1 whose matrix has derivative Y at 0, with `hD` as in
 `fockInner_raiseOp_eq_of_hasDerivAt`: ε_j ⟨v_Q, D(B_j P)⟩ = Σ_i conj(Y_ij) ⟨v_{A_i Q}, v_P⟩ +
 ⟨v_{A_j Q}, D P⟩. -/
-private lemma fockInner_lowerOp_eq_of_hasDerivAt [DecidableEq ι] {γ : ℝ → USign ε}
+lemma fockInner_lowerOp_eq_of_hasDerivAt [DecidableEq ι] {γ : ℝ → USign ε}
     {Y : Matrix ι ι ℂ} (hγ_zero : γ 0 = 1)
     (hγ : HasDerivAt (fun t : ℝ ↦ ((γ t : GL ι ℂ) : Matrix ι ι ℂ)) Y 0)
     {D : MvPolynomial ι ℂ → fockSpace ε}

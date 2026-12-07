@@ -1,4 +1,45 @@
-import Lib.PadicHodge.PeriodRings.DeRhamPeriods
+module
+
+public import Lib.PadicHodge.PeriodRings.DeRhamPeriods
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Conv
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.CharP.Subring
+public import Mathlib.RingTheory.AdicCompletion.Noetherian
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
+public import Mathlib.RingTheory.Polynomial.DegreeLT
+public import Mathlib.RingTheory.PowerSeries.Expand
+public import Mathlib.RingTheory.PowerSeries.Ideal
+public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
+public import Mathlib.RingTheory.PowerSeries.WeierstrassPreparation
+
+@[expose] public section
 
 /-!
 # Power series charts Λ⟦z⟧ in A_inf: Weierstrass division and fixed elements
@@ -387,7 +428,7 @@ instance : IsAdicComplete c.maxIdeal c.S := by
 
 /-- The `m`-th power of the maximal ideal `(p, z)` of `S`, acting on `Ainf`, is the `m`-th power of
 the ideal `(p, z)` of `Ainf`, seen as an `S`-submodule. -/
-private lemma maxIdeal_pow_smul_top_eq_restrictScalars (m : ℕ) :
+lemma maxIdeal_pow_smul_top_eq_restrictScalars (m : ℕ) :
     c.maxIdeal ^ m • (⊤ : Submodule c.S Ainf) =
       ((span {(p : Ainf), c.seriesMap X} : Ideal Ainf) ^ m).restrictScalars c.S := by
   rw [Ideal.smul_top_eq_map, Ideal.map_pow, map_span, image_pair]

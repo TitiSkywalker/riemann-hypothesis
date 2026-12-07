@@ -1,4 +1,60 @@
-import Lib.General.Algebra.LongExactSequences
+module
+
+public import Lib.General.Algebra.LongExactSequences
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.OfNat
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Nat.Simproc
+public import Init.Data.NeZero
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.GrindInstances.Ring.Int
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.GroupWithZero.Action.Hom
+public import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
+public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
+public import Mathlib.AlgebraicTopology.SimplexCategory.Defs
+public import Mathlib.CategoryTheory.EffectiveEpi.Comp
+public import Mathlib.CategoryTheory.ExtremalEpi
+public import Mathlib.CategoryTheory.Subfunctor.Equalizer
+public import Mathlib.Tactic.CongrM
+public import Mathlib.Tactic.Polynomial.Basic
+
+@[expose] public section
 
 /-!
 # Criteria for comparison maps of Ext cohomology of functors of points to be bijective
@@ -152,7 +208,7 @@ lemma shortExact_boundaryFromCoker :
       have h_wit : ∃ l, (t.1.1, l) ∈ R.obj A := ⟨_, t.2 0⟩
       simp [c, h_wit, boundary, sum_app_apply, -NatTrans.app_sum, reindexWitness]
       simp [pow_succ, sum_univ_succ]
-      rfl
+      all_goals rfl
     have h_inv : AddMonoidHom.mk' (mk' _ ∘ c m ∘ (boundary R m).app A) (by simp) =
         mk' ((boundary R (m + 1)).app A).hom.range :=
       lift_ext _ _ fun t ↦ eq_iff_sub_mem.2 ⟨_, h_contr t⟩

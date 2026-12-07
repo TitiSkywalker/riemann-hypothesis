@@ -1,4 +1,61 @@
-import Lib.LocalGL.Green.LabelCharacters
+module
+
+public import Lib.LocalGL.Green.LabelCharacters
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Batteries.Tactic.Trans
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.AC
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Bootstrap
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Nat.Mod
+public import Init.Data.Nat.Simproc
+public import Init.Data.NeZero
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Homo.Fin
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSemiringAdapter
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Envelope
+public import Init.Grind.Tactics
+public import Init.GrindInstances.Nat
+public import Init.GrindInstances.Ring.Int
+public import Init.GrindInstances.Ring.Nat
+public import Init.MetaTypes
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lean.Meta.Tactic.NormCast
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Shintani lifting of Green's characters along extensions of prime degree
@@ -248,7 +305,7 @@ such that every root of `P` over `k'` is conjugate over `k'` to some `x ^ |k| ^ 
 `g * [k'(x) : k'] = deg P` and `[k' : k] * [k'(x) : k'] = deg P * s`, then the map
 `(j, i) ↦ F ^ (a j + deg P * i)`, for `F` the Frobenius of `k'` over `k`, is a bijection from
 `Fin g × Fin s` onto `Gal(k'/k)`. -/
-private lemma bijective_frobeniusAlgEquivOfAlgebraic_pow_of_roots (hP : Irreducible P)
+lemma bijective_frobeniusAlgEquivOfAlgebraic_pow_of_roots (hP : Irreducible P)
     (hx : Polynomial.aeval x P = 0) [FiniteDimensional k' k'⟮x⟯] {g s : ℕ} {a : Fin g → ℕ}
     (roots : ∀ z : K, Polynomial.aeval z (P.map (algebraMap k k')) = 0 →
       ∃ j : Fin g, ∃ v < finrank k' k'⟮x⟯,
@@ -287,7 +344,7 @@ private lemma bijective_frobeniusAlgEquivOfAlgebraic_pow_of_roots (hP : Irreduci
 power of the Frobenius of `k'(x)` (`χ_frob`), and let these powers run once through `Gal(k'/k)`
 (`frob_bij`). Then for a unit `t` of `k' ⊗ L`, `conj θ_x` at `χ 0` of the norm `∏ τ, τ t` is the
 product over `j` of `conj θ_(x ^ |k| ^ a j)` at `χ (a j) t`. -/
-private lemma conj_thetaChar_prod_eq_prod_conj_thetaChar (hP : Irreducible P)
+lemma conj_thetaChar_prod_eq_prod_conj_thetaChar (hP : Irreducible P)
     (hP_coeff : P.coeff 0 ≠ 0) (hx : Polynomial.aeval x P = 0) [FiniteDimensional k' k'⟮x⟯]
     [Finite k'⟮x⟯] {g s : ℕ} {a : Fin g → ℕ}
     (hs : finrank k k' * finrank k' k'⟮x⟯ = P.natDegree * s)
@@ -423,7 +480,7 @@ variable {k k' n K : Type*} {r : ℕ} [Field k] [Field k'] [Algebra k k'] [Finit
 (`h_gal`), and let the structure map raise the roots of every polynomial to the power `a`
 (`h_roots`). Then for every `η : K → ℂ` the Brauer lift of `y ↦ η (y ^ a)` lifts to the Brauer
 lift of `η`: over `ℂ` every class function is a combination of characters. -/
-private lemma lift_brauerLift_pow_of_forall_eq_one [Algebra k' k']
+lemma lift_brauerLift_pow_of_forall_eq_one [Algebra k' k']
     (h_gal : ∀ τ : Gal(k'/k'), τ = 1) {a : ℕ}
     (h_roots : ∀ P : k'[X], (P.map (algebraMap k' k')).aroots K =
       (P.aroots K).map fun y : K ↦ y ^ a)
@@ -442,7 +499,7 @@ private lemma lift_brauerLift_pow_of_forall_eq_one [Algebra k' k']
 itself also keep irreducible polynomials irreducible (`h_irr`). Then for every label `c` over `k'`
 the function `labelChar T` of the image of `c` lifts to `labelChar T c`, by induction on the
 irreducible factors of `c`. -/
-private lemma lift_labelChar_map_of_forall_eq_one [Algebra k' k']
+lemma lift_labelChar_map_of_forall_eq_one [Algebra k' k']
     (h_gal : ∀ τ : Gal(k'/k'), τ = 1) {a : ℕ} [NeZero a]
     (h_roots : ∀ P : k'[X], (P.map (algebraMap k' k')).aroots K =
       (P.aroots K).map fun y : K ↦ y ^ a)
@@ -470,7 +527,7 @@ private lemma lift_labelChar_map_of_forall_eq_one [Algebra k' k']
 /-- Let `k'` be an algebra over itself with surjective structure map `s` (`h_surj`), and let `F`
 lift to `F'` over it. Then `F'` at `s(g)` is `F` at `g`: a common lift `Φ` is `F'` on `GL n k'`
 and descends to `F` on the coset of `1`, whose fixed field is `k'`. -/
-private lemma evalGL_map_eq_of_lift [Algebra k' k'] {F F' : Hall k'} (h_lift : Lift ℂ F F')
+lemma evalGL_map_eq_of_lift [Algebra k' k'] {F F' : Hall k'} (h_lift : Lift ℂ F F')
     (h_surj : Function.Surjective (algebraMap k' k')) (g : GL n k') :
     F'.evalGL (g.map (algebraMap k' k')) = F.evalGL g := by
   obtain ⟨Φ, -, hΦ_twist, hΦ⟩ := h_lift.hasCommonLift n
@@ -551,7 +608,7 @@ lemma lift_detChar [IsScalarTower k k' K] {χ : MulChar k ℂ} {χ' : MulChar k'
 /-- Let `P` be a label of degree `m` over `k` with `P(1) ≠ 0`, and suppose that `Ξ_P` is `(-1) ^ m`
 times the rank-`m` part of `greenCuspidal k θ`. Then the inner product in rank `m` of
 `greenCuspidal k θ` times `μ` with the Brauer lift of `θ` is `1`. -/
-private lemma rankInner_greenCuspidal_mulMoebius_brauerLift {P : k[X]} {m : ℕ} (hL : IsLabel m P)
+lemma rankInner_greenCuspidal_mulMoebius_brauerLift {P : k[X]} {m : ℕ} (hL : IsLabel m P)
     (h_not_root_one : ¬P.IsRoot 1) {θ : K → ℂ}
     (h_labelChar_eq : labelChar T P = (-1 : ℂ) ^ m • rankPart m (greenCuspidal k θ)) :
     rankInner m (greenCuspidal k θ).mulMoebius (brauerLift k θ) = 1 := by
@@ -572,7 +629,7 @@ private lemma rankInner_greenCuspidal_mulMoebius_brauerLift {P : k[X]} {m : ℕ}
 /-- Let `c` be a label of degree `m` over `k'` with `c(1) ≠ 0`, and `B` a class function. The inner
 product in rank `m` of `(-1) ^ m` times `Ξ_c μ` with `B` is the inner product of `Ξ_c` with
 `(-1) ^ m` times the rank-`m` part of `B μ` times the constant function `1`. -/
-private lemma rankInner_neg_one_pow_smul_mulMoebius_labelChar {c : k'[X]} {m : ℕ} (hc : IsLabel m c)
+lemma rankInner_neg_one_pow_smul_mulMoebius_labelChar {c : k'[X]} {m : ℕ} (hc : IsLabel m c)
     (hc_one : c.eval 1 ≠ 0) (B : Hall k') :
     rankInner m ((-1 : ℂ) ^ m • (labelChar T c).mulMoebius) B =
       rankInner m (labelChar T c) ((-1 : ℂ) ^ m • rankPart m (B.mulMoebius * constOne)) :=
@@ -586,7 +643,7 @@ private lemma rankInner_neg_one_pow_smul_mulMoebius_labelChar {c : k'[X]} {m : �
 
 /-- For a label `P` over `k`, the function `Ξ` of `P` formed over `k'` is Galois stable: its value
 at `σ(g)` is its value at `g`, as `σ` fixes the coefficients of `P`. -/
-private lemma labelChar_map_evalGL_galActionGL {P : k[X]} {m : ℕ}
+lemma labelChar_map_evalGL_galActionGL {P : k[X]} {m : ℕ}
     (hL' : IsLabel m (P.map (algebraMap k k'))) (σ : Gal(k'/k)) (g : GL (Fin m) k') :
     (labelChar T (P.map (algebraMap k k'))).evalGL (galActionGL k k' (Fin m) σ g) =
       (labelChar T (P.map (algebraMap k k'))).evalGL g := by
@@ -650,7 +707,7 @@ lemma DescendsTo.card_mul_classInner {F G : Hall k} {Φ Ψ : GalSemidirect k k' 
 degree `m` over `k` with `P(1) ≠ 0` and `Ξ_P = (-1) ^ m` times the rank-`m` part of
 `greenCuspidal k θ`, and let the character `J` descend to `greenCuspidal k θ` times `μ` over `k` and
 to `(-1) ^ m` times `Ξ_P μ` formed over `k'`. Then `Ξ_P` lifts by characters to `Ξ_P` over `k'`. -/
-private lemma lift_labelChar_of_not_isRoot_one {P : k[X]} {m : ℕ} [NeZero m] (hL : IsLabel m P)
+lemma lift_labelChar_of_not_isRoot_one {P : k[X]} {m : ℕ} [NeZero m] (hL : IsLabel m P)
     (h_not_root_one : ¬P.IsRoot 1) {θ : MulChar K ℂ}
     (h_labelChar_eq : labelChar T P = (-1 : ℂ) ^ m • rankPart m (greenCuspidal k θ))
     {J : GalSemidirect k k' (Fin m) → ℂ} (hJ : IsChar J)

@@ -1,4 +1,47 @@
-import New.UpperBound.Objects.AuxiliaryPair
+module
+
+public import New.UpperBound.Objects.AuxiliaryPair
+public import Aesop.BuiltinRules
+public import Init.Coe
+public import Init.Conv
+public import Init.Core
+public import Init.Data.Int.Basic
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
+public import Lib.Adelic.Hecke.Basic
+public import Lib.Adelic.Hecke.ClassSums
+public import Lib.Adelic.Unitary.CongruenceLevels
+public import Lib.Adelic.Unitary.Defs
+public import Lib.GLn.Dual
+public import Lib.GLn.SchurModule.Basic
+public import Lib.GLn.SchurModule.SchurNorm
+public import Lib.GLn.SchurModule.SchurOrthogonality
+public import Lib.GLn.SchurModule.WeylKernel
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.Speed
+public import Lib.Weil.Construction.WeilData
+public import Lib.Weil.DualPair.Defs
+public import Mathlib.Analysis.CStarAlgebra.Module.Constructions
+public import Mathlib.Analysis.CStarAlgebra.Module.Defs
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.RepresentationTheory.Coinduced
+public import Mathlib.RepresentationTheory.Subrepresentation
+public import Mathlib.Tactic.Set
+public import Mathlib.Tactic.Widget.Calc
+
+@[expose] public section
 
 /-!
 # The theta kernel of a descent pair with values in the weight representation

@@ -1,5 +1,73 @@
-import Lib.LocalGL.Iwahori.QuadraticRelation
-import Lib.LocalGL.Shintani.LiftingGreenCharacters
+module
+
+public import Lib.LocalGL.Iwahori.QuadraticRelation
+public import Lib.LocalGL.Shintani.LiftingGreenCharacters
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Fin.Package
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Lemmas
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.LemmasAux
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Int.Package
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Option.Instances
+public import Init.Data.Order.Classes
+public import Init.Data.Order.Lemmas
+public import Init.Data.Order.PackageFactories
+public import Init.Data.RArray
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.AC
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Homo.Fin
+public import Init.Grind.Injective
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSemiringAdapter
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Envelope
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Nat
+public import Init.GrindInstances.Ring.Int
+public import Init.GrindInstances.Ring.Nat
+public import Init.MetaTypes
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Omega.Logic
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Sorted exponents at pro-p Iwahori level
@@ -128,11 +196,11 @@ lemma IsExponent.apply_permGL_swap_diagGL_compactMean [CompactSpace 𝒪[F]] {ξ
     grind
 
 /-- The torus element with `ϖ` at the indices before `j` and `1` from `j` on. -/
-private def stepTorus (ϖ : Fˣ) (j : Fin N) : Fin N → Fˣ := fun a ↦ if a < j then ϖ else 1
+def stepTorus (ϖ : Fˣ) (j : Fin N) : Fin N → Fˣ := fun a ↦ if a < j then ϖ else 1
 
 /-- For a uniformiser `ϖ`, `stepTorus ϖ j` is dominant: the order of its entries drops by one
 from `j - 1` to `j` and nowhere else. -/
-private lemma stepTorus_mem_dominantTorus (hϖ : v ϖ.val = exp (-1)) (j : Fin N) :
+lemma stepTorus_mem_dominantTorus (hϖ : v ϖ.val = exp (-1)) (j : Fin N) :
     stepTorus ϖ j ∈ dominantTorus := by
   simp +decide [dominantTorus, stepTorus, apply_ite, ite_apply, hϖ, Monotone]
   omega
@@ -140,7 +208,7 @@ private lemma stepTorus_mem_dominantTorus (hϖ : v ϖ.val = exp (-1)) (j : Fin N
 omit [Valued F ℤᵐ⁰] in
 /-- For `i < j`, exchanging the entries `i` and `j` of `stepTorus ϖ j` moves one factor `ϖ`
 from the index `i` to the index `j`. -/
-private lemma stepTorus_comp_swap {i j : Fin N} (hij : i < j) :
+lemma stepTorus_comp_swap {i j : Fin N} (hij : i < j) :
     stepTorus ϖ j ∘ Equiv.swap i j = stepTorus ϖ j * mulSingle j ϖ * mulSingle i ϖ⁻¹ := by
   ext
   simp [stepTorus, mulSingle_apply]
@@ -148,7 +216,7 @@ private lemma stepTorus_comp_swap {i j : Fin N} (hij : i < j) :
 
 /-- Let `ϖ` be a uniformiser, `j = i + 1`, and `t` dominant with `v (t i) < v (t j)`. Then
 `t / stepTorus ϖ j` is still dominant. -/
-private lemma div_stepTorus_mem_dominantTorus (hϖ : v ϖ.val = exp (-1)) {i j : Fin N}
+lemma div_stepTorus_mem_dominantTorus (hϖ : v ϖ.val = exp (-1)) {i j : Fin N}
     (hcov : i ⋖ j) {t : Fin N → Fˣ} (ht : t ∈ dominantTorus) (h_lt : v (t i).val < v (t j).val) :
     t / stepTorus ϖ j ∈ dominantTorus := by
   -- In terms of the integers `log (v (t a))`: adding `1` to the entries before `j` keeps them
@@ -163,7 +231,7 @@ variable [CompactSpace 𝒪[F]]
 
 /-- Let `l` be an exponent and `j = i + 1`. On a vector `z` fixed by the transvections `1 + a E_ij`
 with `a` integral, the form `l ∘ ρ (swap i j)` does not see the mean over `New.proIwahori`. -/
-private lemma IsExponent.apply_permGL_swap_compactMean_of_forall_transvectionGL
+lemma IsExponent.apply_permGL_swap_compactMean_of_forall_transvectionGL
     {ξ : (Fin N → Fˣ) →* ℂˣ} (hl : IsExponent ρ ξ l) {i j : Fin N} (hcov : i ⋖ j) {z : ρ}
     (hz : ∀ a : F, v a ≤ 1 → ρ (transvectionGL hcov.ne a) z = z) :
     l (ρ (permGL (Equiv.swap i j)) (compactMean ρ.ρ proIwahori z)) =
@@ -183,7 +251,7 @@ residue field. Let `l` be an exponent for `ξ` that takes the value `κ` at the 
 by the diagonal `d` with `-u⁻¹` at `i`, `u` at `j` and `1` elsewhere, for units `u`. Then
 `q l (s (mean of U_w z)) = ξ (w ∘ swap i j) l (s (mean of z)) + (q - 1) κ`, with `s = ρ (swap i j)`.
 -/
-private lemma IsExponent.quadratic_relation_stepTorus {ξ : (Fin N → Fˣ) →* ℂˣ}
+lemma IsExponent.quadratic_relation_stepTorus {ξ : (Fin N → Fˣ) →* ℂˣ}
     (hl : IsExponent ρ ξ l) (hϖ : v ϖ.val = exp (-1)) {i j : Fin N} (hcov : i ⋖ j) (z : ρ) (κ : ℂ)
     (hκ : ∀ u : Fˣ, v u.val = 1 → letI d := mulSingle i (-u⁻¹) * mulSingle j u
       (∀ a : Fin N, v (d a).val = 1) →
@@ -218,7 +286,7 @@ private lemma IsExponent.quadratic_relation_stepTorus {ξ : (Fin N → Fˣ) →*
 `l`. Then the form `l ∘ ρ (swap i j) ∘ (mean over New.proIwahori)` is an eigenform at `z` of
 the operator `U_t` (the mean followed by `ρ (diagGL t)`) for dominant `t`, with the exchanged
 character `torusChar (θ ∘ swap i j)`. -/
-private lemma IsExponent.swap_compactMean_apply_diagGL_of_apply_eq_zero
+lemma IsExponent.swap_compactMean_apply_diagGL_of_apply_eq_zero
     (hl : IsExponent ρ (torusChar θ) l) (hϖ : v ϖ.val = exp (-1)) {i j : Fin N} (hcov : i ⋖ j)
     {t : Fin N → Fˣ} (ht : t ∈ dominantTorus) {z : ρ} (hz : l z = 0) :
     l (ρ (permGL (Equiv.swap i j)) (compactMean ρ.ρ proIwahori
@@ -275,7 +343,7 @@ private lemma IsExponent.swap_compactMean_apply_diagGL_of_apply_eq_zero
 /-- Let `l` be an exponent for `ξ`, and let each integral diagonal matrix `diagGL t` act on `x` by
 the scalar `τ t`. For an index `b`, a unit `ε` and a permutation `σ'`, either `ξ` at `mulSingle b ε`
 equals `τ` at `mulSingle (σ' b) ε`, or `l` vanishes at `ρ (permGL σ'⁻¹) x`. -/
-private lemma IsExponent.apply_mulSingle_eq_or_apply_permGL_inv_eq_zero
+lemma IsExponent.apply_mulSingle_eq_or_apply_permGL_inv_eq_zero
     {ξ : (Fin N → Fˣ) →* ℂˣ} (hl : IsExponent ρ ξ l)
     (hτ : ∀ t : Fin N → Fˣ, diagGL t ∈ intGL (Fin N) 𝒪[F] → ρ (diagGL t) x = τ t • x)
     (b : Fin N) {ε : Fˣ} (hε : v ε.val = 1) (σ' : Perm (Fin N)) :
@@ -289,7 +357,7 @@ private lemma IsExponent.apply_mulSingle_eq_or_apply_permGL_inv_eq_zero
 /-- Let `l` be an exponent for `ξ`, let `j = i + 1`, let `x` be fixed by `New.proIwahori`, and put
 `y = ρ (permGL (σ * swap i j)⁻¹) x`. If `l` vanishes at `y` but not at `ρ (swap i j) y`, then
 `l ∘ ρ (swap i j)` does not vanish at the mean of `y` over `New.proIwahori`. -/
-private lemma IsExponent.apply_permGL_swap_compactMean_ne_zero {ξ : (Fin N → Fˣ) →* ℂˣ}
+lemma IsExponent.apply_permGL_swap_compactMean_ne_zero {ξ : (Fin N → Fˣ) →* ℂˣ}
     (hl : IsExponent ρ ξ l) (hx : x ∈ levelSpace ρ.ρ proIwahori) {σ : Perm (Fin N)}
     {i j : Fin N} (hcov : i ⋖ j) (hl_y : l (ρ (permGL (σ * Equiv.swap i j)⁻¹) x) = 0)
     (hl_swap_y : l (ρ (permGL (Equiv.swap i j)) (ρ (permGL (σ * Equiv.swap i j)⁻¹) x)) ≠ 0) :
@@ -421,7 +489,7 @@ lemma IsExponent.exists_sorted (hϖ : v ϖ.val = exp (-1)) (hx : x ∈ levelSpac
 /-- Let `x` be fixed by `New.proIwahori`, let `l` be an exponent for `torusChar θ` that vanishes at
 every permuted vector `ρ (permGL σ) x`, and let `s` be strictly dominant. Then for every `z` in the
 span of the translates of `x`, `l` vanishes at `ρ (diagGL (s ^ n)) z` for all large `n`. -/
-private lemma IsExponent.eventually_apply_diagGL_pow_eq_zero (hl : IsExponent ρ (torusChar θ) l)
+lemma IsExponent.eventually_apply_diagGL_pow_eq_zero (hl : IsExponent ρ (torusChar θ) l)
     (hϖ : v ϖ.val = exp (-1)) (hx : x ∈ levelSpace ρ.ρ proIwahori) {s : Fin N → Fˣ}
     (hs : StrictMono fun i : Fin N ↦ v (s i).val)
     (h_perm : ∀ σ : Perm (Fin N), l (ρ (permGL σ) x) = 0) {z : ρ} (hz : z ∈ cyclicSpan ρ.ρ x) :
@@ -457,7 +525,7 @@ omit [CompactSpace 𝒪[F]] in
 /-- Let `s` be strictly dominant. Every torus element `t` becomes dominant when multiplied by a
 power of `s`: `t * s ^ k` is dominant for some `k`, in the form that
 `MonoidHom.toLocalizationMap` asks for. -/
-private lemma exists_mul_powers_eq_of_strictMono {s : Fin N → Fˣ}
+lemma exists_mul_powers_eq_of_strictMono {s : Fin N → Fˣ}
     (hs : StrictMono fun i : Fin N ↦ v (s i).val) (t : Fin N → Fˣ) :
     ∃ p : dominantTorus (n := Fin N) (F := F) ×
         Submonoid.powers (⟨s, hs.monotone⟩ : dominantTorus),
@@ -664,7 +732,7 @@ lemma New.exists_monovary_card_fiber {n : Type*} {N r : ℕ} [Fintype n] (e : n 
 
 /-- Reading a matrix of `GL (Fin N)` of the valuation ring along `e : n ≃ Fin N` gives a matrix of
 `GL n` of the valuation ring. -/
-private lemma New.reindexGL_symm_mem_intGL {F : Type*} [Field F] [Valued F ℤᵐ⁰] {N : ℕ}
+lemma New.reindexGL_symm_mem_intGL {F : Type*} [Field F] [Valued F ℤᵐ⁰] {N : ℕ}
     {n : Type*} [Fintype n] [DecidableEq n] (e : n ≃ Fin N) {g : GL (Fin N) F}
     (hg : g ∈ intGL (Fin N) 𝒪[F]) : (reindexGL e).symm g ∈ intGL n 𝒪[F] := by
   obtain ⟨k, rfl⟩ := hg
@@ -676,7 +744,7 @@ characters `χ a ∘ det` in the sizes of the fibres of `b` (`rankPart k` takes 
 `evalGL g` the value at `g`), be nonzero. Then the span of the translates of `x` contains a nonzero
 `y` on which each integral `g` whose reduction lies in `parabolic b` acts by the product of the
 `χ a` of the determinants of its diagonal blocks. -/
-private lemma New.exists_reindexGL_apply_eq_smul_of_finsum_ne_zero {F : Type*} [Field F]
+lemma New.exists_reindexGL_apply_eq_smul_of_finsum_ne_zero {F : Type*} [Field F]
     [Valued F ℤᵐ⁰] [CompactSpace 𝒪[F]] {N : ℕ} {ρ : Rep ℂ (GL (Fin N) F)} {x : ρ}
     {n : Type*} [Fintype n] [DecidableEq n] (e : n ≃ Fin N) {r : ℕ}
     {χ : Fin r → MulChar (IsLocalRing.ResidueField 𝒪[F]) ℂ} (b : n → Fin r)
@@ -721,7 +789,7 @@ private lemma New.exists_reindexGL_apply_eq_smul_of_finsum_ne_zero {F : Type*} [
 /-- Let `g` be a matrix of `GL (Fin N)` of the valuation ring whose entry `(i, j)` has valuation
 less than `1` whenever `c (e⁻¹ j) < c (e⁻¹ i)`. Then `g`, read as a matrix indexed by `n` and
 reduced modulo the maximal ideal, is block upper triangular for `c`. -/
-private lemma New.blockTriangular_intGL_map_reindexGL_symm_of_valuation_lt_one {F : Type*}
+lemma New.blockTriangular_intGL_map_reindexGL_symm_of_valuation_lt_one {F : Type*}
     [Field F] [Valued F ℤᵐ⁰] [CompactSpace 𝒪[F]] {N : ℕ} {n : Type*} [Fintype n] [DecidableEq n]
     (e : n ≃ Fin N) {k : ℕ} (c : n → Fin k) (g : GL (Fin N) F) (hg : g ∈ intGL (Fin N) 𝒪[F])
     (h_low : ∀ i j : Fin N, c (e.symm j) < c (e.symm i) → v (g i j) < 1) :
@@ -736,7 +804,7 @@ private lemma New.blockTriangular_intGL_map_reindexGL_symm_of_valuation_lt_one {
 lies in `parabolic b` act on `y` by the product of the `χ a` of the determinants of its diagonal
 blocks. Then each integral `g` whose reduction is upper triangular for the order `e` acts on `y` by
 the product of the `χ (b i)` of the diagonal entries of its reduction. -/
-private lemma New.reindexGL_apply_eq_prod_smul_of_blockTriangular {F : Type*} [Field F]
+lemma New.reindexGL_apply_eq_prod_smul_of_blockTriangular {F : Type*} [Field F]
     [Valued F ℤᵐ⁰] [CompactSpace 𝒪[F]] {N : ℕ} {ρ : Rep ℂ (GL (Fin N) F)} {y : ρ}
     {n : Type*} [Fintype n] [DecidableEq n] (e : n ≃ Fin N) {r : ℕ}
     {χ : Fin r → MulChar (IsLocalRing.ResidueField 𝒪[F]) ℂ} {b : n → Fin r} (hb : Monovary e b)
@@ -763,7 +831,7 @@ private lemma New.reindexGL_apply_eq_prod_smul_of_blockTriangular {F : Type*} [F
 /-- Let every integral `g` that is upper triangular modulo the maximal ideal act on `y` by the
 product of the `f i` of the residues of its diagonal entries, where `R : F → 𝓀[F]` extends the
 residue map. Then `y` is fixed by `New.proIwahori`. -/
-private lemma New.mem_levelSpace_proIwahori_of_forall_apply_eq_prod_smul {F : Type*} [Field F]
+lemma New.mem_levelSpace_proIwahori_of_forall_apply_eq_prod_smul {F : Type*} [Field F]
     [Valued F ℤᵐ⁰] [CompactSpace 𝒪[F]] {N : ℕ} {ρ : Rep ℂ (GL (Fin N) F)} {y : ρ}
     {R : F → 𝓀[F]} (hR : ∀ a : 𝒪[F], R a = residue 𝒪[F] a)
     (f : Fin N → MulChar (IsLocalRing.ResidueField 𝒪[F]) ℂ)
@@ -785,7 +853,7 @@ integral `g : intGL n 𝒪[F]` whose reduction lies in `parabolic b` act on `y` 
 `χ a` of the determinants of its diagonal blocks. Then each `g` in `GL (Fin N)` of the valuation
 ring that is upper triangular modulo the maximal ideal acts on `y` by the product of the
 `χ (b (e⁻¹ i))` of the residues `R (g i i)` of its diagonal entries. -/
-private lemma New.apply_eq_prod_smul_of_valuation_lt_one {F : Type*} [Field F] [Valued F ℤᵐ⁰]
+lemma New.apply_eq_prod_smul_of_valuation_lt_one {F : Type*} [Field F] [Valued F ℤᵐ⁰]
     [CompactSpace 𝒪[F]] {N : ℕ} {ρ : Rep ℂ (GL (Fin N) F)} {y : ρ}
     {n : Type*} [Fintype n] [DecidableEq n] (e : n ≃ Fin N) {r : ℕ}
     {χ : Fin r → MulChar (IsLocalRing.ResidueField 𝒪[F]) ℂ} {b : n → Fin r} (hb : Monovary e b)
@@ -810,7 +878,7 @@ private lemma New.apply_eq_prod_smul_of_valuation_lt_one {F : Type*} [Field F] [
 
 /-- If `χ` is injective and the characters `χ a` and `χ a'` of the residue field agree at the
 residue of every unit of the valuation ring, then `a = a'`. -/
-private lemma New.eq_of_forall_mulChar_residue_eq {F : Type*} [Field F] [Valued F ℤᵐ⁰]
+lemma New.eq_of_forall_mulChar_residue_eq {F : Type*} [Field F] [Valued F ℤᵐ⁰]
     [CompactSpace 𝒪[F]] {r : ℕ} {χ : Fin r → MulChar (IsLocalRing.ResidueField 𝒪[F]) ℂ}
     (hχ : Injective χ) {a a' : Fin r}
     (h_eq : ∀ u : 𝒪[F]ˣ, χ a (residue 𝒪[F] u) = χ a' (residue 𝒪[F] u)) : a = a' := by

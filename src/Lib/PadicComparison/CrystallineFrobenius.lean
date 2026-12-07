@@ -1,5 +1,39 @@
-import Lib.PadicComparison.Crystalline.ComparisonMap
-import Lib.PadicComparison.HodgeTate.PeriodMap
+module
+
+public import Lib.PadicComparison.Crystalline.ComparisonMap
+public import Lib.PadicComparison.HodgeTate.PeriodMap
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Batteries.Tactic.Congr
+public import Batteries.Tactic.Init
+public import Init.BinderNameHint
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Crystallinity of p-adic cohomology of charted proper schemes and Frobenius congruences
@@ -388,7 +422,7 @@ lemma exists_period_twist {p : ℕ} [ThePrime p] [hP : CrysPeriodAlgebra] (a : �
 /-- Let `R` be noetherian with a ring map `σ` to `O_C`, and let the image of the ideal `𝔭` of `R`
 lie in the maximal ideal. For every `M` there are `x` in `O_C` and `N` such that `p` divides
 `x ^ N` and `x ^ (M + 1)` divides the image of every element of `𝔭`. -/
-private lemma exists_dvd_pow_and_pow_dvd {p : ℕ} [ThePrime p] {R : Type} [CommRing R]
+lemma exists_dvd_pow_and_pow_dvd {p : ℕ} [ThePrime p] {R : Type} [CommRing R]
     [IsNoetherianRing R] (σ : R →+* OC) (𝔭 : Ideal R)
     (h𝔭 : 𝔭 ≤ (IsLocalRing.maximalIdeal OC).comap σ) (M : ℕ) :
     ∃ (x : OC) (N : ℕ), (p : OC) ∣ x ^ N ∧ ∀ r ∈ 𝔭, x ^ (M + 1) ∣ σ r := by
@@ -404,7 +438,7 @@ private lemma exists_dvd_pow_and_pow_dvd {p : ℕ} [ThePrime p] {R : Type} [Comm
 /-- Let `e` embed `Ω` in `ℚ̄_p` and carry `R` into the integers (`hR`), compatibly with the actions
 of `Γ` through `toGp` (`hj`), and let `𝔭` be the ideal of the elements of `R` whose image has norm
 `< 1` (`h𝔭`). If `s` fixes `R` and `(toGp s, f)` is a Weil pair, then `z ^ p ^ f = z` on `R ⧸ 𝔭`. -/
-private lemma pow_pow_eq_of_isWeilPair {p : ℕ} [ThePrime p] {R : CommRingCat} [Algebra R Ω]
+lemma pow_pow_eq_of_isWeilPair {p : ℕ} [ThePrime p] {R : CommRingCat} [Algebra R Ω]
     {e : Ω →+* PadicAlgCl p} (hR : ∀ r : R, algebraMap R Ω r ∈ (intQpBar p).comap e)
     {Γ : Type} [Group Γ] [OverGp Γ p] [MulSemiringAction Γ Ω] [SMulCommClass Γ R Ω]
     (hj : ∀ (g : Γ) (x : Ω), toGp g (e x) = e (g • x)) {𝔭 : Ideal R}
@@ -419,7 +453,7 @@ private lemma pow_pow_eq_of_isWeilPair {p : ℕ} [ThePrime p] {R : CommRingCat} 
 
 /-- Let `k` be a perfect domain of characteristic `p` and `πk : R →+* k`. The ring map
 `R → W(k) ⧸ pdIdeal W(k)` that sends `z` to the class of the Teichmüller lift of `πk z`. -/
-private noncomputable def teichReduction {p : ℕ} [ThePrime p] {R k : Type} [CommRing R]
+noncomputable def teichReduction {p : ℕ} [ThePrime p] {R k : Type} [CommRing R]
     [CommRing k] [IsDomain k] [CharP k p] [PerfectRing k p] (πk : R →+* k) :
     R →+* WittVector p k ⧸ pdIdeal (WittVector p k) :=
   (constantCoeff.liftOfRightInverse (teichmuller p) .refl
@@ -428,14 +462,14 @@ private noncomputable def teichReduction {p : ℕ} [ThePrime p] {R k : Type} [Co
 
 /-- The coefficients `Bmax ⊗ A` of the period maps on `p`-adic tests, where `A` is the completion of
 `Amax ⊗ W(c♭)` at the test `c`. -/
-private noncomputable abbrev periodCoeff {p : ℕ} [ThePrime p] [CrysPeriodAlgebra] :
+noncomputable abbrev periodCoeff {p : ℕ} [ThePrime p] [CrysPeriodAlgebra] :
     AbFunctor PadicTest := moduleCoeff (asModules (tilt ⋙ periodAlg Amax) ⋙ tensorWith Bmax Bmax)
 
 /-- Degree-`n` cohomology of the points of `V` in `B ⧸ pdIdeal B`, where `B` runs over the
 `p`-torsion-free, `p`-adically complete `W(k)`-algebras and `R` acts through `teichReduction πk`,
 with coefficients `B`. The periods `C z` of `map_J_tensorAction_eq_pull` and
 `sum_linearFrob_apply_eq_zero` are indexed by its elements `z`. -/
-private noncomputable abbrev crysClasses (p : ℕ) [ThePrime p] {R : CommRingCat} {k : Type}
+noncomputable abbrev crysClasses (p : ℕ) [ThePrime p] {R : CommRingCat} {k : Type}
     [CommRing k] [IsDomain k] [CharP k p] [PerfectRing k p] (πk : R →+* k) {Y : Over (Spec R)}
     (V : Subfunctor (algPointsOf R R Y)) (n : ℕ) : Type 2 :=
   H (freeAb.obj (pdReduction (teichReduction (p := p) πk) ⋙ V.toFunctor))
@@ -446,7 +480,7 @@ private noncomputable abbrev crysClasses (p : ℕ) [ThePrime p] {R : CommRingCat
 Teichmüller lifts of the image of `R` (`hr`). Then `x ↦ x ^ p ^ a` on `B ⧸ pdIdeal B`, for the
 crystalline tests `B`, is a map of `R`-algebras from the structure through `integersToPdQuotient` to
 the structure through `teichReduction πk`. -/
-private noncomputable def frobPowHom {p : ℕ} [ThePrime p] [CrysPeriodAlgebra] {R : CommRingCat}
+noncomputable def frobPowHom {p : ℕ} [ThePrime p] [CrysPeriodAlgebra] {R : CommRingCat}
     [Algebra R OC] {k : Type} [CommRing k] [IsDomain k] [CharP k p] [PerfectRing k p]
     [Algebra (WittVector p k) Amax] (πk : R →+* k)
     (hr : ∀ z : R, pdQuotientMk Amax (algebraMap (WittVector p k) Amax (teichmuller p (πk z))) =
@@ -465,7 +499,7 @@ private noncomputable def frobPowHom {p : ℕ} [ThePrime p] [CrysPeriodAlgebra] 
     exact (map_pow ..).symm
 
 /-- For `a = 0` the map `frobPowHom` is `x ↦ x ^ p ^ 0 = x`, so it is bijective at every test. -/
-private lemma bijective_frobPowHom_zero_app {p : ℕ} [ThePrime p] [CrysPeriodAlgebra]
+lemma bijective_frobPowHom_zero_app {p : ℕ} [ThePrime p] [CrysPeriodAlgebra]
     {R : CommRingCat} [Algebra R OC] {k : Type} [CommRing k] [IsDomain k] [CharP k p]
     [PerfectRing k p] [Algebra (WittVector p k) Amax] (πk : R →+* k)
     (hr : ∀ z : R, pdQuotientMk Amax (algebraMap (WittVector p k) Amax (teichmuller p (πk z))) =
@@ -479,7 +513,7 @@ private lemma bijective_frobPowHom_zero_app {p : ℕ} [ThePrime p] [CrysPeriodAl
 /-- Let `algebraMap : W(k) → A_max` be the unique lift of `ℓ : k → A_max ⧸ pdIdeal A_max` (`h_lift`,
 `h_lift_unique`), where `ℓ` comes from `integersToPdQuotient` on `R` (`hℓ`). If `z ^ p ^ a = z` on
 `k`, then the pair `(a, toGp s)` fixes the image of `W(k)` in `A_max`. -/
-private lemma toRingHom_algebraMap_witt_eq {p : ℕ} [ThePrime p] {R : CommRingCat} [Algebra R Ω]
+lemma toRingHom_algebraMap_witt_eq {p : ℕ} [ThePrime p] {R : CommRingCat} [Algebra R Ω]
     [Algebra R OC] {e : Ω →+* PadicAlgCl p}
     (he_algebraMap : ∀ r : R, (e (algebraMap R Ω r) : ℂ_[p]) = algebraMap R OC r)
     {Γ : Type} [Group Γ] [OverGp Γ p] [MulSemiringAction Γ Ω] [SMulCommClass Γ R Ω]
@@ -520,7 +554,7 @@ class `z` along the reduction of points (`hC`), and let every pair `(a, toGp s)`
 `z ^ p ^ a = z` on `k` fix `W(k)` in `A_max`. If `z ^ p ^ a = z` on `k`, then `(a, toGp s)` acting
 on `Bmax`, with `s` acting on the cohomology, sends `C z` to a period that restricts to the
 pull-back of `z` along the reduction of points followed by `Frob ^ a`. -/
-private lemma map_J_tensorAction_eq_pull {p : ℕ} [ThePrime p] {R : CommRingCat} [Algebra R Ω]
+lemma map_J_tensorAction_eq_pull {p : ℕ} [ThePrime p] {R : CommRingCat} [Algebra R Ω]
     [Algebra R OC] {e : Ω →+* PadicAlgCl p}
     (he_algebraMap : ∀ r : R, (e (algebraMap R Ω r) : ℂ_[p]) = algebraMap R OC r)
     {Γ : Type} [Group Γ] [OverGp Γ p] [MulSemiringAction Γ Ω] [SMulCommClass Γ R Ω]
@@ -614,7 +648,7 @@ let the periods be fixed by `Γ` (`h_fixed`) and moved by the Weil pairs as in `
 relation of the points `Frob ^ a i (u i x)` holds near every closed point of a test once `p` and
 `x₀` vanish (`h_rel_loc`), and `integersToPdQuotient` kills `x₀`, then
 `∑ m i • (u i)^* ∘ linearFrob (γ i) (a i)` kills `C z`. -/
-private lemma sum_linearFrob_apply_eq_zero {p : ℕ} [ThePrime p] {R : CommRingCat} [Algebra R Ω]
+lemma sum_linearFrob_apply_eq_zero {p : ℕ} [ThePrime p] {R : CommRingCat} [Algebra R Ω]
     [Algebra R OC] {e : Ω →+* PadicAlgCl p}
     (he_algebraMap : ∀ r : R, (e (algebraMap R Ω r) : ℂ_[p]) = algebraMap R OC r)
     {Γ : Type} [Group Γ] [OverGp Γ p] [MulSemiringAction Γ Ω] [SMulCommClass Γ R Ω]

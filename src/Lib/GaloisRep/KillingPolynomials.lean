@@ -1,4 +1,50 @@
-import Lib.GaloisRep.Main.Defs
+module
+
+public import Lib.GaloisRep.Main.Defs
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Homo.Fin
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Tactics
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.AffineMonoid.UniqueSums
+
+@[expose] public section
 
 /-!
 # Free cocharacter weights force rank n and identify killing polynomials
@@ -109,7 +155,7 @@ let `x` be an invertible matrix over `k` and let `m ≤ n + 1`. If all minors `p
 of the product of the diagonal matrix with entries `T (e (c a))` and `x` over `k[T;T⁻¹]` vanish,
 then so do those of the product of the diagonal matrix with entries `X (c a)` and `x` over the
 polynomials in the variables `X i`. -/
-private lemma powMinor_diagonal_X_mul_eq_zero {c : N → Fin n} (he : HasNoSmallRelations e)
+lemma powMinor_diagonal_X_mul_eq_zero {c : N → Fin n} (he : HasNoSmallRelations e)
     {x : GL N k} (hm_le : m ≤ n + 1)
     (h_vanish : ∀ a : Fin m → N × N,
       powMinor (diagonal (T ∘ e ∘ c) * (x : Matrix N N k).map LaurentPolynomial.C) m a = 0)
@@ -250,7 +296,7 @@ lemma HasNoSmallRelations.inv_scalar_on_blocks {c : N → Fin n} (he : HasNoSmal
 /-- Let the weights `e : Fin n → ℤ` be free, let `c : N → Fin n` be onto, let `x` be an invertible
 matrix over `k` and let `m ≤ n + 1`. If all minors `powMinor` of order `m` of the product of the
 diagonal matrix with entries `T (e (c a))` and `x` over `k[T;T⁻¹]` vanish, then `n < m`. -/
-private lemma HasNoSmallRelations.lt_of_powMinor_eq_zero {c : N → Fin n}
+lemma HasNoSmallRelations.lt_of_powMinor_eq_zero {c : N → Fin n}
     (he : HasNoSmallRelations e) (hc : Surjective c) {x : GL N k} (hm_le : m ≤ n + 1)
     (h_vanish : ∀ a : Fin m → N × N,
       powMinor (diagonal (T ∘ e ∘ c) * (x : Matrix N N k).map LaurentPolynomial.C) m a = 0) :
@@ -262,7 +308,7 @@ matrix over `k` and let `m ≤ n + 1`. If all minors `powMinor` of order `m` of 
 diagonal matrix with entries `T (e (c a))` and `x` over `k[T;T⁻¹]` vanish, then for `a ≠ b` with
 `c a = c b` the inverse `x⁻¹` has entry `0` at `(a, b)` and equal entries at `(a, a)` and `(b, b)`.
 -/
-private lemma HasNoSmallRelations.inv_apply_eq_zero_and_eq_of_powMinor_eq_zero {c : N → Fin n}
+lemma HasNoSmallRelations.inv_apply_eq_zero_and_eq_of_powMinor_eq_zero {c : N → Fin n}
     (he : HasNoSmallRelations e) (hc : Surjective c) {x : GL N k} (hm_le : m ≤ n + 1)
     (h_vanish : ∀ a : Fin m → N × N,
       powMinor (diagonal (T ∘ e ∘ c) * (x : Matrix N N k).map LaurentPolynomial.C) m a = 0)
@@ -271,7 +317,7 @@ private lemma HasNoSmallRelations.inv_apply_eq_zero_and_eq_of_powMinor_eq_zero {
 
 /-- If a nonzero polynomial `p` of degree less than `m` kills the matrix `M` over `K`, then all
 minors `powMinor (φ M) m a` vanish, for any `K`-algebra map `φ` into the matrices over `k`. -/
-private lemma powMinor_eq_zero_of_aeval_eq_zero (φ : Matrix N N K →ₐ[K] Matrix N N k)
+lemma powMinor_eq_zero_of_aeval_eq_zero (φ : Matrix N N K →ₐ[K] Matrix N N k)
     {M : Matrix N N K} {p : K[X]} (hp : p ≠ 0) (h_root : p.aeval M = 0)
     (h_deg : p.natDegree < m) : powMinor (φ M) m = 0 := by
   -- The coefficients of `p` give a relation among the first `m` powers of `φ M`.
@@ -289,7 +335,7 @@ private lemma powMinor_eq_zero_of_aeval_eq_zero (φ : Matrix N N K →ₐ[K] Mat
 over `K`. If some minor `powMinor (φ M) n a` is nonzero, for a `K`-algebra map `φ` into the
 matrices over `k`, then `P` is the characteristic polynomial of `M`: otherwise `M.charpoly - P`
 would be a nonzero polynomial of degree less than `n` that kills `M`. -/
-private lemma charpoly_eq_of_powMinor_ne_zero [NeZero n] (φ : Matrix N N K →ₐ[K] Matrix N N k)
+lemma charpoly_eq_of_powMinor_ne_zero [NeZero n] (φ : Matrix N N K →ₐ[K] Matrix N N k)
     (hN : card N = n) {M : Matrix N N K} {P : K[X]} (h_root : P.aeval M = 0)
     (h_monic : P.IsMonicOfDegree n) (h_minor : powMinor (φ M) n ≠ 0) : M.charpoly = P := by
   have h_char : M.charpoly.IsMonicOfDegree n :=
@@ -301,7 +347,7 @@ private lemma charpoly_eq_of_powMinor_ne_zero [NeZero n] (φ : Matrix N N K →�
 
 /-- Free weights `e : Fin n → ℤ` are pairwise distinct: apply freeness to the exponent vectors of
 degree one. -/
-private lemma HasNoSmallRelations.injective (he : HasNoSmallRelations e) : e.Injective := by
+lemma HasNoSmallRelations.injective (he : HasNoSmallRelations e) : e.Injective := by
   intro i j h_eq
   have h_deg (i : Fin n) : Finsupp.single i 1 ∈ {α : Fin n →₀ ℕ | Finsupp.degree α = 1} := by simp
   exact Finsupp.single_left_injective one_ne_zero
@@ -312,7 +358,7 @@ private lemma HasNoSmallRelations.injective (he : HasNoSmallRelations e) : e.Inj
 minors of order `n + 1` of the first `n + 1` powers of the diagonal matrix with entries `T (κ j)`
 vanish, then every `κ j` is one of the `e i`: otherwise the minor at the diagonal places
 `j, l 0, …, l (n - 1)` would be a Vandermonde determinant of distinct monomials. -/
-private lemma exists_eq_of_powMinor_diagonal_eq_zero (he_inj : e.Injective) {κ : N → ℤ}
+lemma exists_eq_of_powMinor_diagonal_eq_zero (he_inj : e.Injective) {κ : N → ℤ}
     {l : Fin n → N} (hl : ∀ i : Fin n, κ (l i) = e i)
     (h_minor : ∀ a : Fin (n + 1) → N × N,
       powMinor (diagonal (T ∘ κ) : Matrix N N k[T;T⁻¹]) (n + 1) a = 0)
@@ -339,7 +385,7 @@ over `k`, and let the `K`-subspace `V` contain every diagonal matrix. Then the m
 `x ∈ V`, do not all have entry `0` at `(a, b)` and equal entries at `(a, a)` and `(b, b)`: for the
 diagonal units `Eₜₜ` this would make each `Q a t * Q⁻¹ t a` zero, while their sum over `t` is
 `1`. -/
-private lemma not_forall_conj_entries_of_diagonal_mem (Q : GL N k)
+lemma not_forall_conj_entries_of_diagonal_mem (Q : GL N k)
     {φ : Matrix N N K →ₐ[K] Matrix N N k}
     (hφ : ∀ M : Matrix N N K,
       φ M = (Q : Matrix N N k) * (M.map (algebraMap K k) * (Q : Matrix N N k)⁻¹))
@@ -361,7 +407,7 @@ private lemma not_forall_conj_entries_of_diagonal_mem (Q : GL N k)
 /-- Let `E` be a number field inside `Ω` (`EmbeddedNumberField E`), and let `p` be a property of the
 elements of `Gal(Ω/E)`. If every nonempty open set `V` contains a nonempty open set on which `p`
 holds, then `p` holds at the Frobenius elements of most Frobenius data. -/
-private lemma eventually_mostFrobenii_of_open {E : Type} [Field E] [EmbeddedNumberField E]
+lemma eventually_mostFrobenii_of_open {E : Type} [Field E] [EmbeddedNumberField E]
     {p : Gal(Ω/E) → Prop}
     (h : ∀ V : Set Gal(Ω/E), IsOpen V → V.Nonempty →
       ∃ O ⊆ V, IsOpen O ∧ O.Nonempty ∧ ∀ g ∈ O, p g) :
@@ -374,7 +420,7 @@ private lemma eventually_mostFrobenii_of_open {E : Type} [Field E] [EmbeddedNumb
 
 /-- Let `e : Fin n → ℤ` be injective and let every `e i` be a value of `κ : N → ℤ`. If all minors
 of order `n + 1` of the powers of `diagonal (T ∘ κ)` vanish, then `κ = e ∘ c` for an onto `c`. -/
-private lemma exists_surjective_comp_eq_of_powMinor_diagonal_eq_zero (he_inj : e.Injective)
+lemma exists_surjective_comp_eq_of_powMinor_diagonal_eq_zero (he_inj : e.Injective)
     {κ : N → ℤ} (hκ : ∀ i : Fin n, e i ∈ Set.range κ)
     (h_minor : ∀ a : Fin (n + 1) → N × N,
       powMinor (diagonal (T ∘ κ) : Matrix N N k[T;T⁻¹]) (n + 1) a = 0) :
@@ -386,14 +432,14 @@ private lemma exists_surjective_comp_eq_of_powMinor_diagonal_eq_zero (he_inj : e
 omit [Fintype N] [DecidableEq N] in
 /-- The matrix of variables `X (i, j)`, evaluated at the entries of a matrix `M` over `k`, is
 `M`. -/
-private lemma mvPolynomialX_map_eval_uncurry (M : Matrix N N k) :
+lemma mvPolynomialX_map_eval_uncurry (M : Matrix N N k) :
     (mvPolynomialX N N k).map (MvPolynomial.eval (uncurry M)) = M :=
   mvPolynomialX_map_eval₂ (RingHom.id k) M
 
 omit [Fintype N] [DecidableEq N] in
 /-- The matrix of variables `X (i, j)`, evaluated at the entries of a matrix `M` over a
 `k`-algebra `S`, is `M`. -/
-private lemma mvPolynomialX_map_aeval_uncurry {S : Type} [CommRing S] [Algebra k S]
+lemma mvPolynomialX_map_aeval_uncurry {S : Type} [CommRing S] [Algebra k S]
     (M : Matrix N N S) : (mvPolynomialX N N k).map (MvPolynomial.aeval (uncurry M)) = M :=
   mvPolynomialX_map_eval₂ (algebraMap k S) M
 

@@ -1,8 +1,36 @@
-import Lib.Adelic.Unitary.Defs
-import Lib.Cohomology.Etale.Basic
-import Lib.General.Geometry.ProjectiveSpace
-import Lib.General.NumberTheory.EmbeddingsAndDifferent
-import Lib.Shimura.AbelianScheme.Basic
+module
+
+public import Lib.Cohomology.Etale.Basic
+public import Lib.General.Geometry.ProjectiveSpace
+public import Lib.Shimura.AbelianScheme.Basic
+public import Lib.Adelic.Unitary.Defs
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+public import Aesop.BuiltinRules
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.AC
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Ordered.Linarith
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Mathlib.AlgebraicGeometry.AffineSpace
+
+@[expose] public section
 
 /-!
 # Pairings of line bundle classes on abelian schemes and their fpqc descent

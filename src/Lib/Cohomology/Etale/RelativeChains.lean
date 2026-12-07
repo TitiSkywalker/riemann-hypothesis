@@ -1,5 +1,47 @@
-import Lib.Cohomology.Etale.DenseSubfunctors
-import Lib.Cohomology.Hodge.CupProduct
+module
+
+public import Lib.Cohomology.Etale.DenseSubfunctors
+public import Lib.Cohomology.Hodge.CupProduct
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.GetElem
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.GroupTheory.FreeGroup.GeneratorEquiv
+public import Mathlib.RingTheory.Flat.TorsionFree
+
+@[expose] public section
 
 /-!
 # Relative chains ℤ[V]/ℤ[U]: local isomorphisms, transfer, excision and gluing
@@ -379,7 +421,7 @@ lemma relFreeAb.shortExact_restrict_of_inf_eq {A B D : Subfunctor V} (hD : A ⊓
   exact shortExact_triple ..
 
 /-- The inclusion of `A` in `B` followed by that of `B` in `D` is the inclusion of `A` in `D`. -/
-private lemma homOfLe_comp_homOfLe {A B D : Subfunctor V} (h₁ : A ≤ B) (h₂ : B ≤ D) :
+lemma homOfLe_comp_homOfLe {A B D : Subfunctor V} (h₁ : A ≤ B) (h₂ : B ≤ D) :
     homOfLe h₁ ≫ homOfLe h₂ = homOfLe (h₁.trans h₂) := rfl
 
 /-- Gluing on the union of the `W i`. Let `S` be a set of subfunctors of `V`, closed under

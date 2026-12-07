@@ -1,4 +1,53 @@
-import Lib.ClassField.Global.NormTheorems
+module
+
+public import Lib.ClassField.Global.NormTheorems
+public import Aesop.BuiltinRules
+public import Batteries.Data.Nat.Basic
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Dvd
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Tactics
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.TacticsExtra
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Topology.Algebra.Group.OpenMapping
+public import Mathlib.Topology.Baire.LocallyCompactRegular
+
+@[expose] public section
 
 /-!
 # Kummer characters, power indices and the existence theorem for totally complex fields
@@ -70,7 +119,7 @@ lemma val_ideleAt_principalIdele (v : FinPlace K) (x : Kˣ) :
 
 /-- As a rational number, the index `New.cokerKerIndex` of multiplication by `n` on `Additive Y` is
 `[Y : Y ^ n] / #Y[n]`. -/
-private lemma cokerKerIndex_natCast_eq_index_range_powMonoidHom_div {Y : Type} [CommGroup Y]
+lemma cokerKerIndex_natCast_eq_index_range_powMonoidHom_div {Y : Type} [CommGroup Y]
     (n : ℕ) :
     cokerKerIndex (n : End ℤ (Additive Y)) =
       ((powMonoidHom n : Y →* Y).range.index : ℚ) / Nat.card (powMonoidHom n : Y →* Y).ker :=
@@ -448,14 +497,14 @@ lemma kummerChar_apply_eq_zero_iff (h_fix : ∀ g : Γ, cyclotomicCharMod Ω n g
 
 /-- A point lies in the kernel of a continuous character `χ` with values in `ℚ/ℤ` exactly when `χ`
 vanishes there. -/
-private lemma QZChar.mem_ker_iff_val_eq_zero {G : Type*} [Group G] [TopologicalSpace G]
+lemma QZChar.mem_ker_iff_val_eq_zero {G : Type*} [Group G] [TopologicalSpace G]
     (χ : QZChar G) (g : G) : g ∈ ker χ ↔ χ.val g = 0 :=
   ofAdd_eq_one
 
 omit [NumberField K] [NeZero n] in
 /-- Let `x ∈ Kˣ` and let `r` be an `n`-th root of `x` in `Ωˣ` (both written additively). Then
 `r ^ n = x` in `Ω`. -/
-private lemma val_pow_eq_algebraMap_of_nsmul_eq_ofBase {x : Kˣ} {r : DiscreteUnits Ω}
+lemma val_pow_eq_algebraMap_of_nsmul_eq_ofBase {x : Kˣ} {r : DiscreteUnits Ω}
     (hr : n • r = (ofBase Γ Ω (Additive.ofMul x)).val) :
     (r.toMul : Ω) ^ n = algebraMap K Ω x := by
   simpa [toMul_nsmul] using congrArg (fun z : DiscreteUnits Ω ↦ (z.toMul : Ω)) hr
@@ -463,7 +512,7 @@ private lemma val_pow_eq_algebraMap_of_nsmul_eq_ofBase {x : Kˣ} {r : DiscreteUn
 /-- Let `Γ` fix the `n`-th roots of unity, and let `v` be a finite place of `K` at which `n` is a
 unit. If `x ∈ Kˣ` is a unit at `v`, its Kummer character vanishes on the inertia group at the
 chosen place `placeOver v` of `Ω` over `v`: inertia fixes an `n`-th root of `x`. -/
-private lemma kummerChar_ofBase_apply_eq_zero_of_mem_inertiaGroup
+lemma kummerChar_ofBase_apply_eq_zero_of_mem_inertiaGroup
     (h_fix : ∀ g : Γ, cyclotomicCharMod Ω n g = 1) {v : FinPlace K}
     (hn_unit : (n : 𝓞 K) ∉ v.asIdeal) {x : Kˣ} (hx_unit : v.valuation K (x : K) = 1) {g : Γ}
     (hg : g ∈ inertiaGroup Γ (placeOver v)) :
@@ -479,7 +528,7 @@ private lemma kummerChar_ofBase_apply_eq_zero_of_mem_inertiaGroup
 /-- Let `S` be a set of finite places of `K` and `u` an `S`-unit (an element of `Kˣ` that is a unit
 at each place outside `S`). A `Γ`-invariant `n`-th root `y` of `u` in `Ωˣ` (both written
 additively) comes from an `S`-unit `x` with `x ^ n = u`. -/
-private lemma exists_unit_pow_eq_of_nsmul_eq_ofBase {S : Set (FinPlace K)} {u : S.unit K}
+lemma exists_unit_pow_eq_of_nsmul_eq_ofBase {S : Set (FinPlace K)} {u : S.unit K}
     {y : (unitsRep : Representation ℤ Γ (DiscreteUnits Ω)).invariants}
     (hy : n • y = ofBase Γ Ω (Additive.ofMul (u : Kˣ))) :
     ∃ x : S.unit K, ofBase Γ Ω (Additive.ofMul (x : Kˣ)) = y ∧ x ^ n = u := by
@@ -497,7 +546,7 @@ private lemma exists_unit_pow_eq_of_nsmul_eq_ofBase {S : Set (FinPlace K)} {u : 
 /-- Let `Γ`, the Galois group of `Ω/K` for the fixed algebraic closure `Ω` of `ℚ`, fix the `n`-th
 roots of unity, and let `S` be a set of finite places of `K`. Then `n` divides the number of `n`-th
 roots of unity among the `S`-units. -/
-private lemma dvd_natCard_ker_powMonoidHom_of_cyclotomicCharMod_eq_one
+lemma dvd_natCard_ker_powMonoidHom_of_cyclotomicCharMod_eq_one
     (h_fix : ∀ g : Γ, cyclotomicCharMod Ω n g = 1) (S : Set (FinPlace K)) :
     n ∣ Nat.card (powMonoidHom n : S.unit K →* S.unit K).ker := by
   -- The root of unity `ζ` of order `n` chosen in `rootPowHom` is `Γ`-invariant, so it is an
@@ -524,7 +573,7 @@ private lemma dvd_natCard_ker_powMonoidHom_of_cyclotomicCharMod_eq_one
 /-- Let `Γ`, the Galois group of `Ω/K` for the algebraic closure `Ω` of `ℚ`, fix the `n`-th roots of
 unity and let `S` be a set of finite places of `K`. An `S`-unit `u` whose Kummer character vanishes
 is the `n`-th power of an `S`-unit: `Γ` fixes an `n`-th root of `u`, which therefore lies in `K`. -/
-private lemma mem_range_powMonoidHom_of_kummerChar_eq_zero
+lemma mem_range_powMonoidHom_of_kummerChar_eq_zero
     (h_fix : ∀ g : Γ, cyclotomicCharMod Ω n g = 1) {S : Set (FinPlace K)} {u : S.unit K}
     (hu : ∀ g : Γ, (kummerChar K h_fix (ofBase Γ Ω (Additive.ofMul (u : Kˣ)))).val g = 0) :
     u ∈ (powMonoidHom n : S.unit K →* S.unit K).range := by
@@ -542,7 +591,7 @@ of `ℚ`, fix the `n`-th roots of unity. Let `S` be a set of finite places of `K
 places above `n`, such that `Kˣ` and the ideles that are units outside `S` generate the finite
 ideles. An `S`-unit that is an `n`-th power at each place of `S` is the `n`-th power of an
 `S`-unit. -/
-private lemma subgroupOf_comap_idelesPowAt_le_range_powMonoidHom
+lemma subgroupOf_comap_idelesPowAt_le_range_powMonoidHom
     (h_fix : ∀ g : Γ, cyclotomicCharMod Ω n g = 1) [IsTotallyComplex K] {S : Set (FinPlace K)}
     (h_gen : principalIdele.range ⊔ idelesUnitOff S = ⊤)
     (hS : ∀ v : FinPlace K, ↑n ∈ v.asIdeal → v ∈ S) :
@@ -756,7 +805,7 @@ omit [NumberField K] in
 and let `μ` be a continuous homomorphism from `ker χ` to `ℚ/ℤ` (written multiplicatively) that is
 invariant under conjugation by `Γ`. Then the closure of the commutator subgroup of `Γ` lies in the
 kernel of `μ`, viewed as a subgroup of `Γ`. -/
-private lemma QZChar.topologicalClosure_commutator_le_map_ker (χ : QZChar Γ) [Finite (Γ ⧸ ker χ)]
+lemma QZChar.topologicalClosure_commutator_le_map_ker (χ : QZChar Γ) [Finite (Γ ⧸ ker χ)]
     (μ : ker χ →* Multiplicative QZ) (hμ_cont : Continuous μ)
     (hμ_conj : ∀ (g : Γ) (k : ker χ), μ (MulAut.conjNormal g k) = μ k) :
     (commutator Γ).topologicalClosure ≤ μ.ker.map (ker χ).subtype := by
@@ -777,7 +826,7 @@ fixed field of `ker χ`, and let `ψ` be a continuous character of the finite id
 homomorphism `μ` on `ker χ` with `μ k = ψ (N z)` whenever the class of `k` is the Artin symbol over
 `L` of `z`, where `N` is the norm from `L` to `K`, is invariant under conjugation by `Γ`: the norm
 does not see the action of `Γ` on `L`. -/
-private lemma map_conjNormal_eq_of_forall_artinMap_eq (χ : QZChar Γ) [Finite (Γ ⧸ ker χ)]
+lemma map_conjNormal_eq_of_forall_artinMap_eq (χ : QZChar Γ) [Finite (Γ ⧸ ker χ)]
     (ψ : QZChar (𝔸f K)ˣ) (μ : ker χ →* Multiplicative QZ)
     (hμ : ∀ (z : (𝔸f (fixedFieldOf (K := K) (Ω := Ω) (ker χ)))ˣ) (k : ker χ),
       artinMap (ker χ) z = k →
@@ -805,7 +854,7 @@ private lemma map_conjNormal_eq_of_forall_artinMap_eq (χ : QZChar Γ) [Finite (
 /-- Let `K` be totally complex and `Γ` the Galois group of `Ω/K`, and let `ψ` be a continuous
 character of the finite ideles with values in `ℚ/ℤ` that vanishes on `Kˣ` and is killed by `n`.
 Then `ψ` vanishes on the kernel of the Artin map. -/
-private lemma QZChar.apply_eq_zero_of_pow_eq_one_of_artinMap_eq_one [IsTotallyComplex K]
+lemma QZChar.apply_eq_zero_of_pow_eq_one_of_artinMap_eq_one [IsTotallyComplex K]
     (ψ : QZChar (𝔸f K)ˣ) (hψ_rat : ∀ x : Kˣ, ψ.val (principalIdele x) = 0)
     (hψ_pow : ∀ b : (𝔸f K)ˣ, toHom ψ b ^ n = 1) {a : (𝔸f K)ˣ} (ha : artinMap Γ a = 1) :
     ψ.val a = 0 := by
@@ -921,7 +970,7 @@ structure OddPart.IsUnramifiedTorsionHom (m : ℕ) {B : Type*} [AddCommGroup B] 
 Artin map of the group generated by `Kˣ` and the ideles that are `m`-th powers at the places of `S`
 and units elsewhere has an index that divides the class number of `K` times the index of the ideles
 that are `m`-th powers at `S`. -/
-private lemma index_map_artinMap_dvd_classNumber_mul_index (m : ℕ) :
+lemma index_map_artinMap_dvd_classNumber_mul_index (m : ℕ) :
     ((principalIdele.range ⊔ idelesPowAt S m ⊓ idelesUnitOff S).map (artinMap Γ)).index ∣
       classNumber K * (idelesPowAt S m).index := by
   set N : Subgroup (𝔸f K)ˣ := idelesPowAt S m

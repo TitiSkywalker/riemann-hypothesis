@@ -1,7 +1,63 @@
-import Lib.General.NumberTheory.CoefficientInclusion
-import New.Congruences.Selmer.Descent
-import New.Congruences.Selmer.StickelbergerLine
-import New.Congruences.Selmer.Untied
+module
+
+public import New.Congruences.Selmer.StickelbergerLine
+public import New.Congruences.Selmer.Untied
+public import New.Congruences.Selmer.Descent
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Prod
+public import Init.Data.Subtype.Basic
+public import Init.Data.Subtype.Order
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.ClassField.GaloisCohomology.TameSelmerCocycles
+public import Lib.ClassField.Global.CMSplittingCharacters
+public import Lib.ClassField.Local.ArtinMap
+public import Lib.ClassField.Places.DecompositionCompletion
+public import Lib.ClassField.Places.GaloisDefs
+public import Lib.ClassField.Places.ProfiniteGalois
+public import Lib.Cohomology.Etale.Basic
+public import Lib.GaloisRep.Main.DivisibleSelmerModules
+public import Lib.GaloisRep.Main.SelmerModules
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.Algebra.BlockFittingBound
+public import Lib.General.Algebra.FittingIdealsAndLengths
+public import Lib.General.NumberTheory.CoefficientInclusion
+public import Lib.General.NumberTheory.CoefficientRings
+public import Lib.General.NumberTheory.GaussValuation
+public import Lib.General.NumberTheory.PadicLimitsValuation
+public import Lib.PadicHodge.PeriodRings.AxTheorem
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Restriction to a line
@@ -105,6 +161,7 @@ variable {ℓ : ℕ} [ThePrime ℓ] {E : Type} [Field E] [EmbeddedNumberField E]
   {S₀ : Finset (FinPlace E)} {g₀ : Gal(Ω/E)}
 
 namespace SelmerDatum
+open scoped NNReal ENNReal NNRat
 
 /-- The Selmer group `Sel_Q(T ψ)` modulo `a` of a Selmer datum `T`, for a character `ψ` with values
 in a ring `O'` over `O` (by the map `e`): the cocycles in `T ψ ⊗ O' / a` that vanish at the element
@@ -224,6 +281,7 @@ lemma coe_twistRep_pointChar {O O' n σ : Type} [CommRing O] [CommRing O'] [Fint
   simp [twistRep, pointTwist, eval_universalChar]
 
 namespace SelmerDatum
+open scoped NNReal ENNReal NNRat
 
 variable {ι n : Type} [Fintype n] [DecidableEq n] {V : ι → Gal(Ω/E) → Prop} {W : Set Gal(Ω/E)}
   {J : Finset (FinPlace E)} {M N s₀ : ℕ} {P₀ : FinPlace E} {r : ℚ≥0}

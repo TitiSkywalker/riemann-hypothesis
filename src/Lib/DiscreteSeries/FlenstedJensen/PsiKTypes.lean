@@ -1,5 +1,45 @@
-import Lib.DiscreteSeries.FlenstedJensen.CasimirEigenfunction
-import Lib.General.NumberTheory.FrobeniusOrbits
+module
+
+public import Lib.General.NumberTheory.FrobeniusOrbits
+public import Lib.DiscreteSeries.FlenstedJensen.CasimirEigenfunction
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Batteries.Tactic.Congr
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.LemmasAux
+public import Init.Data.Int.Linear
+public import Init.Data.Int.Order
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.RArray
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # First properties of c_λ and its K-types
@@ -205,7 +245,7 @@ theorem New.exists_order_dotProduct_eq_natCast {β : n → ℤ} (h_cone : β ≠
 
 /-- An integer vector `o` that strictly reverses the order of a parameter `l` with a gap is
 injective, and `o i < o j` holds only if `l j < l i`. -/
-private theorem New.injective_and_lt_of_reverses_order (hg : l.HasGap h) {o : n → ℤ}
+theorem New.injective_and_lt_of_reverses_order (hg : l.HasGap h) {o : n → ℤ}
     (ho : ∀ i j : n, l j < l i → o i < o j) :
     o.Injective ∧ ∀ i j : n, o i < o j → l j < l i := by
   have h_order (i j : n) (hij : o i < o j) : l j < l i := by
@@ -242,7 +282,7 @@ Then the mean over θ of m_ν(k t j⁻¹) · u · conj(m_Λ(k t)) / m_μ(w t* y 
 times
 |m_Λ(k)|² / m_μ(y) if ν = Λ, and 0 otherwise. Here m_ν = `weightMinors ν` for each weight, and
 dominance for the signs `1` compares all pairs of indices. -/
-private theorem New.integral_circle_weightMinors_div {o ν Λ μ : n → ℤ} {N : ℕ} (ho : o.Injective)
+theorem New.integral_circle_weightMinors_div {o ν Λ μ : n → ℤ} {N : ℕ} (ho : o.Injective)
     (hν : IsKDominant ε o ν) (hμ : IsKDominant 1 (-o) μ) (hN : (N : ℤ) = o ⬝ᵥ (ν - Λ))
     (hN_zero : N = 0 ↔ ν = Λ) (j k : maxCompactU ε) (u : ℂ) {w y C : Matrix n n ℂ}
     {A : ℂ → Matrix n n ℂ} (hy : IsCircleFactorization 1 (-o) μ y A C)
@@ -314,7 +354,7 @@ K, are accretive (Hermitian part positive definite), and y has a circle factoris
 (`New.IsCircleFactorization`) t⁻¹ y = A(s) t⁻¹ C for |s| = 1, t = diag(s ^ o), A entire, A 0 = 1, C
 triangular, such that every product j* a_x⁻¹ x j * A(s),
 |s| ≤ 1, is accretive. -/
-private theorem New.eventually_forall_accretive_circleFactorization {o μ : n → ℤ}
+theorem New.eventually_forall_accretive_circleFactorization {o μ : n → ℤ}
     (ho : (-o).Injective) (hμ : IsKDominant 1 (-o) μ) (x : USign ε) :
     let S (y : Matrix n n ℂ) (k : maxCompactU ε) : Matrix n n ℂ := (k : Matrix n n ℂ)ᴴ * y * k
     ∀ᶠ b : USign ε in nhds 1, ∀ k : maxCompactU ε,
@@ -347,7 +387,7 @@ omit [DecidableEq n] in
 /-- If ν is `K`-dominant for `-l` and is Λ or has ν − Λ outside `l.rootCone`, there is an injective
 `o`, with ν `K`-dominant for `o` and −λ − ρ = `-paramAddRho l` dominant for `-o`, such that
 N = o · (ν − Λ) is a natural number that vanishes only for ν = Λ. -/
-private theorem New.exists_order_isKDominant_dotProduct_eq_natCast (hg : l.HasGap h) {ν : n → ℤ}
+theorem New.exists_order_isKDominant_dotProduct_eq_natCast (hg : l.HasGap h) {ν : n → ℤ}
     (hν : IsKDominant ε (-l) ν) (h_cone : ν ≠ l.lowestKType → ν - l.lowestKType ∉ l.rootCone) :
     ∃ (o : n → ℤ) (N : ℕ), o.Injective ∧ IsKDominant ε o ν ∧
       IsKDominant 1 (-o) (-paramAddRho l) ∧ (N : ℤ) = o ⬝ᵥ (ν - l.lowestKType) ∧
@@ -366,7 +406,7 @@ private theorem New.exists_order_isKDominant_dotProduct_eq_natCast (hg : l.HasGa
 for the order `-l`, that is the lowest `K`-type Λ or has ν − Λ outside `l.rootCone`. Then
 ∫_K conj(m_ν(k)) c_λ(x k b) dk is ∫_K |m_Λ|² · c_λ(x) c_λ(b) if ν = Λ, and `0` otherwise, where
 c_λ = `l.dsCoeff` and m_w = `weightMinors w`. -/
-private theorem New.eventually_integral_conj_weightMinors_mul_dsCoeff (hg : l.HasGap h)
+theorem New.eventually_integral_conj_weightMinors_mul_dsCoeff (hg : l.HasGap h)
     (x : USign ε) {ν : n → ℤ} (hν : IsKDominant ε (-l) ν)
     (h_cone : ν ≠ l.lowestKType → ν - l.lowestKType ∉ l.rootCone) :
     ∀ᶠ b : USign ε in nhds 1,
@@ -439,7 +479,7 @@ private theorem New.eventually_integral_conj_weightMinors_mul_dsCoeff (hg : l.Ha
 `l = 2λ` with a gap and a weight ν that is `K`-dominant for `-l` and is Λ or has ν − Λ outside
 `l.rootCone`, with c_λ = `l.dsCoeff` and m_w = `weightMinors w`, ∫_K conj(m_ν(k)) c_λ(x k b) dk is
 ∫_K |m_Λ|² · c_λ(x) c_λ(b) if ν = Λ, and `0` otherwise. -/
-private theorem New.integral_conj_weightMinors_mul_dsCoeff_eq_mul_ite (hg : l.HasGap h)
+theorem New.integral_conj_weightMinors_mul_dsCoeff_eq_mul_ite (hg : l.HasGap h)
     (x b : USign ε) {ν : n → ℤ} (hν : IsKDominant ε (-l) ν)
     (h_cone : ν ≠ l.lowestKType → ν - l.lowestKType ∉ l.rootCone) :
     ∫ k : maxCompactU ε, conj (weightMinors ν k) * l.dsCoeff ↑(x * k * b) ∂haarK ε =

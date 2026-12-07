@@ -1,5 +1,57 @@
-import New.Congruences.FirstOrder.FittingBlock
-import New.Congruences.FirstOrder.TiedTraces
+module
+
+public import New.Congruences.FirstOrder.TiedTraces
+public import New.Congruences.FirstOrder.FittingBlock
+public import Aesop.BuiltinRules
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Order.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
+public import Lib.Adelic.Hecke.ClassSums
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.Adelic.Unitary.CongruenceLevels
+public import Lib.Adelic.Unitary.Defs
+public import Lib.ClassField.Local.ArtinMap
+public import Lib.ClassField.Places.DecompositionCompletion
+public import Lib.ClassField.Places.GaloisDefs
+public import Lib.ClassField.Places.ProfiniteGalois
+public import Lib.GLn.SchurModule.Basic
+public import Lib.GaloisRep.Main.AllRanks
+public import Lib.GaloisRep.Main.Defs
+public import Lib.GaloisRep.Main.LocalConditions
+public import Lib.GaloisRep.Main.SelmerModules
+public import Lib.GaloisRep.TaylorWiles
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.NumberTheory.PadicLimitsValuation
+public import Lib.LocalGL.SphericalChainLemma
+public import Lib.PadicComparison.Descent.TestCategory
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Lib.Speed
+public import Lib.Weil.Construction.ThetaJets
+public import Lib.Weil.Construction.WeilData
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+
+@[expose] public section
 
 /-!
 # The family of operators at the auxiliary places

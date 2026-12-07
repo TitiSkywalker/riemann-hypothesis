@@ -1,6 +1,57 @@
-import Lib.ClassField.Places.DecompositionCyclotomic
-import Lib.ClassField.Places.ValuationSubrings
-import Lib.General.Groups.ProfiniteCharacters
+module
+
+public import Lib.General.Groups.ProfiniteCharacters
+public import Lib.ClassField.Places.DecompositionCyclotomic
+public import Lib.ClassField.Places.ValuationSubrings
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Bootstrap
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Dvd
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.TacticsExtra
+public import Lean.Meta.Tactic.NormCast
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.GroupWithZero.Submonoid.CancelMulZero
+public import Mathlib.Algebra.Module.StablyFree.Basic
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.PicardGroup
+public import Mathlib.Tactic.FieldSimp.Lemmas
+public import Mathlib.Tactic.Zify
+
+@[expose] public section
 
 /-!
 # Local fields: Frobenius, uniformisers, normalised valuation, extensions, unramified characters
@@ -55,7 +106,7 @@ open IsLocalRing FiniteField Polynomial Ideal.Quotient MulSemiringAction Subgrou
 
 /-- If every element of `Γ` maps the valuation subring `A` of `Ω` to itself, then `A`, as the
 subring `New.valRingBelow Ω A` of `Ω`, is stable under `Γ`. -/
-private lemma New.isInvariantSubring_valRingBelow_of_forall_mem_decompGroup {Γ Ω : Type*}
+lemma New.isInvariantSubring_valRingBelow_of_forall_mem_decompGroup {Γ Ω : Type*}
     [Group Γ] [Field Ω] [MulSemiringAction Γ Ω] {A : ValuationSubring Ω}
     (h_decomp : ∀ g : Γ, g ∈ decompGroup Γ A) :
     IsInvariantSubring Γ (valRingBelow Ω A).toSubring := by
@@ -66,7 +117,7 @@ private lemma New.isInvariantSubring_valRingBelow_of_forall_mem_decompGroup {Γ 
 /-- Let every element of `Γ` map the valuation subring `A` of `Ω` to itself, so that `Γ` acts on
 `A` (as the subring `New.valRingBelow Ω A`) and on its residue field. Then `g` is a Frobenius
 element for `q` at `A` (`New.IsFrob`) exactly when it acts on the residue field as `y ↦ y ^ q`. -/
-private lemma New.isFrob_iff_forall_smul_residue_eq_pow {Γ Ω : Type*} [Group Γ] [Field Ω]
+lemma New.isFrob_iff_forall_smul_residue_eq_pow {Γ Ω : Type*} [Group Γ] [Field Ω]
     [MulSemiringAction Γ Ω] {A : ValuationSubring Ω} (h_decomp : ∀ g : Γ, g ∈ decompGroup Γ A)
     (g : Γ) (q : ℕ) :
     letI := (New.isInvariantSubring_valRingBelow_of_forall_mem_decompGroup
@@ -444,7 +495,7 @@ structure IsLocalExtension (V : Subgroup Γ) (k' : Type*) [Field k'] [Algebra k'
 /-- Let `k` be local (the instance `G`) and `k'` local with group `V`, over `k` inside `Ω`, with
 uniformisers `π` of `k` and `π'` of `k'`. If `π` has the valuation of `π' ^ e`, then the orders
 normalised on `k'` and on `k` satisfy `ordRat k' A = e • ordRat k A`. -/
-private lemma ordRat_eq_nsmul_ordRat_of_valuationVia_eq_zpow {V : Subgroup Γ} {k' : Type*}
+lemma ordRat_eq_nsmul_ordRat_of_valuationVia_eq_zpow {V : Subgroup Γ} {k' : Type*}
     [Field k'] [Algebra k' Ω] [Algebra k k'] [IsScalarTower k k' Ω] (L : IsLocalGalois V k' A)
     {π : kˣ} (hπ : IsUniformiser A π.val) {π' : k'ˣ} (hπ' : IsUniformiser A π'.val) {e : ℕ}
     (hπ_val : valuationVia k' A (algebraMap k k' π) = valuationVia k' A π'.val ^ (e : ℤ)) :
@@ -468,7 +519,7 @@ private lemma ordRat_eq_nsmul_ordRat_of_valuationVia_eq_zpow {V : Subgroup Γ} {
 
 /-- If an open subgroup `V` of `Γ` contains inertia and the power `σ ^ f` (`f ≠ 0`) of an
 arithmetic Frobenius `σ`, then `V` has index at most `f`. -/
-private lemma index_le_of_isFrob_pow_mem {V : OpenSubgroup Γ} {σ : Γ}
+lemma index_le_of_isFrob_pow_mem {V : OpenSubgroup Γ} {σ : Γ}
     (hσ : IsFrob A (residueCard k A) σ) {f : ℕ} [NeZero f]
     (h_ine : inertiaGroup Γ A ≤ (V : Subgroup Γ)) (h_pow : σ ^ f ∈ (V : Subgroup Γ)) :
     V.index ≤ f := by

@@ -1,4 +1,40 @@
-import Lib.Cohomology.PointClass.ProjectiveNonvanishing
+module
+
+public import Lib.Cohomology.PointClass.ProjectiveNonvanishing
+public import Aesop.BuiltinRules
+public import Batteries.Tactic.Init
+public import Init.BinderNameHint
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Lemmas
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Colon
+import all Mathlib.FieldTheory.IsAlgClosed.Basic
+
+@[expose] public section
 
 /-!
 # The Hodge–Tate map keeps classes of points on a projective variety linearly independent
@@ -612,7 +648,7 @@ lemma New.Variety.exists_map_separating_class {p : ℕ} {k : Type} [Field k] [Em
     have h_point : (algPointsOf k R Y).map ζ.down U.point =
         (algPointsOf k R Y).map structureMap (j.app (of k k) y) := by
       simp [← hζ]
-      rfl
+      all_goals rfl
     have h_eq : pointClass n (j.app (of k k) y) = pointClass n z₀ := by
       by_contra h_ne
       exact mem_offPoints_of_isHomogeneousSolution hg hz₀ hv₀ hw hw_hom {j.app _ y} _ ζ.down

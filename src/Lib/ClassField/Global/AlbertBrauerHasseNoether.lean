@@ -1,6 +1,54 @@
-import Lib.ClassField.Global.ArtinMap
-import Lib.ClassField.HeckeL.ContinuationAtOne
-import Lib.General.NumberTheory.SUnitsAndClassNumber
+module
+
+public import Lib.General.NumberTheory.SUnitsAndClassNumber
+public import Lib.ClassField.HeckeL.ContinuationAtOne
+public import Lib.ClassField.Global.ArtinMap
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Basic
+public import Init.Data.Int.DivMod.Lemmas
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Algebra.BigOperators.Ring.Nat
+public import Mathlib.Analysis.Fourier.FiniteAbelian.Orthogonality
+public import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
+public import Mathlib.Tactic.WLOG
+
+@[expose] public section
 
 /-!
 # Real place symbols, the second inequality and Albert–Brauer–Hasse–Noether
@@ -254,7 +302,7 @@ omit hW_pos in
 /-- Let `L / K` be Galois and `W` an open subgroup of finite index of the finite ideles of `K` that
 contains the norms from `L` (`h_norm`). If each character `f` of the quotient by `W` has mean `d f`
 at the uniformiser ideles, then the index of `W` is at most `Re (∑ f, [L : K] * d f)`. -/
-private lemma index_re_le_sum_of_hasPrimeDensity [FiniteIndex W]
+lemma index_re_le_sum_of_hasPrimeDensity [FiniteIndex W]
     (h_norm : ∀ y : (𝔸f L)ˣ, Units.map (adeleNorm K L) y ∈ W)
     (d : AddChar (Additive ((𝔸f K)ˣ ⧸ W)) ℂ → ℂ)
     (hd : ∀ f : AddChar (Additive ((𝔸f K)ˣ ⧸ W)) ℂ,
@@ -291,7 +339,7 @@ private lemma index_re_le_sum_of_hasPrimeDensity [FiniteIndex W]
 contains the totally positive principal ideles (`hW_pos`) and the norms from `L` (`h_norm`). A
 character `f` of the quotient by `W` has mean `1` at the uniformiser ideles if it is trivial
 (`f = 0`), and mean `0` otherwise. -/
-private lemma hasPrimeDensity_addChar_uniformizer_of_adeleNorm_mem
+lemma hasPrimeDensity_addChar_uniformizer_of_adeleNorm_mem
     (h_norm : ∀ y : (𝔸f L)ˣ, Units.map (adeleNorm K L) y ∈ W)
     (f : AddChar (Additive ((𝔸f K)ˣ ⧸ W)) ℂ) :
     HasPrimeDensity (fun v : FinPlace K ↦ f (Additive.ofMul ⟦locIdele v (uniformizer v)⟧))
@@ -313,7 +361,7 @@ private lemma hasPrimeDensity_addChar_uniformizer_of_adeleNorm_mem
 /-- Let `L / K` be Galois and `W` an open subgroup of the finite ideles of `K` (`hW_open`) that
 contains the totally positive principal ideles (`hW_pos`) and the norms from `L` (`h_norm`). Then
 the index of `W` is at most `[L : K]`. -/
-private lemma index_le_finrank_of_adeleNorm_mem
+lemma index_le_finrank_of_adeleNorm_mem
     (h_norm : ∀ y : (𝔸f L)ˣ, Units.map (adeleNorm K L) y ∈ W) :
     W.index ≤ finrank K L := by
   have h_fin : FiniteIndex W := finiteIndex_idele_subgroup_of_isOpen W hW_open hW_pos
@@ -558,7 +606,7 @@ lemma card_range_abelianLift_comp_artinAt [IsGalois K L] {l : ℕ} (hl : l.Prime
 /-- The tuple of the local symbols `χ ∘ artinAt Γ v` at the places `v` of a finite set `S` of
 finite places of `K`, as a homomorphism on the finite ideles of `K`; each symbol takes its values in
 its range. -/
-private noncomputable def localSymbols (χ : QZChar Γ) (S : Finset (FinPlace K)) :
+noncomputable def localSymbols (χ : QZChar Γ) (S : Finset (FinPlace K)) :
     (𝔸f K)ˣ →* (i : S) → ((abelianLift χ).comp (artinAt Γ i)).range :=
   MonoidHom.pi fun v : SetLike.coe S ↦
     ((abelianLift χ).comp (artinAt Γ v.val)).rangeRestrict.comp (ideleAt v.val)
@@ -567,7 +615,7 @@ private noncomputable def localSymbols (χ : QZChar Γ) (S : Finset (FinPlace K)
 `χ`, and let `S` be a finite set of finite places of `K`, with a finite set `T` of places of `L`
 above it (`hT`). Then the index `i` of the kernel of the local symbols at `S` in the ideles that
 are units off `S` satisfies `i ^ (l - 1) * l ^ #T = (l ^ l) ^ #S`. -/
-private lemma relIndex_ker_localSymbols_pow_mul_pow [IsGalois K L]
+lemma relIndex_ker_localSymbols_pow_mul_pow [IsGalois K L]
     (hl : (Module.finrank K L).Prime) (S : Finset (FinPlace K))
     (hT : (FinPlace.comap (algebraMap K L) ⁻¹' (S : Set (FinPlace K))).Finite) :
     (localSymbols χ S).ker.relIndex (idelesUnitOff S) ^ (Module.finrank K L - 1) *

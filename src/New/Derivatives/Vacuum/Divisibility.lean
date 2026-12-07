@@ -1,6 +1,47 @@
-import New.Derivatives.Divisibility.Count
-import New.Derivatives.Vacuum.Scale
-import New.Derivatives.Vacuum.StandardDataProducts
+module
+
+public import New.Derivatives.Divisibility.Count
+public import New.Derivatives.Vacuum.Scale
+public import New.Derivatives.Vacuum.StandardDataProducts
+public import Aesop.BuiltinRules
+public import Init.BinderPredicates
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Coprime
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.NeZero
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.Adelic.Unitary.Defs
+public import Lib.CM.FormalGroup.PrimeNotation
+public import Lib.CM.Integrality.LogTheta
+public import Lib.CM.Sigma.Basic
+public import Lib.GLn.SchurModule.Basic
+public import Lib.GLn.SchurModule.SchurMatrix
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.LinearAlgebra.PolarDecomposition
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Lib.Speed
+public import Lib.Weil.Construction.AdelicRepresentation
+public import Lib.Weil.Construction.ThetaJets
+public import Lib.Weil.Construction.WeilData
+public import Lib.Weil.DualPair.Defs
+
+@[expose] public section
 
 /-!
 # Integrality and divisibility of the derivatives of standard data

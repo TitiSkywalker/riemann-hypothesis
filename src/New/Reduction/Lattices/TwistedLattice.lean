@@ -1,6 +1,53 @@
-import Lib.General.LinearAlgebra.GramDeterminant
-import New.Reduction.Lattices.Colength
-import New.Reduction.Lattices.Heights
+module
+
+public import New.Reduction.Lattices.Colength
+public import New.Reduction.Lattices.Heights
+public import Aesop.BuiltinRules
+public import Batteries.Classes.RatCast
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Rat.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Sum.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Lean.Meta.Tactic.NormCast
+public import Lib.ClassField.Places.ValuationSubrings
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.LinearAlgebra.GramDeterminant
+public import Lib.General.LinearAlgebra.MinorProducts
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.Speed
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Analysis.CStarAlgebra.Module.Constructions
+public import Mathlib.Analysis.CStarAlgebra.Module.Defs
+public import Mathlib.Analysis.InnerProductSpace.GramMatrix
+public import Mathlib.Analysis.InnerProductSpace.NormDet
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Tactic.FieldSimp.Lemmas
+public import Mathlib.Tactic.Set
+
+@[expose] public section
 
 /-!
 # Twisted lattices

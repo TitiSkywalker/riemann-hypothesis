@@ -1,5 +1,44 @@
-import Lib.Cohomology.PointClass.NoetherNormalization
-import Lib.PadicComparison.Primitive.PeriodCoefficients
+module
+
+public import Lib.Cohomology.PointClass.NoetherNormalization
+public import Lib.PadicComparison.Primitive.PeriodCoefficients
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Projective space as a functor, and injective pull-back along Noether normalisation
@@ -49,6 +88,7 @@ variable (k : Type) [Field k] (d : ℕ)
 
 /-! ### Points of projective space -/
 
+set_option backward.proofsInPublic true in
 /-- Projective `d`-space over `k`: the functor sending `A` to the unimodular vectors in
 `A ^ (d + 1)` modulo units of `A`. These are the points of the scheme `ℙ^d` whose line bundle is
 trivial; no sheafification is made. -/
@@ -135,7 +175,7 @@ lemma mk_mem_stdChart_iff {hv : span (Set.range v) = ⊤} :
     simp [φ, i.forall_iff_succAbove, ← hu, Units.smul_def, _root_.funext_iff]
 
 /-- The image of the point `[v]` under a map `f` of `k`-algebras is `[f ∘ v]`. -/
-private lemma map_mk {B : CommAlg k} (f : A ⟶ B) (hv : span (Set.range v) = ⊤) :
+lemma map_mk {B : CommAlg k} (f : A ⟶ B) (hv : span (Set.range v) = ⊤) :
     (projSpace k d).map f (mk v hv) = mk (f ∘ v) (unimodular.map f (a := ⟨v⟩) hv) :=
   rfl
 
@@ -144,7 +184,7 @@ private lemma map_mk {B : CommAlg k} (f : A ⟶ B) (hv : span (Set.range v) = �
 /-- Let `v`, `u` be unimodular vectors over a local algebra over a field of characteristic `0`, with
 `(u 1 - i * u 0) * v i = 0` for all `i`. Then for some `j`, `v j` and `u 0` are units,
 `j * u 0 = u 1`, and `v i = 0` for `i ≠ j`. -/
-private lemma exists_isUnit_coord_of_mul_eq_zero [CharZero k] [IsLocalRing A] {u : Fin 2 → A}
+lemma exists_isUnit_coord_of_mul_eq_zero [CharZero k] [IsLocalRing A] {u : Fin 2 → A}
     (hv : span (Set.range v) = ⊤) (hu : span (Set.range u) = ⊤)
     (h_mul_eq_zero : ∀ i : Fin (d + 1), (u 1 - i * u 0) * v i = 0) :
     ∃ j : Fin (d + 1), IsUnit (v j) ∧ IsUnit (u 0) ∧ j * u 0 = u 1 ∧ ∀ i ≠ j, v i = 0 := by
@@ -393,7 +433,7 @@ lemma New.Variety.CutsOutLocus.exists_point_of_isUnit_coord {k ι F : Type} [Fie
 a family `y` of points of `Y` indexed by `G` with a map `v : B → A` of `k`-algebras, such that
 `v ∘ b σ` is a coordinate vector of `y σ` with a unit entry for each `σ`, and the values
 `v (f (X j))` generate the unit ideal. -/
-private def New.Variety.CutsOutLocus.galoisCover {k ι G : Type} [Field k] {R : CommRingCat}
+def New.Variety.CutsOutLocus.galoisCover {k ι G : Type} [Field k] {R : CommRingCat}
     [Algebra R.carrier k] [Finite ι] {Y : Over (AlgebraicGeometry.Spec R)}
     (L : LineBundle Y.left ι) [Fact (L.IsProjEmbedding Y.hom)] {B : CommAlg k} {d : ℕ}
     (f : MvPolynomial (Fin (d + 1)) k →ₐ[k] B) (b : G → ι → B) : CommAlg k ⥤ Type 1 :=

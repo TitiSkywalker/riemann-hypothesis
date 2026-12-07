@@ -1,7 +1,42 @@
-import Lib.SiegelWeil.Tower.LineTerms
-import Lib.Weil.DualPair.ThetaIntegrals
-import Lib.Weil.MixedModel.FockSections
-import Lib.Weil.TameGaussSum
+module
+
+public import Lib.Weil.MixedModel.FockSections
+public import Lib.Weil.TameGaussSum
+public import Lib.SiegelWeil.Tower.LineTerms
+public import Lib.Weil.DualPair.ThetaIntegrals
+public import Aesop.BuiltinRules
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Control.Lawful.Lemmas
+public import Init.Core
+public import Init.Data.AC
+public import Init.Data.Bool
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Internal.Linear
+public import Init.Data.NeZero
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Sum.Basic
+public import Init.Data.Sum.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Real, named and finite slices of data in the mixed model of an adapted splitting
@@ -105,6 +140,7 @@ lemma eq_of_integrated_zeroTerm_eq (hD : D.IsAdapted 1 t) {v u : fockSpace (real
   simpa [h_kill, -map_sub] using
     (V₀.dataInner_integrated (v - u) (v - u) V₀.vacElem V₀.vacElem).symm
 
+set_option backward.proofsInPublic true in
 /-- The mixed Schrödinger–Fock model at the infinite places of a splitting `D` adapted at `1` in
 the basis `t`. Its three blocks of directions are the real parts of `l tᴴ⁻¹`, `ι` and `k t`. The
 slice at `a` is the translation by `l tᴴ⁻¹ a` followed by the map of Fock spaces that the zero term

@@ -1,5 +1,37 @@
-import Lib.ClassField.GreenbergWiles.SelmerLevels
-import Lib.Cyclotomic.Stickelberger
+module
+
+public import Lib.Cyclotomic.Stickelberger
+public import Lib.ClassField.GreenbergWiles.SelmerLevels
+public import Aesop.BuiltinRules
+public import Batteries.Classes.RatCast
+public import Batteries.Logic
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Coprime
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Kolyvagin's derivative cocycles from Gauss sums, for one set of primes
@@ -56,11 +88,11 @@ variable {O : Type} [CommRing O] {B : ClosurePlace} {g : Gal(Ω/ℚ)} {u : Discr
   {γ : Gal(Ω/ℚ)} {q : Nat.Primes} {τ φ : Gal(Ω/ℚ)} {Y : ZMod q → DiscreteUnits Ω}
   {y : DiscreteUnits Ω} {v : (ZMod q)ˣ} {lg : (ZMod q)ˣ → ℤ}
 
-private lemma mem_principalUnits_iff {x : DiscreteUnits Ω} :
+lemma mem_principalUnits_iff {x : DiscreteUnits Ω} :
     x ∈ principalUnits B ↔ B.valuation ((x.toMul : Ω) - 1) < 1 :=
   Iff.rfl
 
-private lemma val_toMul_galUnitsRep : ((galUnitsRep g u).toMul : Ω) = g • (u.toMul : Ω) :=
+lemma val_toMul_galUnitsRep : ((galUnitsRep g u).toMul : Ω) = g • (u.toMul : Ω) :=
   rfl
 
 /-- Let `g` act as the `a`-th power modulo the maximal ideal of `B` (`IsFrob B a g`), and let
@@ -624,7 +656,7 @@ fixed primitive `lⁿ`-th root of unity `ζ`.
 omit [Fact l.Prime] in
 /-- Let `lⁿ • y` be a Jacobi family at level `M`. If `σ` raises the `M`-th roots of unity to the
 power `a`, then `σ (y x) / y (a x)` is an `lⁿ`-th root of unity, for every `x` killed by `M`. -/
-private lemma nsmul_galUnitsRep_sub_eq_zero_of_isJacobiFamily
+lemma nsmul_galUnitsRep_sub_eq_zero_of_isJacobiFamily
     (hJ : IsJacobiFamily p B c M (l ^ n • y)) {x : QZ} (hx : M • x = 0) (σ : Gal(Ω/ℚ)) (a : ℕ)
     (ha : (cyclotomicCharMod Ω M σ).val = a) :
     l ^ n • (galUnitsRep σ (y x) - y (a • x)) = 0 := by
@@ -634,7 +666,7 @@ private lemma nsmul_galUnitsRep_sub_eq_zero_of_isJacobiFamily
 /-- Let `lⁿ • y` be a Jacobi family at level `M` and let `x` be killed by `M`. Then `commutatorLog`
 names the root of unity `γ y(x) / (g γ g⁻¹) y(x)`: its image under `rootPowHom Ω (l ^ n)` is this
 quotient. -/
-private lemma rootPowHom_commutatorLog_of_isJacobiFamily
+lemma rootPowHom_commutatorLog_of_isJacobiFamily
     (hJ : IsJacobiFamily p B c M (l ^ n • y)) {x : QZ} (hx : M • x = 0) (g : Gal(Ω/ℚ)) :
     (rootPowHom Ω (l ^ n)).val (commutatorLog (l ^ n) γ (y x) g) =
       galUnitsRep γ (y x) - galUnitsRep (g * γ * g⁻¹) (y x) := by
@@ -647,7 +679,7 @@ private lemma rootPowHom_commutatorLog_of_isJacobiFamily
 /-- The distribution relation for the exponents. Let `lⁿ • y` be a Jacobi family at level `M` and
 let `r ∣ M` be a prime with `r ≡ 1 mod c`. Then, for every `x` killed by `M`, the exponents
 `commutatorLog (l ^ n) γ (y ·) g` at the translates `x + b / r` sum to the exponent at `r x`. -/
-private lemma sum_commutatorLog_add_ofZMod_eq_of_isJacobiFamily
+lemma sum_commutatorLog_add_ofZMod_eq_of_isJacobiFamily
     (hJ : IsJacobiFamily p B c M (l ^ n • y)) {r : Nat.Primes} (hrM : (r : ℕ) ∣ M)
     (hr_one : (r : ℕ) ≡ 1 [MOD c]) (g : Gal(Ω/ℚ)) {x : QZ} (hx : M • x = 0) :
     ∑ b : ZMod r, commutatorLog (l ^ n) γ (y (x + ofZMod r b)) g =
@@ -676,7 +708,7 @@ private lemma sum_commutatorLog_add_ofZMod_eq_of_isJacobiFamily
 `M` and be `≡ 1 mod c N lⁿ`. For `S ⊆ I`, the derivative sum `derivativeSum e ψ L S d` of the
 exponents `x ↦ commutatorLog (l ^ n) γ (y x) g` does not depend on the shifts `d` (the sum at
 `q ∈ S` carries the weights `L q u - d q`). -/
-private lemma derivativeSum_commutatorLog_eq_of_isJacobiFamily
+lemma derivativeSum_commutatorLog_eq_of_isJacobiFamily
     (hJ : IsJacobiFamily p B c M (l ^ n • y)) (hM : N * l ^ n ∣ M) {I : Finset Nat.Primes}
     (hI_dvd : ∀ q ∈ I, (q : ℕ) ∣ M) (hI_one : ∀ q ∈ I, (q : ℕ) ≡ 1 [MOD c * (N * l ^ n)])
     (g : Gal(Ω/ℚ)) {S : Finset Nat.Primes} (hS : S ⊆ I) (d f : Nat.Primes → ZMod (l ^ n)) :
@@ -698,7 +730,7 @@ private lemma derivativeSum_commutatorLog_eq_of_isJacobiFamily
 If `y x ^ lⁿ` is a unit at `A` times `r ^ (lⁿ floorDiff c x)` for every `x` killed by `M`, then
 `commutatorLog (l ^ n) γ (y x) g = (a floorDiff c x - floorDiff c (a x)) b` for such `x`, where `γ`
 raises the `M`-th roots of unity to the power `a`. -/
-private lemma nsmul_floorDiff_mul_sub_commutatorLog_eq_of_isFrob
+lemma nsmul_floorDiff_mul_sub_commutatorLog_eq_of_isFrob
     (hJ : IsJacobiFamily p B c M (l ^ n • y)) (hM : l ^ n ∣ M) {a : ℕ}
     (ha : (cyclotomicCharMod Ω M γ).val = a) {g : Gal(Ω/ℚ)} {A : ClosurePlace}
     (hg_cyc : cyclotomicCharMod Ω M g = 1) (hg_inertia : IsFrob A 1 g)
@@ -720,7 +752,7 @@ Jacobi family at level `N lⁿ` for `p`, `B` and `c`. If the derivative sum over
 exponents `x ↦ commutatorLog (l ^ n) γ (y x) τ` vanishes for every `τ` in the inertia group of `B`,
 then `(Υ γ - 1) ∑ floorDiff c (a / N lⁿ) aᵉ ψ(a) = 0` in `O/lⁿ`, where `Υ = cyc^(e+1) ψ` and `a`
 runs over the units mod `N lⁿ`. -/
-private lemma cyclotomicPowDirichlet_sub_one_smul_sum_eq_zero_of_isJacobiFamily
+lemma cyclotomicPowDirichlet_sub_one_smul_sum_eq_zero_of_isJacobiFamily
     (hJ : IsJacobiFamily p B c (N * l ^ n) (l ^ n • y)) (hpB : B.valuation p < 1)
     (hp_one : (p : ℕ) ≡ 1 [MOD N * l ^ n])
     (h_vanish : ∀ τ ∈ inertiaGroup Gal(Ω/ℚ) B,
@@ -756,7 +788,7 @@ private lemma cyclotomicPowDirichlet_sub_one_smul_sum_eq_zero_of_isJacobiFamily
 prime of `I` divide `M` and be `≡ 1 mod c N lⁿ`. Write `Λ h` for `derivativeSum e ψ L I 0` of the
 exponents `x ↦ commutatorLog (l ^ n) γ (y x) h`. Then `Λ (g g') = Λ g + Υ(g) Λ g'` for
 `Υ = cyc^(e+1) ψ`. -/
-private lemma derivativeSum_commutatorLog_mul_eq_of_isJacobiFamily
+lemma derivativeSum_commutatorLog_mul_eq_of_isJacobiFamily
     (hJ : IsJacobiFamily p B c M (l ^ n • y)) (hM : N * l ^ n ∣ M) {I : Finset Nat.Primes}
     (hI_dvd : ∀ q ∈ I, (q : ℕ) ∣ M) (hI_one : ∀ q ∈ I, (q : ℕ) ≡ 1 [MOD c * (N * l ^ n)])
     (g g' : Gal(Ω/ℚ)) :
@@ -797,7 +829,7 @@ private lemma derivativeSum_commutatorLog_mul_eq_of_isJacobiFamily
 /-- The cocycles vanish at `γ`. Let `lⁿ • y` be a Jacobi family at level `M`, with `N lⁿ ∣ M` and
 every prime of `I` dividing `M`. As `γ γ γ⁻¹ = γ`, every exponent `commutatorLog (l ^ n) γ (y x) γ`
 is zero, and so is their derivative sum. -/
-private lemma derivativeSum_commutatorLog_self_eq_zero_of_isJacobiFamily
+lemma derivativeSum_commutatorLog_self_eq_zero_of_isJacobiFamily
     (hJ : IsJacobiFamily p B c M (l ^ n • y)) (hM : N * l ^ n ∣ M) {I : Finset Nat.Primes}
     (hI_dvd : ∀ q ∈ I, (q : ℕ) ∣ M) :
     derivativeSum e ψ L I 0 (fun x : QZ ↦ commutatorLog (l ^ n) γ (y x) γ) = 0 := by
@@ -812,7 +844,7 @@ private lemma derivativeSum_commutatorLog_self_eq_zero_of_isJacobiFamily
 and the primes of `I` are `≡ 1 mod c N lⁿ`: `g ↦ derivativeSum e ψ L I 0 F_g`, where `F_g x` is the
 exponent `commutatorLog (l ^ n) γ (y x) g`, is a locally constant cocycle for `Υ = cyc^(e+1) ψ` that
 vanishes on inertia over `ℚ(ζ_N)` at the places above neither `l`, `p` nor a prime of `I`. -/
-private lemma derivativeSum_commutatorLog_mem_vanishingCocycles_of_isJacobiFamily
+lemma derivativeSum_commutatorLog_mem_vanishingCocycles_of_isJacobiFamily
     (hJ : IsJacobiFamily p B c M (l ^ n • y)) {I : Finset Nat.Primes}
     (hM_eq : N * l ^ n * ∏ q ∈ I, (q : ℕ) = M) (hM : N * l ^ n ∣ M)
     (hI_dvd : ∀ q ∈ I, (q : ℕ) ∣ M) (hI_one : ∀ q ∈ I, (q : ℕ) ≡ 1 [MOD c * (N * l ^ n)]) :
@@ -858,7 +890,7 @@ private lemma derivativeSum_commutatorLog_mem_vanishingCocycles_of_isJacobiFamil
 `M`-torsion and sends `v u / q` to `u / q` (where `L q v = 1`), the exponents of `y (x + u/q)`
 at `τ`, weighted by `L q u`, sum to the exponent of `y (q x)` at `φ`. Here `lⁿ ∣ M`, `q` is prime
 to `M`, `q ≡ 1 mod c`, `p ≡ 1 mod q`, and `lⁿ • y` is a Jacobi family at levels `M` and `q M`. -/
-private lemma sum_mul_commutatorLog_eq_of_isJacobiFamily {q : Nat.Primes}
+lemma sum_mul_commutatorLog_eq_of_isJacobiFamily {q : Nat.Primes}
     (hJ : IsJacobiFamily p B c M (l ^ n • y))
     (hJ_q : IsJacobiFamily p B c ((q : ℕ) * M) (l ^ n • y)) (hM : l ^ n ∣ M)
     (hq_cop : (q : ℕ).Coprime M) (hq_one : (q : ℕ) ≡ 1 [MOD c]) (hpq : (p : ℕ) ≡ 1 [MOD q])
@@ -918,7 +950,7 @@ private lemma sum_mul_commutatorLog_eq_of_isJacobiFamily {q : Nat.Primes}
 `Λ (I ∪ {q}) τ = Λ I φ`, with `Λ S h = derivativeSum e ψ L S 0 (commutatorLog (l ^ n) γ (y ·) h)`.
 Here `p ≡ 1` mod `M` and mod `q`, `lⁿ • y` is a Jacobi family at every level `M' ∣ p - 1`, `q` and
 the primes of `I` are `≡ 1 mod c N lⁿ`, and `L q v = 1` for some `v`. -/
-private lemma exists_mem_inertiaGroup_derivativeSum_insert_eq_of_isJacobiFamily
+lemma exists_mem_inertiaGroup_derivativeSum_insert_eq_of_isJacobiFamily
     (hJ : ∀ (M' : ℕ) [NeZero M'], (p : ℕ) ≡ 1 [MOD M'] → IsJacobiFamily p B c M' (l ^ n • y))
     {I : Finset Nat.Primes} (hM_eq : N * l ^ n * ∏ r ∈ I, (r : ℕ) = M) (hM : N * l ^ n ∣ M)
     (hI_dvd : ∀ r ∈ I, (r : ℕ) ∣ M) (hpM : (p : ℕ) ≡ 1 [MOD M])

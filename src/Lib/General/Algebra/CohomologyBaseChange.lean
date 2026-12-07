@@ -1,5 +1,26 @@
-import Lib.Cohomology.Etale.BijectiveComparisons
-import Lib.PadicComparison.Descent.TestCategory
+module
+
+public import Lib.Cohomology.Etale.BijectiveComparisons
+public import Lib.PadicComparison.Descent.TestCategory
+public import Aesop.BuiltinRules
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Flat base change in functor cohomology, and the base change adjunction for algebras

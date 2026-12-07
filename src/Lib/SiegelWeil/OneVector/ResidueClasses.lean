@@ -1,4 +1,19 @@
-import Lib.SiegelWeil.OneVector.FinitePlaceDensity
+module
+
+public import Lib.SiegelWeil.OneVector.FinitePlaceDensity
+public import Aesop.BuiltinRules
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+
+@[expose] public section
 
 /-!
 # Classes modulo a lattice at a finite place

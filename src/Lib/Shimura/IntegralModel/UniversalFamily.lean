@@ -1,7 +1,55 @@
-import Lib.General.Geometry.GaloisCovers
-import Lib.General.Geometry.SerreTheorem
-import Lib.Shimura.HeckeTower.Model
-import Lib.Shimura.Uniformisation.TorusModel
+module
+
+public import Lib.General.Geometry.SerreTheorem
+public import Lib.General.Geometry.GaloisCovers
+public import Lib.Shimura.HeckeTower.Model
+public import Lib.Shimura.Uniformisation.TorusModel
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Classes.RatCast
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Prod
+public import Init.Data.Rat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Sum.Basic
+public import Init.Data.Sum.Lemmas
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Lean.Meta.Tactic.NormCast
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # The universal family: models along arcs, rigid fibres and points of linear data
@@ -171,7 +219,7 @@ variable {E O W : Type} [Field E] [CMBase E] [CommRing O] [ValuativeArc O] [FinC
 
 /-- Let `v z = expMap (z / c)` for a model `a` and `c ≠ 0`. Then multiplication by `c` sends the
 complex point of `v z` to that of `expMap z`. -/
-private lemma atGeneric_comp_nsmul (a : y.TorusModel Y) {c : ℕ} (hc0 : c ≠ 0)
+lemma atGeneric_comp_nsmul (a : y.TorusModel Y) {c : ℕ} (hc0 : c ≠ 0)
     (v : W → (𝟙_ (Over (Spec (CommRingCat.of O))) ⟶ y.groupScheme))
     (hv_eq : ∀ z : W, v z = a.uniformisation.expMap ((c : ℂ)⁻¹ • z)) (z : W) :
     atGeneric v z ≫ (c • 𝟙 y.groupScheme).left = atGeneric a.uniformisation.expMap z := by
@@ -362,7 +410,7 @@ lemma New.ThetaObject.TorusModel.sum_pullSections_translation_mem_map_span
 the pull-back of the line bundle along multiplication by `c`, and `Q` a lift of `hx` from sections
 of `M` on `y` to those on `x`. If the pulled-back coordinates of `N ^ (c ^ 2)` span over `B`, a
 `B`-linear map `T` that sends every `Q s` into a submodule `S` sends every section into `S`. -/
-private lemma apply_mem_of_forall_apply_sectionLift_mem (hx : x.IsPullbackAlong (Spec.map b) y)
+lemma apply_mem_of_forall_apply_sectionLift_mem (hx : x.IsPullbackAlong (Spec.map b) y)
     (h_cst : HasConstFunctions x.groupScheme.hom) (c : ℕ)
     (h_lin : (y.lineBundle.pow (c ^ 2)).IsLinearSystem)
     (h_span :
@@ -531,6 +579,8 @@ end RigidFibres
 /-! ## The universal family, its fibre powers and points of linear data -/
 
 namespace New
+open scoped CategoryTheory.MonoidalCategory
+open scoped CategoryTheory.MonoidalCategory
 
 open CategoryTheory AlgebraicGeometry Limits MonoidalCategory CartesianMonoidalCategory NumberField
   Variety ThetaFamily Submodule Matrix ThetaObject Obj Over Fintype nonZeroDivisors TorusModel
@@ -882,6 +932,8 @@ lemma ThetaFamily.IsPointOf.eq_iff
     exact ⟨hx, fun s hs _ ↦ h_tors s hs, h_marked⟩
 
 namespace Variety.UniversalFamily
+open scoped CategoryTheory.MonoidalCategory
+open scoped CategoryTheory.MonoidalCategory
 
 /-! ### Closures of graphs, smoothness and density -/
 
@@ -972,7 +1024,7 @@ lemma smooth_fibrePower {m : ℕ} (e : κ ≃ Fin m) :
 
 /-- At level `1` there is no non-zero torsion class, so the fibre power with one factor for each
 of `ν` marked vectors is smooth of relative dimension `ν` times that of 𝒜. -/
-private lemma smoothOfRelativeDimension_fibrePower_one (ν : ℕ) :
+lemma smoothOfRelativeDimension_fibrePower_one (ν : ℕ) :
   SmoothOfRelativeDimension (ν * abelianDim E D.Index)
     (U.family.fibrePower (NonzeroTorsion (E := E) 1 D.Index ⊕ Fin ν)).hom := by
   have h_empty : IsEmpty (NonzeroTorsion (E := E) 1 D.Index) := ⟨by simp⟩

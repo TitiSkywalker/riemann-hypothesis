@@ -1,8 +1,38 @@
-import Lib.ClassField.Avatar.HeckeBaseChange
-import Lib.General.Combinatorics
-import Lib.General.LinearAlgebra.BlockEmbeddings
-import Lib.Weil.DualPair.FiniteAction
-import Lib.Weil.Lift
+module
+
+public import Lib.General.Combinatorics
+public import Lib.General.LinearAlgebra.BlockEmbeddings
+public import Lib.ClassField.Avatar.HeckeBaseChange
+public import Lib.Weil.DualPair.FiniteAction
+public import Lib.Weil.Lift
+public import Aesop.BuiltinRules
+public import Batteries.Tactic.Congr
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Prod
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Hecke polynomials pass through a theta lift
@@ -168,7 +198,7 @@ columns indexed by `ι₂`, `c : ℂ`, and `γ_U = basicCosetRep U`. The sum ove
 `𝔽_w^ι₂` of `heckePolyCoeff X U * c ^ dim U` times the indicator that `y γ_U⁻¹` is integral is
 `qPochhammer q (card ι₂ - r) (X * c)` times the indicator that `y` is integral, where `r` is the
 rank of `y` modulo `w`. -/
-private lemma sum_heckePolyCoeff_mul_ite_integral_eq {ι₁ ι₂ : Type} [Fintype ι₂] [DecidableEq ι₂]
+lemma sum_heckePolyCoeff_mul_ite_integral_eq {ι₁ ι₂ : Type} [Fintype ι₂] [DecidableEq ι₂]
     (X c : ℂ) (y : Matrix ι₁ ι₂ (LocField w)) :
     ∑ U : Submodule (ResField w) (ι₂ → ResField w),
         heckePolyCoeff X U * (c ^ Module.finrank (ResField w) U *

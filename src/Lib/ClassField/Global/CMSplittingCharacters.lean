@@ -1,5 +1,40 @@
-import Lib.ClassField.Global.NormTheorems
-import Lib.GaloisRep.Main.SelmerModules
+module
+
+public import Lib.GaloisRep.Main.SelmerModules
+public import Lib.ClassField.Global.NormTheorems
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Classes.RatCast
+public import Batteries.Logic
+public import Batteries.Tactic.Init
+public import Init.BinderNameHint
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.NeZero
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Init.TacticsExtra
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # CM fields: complex conjugation, invariant ideles and splitting characters
@@ -344,7 +379,7 @@ places and at infinity (`exists_quadraticIdeleChar_eq_neg_one`). -/
 noncomputable def quadraticIdeleChar (x : (𝔸 E)ˣ) : ℂ :=
   if IsRealTimesNorm E x then 1 else -1
 
-private lemma val_fst_apply_ne_zero (x : (𝔸 E)ˣ) (w : InfinitePlace E) : (x : 𝔸 E).1 w ≠ 0 := by
+lemma val_fst_apply_ne_zero (x : (𝔸 E)ˣ) (w : InfinitePlace E) : (x : 𝔸 E).1 w ≠ 0 := by
   have h_mul : (x : 𝔸 E).1 w * ((x⁻¹ : (𝔸 E)ˣ) : 𝔸 E).1 w = 1 :=
     congrFun (congrArg Prod.fst x.mul_inv) w
   exact left_ne_zero_of_mul_eq_one h_mul
@@ -423,7 +458,7 @@ lemma upsilon_eq_one_of_isRealTimesNorm [SplittingChar E] {x : (𝔸 E)ˣ}
   rw [map_mul, map_mul, υ_star, mul_inv_cancel, mul_one, upsilon_toAdele]
 
 /-- If a real number `t` has the sign `s = ±1`, then `t / |t| = s` in `ℂ`. -/
-private lemma ofReal_div_norm_eq_of_sign {t : ℝ} {s : ℤˣ} (h_sign : 0 < ((s : ℤ) : ℝ) * t) :
+lemma ofReal_div_norm_eq_of_sign {t : ℝ} {s : ℤˣ} (h_sign : 0 < ((s : ℤ) : ℝ) * t) :
     (t : ℂ) / ‖(t : ℂ)‖ = ((s : ℤ) : ℂ) := by
   rcases Int.units_eq_one_or s with rfl | rfl
   · simp_all [abs_of_pos, ne_of_gt]
@@ -432,7 +467,7 @@ private lemma ofReal_div_norm_eq_of_sign {t : ℝ} {s : ℤˣ} (h_sign : 0 < ((s
 /-- Let `r` be an idele of `E` with real components at infinity and finite part `1`, on which the
 splitting character `υ` is `1`. Then the signs `s w` of its components at infinity have product
 `1`. -/
-private lemma exists_signs_of_upsilon_eq_one [SplittingChar E] {r : (𝔸 E)ˣ}
+lemma exists_signs_of_upsilon_eq_one [SplittingChar E] {r : (𝔸 E)ˣ}
     (h_real : ∀ w : InfinitePlace E, (((r : 𝔸 E).1 w).re : ℂ) = (r : 𝔸 E).1 w)
     (hr_fin : (r : 𝔸 E).2 = 1) (h_one : υ.val r = 1) :
     ∃ s : InfinitePlace E → ℤˣ, ∏ w : InfinitePlace E, s w = 1 ∧
@@ -608,7 +643,7 @@ open NumberField Units Finset Complex ComplexOrder Embeddings New.Cohomology Cir
 /-- Suppose that every root of unity of `E` is `δ / δ̄` for a unit `δ` of `𝓞 E` with
 `∏ w, Φ w δ = 1`. Let `x = y b b̄` for `y ∈ E^×` and an idele `b` of `E`, where the finite part
 of `x` is a unit at every finite place. Then `∏_w x_w / |x_w| = 1`, over the infinite places `w`. -/
-private lemma New.prod_div_norm_eq_one_of_mem_idelesUnitOff {E : Type} [Field E] [CMType E]
+lemma New.prod_div_norm_eq_one_of_mem_idelesUnitOff {E : Type} [Field E] [CMType E]
     [HasPrimitiveRoot5040 E]
     (hE : ∀ y : E, IsOfFinOrder y → ∃ δ : (𝓞 E)ˣ,
       ∏ w : InfinitePlace E, Φ w (δ : E) = 1 ∧ y * star (δ : E) = δ)
@@ -736,9 +771,9 @@ lemma star_mem_placesDividing {T : ℕ} : star v ∈ placesDividing E T ↔ v �
 /-- The element `g` if `b` is true, and `(conjGal g)⁻¹ = (c g c)⁻¹` if `b` is false. -/
 noncomputable def idOrConjInv (b : Bool) (g : Gal(Ω/E)) : Gal(Ω/E) := cond b g (conjGal g)⁻¹
 
-private lemma idOrConjInv_true : idOrConjInv true g = g := rfl
+lemma idOrConjInv_true : idOrConjInv true g = g := rfl
 
-private lemma idOrConjInv_false : idOrConjInv false g = (conjGal g)⁻¹ := rfl
+lemma idOrConjInv_false : idOrConjInv false g = (conjGal g)⁻¹ := rfl
 
 @[simp]
 lemma conjGal_conjGal : conjGal (conjGal g) = g := by

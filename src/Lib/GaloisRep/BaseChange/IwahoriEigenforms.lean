@@ -1,6 +1,37 @@
-import Lib.GaloisRep.BaseChange.PrimeDegreeTransfer
-import Lib.GaloisRep.LocalGlobal.LocalFormTypes
-import Lib.LocalGL.Iwahori.HeckeDegrees
+module
+
+public import Lib.LocalGL.Iwahori.HeckeDegrees
+public import Lib.GaloisRep.LocalGlobal.LocalFormTypes
+public import Lib.GaloisRep.BaseChange.PrimeDegreeTransfer
+public import Aesop.BuiltinRules
+public import Init.BinderPredicates
+public import Init.Classical
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Subtype.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Tactics
+public import Init.MetaTypes
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Hilbert 90 for the pro-p Iwahori group and base change of Iwahori eigenforms
@@ -128,7 +159,7 @@ lemma exists_coboundary_proIwahori (hv : ∀ x : F, v (σ x) = v x) (hσ : σ ^ 
 subgroup `New.proIwahori`. Every `δ` in the double coset `K t K` (`New.iwahoriDoubleCoset t`) is
 `σ`-conjugate to `t * d` for some `d` diagonal in `K`: `k⁻¹ * δ * σ k = t * d` with `k ∈ K`. The
 same `k` conjugates the twisted norm of `δ` (`New.twistedNorm`) to that of `t * d`. -/
-private lemma exists_twisted_conj_diag_and_twistedNorm_conj [CompactSpace 𝒪[F]]
+lemma exists_twisted_conj_diag_and_twistedNorm_conj [CompactSpace 𝒪[F]]
     (hv : ∀ x : F, v (σ x) = v x)
     (hσ : σ ^ p = 1) (hp : 0 < p) (hσ_cont : Continuous σ) {t : Fin N → Fˣ}
     (ht_mono : StrictMono fun i : Fin N ↦ v (t i).val) {δ : GL (Fin N) F}
@@ -153,7 +184,7 @@ private lemma exists_twisted_conj_diag_and_twistedNorm_conj [CompactSpace 𝒪[F
 to a conjugate, by some `k ∈ New.proIwahori`, of the twisted norm (`New.twistedNorm`) of
 `diagGL (t * d)` with `diagGL d ∈ New.proIwahori`. This uses that `ι s` is the twisted norm of
 `diagGL t` (`hs_norm`) and that the `1`-units of `F'` are norms of `1`-units of `F` (`h_norms`). -/
-private lemma exists_conj_map_eq_twistedNorm_diagGL {ι : F' →+* F} (h_val : (v.comap ι).IsEquiv v)
+lemma exists_conj_map_eq_twistedNorm_diagGL {ι : F' →+* F} (h_val : (v.comap ι).IsEquiv v)
     (h_norms : ∀ x : F', v (ι x - 1) < 1 → ∃ y : Fˣ,
       v (y.val - 1) < 1 ∧ ∏ i ∈ range p, (σ ^ i) y = ι x)
     {t : Fin N → Fˣ} {s : Fin N → F'ˣ} (hs_mono : StrictMono fun i : Fin N ↦ v (s i).val)
@@ -181,7 +212,7 @@ private lemma exists_conj_map_eq_twistedNorm_diagGL {ι : F' →+* F} (h_val : (
 with `v (t i)` strictly increasing, and let `d`, `d'` be diagonal in the pro-`p` Iwahori subgroup
 `New.proIwahori`. If the norms `∏ l < p, σ ^ l (t i * d i)` and `∏ l < p, σ ^ l (t j * d' j)` agree,
 then `i = j`, since the valuation of the first is `v (t i) ^ p`. -/
-private lemma eq_of_prod_ringHom_pow_apply_eq (hv : ∀ x : F, v (σ x) = v x) (hp : 0 < p)
+lemma eq_of_prod_ringHom_pow_apply_eq (hv : ∀ x : F, v (σ x) = v x) (hp : 0 < p)
     {t d d' : Fin N → Fˣ} (ht_mono : StrictMono fun i : Fin N ↦ v (t i).val)
     (hd : diagGL d ∈ proIwahori) (hd' : diagGL d' ∈ proIwahori) (i j : Fin N)
     (h_eq : ∏ l ∈ range p, (σ ^ l) ((t * d) i : F) = ∏ l ∈ range p, (σ ^ l) ((t * d') j : F)) :
@@ -197,7 +228,7 @@ omit [Valued F ℤᵐ⁰] in
 `z` takes the value `e i` at `c i` for every `i`, then the characteristic polynomial
 `∏ i, (X - c i)` of `diagonal c` divides `N(z) - X`, where `N(z) = ∏ l < p, σ ^ l z` is the
 twisted norm (`New.twistedNorm`) of `z`. -/
-private lemma charpoly_diagonal_dvd_twistedNorm_sub_X (hσ : σ ^ p = 1) {c e : Fin N → F}
+lemma charpoly_diagonal_dvd_twistedNorm_sub_X (hσ : σ ^ p = 1) {c e : Fin N → F}
     (hc_inj : Injective c) (hc : ∀ i : Fin N, c i = ∏ l ∈ range p, (σ ^ l) (e i)) {z : F[X]}
     (hz : ∀ i : Fin N, z.eval (c i) = e i) :
     (diagonal c).charpoly ∣ twistedNorm (Polynomial.map σ) p z - X := by
@@ -216,7 +247,7 @@ omit [Valued F ℤᵐ⁰] in
 /-- Let `γ` have the characteristic polynomial of the diagonal matrix `diagonal c`, and let
 `k⁻¹ * γ * k = diagonal c'`, where `c' i = c l` holds only for `i = l`. Then for every polynomial
 `z` the matrix `z γ` is `k * diagonal (z ∘ c) * k⁻¹`. -/
-private lemma aeval_eq_conj_diagonal_eval {c c' : Fin N → F} {k γ : GL (Fin N) F}
+lemma aeval_eq_conj_diagonal_eval {c c' : Fin N → F} {k γ : GL (Fin N) F}
     (hγ : γ.val.charpoly = (diagonal c).charpoly) (h_conj : (k⁻¹ * γ * k).val = diagonal c')
     (h_inj : ∀ i l : Fin N, c' i = c l → i = l) (z : F[X]) :
     aeval γ.val z = k.val * diagonal (fun i : Fin N ↦ z.eval (c i)) * k⁻¹.val := by
@@ -245,7 +276,7 @@ omit [CompactSpace 𝒪[F']] in
 `k, diagGL d ∈ New.proIwahori`, `a = k * diagGL (t * d₀) * k⁻¹` and
 `k⁻¹ * a * σ k = diagGL (t * d)`. If `k⁻¹ * ι x * k` is the twisted norm of `diagGL (t * d)`, then
 `x` lies in `I₁ diag(s) I₁` over `F'` (`New.iwahoriDoubleCoset s`). -/
-private lemma mem_iwahoriDoubleCoset_of_conj_map_eq_twistedNorm (hv : ∀ x : F, v (σ x) = v x)
+lemma mem_iwahoriDoubleCoset_of_conj_map_eq_twistedNorm (hv : ∀ x : F, v (σ x) = v x)
     {ι : F' →+* F} (h_range : ∀ x : F, σ x = x → x ∈ ι.range) (h_val : (v.comap ι).IsEquiv v)
     {t : Fin N → Fˣ} {s : Fin N → F'ˣ}
     (hs_norm : (diagGL s).map ι = twistedNorm (GeneralLinearGroup.map σ) p (diagGL t))
@@ -296,7 +327,7 @@ private lemma mem_iwahoriDoubleCoset_of_conj_map_eq_twistedNorm (hv : ∀ x : F,
 lie in the pro-`p` Iwahori subgroup `New.proIwahori`, and let `k⁻¹ * δ * σ k = diagGL (t * d)` and
 `a = k * diagGL (t * d₀) * k⁻¹`. Then `a⁻¹ * δ = k * diagGL (d₀⁻¹ * d) * (σ k)⁻¹` lies in
 `New.proIwahori`. -/
-private lemma inv_mul_mem_proIwahori_of_twisted_conj (hv : ∀ x : F, v (σ x) = v x)
+lemma inv_mul_mem_proIwahori_of_twisted_conj (hv : ∀ x : F, v (σ x) = v x)
     {t d₀ d : Fin N → Fˣ} {k a δ : GL (Fin N) F} (hk : k ∈ proIwahori)
     (hd₀ : diagGL d₀ ∈ proIwahori) (hd : diagGL d ∈ proIwahori)
     (h_twist : k⁻¹ * δ * k.map σ = diagGL (t * d)) (ha : k * diagGL (t * d₀) * k⁻¹ = a) :
@@ -482,7 +513,7 @@ lemma exists_local_norm_eq
 include hμ in
 /-- At a place `u` of `E'` fixed by `τ`, the local action `locMap τ hs` of `τ` on the completion
 at `u` has order dividing `[E' : E]`. -/
-private lemma locMap_pow_finrank_eq_one {τ : Gal(E'/E)} (hs : u.comap τ = u) :
+lemma locMap_pow_finrank_eq_one {τ : Gal(E'/E)} (hs : u.comap τ = u) :
     locMap (τ : E' →+* E') hs ^ Module.finrank E E' = 1 := by
   -- Read `adeleMap τ ^ [E' : E] = 1` at `u` on the adele that is `x` at `u` and `0` elsewhere.
   refine RingHom.ext fun x ↦ ?_
@@ -494,7 +525,7 @@ include hμ in
 degree), `u` the only place of `E'` above `w = u.below E` (`h_unique`), and `τ ≠ 1` fix `u`. Then
 every `x` in the completion at `u` fixed by the local action `locMap τ hs` of `τ` is the image of an
 element of the completion at `w`. -/
-private lemma mem_range_locMap_of_locMap_eq_self
+lemma mem_range_locMap_of_locMap_eq_self
     (h_unique : ∀ u' : FinPlace E', FinPlace.below E u' = u.below E ↔ u' = u) {τ : Gal(E'/E)}
     (hτ : τ ≠ 1) (hs : u.comap τ = u) {x : LocField u} (hx : locMap (τ : E' →+* E') hs x = x) :
     x ∈ (locMap (algebraMap E E') rfl : LocField (u.below E) →+* LocField u).range := by
@@ -516,7 +547,7 @@ include hμ in
 /-- The local norm as a product of conjugates. At a place `u` of `E'` fixed by `τ ≠ 1`, along a step
 `E'/E`, the local norm of `y`, mapped into the completion at `u`, is the product of the conjugates
 `(σ ^ i) y`, `i < [E' : E]`, where `σ = locMap τ hs`. -/
-private lemma locMap_localNorm_eq_prod {τ : Gal(E'/E)} (hτ : τ ≠ 1) (hs : u.comap τ = u)
+lemma locMap_localNorm_eq_prod {τ : Gal(E'/E)} (hτ : τ ≠ 1) (hs : u.comap τ = u)
     (y : (LocField u)ˣ) :
     locMap (algebraMap E E') rfl (localNorm E u y : LocField (u.below E)) =
       ∏ i ∈ range (Module.finrank E E'), (locMap (τ : E' →+* E') hs ^ i) (y : LocField u) := by
@@ -534,7 +565,7 @@ Let `ρ` be a retraction of `embedAtSplit hu` at the places above `u.below E` an
 (`New.IsLocalRetraction`) that carries `galoisGf τ` to the entrywise action of `σ = locMap τ hs`.
 Then at the level of the `δ` with `ρ δ ∈ proIwahori`, every `galoisGf τ`-cocycle is a coboundary on
 those places (`New.CocyclesSplit`). -/
-private lemma cocyclesSplit_comap_proIwahori {τ : Gal(E'/E)} (hτ : τ ≠ 1) (hs : u.comap τ = u)
+lemma cocyclesSplit_comap_proIwahori {τ : Gal(E'/E)} (hτ : τ ≠ 1) (hs : u.comap τ = u)
     {ρ : Gf E' m →* GL (Fin (Fintype.card m)) (LocField u)}
     (hρ_retr : IsLocalRetraction (embedAtSplit hu) ρ (placesAbove E' {u.below E}))
     (hρ_gal : ∀ δ : Gf E' m, ρ (galoisGf τ δ) = (ρ δ).map (locMap (τ : E' →+* E') hs)) :
@@ -570,7 +601,7 @@ private lemma cocyclesSplit_comap_proIwahori {τ : Gal(E'/E)} (hτ : τ ≠ 1) (
 /-- At a place `u` of `E'` fixed by `τ`, the twisted norm under `τ` of the adelic polynomial
 `1 + idem {u} • (y - 1)`, which is `y` at `u` and `1` elsewhere, read at `u`, is the twisted norm
 under the local action `locMap τ hs` of `y` read at `u`. -/
-private lemma map_evalAt_twistedNorm_one_add_idem_smul {τ : Gal(E'/E)} (hs : u.comap τ = u)
+lemma map_evalAt_twistedNorm_one_add_idem_smul {τ : Gal(E'/E)} (hs : u.comap τ = u)
     (p : ℕ) (y : (𝔸f E')[X]) :
     (twistedNorm (.map (adeleMap (τ : E' →+* E'))) p (1 + idem {u} • (y - 1))).map (evalAt u) =
       twistedNorm (.map (locMap (τ : E' →+* E') hs)) p (y.map (evalAt u)) := by
@@ -587,7 +618,7 @@ above `w = u.below E` (`New.IsMatchingPairAbove`), for `t` with strictly increas
 adelic groups `Gf E' m` and `Gf E m` (`baseChangeGf` maps `Gf E m` into `Gf E' m`), renumbered: `ρ`
 carries `galoisGf τ` to `locMap τ hs`, keeps characteristic polynomials, and sends a base change to
 `r` followed by the inclusion of the completion at `w`. -/
-private lemma isMatchingPairAbove_proIwahori
+lemma isMatchingPairAbove_proIwahori
     (h_unique : ∀ u' : FinPlace E', FinPlace.below E u' = u.below E ↔ u' = u)
     (hμ_loc : ∀ x : (LocField (FinPlace.below E u))ˣ, μ (locIdele (u.below E) x) = 1)
     (hw : (u.below E).IsSplit) {τ : Gal(E'/E)} (hτ : τ ≠ 1) (hs : u.comap τ = u)
@@ -735,7 +766,7 @@ lemma isLocalMatching_proIwahori
 representation of `GL_N` over the completion of a number field at `o`, and `s`, `t` elements of
 `New.dominantTorus`. On vectors `x` fixed by `New.proIwahori`, applying the operator of the double
 coset of `t` and then that of `s` is applying that of `s * t`. -/
-private lemma heckeFun_iwahoriDoubleCoset_mul {F : Type} [Field F] [NumberField F] {o : FinPlace F}
+lemma heckeFun_iwahoriDoubleCoset_mul {F : Type} [Field F] [NumberField F] {o : FinPlace F}
     {N : ℕ} (ρ : Rep ℂ (GL (Fin N) (LocField o))) [IsSmoothRep ρ.ρ] {s t : Fin N → (LocField o)ˣ}
     (hs : s ∈ dominantTorus) (ht : t ∈ dominantTorus) (x : ρ)
     (hx : x ∈ levelSpace ρ.ρ proIwahori) :

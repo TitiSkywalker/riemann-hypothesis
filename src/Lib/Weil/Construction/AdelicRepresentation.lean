@@ -1,6 +1,52 @@
-import Lib.Adelic.Unitary.RationalPoints
-import Lib.Weil.Construction.FiniteCocycle
-import Lib.Weil.Fock.Basic
+module
+
+public import Lib.Weil.Fock.Basic
+public import Lib.Adelic.Unitary.RationalPoints
+public import Lib.Weil.Construction.FiniteCocycle
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Batteries.Tactic.Congr
+public import Batteries.Tactic.Init
+public import Init.BinderNameHint
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Module.Basic
+public import Init.Grind.Norm
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Analysis.LocallyConvex.Barrelled
+public import Mathlib.Data.Finset.Functor
+
+@[expose] public section
 
 /-!
 # The adelic Weil representation on 𝒮(V) and its theta functional
@@ -643,7 +689,7 @@ end IsRatInvariant
 
 /-- For u in the model, the partial sums of the functionals `f ↦ ⟨u, ρ (V.vecAtPoint γ) f⟩` over
 finite sets of γ ∈ E^n converge pointwise to the full series. -/
-private lemma tendsto_sum_modelInner_heisenbergOp (V : Space E n s)
+lemma tendsto_sum_modelInner_heisenbergOp (V : Space E n s)
     (u : Model (adelicHeisenberg E s)) :
     Filter.Tendsto
       (fun (S : Finset (n → E)) (f : Model (adelicHeisenberg E s)) ↦
@@ -656,19 +702,19 @@ private lemma tendsto_sum_modelInner_heisenbergOp (V : Space E n s)
 
 /-- For u in the model, the bounded functional `f ↦ ∑' γ, ⟨u, ρ (V.vecAtPoint γ) f⟩`, a sum over the
 rational vectors γ ∈ E^n. -/
-private noncomputable def ratSum (V : Space E n s) (u : Model (adelicHeisenberg E s)) :
+noncomputable def ratSum (V : Space E n s) (u : Model (adelicHeisenberg E s)) :
     Model (adelicHeisenberg E s) →L[ℂ] ℂ :=
   continuousLinearMapOfTendsto
     (fun S : Finset (n → E) ↦ ∑ γ ∈ S, modelInner u ∘L heisenbergOp (V.vecAtPoint γ))
     (tendsto_sum_modelInner_heisenbergOp V u)
 
-private lemma ratSum_apply (V : Space E n s) (u f : Model (adelicHeisenberg E s)) :
+lemma ratSum_apply (V : Space E n s) (u f : Model (adelicHeisenberg E s)) :
     V.ratSum u f = ∑' γ : n → E, modelInner u (heisenbergOp (V.vecAtPoint γ) f) :=
   rfl
 
 /-- The functional `V.ratSum u` is rationally invariant: translating by a rational vector
 reindexes the series, and the factors of β are `1` on rational vectors. -/
-private lemma isRatInvariant_ratSum (V : Space E n s) (u : Model (adelicHeisenberg E s)) :
+lemma isRatInvariant_ratSum (V : Space E n s) (u : Model (adelicHeisenberg E s)) :
     V.IsRatInvariant (V.ratSum u) := by
   rintro _ ⟨γ, rfl⟩ f
   simpa [ratSum_apply, beta_vecAtPoint_eq_one, Rep.mul] using

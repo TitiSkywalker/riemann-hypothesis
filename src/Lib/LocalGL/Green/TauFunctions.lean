@@ -1,4 +1,61 @@
-import Lib.LocalGL.Green.CuspidalFunctions
+module
+
+public import Lib.LocalGL.Green.CuspidalFunctions
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Classes.RatCast
+public import Batteries.Data.Nat.Basic
+public import Batteries.Logic
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Nat.Simproc
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Prod
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Ring.Int
+public import Init.MetaTypes
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Init.TacticsExtra
+public import Lean.Meta.Tactic.NormCast
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.NumberTheory.MulChar.Duality
+public import Mathlib.NumberTheory.MulChar.Lemmas
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+public import Mathlib.Tactic.GRewrite.Elab
+public import Mathlib.Tactic.Monotonicity.Lemmas
+public import Mathlib.Tactic.Qify
+public import Mathlib.Tactic.Zify
+
+@[expose] public section
 
 /-!
 # Green's characters of GL_n over a finite field: θ_x, τ_P, labels and their degrees
@@ -310,7 +367,7 @@ noncomputable def charName : MulChar k ℂ ≃* kˣ :=
       exact h_inj.bijective_of_nat_card_le (card_eq_card_units_of_hasEnoughRootsOfUnity k ℂ).le))
 
 /-- The inverse of `charName T` sends a unit `a` to the restriction of θ_a to `k`. -/
-private lemma charName_symm_apply (a : kˣ) (y : k) :
+lemma charName_symm_apply (a : kˣ) (y : k) :
     (charName T).symm a y = thetaChar T (Nat.card k) (algebraMap k K a) (algebraMap k K y) :=
   rfl
 
@@ -454,7 +511,7 @@ lemma greenTau_eq (hP : Irreducible P) (h0 : P.coeff 0 ≠ 0) {x : K} (hx : P.ae
 open scoped Classical in
 /-- Orthogonality of the multiplicative characters of a finite field `L`: the mean over `Lˣ` of
 `conj χ · ξ` is `1` if `χ = ξ` and `0` otherwise. -/
-private lemma finMean_conj_mul_eq_ite {L : Type*} [Field L] [Finite L] (χ ξ : MulChar L ℂ) :
+lemma finMean_conj_mul_eq_ite {L : Type*} [Field L] [Finite L] (χ ξ : MulChar L ℂ) :
     finMean (fun z : Lˣ ↦ conj (χ z) * ξ z) = if χ = ξ then 1 else 0 := by
   -- the sum over `Lˣ` of the character `χ⁻¹ ξ` is `|Lˣ|` if it is trivial and `0` otherwise
   have h_fintype : Fintype Lˣ := Fintype.ofFinite Lˣ
@@ -467,7 +524,7 @@ private lemma finMean_conj_mul_eq_ite {L : Type*} [Field L] [Finite L] (χ ξ : 
 /-- Let `L` be a finite extension of `k` with an embedding `φ` into `K`, and `q = |k|`. The roots in
 `K` of the characteristic polynomial of multiplication by `u` on `L` are the conjugates
 `φ(u) ^ q ^ i`, `i < [L : k]`. -/
-private lemma aroots_charpoly_mulLeft {L : Type*} [Field L] [Finite L] [Algebra k L]
+lemma aroots_charpoly_mulLeft {L : Type*} [Field L] [Finite L] [Algebra k L]
     [FiniteDimensional k L] (φ : L →ₐ[k] K) (u : L) :
     (mulLeft k u).charpoly.aroots K =
       Multiset.map (fun i : ℕ ↦ φ u ^ Nat.card k ^ i) (Multiset.range (finrank k L)) := by
@@ -483,7 +540,7 @@ open scoped Classical in
 /-- Let `x` be a root of a monic irreducible `P` and let `S` be monic irreducible. Then `x` is a
 root of `S`, and then a simple one, exactly when `P = S`: its multiplicity among the roots of `S`
 in `K` is `1` if `P = S` and `0` otherwise. -/
-private lemma count_aroots_eq_ite {S : k[X]} (hP : Irreducible P) (hm : P.Monic) {x : K}
+lemma count_aroots_eq_ite {S : k[X]} (hP : Irreducible P) (hm : P.Monic) {x : K}
     (hx : P.aeval x = 0) (hS : Irreducible S) (hSm : S.Monic) :
     (count x (S.aroots K) : ℂ) = if P = S then 1 else 0 := by
   have h_nodup : (S.aroots K).Nodup := nodup_roots (PerfectField.separable_of_irreducible hS).map
@@ -672,18 +729,18 @@ lemma _root_.sub_mul_pow_mul_prod_le_mul_prod {q : ℝ} (hq : 1 < q) (m : ℕ) :
 
 variable (k) in
 /-- The power basis of `k` over itself with generator `1`. -/
-private def powerBasisOne : PowerBasis k k := ⟨1, 1, .singleton (Fin 1) k, by simp⟩
+def powerBasisOne : PowerBasis k k := ⟨1, 1, .singleton (Fin 1) k, by simp⟩
 
 variable (k) in
 open Classical in
 /-- The indicator function of the classes of identity maps, in every dimension: for a class `c`,
 `c.out.2` is a chosen endomorphism in it. -/
-private def identityIndicator : Hall k := fun c : SimClass k ↦ if ∀ x, c.out.2 x = x then 1 else 0
+def identityIndicator : Hall k := fun c : SimClass k ↦ if ∀ x, c.out.2 x = x then 1 else 0
 
 /-- The pointwise product `mulMoebius` with `moebius` of Green's cuspidal function
 `greenCuspidal k η` at the identity of `Fin d → k`, times `q ^ d - 1` with `q = |k|`, is `η 1` times
 the order of `GL_d(k)`. This is `mulMoebius_greenCuspidal_lsmul` at the generator `1`. -/
-private lemma mulMoebius_greenCuspidal_one_mul (d : ℕ) [NeZero d] (η : K → ℂ) :
+lemma mulMoebius_greenCuspidal_one_mul (d : ℕ) [NeZero d] (η : K → ℂ) :
     (greenCuspidal k η).mulMoebius (simClassOf (1 : End k (Fin d → k))) * (Nat.card k ^ d - 1) =
       η 1 * Nat.card (End k (Fin d → k))ˣ := by
   have h := mulMoebius_greenCuspidal_lsmul (V := Fin d → k) (powerBasisOne k) η
@@ -694,7 +751,7 @@ omit [IsFaithfulMulChar K T] in
 /-- Let `δ` be the indicator function of the identity classes and `q = |k|`. Pairing with
 `δ.mulMoebius`, a factor `τ_P` of degree `d = deg P` in front of `F` multiplies the pairing by
 `(-1) ^ d / (q ^ d - 1)`. -/
-private lemma rankInner_greenTau_mul_mulMoebius (P : Polynomial k) (hP : Irreducible P) (m : ℕ)
+lemma rankInner_greenTau_mul_mulMoebius (P : Polynomial k) (hP : Irreducible P) (m : ℕ)
     (F : Hall k) :
     rankInner (P.natDegree + m) (greenTau T P * F) (identityIndicator k).mulMoebius *
         (Nat.card k ^ P.natDegree - 1 : ℕ) =
@@ -727,7 +784,7 @@ private lemma rankInner_greenTau_mul_mulMoebius (P : Polynomial k) (hP : Irreduc
 /-- Let `c` be a label of degree `r`, `q = |k|` and `δ` the indicator function of the identity
 classes. There is a natural number `B ≤ q ^ r` such that the pairing of `labelChar T c` with
 `δ.mulMoebius` in rank `r`, times `B`, is `(-1) ^ r`. -/
-private lemma exists_le_rankInner_labelChar_mul_eq (hc : IsLabel r c) :
+lemma exists_le_rankInner_labelChar_mul_eq (hc : IsLabel r c) :
     ∃ B ≤ Nat.card k ^ r,
       rankInner r (labelChar T c) (identityIndicator k).mulMoebius * B = (-1) ^ r := by
   classical

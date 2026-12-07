@@ -1,4 +1,67 @@
-import New.Reduction.Data.AdmissibleData
+module
+
+public import New.Reduction.Data.AdmissibleData
+public import Aesop.BuiltinRules
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Bool
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.Int.Pow
+public import Init.Data.List.Basic
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.Nat.Simproc
+public import Init.Data.NeZero
+public import Init.Data.OfScientific.Basic
+public import Init.Data.Order.Classes
+public import Init.Data.Order.Lemmas
+public import Init.Data.RArray
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.AC
+public import Init.Grind.Cases
+public import Init.Grind.Config
+public import Init.Grind.Lemmas
+public import Init.Grind.Module.Basic
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ordered.Linarith
+public import Init.Grind.Ordered.Ring
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Ring.OfScientific
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Ring.Int
+public import Init.Notation
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lib.Adelic.Adeles.Basic
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Data.Finset.Slice
+public import Mathlib.Data.Rat.Cast.OfScientific
+
+@[expose] public section
 
 /-!
 # Logarithmic bounds for the sizes of the data
@@ -387,28 +450,39 @@ section
 
 -- The default proof of `l < l'` first clears all hypotheses but `D`, which keeps `grind` fast.
 variable [D.HasLogUpper F l] [D.HasLogLower G l'] [D.HasLogUpper A l] [D.HasLogLower B l']
-  (h_exp : l < l' := by
+
+include D
+/-- If `|F| ≤ exp l`, `exp l' ≤ G` and `l < l'`, then `F < G`. -/
+protected lemma lt_of_hasLogBound (h_exp : l < l' := by
     clear_aux_decl
     clear * - D
     repeat clear ‹_›
-    grind (splits := 99) [D.scale_inequalities])
-
-include D h_exp
-/-- If `|F| ≤ exp l`, `exp l' ≤ G` and `l < l'`, then `F < G`. -/
-protected lemma lt_of_hasLogBound : F < G :=
+    grind (splits := 99) [D.scale_inequalities]) : F < G :=
   calc F ≤ |F| := le_abs_self F
     _ ≤ exp l := D.hasLogUpper_iff.1 inferInstance
     _ < exp l' := exp_lt_exp.2 h_exp
     _ ≤ G := D.hasLogLower_iff.1 inferInstance
 
 /-- If `|F| ≤ exp l`, `exp l' ≤ G` and `l < l'`, then `F ≤ G`. -/
-protected lemma le_of_hasLogBound : F ≤ G := (D.lt_of_hasLogBound h_exp).le
+protected lemma le_of_hasLogBound (h_exp : l < l' := by
+    clear_aux_decl
+    clear * - D
+    repeat clear ‹_›
+    grind (splits := 99) [D.scale_inequalities]) : F ≤ G := (D.lt_of_hasLogBound h_exp).le
 
 /-- If natural numbers `A`, `B` satisfy `A ≤ exp l`, `exp l' ≤ B` and `l < l'`, then `A < B`. -/
-lemma nat_lt_of_hasLogBound : A < B := cast_lt.mp (D.lt_of_hasLogBound h_exp)
+lemma nat_lt_of_hasLogBound (h_exp : l < l' := by
+    clear_aux_decl
+    clear * - D
+    repeat clear ‹_›
+    grind (splits := 99) [D.scale_inequalities]) : A < B := cast_lt.mp (D.lt_of_hasLogBound h_exp)
 
 /-- If natural numbers `A`, `B` satisfy `A ≤ exp l`, `exp l' ≤ B` and `l < l'`, then `A ≤ B`. -/
-lemma nat_le_of_hasLogBound : A ≤ B := (D.nat_lt_of_hasLogBound h_exp).le
+lemma nat_le_of_hasLogBound (h_exp : l < l' := by
+    clear_aux_decl
+    clear * - D
+    repeat clear ‹_›
+    grind (splits := 99) [D.scale_inequalities]) : A ≤ B := (D.nat_lt_of_hasLogBound h_exp).le
 
 end
 

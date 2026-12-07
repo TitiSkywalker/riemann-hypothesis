@@ -1,9 +1,53 @@
-import Lib.ClassField.Global.CMSplittingCharacters
-import Lib.ClassField.Global.Chebotarev
-import Lib.ClassField.Global.ExistenceTheorem
-import Lib.GaloisRep.BaseChange.CommutingHeckeFamilies
-import Lib.General.NumberTheory.CMFields
-import Lib.General.NumberTheory.FrobeniusOrbits
+module
+
+public import Lib.General.NumberTheory.FrobeniusOrbits
+public import Lib.General.NumberTheory.CMFields
+public import Lib.GaloisRep.BaseChange.CommutingHeckeFamilies
+public import Lib.ClassField.Global.CMSplittingCharacters
+public import Lib.ClassField.Global.Chebotarev
+public import Lib.ClassField.Global.ExistenceTheorem
+public import Aesop.BuiltinRules
+public import Aesop.Main
+public import Batteries.Tactic.Init
+public import Init.BinderNameHint
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.DivMod.Basic
+public import Init.Data.Int.Linear
+public import Init.Data.Int.Order
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Coprime
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.NeZero
+public import Init.Data.Order.Classes
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Grunwald's theorem in prime degree and CM steps with prescribed local behaviour
@@ -82,7 +126,7 @@ variable {E : Type} [Field E] [NumberField E] [Algebra E Ω]
 /-- Let `p` be prime, `x ∈ Eˣ` not the `p`-th power of an element of `Eˣ`, and `r ∈ Ω` a `p`-th root
 of `x`. Then some element of the absolute Galois group of `E` that fixes the `p`-th roots of unity
 (it lies in the kernel of the cyclotomic character `New.cyclotomicCharMod Ω p`) moves `r`. -/
-private lemma exists_mem_ker_cyclotomicCharMod_smul_ne_of_forall_pow_ne {p : ℕ} [Fact p.Prime]
+lemma exists_mem_ker_cyclotomicCharMod_smul_ne_of_forall_pow_ne {p : ℕ} [Fact p.Prime]
     {x : Eˣ} (hx : ∀ z : Eˣ, z ^ p ≠ x) {r : Ω} (hr : r ^ p = algebraMap E Ω x) :
     ∃ g : Gal(Ω/E), g ∈ (cyclotomicCharMod Ω p).ker ∧ g • r ≠ r := by
   -- Otherwise `r` lies in the field `E(μ_p)` fixed by the kernel, whose degree over `E` is prime
@@ -112,7 +156,7 @@ generate all finite ideles, and let `U` be an open subgroup of the finite ideles
 `p`-th powers of the ideles that are units outside `T`. If `ψ` is trivial on the principal ideles
 in `U`, then some continuous character `χ` of the absolute Galois group, killed by `p`, has
 `χ ∘ Art = ψ` on `U`. -/
-private lemma exists_nsmul_eq_zero_abelianLift_artinMap_eq_of_apply_principalIdele_eq_one
+lemma exists_nsmul_eq_zero_abelianLift_artinMap_eq_of_apply_principalIdele_eq_one
     [IsTotallyComplex E] {p : ℕ} (ψ : (𝔸f E)ˣ →* Multiplicative QZ) (hψ_open : ψ.ker.IsOpen)
     (hψ_pow : ∀ a : (𝔸f E)ˣ, ψ a ^ p = 1) {T : Set (FinPlace E)}
     (h_sup : principalIdele.range ⊔ idelesUnitOff T = ⊤) {U : Subgroup (𝔸f E)ˣ}
@@ -160,7 +204,7 @@ private lemma exists_nsmul_eq_zero_abelianLift_artinMap_eq_of_apply_principalIde
 omit [Algebra E Ω] in
 /-- The idele `New.locIdele u x`, with single component `x` at `u`, is a unit outside `T` if `u ∈ T`
 or if `x` is a local unit (`v x = 1`). -/
-private lemma locIdele_mem_idelesUnitOff_of_mem_or_v_eq_one {T : Set (FinPlace E)} {u : FinPlace E}
+lemma locIdele_mem_idelesUnitOff_of_mem_or_v_eq_one {T : Set (FinPlace E)} {u : FinPlace E}
     {x : (LocField u)ˣ} (hu : u ∈ T ∨ v x.val = 1) : locIdele u x ∈ idelesUnitOff T := by
   rcases hu with hu_T | hx_unit
   · refine mem_idelesUnitOff.mpr fun w hw ↦ ?_
@@ -279,7 +323,7 @@ noncomputable abbrev QZChar.ideleChar : (𝔸f E)ˣ →* ℂˣ :=
   expUnit.comp ((abelianLift χ).comp (artinMap Gal(Ω/E)))
 
 /-- The value of `New.QZChar.symmetrise χ` at `g` is `χ g + χ (gᶜ)`. -/
-private lemma QZChar.symmetrise_val_apply (g : Gal(Ω/E)) :
+lemma QZChar.symmetrise_val_apply (g : Gal(Ω/E)) :
     (symmetrise χ).val g = χ.val g + χ.val (conjGal g) := rfl
 
 /-- On the Artin symbol of an idele `a`, the symmetrised character `New.QZChar.symmetrise χ` takes
@@ -395,7 +439,7 @@ lemma QZChar.not_dvd_differentIdeal_stepField {u : FinPlace (stepField χ)}
 /-- Suppose that `New.QZChar.stepField χ` has degree `p` over `E` and that `New.QZChar.symmetrise χ`
 kills the inertia groups at the places above `p`. Then the trace from the integers of
 `New.QZChar.stepField χ` to the integers of `E` is onto. -/
-private lemma range_intTrace_stepField_eq_top {p : ℕ} (h_rank : Module.finrank E (stepField χ) = p)
+lemma range_intTrace_stepField_eq_top {p : ℕ} (h_rank : Module.finrank E (stepField χ) = p)
     (h_unram : ∀ {A : ClosurePlace} {u : FinPlace E}, IsPlaceOver A u → ↑p ∈ u.asIdeal →
       inertiaGroup Gal(Ω/E) A ≤ ker (symmetrise χ)) :
     (intTrace (𝓞 E) (𝓞 (stepField χ))).range = ⊤ := by
@@ -782,7 +826,7 @@ proof of `New.GaloisRep.exists_isStepOfLocalChar`, for a character `χ` of `E_w�
 and a number `p`: `ν` is killed by `p`; under the local Artin map at `w` it is trivial and
 `symmetrise ν` is `χ`; and it kills the local units at every finite place that is fixed by
 complex conjugation or lies above `p`. -/
-private structure New.GaloisRep.IsGrunwaldChar {E : Type} [Field E] [EmbeddedNumberField E]
+structure New.GaloisRep.IsGrunwaldChar {E : Type} [Field E] [EmbeddedNumberField E]
     [CMType E] (w : FinPlace E) (χ : (LocField w)ˣ →* Multiplicative QZ) (p : ℕ)
     (ν : QZChar Gal(Ω/E)) : Prop where
   /-- The character `ν` is killed by `p`. -/
@@ -801,7 +845,7 @@ private structure New.GaloisRep.IsGrunwaldChar {E : Type} [Field E] [EmbeddedNum
 killed by `p` that kills the `(w.q - 1)`-th powers of units (`E` also satisfies
 `New.HasPrimitiveRoot5040`). Then some Galois character of `E` has the local behaviour of
 `New.GaloisRep.IsGrunwaldChar`. -/
-private lemma New.GaloisRep.exists_isGrunwaldChar {E : Type} [Field E] [EmbeddedNumberField E]
+lemma New.GaloisRep.exists_isGrunwaldChar {E : Type} [Field E] [EmbeddedNumberField E]
     [CMType E] [HasPrimitiveRoot5040 E] {w : FinPlace E} {p : ℕ} (hw : w.IsSplit) (hp : p.Prime)
     (χ : (LocField w)ˣ →* Multiplicative QZ) (hχ_pow : ∀ x : (LocField w)ˣ, χ x ^ p = 1)
     (h_tame : ∀ x : (LocField w)ˣ, v x.val = 1 → χ (x ^ (w.q - 1)) = 1) :

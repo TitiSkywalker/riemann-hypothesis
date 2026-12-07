@@ -1,9 +1,64 @@
-import Lib.DiscreteSeries.Character.WeylCharacterFormula
-import Lib.GLn.SchurModule.SchurNorm
-import Lib.Shimura.TraceFormula.DefiniteTrace
-import Lib.Shimura.TraceFormula.MarkedDefiniteSums
-import Lib.Shimura.TraceFormula.TestFunction
-import Lib.Shimura.Transfer.Lefschetz
+module
+
+public import Lib.Shimura.TraceFormula.TestFunction
+public import Lib.DiscreteSeries.Character.WeylCharacterFormula
+public import Lib.Shimura.TraceFormula.DefiniteTrace
+public import Lib.Shimura.TraceFormula.MarkedDefiniteSums
+public import Lib.Shimura.Transfer.Lefschetz
+public import Lib.GLn.SchurModule.SchurNorm
+public import Aesop.BuiltinRules
+public import Batteries.Data.Fin.Lemmas
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Int.Linear
+public import Init.Data.Int.OfNat
+public import Init.Data.Int.Order
+public import Init.Data.List.Basic
+public import Init.Data.List.OfFn
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Div.Basic
+public import Init.Data.Nat.Lemmas
+public import Init.Data.NeZero
+public import Init.Data.RArray
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Ext
+public import Init.Grind.Homo.Fin
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Order
+public import Init.Grind.Ordered.Int
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.GrindInstances.Ring.Int
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.Omega.Coeffs
+public import Init.Omega.Constraint
+public import Init.Omega.Int
+public import Init.Omega.LinearCombo
+public import Init.Omega.Logic
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.SizeOf
+public import Init.Tactics
+public import Std.Tactic.BVDecide.Normalize.Prop
+public import Mathlib.Tactic.ClearExcept
+
+@[expose] public section
 
 /-!
 # Coefficient systems from weights and the degrees where Hecke eigensystems occur
@@ -474,7 +529,7 @@ lemma New.Variety.pair_star_eq_univ {d₀ : ℕ} [Fact (d₀ % 4 = 3)] (s₀ : Q
     ({star s₀, s₀} : Finset (QuadField d₀ →+* ℂ)) = univ := by
   exact eq_univ_of_card _ (by simp [Embeddings.card, finrank_eq_two])
 
-private lemma New.Variety.eq_star_or_eq {d₀ : ℕ} [Fact (d₀ % 4 = 3)] (s s₀ : QuadField d₀ →+* ℂ) :
+lemma New.Variety.eq_star_or_eq {d₀ : ℕ} [Fact (d₀ % 4 = 3)] (s s₀ : QuadField d₀ →+* ℂ) :
     s = star s₀ ∨ s = s₀ := by
   classical
   simpa [← pair_star_eq_univ s₀] using mem_univ s
@@ -616,7 +671,7 @@ open scoped Classical in
 `mul_trace_weylRep_eq_prod_rootCoeffEval`: the `m`-th power of the norm of `det y` times the trace
 of `weylRep κ.1 κ.2` at the family that is `Φ v y⁻¹` where `p v` holds and the transpose of the
 conjugate of `y` elsewhere. -/
-private lemma New.Variety.trace_twistedWeylRep_inv {E : Type} [Field E] [CMType E] {a : ℕ}
+lemma New.Variety.trace_twistedWeylRep_inv {E : Type} [Field E] [CMType E] {a : ℕ}
     (κ : Weight E) (p : InfinitePlace E → Prop) (m : ℕ) (y : GL (Fin a) E) :
     (twistedWeylRep κ p m y⁻¹).trace ℂ (WeylIndex (Fin a) κ.1 → ℂ) =
       (∏ σ : E →+* ℂ, σ y.val.det) ^ m *

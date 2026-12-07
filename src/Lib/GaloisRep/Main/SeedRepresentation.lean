@@ -1,11 +1,56 @@
-import Lib.ClassField.Avatar.HeckeBaseChange
-import Lib.GaloisRep.KillingPolynomials
-import Lib.GaloisRep.Main.CuspidalTypes
-import Lib.Shimura.Eigenspace
-import Lib.Shimura.IntegralModel.PELDataExistence
-import Lib.Shimura.IntegralModel.TowerExistence
-import Lib.Shimura.ThetaModuli.UniversalFamily
-import Lib.Shimura.Transfer.WeightOccurs
+module
+
+public import Lib.GaloisRep.KillingPolynomials
+public import Lib.Shimura.IntegralModel.PELDataExistence
+public import Lib.GaloisRep.Main.CuspidalTypes
+public import Lib.ClassField.Avatar.HeckeBaseChange
+public import Lib.Shimura.Eigenspace
+public import Lib.Shimura.IntegralModel.TowerExistence
+public import Lib.Shimura.ThetaModuli.UniversalFamily
+public import Lib.Shimura.Transfer.WeightOccurs
+public import Aesop.BuiltinRules
+public import Batteries.Classes.RatCast
+public import Batteries.Tactic.Init
+public import Init.BinderPredicates
+public import Init.ByCases
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Fin.Basic
+public import Init.Data.Function
+public import Init.Data.Int.Basic
+public import Init.Data.List.Basic
+public import Init.Data.List.Lemmas
+public import Init.Data.List.Notation
+public import Init.Data.List.OfFn
+public import Init.Data.Nat.Basic
+public import Init.Data.NeZero
+public import Init.Data.Order.Lemmas
+public import Init.Data.Rat.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Config
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Norm
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.Meta
+public import Init.Meta.Defs
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.PropLemmas
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Std.Data.DTreeMap.Internal.Balancing
+public import Std.Data.DTreeMap.Internal.Operations
+public import Std.Tactic.BVDecide.Normalize.Prop
+
+@[expose] public section
 
 /-!
 # Seed representations: odd rank, a cuspidal type and free jumps
@@ -45,7 +90,7 @@ Known; see `Lib.GaloisRep.Main.OddRank` for sources.
 open NumberField Matrix New Variety Period IsLocalization RingHom Subgroup Gf
 
 /-- `conjAtSplit w g` is the inverse transpose of the unitary element `ofSplitPlace w g`. -/
-private lemma New.GaloisRep.invTransposeGL_ofSplitPlace_eq_conjAtSplit {E : Type} [Field E]
+lemma New.GaloisRep.invTransposeGL_ofSplitPlace_eq_conjAtSplit {E : Type} [Field E]
     [CMBase E] {n : Type} [Fintype n] [DecidableEq n] {w : SplitFinPlace E}
     (g : GL n (LocField (w : FinPlace E))) :
     invTransposeGL (ofSplitPlace w.prop g).val = conjAtSplit w g :=
@@ -56,7 +101,7 @@ of `toFinGL y₀ * invTransposeGL u₀` and of `x` agree, and let `𝔑 ∉ star
 Then for some `c` at `w` and all `y : GL n E` and `g` at `w`, the cosets of
 `toFinGL (y * y₀) * invTransposeGL (u₀ * ofSplitPlace w (c * g))` and of
 `toFinGL y * (x * conjAtSplit w g)` agree. -/
-private lemma New.GaloisRep.exists_forall_mk_eq_mk_mul_conjAtSplit {E : Type} [Field E] [CMBase E]
+lemma New.GaloisRep.exists_forall_mk_eq_mk_mul_conjAtSplit {E : Type} [Field E] [CMBase E]
     {n : Type} [Fintype n] [DecidableEq n] [Nonempty n] {𝔑 : 𝓞 E} {y₀ : GL n E} {u₀ : Gf E n}
     {x : GL n (𝔸f E)}
     (h_coset : (⟦toFinGL y₀ * invTransposeGL u₀.val⟧ : GL n (𝔸f E) ⧸ levelGU n 𝔑) = ⟦x⟧)
@@ -243,7 +288,7 @@ diagonal matrices, `P w`, monic of degree `a`, kills `r` along `mostFrobenii E`,
 good at the place of `ε` with the free jumps `e i` of `κ` among its jumps, then `r` has rank `a` and
 characteristic polynomials `P w` along `mostFrobenii E`: near `1` the cocharacter of the frame lies
 in the Zariski closure of the image of `r`, and `card_eq_and_charpoly_eq` applies. -/
-private lemma New.GaloisRep.card_eq_and_eventually_charpoly_eq_of_hasNoSmallRelations {ℓ : ℕ}
+lemma New.GaloisRep.card_eq_and_eventually_charpoly_eq_of_hasNoSmallRelations {ℓ : ℕ}
     {E : Type} {a b : ℕ} [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E]
     [NeZero a] (κ : Weight E) {P : FinPlace E → Polynomial (PadicAlgCl ℓ)} (r : GalRep ℓ E (Fin b))
     (hr : Continuous r)
@@ -276,7 +321,7 @@ private lemma New.GaloisRep.card_eq_and_eventually_charpoly_eq_of_hasNoSmallRela
       convert Multiset.count_ne_zero.mpr (he_jumps i)
       ext x
       simp [chart]
-      rfl -- `chart.e` is `ε` by definition
+      all_goals rfl -- `chart.e` is `ε` by definition
     rw [hk (e i), Multiset.count_ne_zero] at h_jump_ne
     simpa using h_jump_ne
   -- Near `1` the entries of `T⁻¹ * r g` are twisted translates of the entries of `T⁻¹`.
@@ -433,7 +478,7 @@ open Classical in
 the conjugate of the place of `QuadField d` below `u` is neither the place below `w₀` nor the
 place below `w'`. The seed construction takes a level that lies exactly in these places and in the
 places that contain an integer `N`. -/
-private noncomputable def New.GaloisRep.levelPlaces {E : Type} [Field E] [NumberField E]
+noncomputable def New.GaloisRep.levelPlaces {E : Type} [Field E] [NumberField E]
     [IsCMField E] (d : ℕ) [HasQuadSubfield d E] (S : Finset (FinPlace E)) (w₀ w₁ w' : FinPlace E) :
     Finset (FinPlace E) :=
   insert w₁ {u ∈ S ∪ S.image star |
@@ -446,7 +491,7 @@ of the place below `u` is neither the place below `w₀` nor the place below `w'
 places below `w₀` and `w'` are split and not conjugate to each other, since the place below `w₀`
 contains `ℓ` (as `v`, the place of `ε`, does), hence so does its conjugate, and then `hw'`
 applies. -/
-private lemma New.GaloisRep.mem_or_star_mem_insert_filter_of_isSplitPrimeToDisc {ℓ : ℕ} {E : Type}
+lemma New.GaloisRep.mem_or_star_mem_insert_filter_of_isSplitPrimeToDisc {ℓ : ℕ} {E : Type}
     {d : ℕ} [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E]
     [HasQuadSubfield d E] {S : Finset (FinPlace E)} {w₀ w₁ v w' : FinPlace E}
     (hw₀_split : IsSplitPrimeToDisc (w₀.below (QuadField d)))
@@ -467,7 +512,7 @@ private lemma New.GaloisRep.mem_or_star_mem_insert_filter_of_isSplitPrimeToDisc 
 weight `κ` on the unitary group, and let `ξ y` be the action of `ȳ` in weight `κ` for unitary `y`
 (`hξ`). Then every rational unitary `y` acts on `f` by left translation by
 `embFin (entryConj y)`, whose inverse transpose is `toFinGL y`. -/
-private lemma New.GaloisRep.exists_apply_mul_eq_of_mem_unitary {E : Type} [Field E] [CMType E]
+lemma New.GaloisRep.exists_apply_mul_eq_of_mem_unitary {E : Type} [Field E] [CMType E]
     {a : ℕ} {κ : Weight E} {f : Gf E (Fin a) → WeylIndex (Fin a) κ.1 → ℂ}
     (hf : f ∈ (stdSpace E (Fin a)).forms κ)
     {ξ : Representation ℂ (GL (Fin a) E) (WeylIndex (Fin a) κ.1 → ℂ)}
@@ -486,7 +531,7 @@ private lemma New.GaloisRep.exists_apply_mul_eq_of_mem_unitary {E : Type} [Field
 to the embedding given by `ε`, if `𝔑 ∈ w₀` and `v`, the place of `ε`, lies over the same place of
 `QuadField d` as `w₀`. Otherwise `s` restricts to its conjugate, and `w₀` would lie above the
 conjugate of the place below `w`, which a safe place forbids. -/
-private lemma New.GaloisRep.comp_algebraMap_eq_of_isSafe {ℓ : ℕ} {E : Type} {d : ℕ} [ThePrime ℓ]
+lemma New.GaloisRep.comp_algebraMap_eq_of_isSafe {ℓ : ℕ} {E : Type} {d : ℕ} [ThePrime ℓ]
     [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasQuadSubfield d E]
     [HasPrimitiveRoot5040 E] {𝔑 : 𝓞 E} {w w₀ v : FinPlace E} (hw : IsSafe 𝔑 w)
     (h𝔑_w₀ : 𝔑 ∈ w₀.asIdeal)
@@ -511,7 +556,7 @@ integers each occurring in weight `ν + 1` for `θ`, some continuous representat
 embedding `algebraMap E ℂ`, with no condition at the other embeddings, and the Hecke polynomial of
 `ιℓ ∘ θ w` kills its geometric Frobenius elements. The model lives over the localisation at the
 integers that lie in no safe place. -/
-private lemma New.GaloisRep.exists_padicRep_of_pel {ℓ : ℕ} {E : Type} {d : ℕ}
+lemma New.GaloisRep.exists_padicRep_of_pel {ℓ : ℕ} {E : Type} {d : ℕ}
     [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMBase E] [EmbeddedNumberField E] [HasQuadSubfield d E]
     [HasPrimitiveRoot5040 E] {D : PEL E} [NeZero D.rank] (h_neat : IsNeat (Fin D.rank) D.level)
     (hD_β : D.β = algebraMap (𝓞 (QuadField d)) (𝓞 E) (QuadField.betaK d))
@@ -550,7 +595,7 @@ places containing `N` and those of `levelPlaces d S w₀ w₁ w'`, `N` is prime 
 `IsSplitPrimeToDisc`, `v` and `star v` lie outside `S` with `v` over the place below `w₀`, and `w'`
 lies over that place too if `ℓ ∈ w'`, then `v`, and `w'` if `w'` and `star w'` lie outside `S`, are
 safe, `𝔑 ∉ star w₀`, and `𝔑` lies in `w₁` but not in `star w₁`. -/
-private lemma New.GaloisRep.isSafe_and_mem_of_mem_iff {ℓ : ℕ} {E : Type} {d : ℕ}
+lemma New.GaloisRep.isSafe_and_mem_of_mem_iff {ℓ : ℕ} {E : Type} {d : ℕ}
     [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasQuadSubfield d E]
     [HasPrimitiveRoot5040 E] {S : Finset (FinPlace E)} {w₀ w₁ v w' : FinPlace E} {N : ℕ+} {𝔑 : 𝓞 E}
     (h𝔑_mem : ∀ w : FinPlace E,
@@ -576,7 +621,7 @@ open Classical in
 `IsSplitPrimeToDisc`, neither that place nor its conjugate lies below `w₁` or below a place of `S`,
 and it is prime to `N`; here `𝔑` lies exactly in the places that contain `N` and in those of
 `levelPlaces d S w₀ w₁ w'`. -/
-private lemma New.GaloisRep.isSafe_of_notMem_image_below {ℓ : ℕ} {E : Type} {d : ℕ}
+lemma New.GaloisRep.isSafe_of_notMem_image_below {ℓ : ℕ} {E : Type} {d : ℕ}
     [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasQuadSubfield d E]
     [HasPrimitiveRoot5040 E] {S : Finset (FinPlace E)} {w₀ w₁ w' u : FinPlace E} {N : ℕ+} {𝔑 : 𝓞 E}
     (h𝔑_mem : ∀ w : FinPlace E,
@@ -595,7 +640,7 @@ open Classical in
 `𝔑` lies in `w₀`. Here `𝔑` lies exactly in the places that contain `N` and in those of
 `levelPlaces d S w₀ w₁ w'`, each place of `insert w₁ S` or its conjugate lies in that set
 (`h_cover`), `w₀ ∈ S`, and `𝔑` is prime to the conjugate of `w₀`. -/
-private lemma New.GaloisRep.mem_and_notMem_of_isSafe {ℓ : ℕ} {E : Type} {d : ℕ}
+lemma New.GaloisRep.mem_and_notMem_of_isSafe {ℓ : ℕ} {E : Type} {d : ℕ}
     [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasQuadSubfield d E]
     [HasPrimitiveRoot5040 E] {S : Finset (FinPlace E)} {w₀ w₁ w' : FinPlace E} {N : ℕ+} {𝔑 : 𝓞 E}
     (h𝔑_mem : ∀ w : FinPlace E,
@@ -611,7 +656,7 @@ the integral points trivial at `S ∋ w₀`, and each place of `insert w₁ S` o
 `levelPlaces d S w₀ w₁ w'`, then some multiple `𝔑` of `N` lies exactly in the places containing `N`
 and those of that set, and each `u` whose inverse transpose lies in `levelGU (Fin a) 𝔑` fixes `f`,
 is `≡ 1` modulo `w₀` and lies in `proIwahori` at `w₁`. -/
-private lemma New.GaloisRep.exists_levelGU_le_rightStabilizer {ℓ : ℕ} {E : Type} {d : ℕ}
+lemma New.GaloisRep.exists_levelGU_le_rightStabilizer {ℓ : ℕ} {E : Type} {d : ℕ}
     [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E] [HasQuadSubfield d E]
     [HasPrimitiveRoot5040 E] {a : ℕ} {W : Type} {f : Gf E (Fin a) → W → ℂ}
     (hf_open : IsOpen ((rightStabilizer f : Subgroup (Gf E (Fin a))) : Set (Gf E (Fin a))))
@@ -637,7 +682,7 @@ private lemma New.GaloisRep.exists_levelGU_le_rightStabilizer {ℓ : ℕ} {E : T
 `t w j` of `f` (`ht_eig`) times `ω` of the inverse of `uniformizerNorm w ^ j`: the linear maps `L`,
 with `L w hw f = ψ`, carry the local Hecke operator over from `f` (`hL`), and the central scalar
 acts through `ω` (`hψ_cen`). -/
-private lemma New.GaloisRep.asAlgebraHom_heckeSum_eq_smul {E : Type} {d : ℕ} [Field E] [CMBase E]
+lemma New.GaloisRep.asAlgebraHom_heckeSum_eq_smul {E : Type} {d : ℕ} [Field E] [CMBase E]
     [EmbeddedNumberField E] [HasQuadSubfield d E] {n W : Type} [Fintype n] [DecidableEq n]
     [AddCommGroup W] [Module ℂ W] {𝔑 : 𝓞 E} {f : Gf E n → W}
     {ξ : Representation ℂ (GL n E) W} {ψ : GL n (𝔸f E) → W}
@@ -679,7 +724,7 @@ private lemma New.GaloisRep.asAlgebraHom_heckeSum_eq_smul {E : Type} {d : ℕ} [
 Frobenius data along `mostFrobenii E`, at `v`, and at `w'` if `w'` and its conjugate are outside
 `S`: the jumps of `κ` at `τ₀` occur among its jumps, with no condition at the other embeddings, and
 `ιℓ (P w)` kills its Frobenius elements. -/
-private lemma New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding {ℓ : ℕ} {E : Type}
+lemma New.GaloisRep.exists_padicRep_of_cuspidal_type_at_embedding {ℓ : ℕ} {E : Type}
     {a d : ℕ} [ThePrime ℓ] [PadicIso ℓ] [Field E] [CMType E] [EmbeddedNumberField E]
     [HasQuadSubfield d E] [HasPrimitiveRoot5040 E]
     (ha : Odd a) {κ : Weight E} {f : Gf E (Fin a) → WeylIndex (Fin a) κ.1 → ℂ}

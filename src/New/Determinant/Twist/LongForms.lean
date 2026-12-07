@@ -1,8 +1,58 @@
-import New.Congruences.FitTwistsExist
-import New.Determinant.AuxiliaryForms.SpanningForms
-import New.OneLift.LiftVolumeHeight
-import New.Reduction.IntegralTargetForms
-import New.UpperBound.Size.ArchimedeanSize
+module
+
+public import New.UpperBound.Size.ArchimedeanSize
+public import New.Determinant.AuxiliaryForms.SpanningForms
+public import New.Reduction.IntegralTargetForms
+public import New.Congruences.FitTwistsExist
+public import New.OneLift.LiftVolumeHeight
+public import Aesop.BuiltinRules
+public import Batteries.Logic
+public import Init.Classical
+public import Init.Coe
+public import Init.Core
+public import Init.Data.Cast
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Lemmas
+public import Init.Data.Nat.Basic
+public import Init.Data.Nat.Coprime
+public import Init.Data.NeZero
+public import Init.Data.OfScientific.Basic
+public import Init.Data.RArray
+public import Init.Data.Sum.Basic
+public import Init.Data.Zero
+public import Init.Ext
+public import Init.Grind.Cases
+public import Init.Grind.Config
+public import Init.Grind.Ext
+public import Init.Grind.Lemmas
+public import Init.Grind.Ordered.Linarith
+public import Init.Grind.Ring.Basic
+public import Init.Grind.Ring.CommSolver
+public import Init.Grind.Ring.Field
+public import Init.Grind.Ring.OfScientific
+public import Init.Grind.Tactics
+public import Init.Grind.Util
+public import Init.MetaTypes
+public import Init.Notation
+public import Init.NotationExtra
+public import Init.Prelude
+public import Init.SimpLemmas
+public import Init.Tactics
+public import Lean.Meta.Tactic.NormCast
+public import Lib.Adelic.Adeles.Basic
+public import Lib.Adelic.AutomorphicForms.Basic
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
+public import Lib.Adelic.Unitary.Defs
+public import Lib.GLn.SchurModule.Basic
+public import Lib.GLn.SchurModule.GramMatrix
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.Groups.BesselGroups
+public import Lib.General.LinearAlgebra.GramDeterminant
+public import Lib.General.NumberTheory.ImaginaryQuadraticField
+public import Lib.Speed
+
+@[expose] public section
 
 /-!
 # Theorem C: integral forms are long

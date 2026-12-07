@@ -1,4 +1,14 @@
-import Lib.Base
+module
+
+public import Lib.Base
+public import Aesop.BuiltinRules
+public import Init.Core
+public import Init.Grind.Tactics
+public import Init.Notation
+public import Init.Prelude
+public import Init.Tactics
+
+@[expose] public section
 
 /-!
 # The index of a product of subgroups is the product of the indices
