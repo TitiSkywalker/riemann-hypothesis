@@ -350,6 +350,9 @@ public import Mathlib.Topology.UniformSpace.Defs
 public import Mathlib.Topology.UniformSpace.Pi
 public import Mathlib.Util.Notation3
 
+
+local instance _root_.instShortcutLocallyCompactSpaceMaxCompactClosed96caed_New_Determinant_Exchange_ConeImage (E : Type) [Field E] [New.CMType E] [New.WeilData E] (r' : Type) [Fintype r'] [DecidableEq r'] {t' : r' → ℤˣ} : LocallyCompactSpace ↥(New.maxCompact E t') := inferInstance
+
 @[expose] public section
 
 /-!

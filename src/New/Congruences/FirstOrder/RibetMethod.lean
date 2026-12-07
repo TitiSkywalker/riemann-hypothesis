@@ -23,6 +23,13 @@ public import Init.Tactics
 import Lib.General.LinearAlgebra.Eigenvalues
 public import Lib.Speed
 
+
+universe u_2 u_3 u_4 u_5 u_6 in
+local instance _root_.instShortcutAddHomClassMatrixClosedca803d_New_Congruences_FirstOrder_RibetMethod (Y : Type u_2) (σ : Type u_3) (G : Type u_4) (L : Type u_5) (R : Type u_6) [Fintype.{u_3} σ] [DecidableEq.{u_3 + 1} σ] [Group.{u_4} G] [CommRing.{u_5} L] [CommRing.{u_6} R] [Algebra.{u_6, u_5} R L] {S : Subalgebra.{u_6, max u_2 u_5} R (Y → L)} : AddHomClass.{max (max (max u_2 u_5) u_3) u_4 u_2 u_5, max u_4 u_2 u_5, max (max u_2 u_5) u_3}
+  (AlgHom.{max u_2 u_5, max u_4 u_2 u_5, max (max u_2 u_5) u_3} (↥S) (MonoidAlgebra.{max u_2 u_5, u_4} (↥S) G)
+    (Matrix.{u_3, u_3, max u_2 u_5} σ σ (Y → L)))
+  (MonoidAlgebra.{max u_2 u_5, u_4} (↥S) G) (Matrix.{u_3, u_3, max u_2 u_5} σ σ (Y → L)) := inferInstance
+
 @[expose] public section
 
 /-!
@@ -296,6 +303,10 @@ lemma Selmer.exists_ribet_polynomial [Nonempty σ] (ρ : Λ →ₐ[R] Matrix σ 
       rw [map_mul ρ ρ₁, map_mul ρ z₀, hz₀_eq, Algebra.algebraMap_eq_smul_one, smul_mul_assoc,
         one_mul, mul_smul_comm, ← map_mul ρ ρ₁ (aeval ρ₀ P)]
     rw [h_prod, trace_smul, Algebra.smul_def]
+
+
+universe u_2 u_4 u_5 u_6 in
+noncomputable local instance _root_.instShortcutAlgebraMonoidAlgebraClosed9498d_New_Congruences_FirstOrder_RibetMethod (Y : Type u_2) (G : Type u_4) (L : Type u_5) (R : Type u_6) [Group G] [CommRing L] [CommRing R] [Algebra R L] {S : Subalgebra R (Y → L)} : Algebra (↥S) (↥S)[G] := inferInstance
 
 /-- Let `u x` (`x : Y`) be representations of `O[G]` such that the coefficients of the
 characteristic polynomials of the group elements, as functions `Y → L` of `x`, lie in the subalgebra

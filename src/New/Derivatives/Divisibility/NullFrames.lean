@@ -32,6 +32,9 @@ import Lib.General.Algebra.AdicCompletion
 public import Lib.General.Algebra.SeriesCongruences
 public import Lib.Speed
 
+
+local instance _root_.New.instShortcutNormOneClassValRingCp_New_Derivatives_Divisibility_NullFrames (p : ℕ) [Fact (Nat.Prime p)] : NormOneClass ↥(New.valRingCp p) := inferInstance
+
 @[expose] public section
 
 /-!

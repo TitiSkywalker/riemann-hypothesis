@@ -108,6 +108,9 @@ variable {p : ℕ} [ThePrime p]
   (hf : ∀ i : κ, ∀ᶠ g : Γ in F, ∀ x : T', f i (ρ' g x) = τ i g (f i x))
   (hi : ∀ x : T', (∀ i : κ, f i x = 0) → x = 0)
 
+
+local instance _root_.New.Period.instShortcutSMulCommClassBmax_Lib_PadicHodge_Crystalline_Regularity {p : ℕ} [New.ThePrime p] : SMulCommClass (New.Gp p) ℤ_[p] New.Period.Bmax := inferInstance
+
 /-- Let `x i` (`i : ι`) be elements of `Bmax ⊗ T` fixed along the filter `F` for the representation
 `ρ` of `Γ` on `T`, and let `a : ι →₀ Bmax`. Then along `F` the group acts on `∑ a i • x i` through
 the coefficients: `g` sends it to `∑ (toGp g • a i) • x i`. -/

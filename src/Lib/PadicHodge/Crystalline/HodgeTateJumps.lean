@@ -363,6 +363,9 @@ variable {p : ℕ} [ThePrime p]
   [Algebra.IsAlgebraic ℤ_[p] R] [OverGp Γ p] {ρ : Representation R Γ T}
   {ι : Type*} [Fintype ι] [DecidableEq ι] (e : Basis ι R T)
 
+
+local instance _root_.instShortcutCoeTMatrixCloseda8fcf7_Lib_PadicHodge_Crystalline_HodgeTateJumps {p : ℕ} [New.ThePrime p] (ι : Type*) [Fintype ι] [DecidableEq ι] {P : GL ι ℂ_[p]} : CoeT (GL ι ℂ_[p]) P (Matrix ι ι ℂ_[p]) := inferInstance
+
 /-- The rows of the inverse of an invertible Hodge–Tate frame `P` satisfy
 `P⁻¹ N = diag (χ(g) ^ (-k i)) · g(P⁻¹)`. -/
 lemma inv_mul_apply_of_isHodgeTateFrame {N : Matrix ι ι ℂ_[p]} {k : ι → ℤ} {g : Gp p}

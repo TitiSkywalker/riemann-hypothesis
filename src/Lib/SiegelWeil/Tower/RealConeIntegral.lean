@@ -94,6 +94,9 @@ def coneIntegrand (β : Bool) (z : ℝ) (v : PairFock E s' t')
       (ideleAbs (realIdele p.2) ^ z : ℝ)) •
     lineTermReal A X β p.2 (realPairWeil (targetWeight n' μ) 0 (1, (p.1 : G E t').1) v)
 
+
+local instance _root_.instShortcutLocallyCompactSpaceMaxCompactClosed96caed_Lib_SiegelWeil_Tower_RealConeIntegral (E : Type) [Field E] [New.CMType E] [New.WeilData E] (r' : Type) [Fintype r'] [DecidableEq r'] {t' : r' → ℤˣ} : LocallyCompactSpace ↥(New.maxCompact E t') := inferInstance
+
 /-- The cone integral: the real Tate integral of `v`, with exponent `z`, over the cone of the
 isotropic vectors `k⁻¹ x a`, where `x` spans the isotropic line `X.k` of `V'`, `k` runs over the
 maximal compact subgroup of `U(V')` and `a` over the archimedean ideles `(E ⊗ ℝ)ˣ`. -/

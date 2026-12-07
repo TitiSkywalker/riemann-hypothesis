@@ -81,6 +81,9 @@ public import Std.Tactic.BVDecide.Normalize.Prop
 public import Mathlib.Data.Finset.Functor
 public import Mathlib.MeasureTheory.Measure.Haar.DistribChar
 
+
+noncomputable local instance _root_.instShortcutStarLocProdClosedd2c449_New_Spanning_MainTerm_FillingLevel (E : Type) [Field E] [New.CMType E] {T : Finset (New.FinPlace E)} [T.StarStable] : Star (New.LocProd T) := inferInstance
+
 @[expose] public section
 
 /-!

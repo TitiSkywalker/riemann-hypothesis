@@ -58,6 +58,9 @@ public import Std.Tactic.BVDecide.Normalize.Prop
 public import Mathlib.Algebra.GroupWithZero.Torsion
 public import Mathlib.Algebra.Order.Monoid.Unbundled.Units
 
+
+local instance _root_.New.instShortcutFaithfulSMulQuadField_Lib_CM_ChowlaSelberg (d : ℕ) : FaithfulSMul.{0, 0} (NumberField.RingOfIntegers.{0} ↥(New.QuadField d)) ↥(New.QuadField d) := inferInstance
+
 @[expose] public section
 
 /-!

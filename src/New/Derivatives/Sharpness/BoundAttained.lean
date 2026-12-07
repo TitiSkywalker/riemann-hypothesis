@@ -68,6 +68,9 @@ public import Std.Data.DTreeMap.Internal.Balancing
 public import Std.Data.DTreeMap.Internal.Operations
 public import Std.Tactic.BVDecide.Normalize.Prop
 
+
+local instance _root_.New.Parameters.instShortcutFaithfulSMulK_New_Derivatives_Sharpness_BoundAttained (P : New.Parameters) : FaithfulSMul.{0, 0} (NumberField.RingOfIntegers.{0} ↥P.K) ↥P.K := inferInstance
+
 @[expose] public section
 
 /-!

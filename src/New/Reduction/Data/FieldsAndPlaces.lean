@@ -535,6 +535,9 @@ lemma algHom_eq_of_mk_eq {φ ψ : P.E s →ₐ[P.K] ℂ}
       simpa using RingHom.congr_fun h_conj (algebraMap P.K (P.E s) x)
     exact absurd h_real (IsTotallyComplex.complexEmbedding_not_isReal _)
 
+
+local instance _root_.instShortcutIsTorsionFreeComplexClosedac4442_New_Reduction_Data_FieldsAndPlaces (P : New.Parameters) : Module.IsTorsionFree ↥P.K ℂ := inferInstance
+
 /-- The infinite places of E form a commutative group. The law is transported from Gal(E/K) along
 the bijection that sends g to the place of a fixed embedding of E over K composed with g. -/
 instance : CommGroup (P.Φ s) :=

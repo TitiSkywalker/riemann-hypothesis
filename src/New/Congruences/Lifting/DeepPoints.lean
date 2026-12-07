@@ -63,6 +63,280 @@ public import Lib.PadicHodge.PeriodRings.Ainf
 public import Lib.Speed
 public import Std.Tactic.BVDecide.Normalize.Prop
 
+
+local instance _root_.instShortcutSMulProdClosed97e67b_New_Congruences_Lifting_DeepPoints {p : ℕ} [i1 : New.ThePrime p] [i2 : New.Period.GroupOverGp p] [i3 : New.Lift.KummerChart i2] {O : New.Lift.KummerChart.Coeffs} {S : New.Lift.KummerChart.PairingSide O} : SMul.{0, 0}
+  (@LinearMap.{0, 0, 0, 0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+    (@CommSemiring.toSemiring.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+      (@CommRing.toCommSemiring.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+        (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)))
+    (@CommSemiring.toSemiring.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+      (@CommRing.toCommSemiring.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+        (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)))
+    (@RingHom.id.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+      (@Semiring.toNonAssocSemiring.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+        (@CommSemiring.toSemiring.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+          (@CommRing.toCommSemiring.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+            (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)))))
+    (Prod.{0, 0}
+      (@New.Lift.GalLattice.Carrier p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+        (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+        (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+          (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+        (@New.Period.GroupOverGp.group p ⋯ i2)
+        (@New.Lift.KummerChart.JumpLattice.toGalLattice p i1 i2 i3 O
+          (@New.Lift.KummerChart.PairingSide.kerLattice p i1 i2 i3 O S)))
+      (@New.Lift.GalLattice.Carrier p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+        (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+        (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+          (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+        (@New.Period.GroupOverGp.group p ⋯ i2) (@New.Lift.KummerChart.PairingSide.paramLattice p i1 i2 i3 O S)))
+    (Prod.{0, 0}
+      (@New.Lift.GalLattice.Carrier p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+        (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+        (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+          (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+        (@New.Period.GroupOverGp.group p ⋯ i2)
+        (@New.Lift.KummerChart.JumpLattice.toGalLattice p i1 i2 i3 O
+          (@New.Lift.KummerChart.PairingSide.kerLattice p i1 i2 i3 O S)))
+      (@New.Lift.GalLattice.Carrier p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+        (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+        (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+          (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+        (@New.Period.GroupOverGp.group p ⋯ i2) (@New.Lift.KummerChart.PairingSide.paramLattice p i1 i2 i3 O S)))
+    (@Prod.instAddCommMonoid.{0, 0}
+      (@New.Lift.GalLattice.Carrier p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+        (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+        (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+          (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+        (@New.Period.GroupOverGp.group p ⋯ i2)
+        (@New.Lift.KummerChart.JumpLattice.toGalLattice p i1 i2 i3 O
+          (@New.Lift.KummerChart.PairingSide.kerLattice p i1 i2 i3 O S)))
+      (@New.Lift.GalLattice.Carrier p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+        (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+        (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+          (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+        (@New.Period.GroupOverGp.group p ⋯ i2) (@New.Lift.KummerChart.PairingSide.paramLattice p i1 i2 i3 O S))
+      (@AddCommGroup.toAddCommMonoid.{0}
+        (@New.Lift.GalLattice.Carrier p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+          (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+            (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+            (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+          (@New.Period.GroupOverGp.group p ⋯ i2)
+          (@New.Lift.KummerChart.JumpLattice.toGalLattice p i1 i2 i3 O
+            (@New.Lift.KummerChart.PairingSide.kerLattice p i1 i2 i3 O S)))
+        (@New.Lift.GalLattice.addCommGroup p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+          (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+            (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+            (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+          (@New.Period.GroupOverGp.group p ⋯ i2)
+          (@New.Lift.KummerChart.JumpLattice.toGalLattice p i1 i2 i3 O
+            (@New.Lift.KummerChart.PairingSide.kerLattice p i1 i2 i3 O S))))
+      (@AddCommGroup.toAddCommMonoid.{0}
+        (@New.Lift.GalLattice.Carrier p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+          (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+            (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+            (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+          (@New.Period.GroupOverGp.group p ⋯ i2) (@New.Lift.KummerChart.PairingSide.paramLattice p i1 i2 i3 O S))
+        (@New.Lift.GalLattice.addCommGroup p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+          (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+            (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+            (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+          (@New.Period.GroupOverGp.group p ⋯ i2) (@New.Lift.KummerChart.PairingSide.paramLattice p i1 i2 i3 O S))))
+    (@Prod.instAddCommMonoid.{0, 0}
+      (@New.Lift.GalLattice.Carrier p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+        (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+        (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+          (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+        (@New.Period.GroupOverGp.group p ⋯ i2)
+        (@New.Lift.KummerChart.JumpLattice.toGalLattice p i1 i2 i3 O
+          (@New.Lift.KummerChart.PairingSide.kerLattice p i1 i2 i3 O S)))
+      (@New.Lift.GalLattice.Carrier p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+        (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+        (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+          (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+        (@New.Period.GroupOverGp.group p ⋯ i2) (@New.Lift.KummerChart.PairingSide.paramLattice p i1 i2 i3 O S))
+      (@AddCommGroup.toAddCommMonoid.{0}
+        (@New.Lift.GalLattice.Carrier p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+          (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+            (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+            (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+          (@New.Period.GroupOverGp.group p ⋯ i2)
+          (@New.Lift.KummerChart.JumpLattice.toGalLattice p i1 i2 i3 O
+            (@New.Lift.KummerChart.PairingSide.kerLattice p i1 i2 i3 O S)))
+        (@New.Lift.GalLattice.addCommGroup p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+          (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+            (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+            (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+          (@New.Period.GroupOverGp.group p ⋯ i2)
+          (@New.Lift.KummerChart.JumpLattice.toGalLattice p i1 i2 i3 O
+            (@New.Lift.KummerChart.PairingSide.kerLattice p i1 i2 i3 O S))))
+      (@AddCommGroup.toAddCommMonoid.{0}
+        (@New.Lift.GalLattice.Carrier p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+          (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+            (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+            (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+          (@New.Period.GroupOverGp.group p ⋯ i2) (@New.Lift.KummerChart.PairingSide.paramLattice p i1 i2 i3 O S))
+        (@New.Lift.GalLattice.addCommGroup p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+          (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+            (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+            (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+          (@New.Period.GroupOverGp.group p ⋯ i2) (@New.Lift.KummerChart.PairingSide.paramLattice p i1 i2 i3 O S))))
+    (@Prod.instModule.{0, 0, 0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+      (@New.Lift.GalLattice.Carrier p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+        (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+        (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+          (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+        (@New.Period.GroupOverGp.group p ⋯ i2)
+        (@New.Lift.KummerChart.JumpLattice.toGalLattice p i1 i2 i3 O
+          (@New.Lift.KummerChart.PairingSide.kerLattice p i1 i2 i3 O S)))
+      (@New.Lift.GalLattice.Carrier p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+        (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+        (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+          (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+        (@New.Period.GroupOverGp.group p ⋯ i2) (@New.Lift.KummerChart.PairingSide.paramLattice p i1 i2 i3 O S))
+      (@CommSemiring.toSemiring.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+        (@CommRing.toCommSemiring.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+          (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)))
+      (@AddCommGroup.toAddCommMonoid.{0}
+        (@New.Lift.GalLattice.Carrier p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+          (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+            (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+            (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+          (@New.Period.GroupOverGp.group p ⋯ i2)
+          (@New.Lift.KummerChart.JumpLattice.toGalLattice p i1 i2 i3 O
+            (@New.Lift.KummerChart.PairingSide.kerLattice p i1 i2 i3 O S)))
+        (@New.Lift.GalLattice.addCommGroup p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+          (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+            (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+            (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+          (@New.Period.GroupOverGp.group p ⋯ i2)
+          (@New.Lift.KummerChart.JumpLattice.toGalLattice p i1 i2 i3 O
+            (@New.Lift.KummerChart.PairingSide.kerLattice p i1 i2 i3 O S))))
+      (@AddCommGroup.toAddCommMonoid.{0}
+        (@New.Lift.GalLattice.Carrier p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+          (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+            (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+            (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+          (@New.Period.GroupOverGp.group p ⋯ i2) (@New.Lift.KummerChart.PairingSide.paramLattice p i1 i2 i3 O S))
+        (@New.Lift.GalLattice.addCommGroup p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+          (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+            (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+            (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+          (@New.Period.GroupOverGp.group p ⋯ i2) (@New.Lift.KummerChart.PairingSide.paramLattice p i1 i2 i3 O S)))
+      (@New.Lift.GalLattice.moduleO p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+        (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+        (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+          (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+        (@New.Period.GroupOverGp.group p ⋯ i2)
+        (@New.Lift.KummerChart.JumpLattice.toGalLattice p i1 i2 i3 O
+          (@New.Lift.KummerChart.PairingSide.kerLattice p i1 i2 i3 O S)))
+      (@New.Lift.GalLattice.moduleO p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+        (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+        (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+          (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+        (@New.Period.GroupOverGp.group p ⋯ i2) (@New.Lift.KummerChart.PairingSide.paramLattice p i1 i2 i3 O S)))
+    (@Prod.instModule.{0, 0, 0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+      (@New.Lift.GalLattice.Carrier p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+        (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+        (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+          (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+        (@New.Period.GroupOverGp.group p ⋯ i2)
+        (@New.Lift.KummerChart.JumpLattice.toGalLattice p i1 i2 i3 O
+          (@New.Lift.KummerChart.PairingSide.kerLattice p i1 i2 i3 O S)))
+      (@New.Lift.GalLattice.Carrier p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+        (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+        (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+          (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+        (@New.Period.GroupOverGp.group p ⋯ i2) (@New.Lift.KummerChart.PairingSide.paramLattice p i1 i2 i3 O S))
+      (@CommSemiring.toSemiring.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+        (@CommRing.toCommSemiring.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+          (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)))
+      (@AddCommGroup.toAddCommMonoid.{0}
+        (@New.Lift.GalLattice.Carrier p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+          (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+            (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+            (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+          (@New.Period.GroupOverGp.group p ⋯ i2)
+          (@New.Lift.KummerChart.JumpLattice.toGalLattice p i1 i2 i3 O
+            (@New.Lift.KummerChart.PairingSide.kerLattice p i1 i2 i3 O S)))
+        (@New.Lift.GalLattice.addCommGroup p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+          (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+            (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+            (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+          (@New.Period.GroupOverGp.group p ⋯ i2)
+          (@New.Lift.KummerChart.JumpLattice.toGalLattice p i1 i2 i3 O
+            (@New.Lift.KummerChart.PairingSide.kerLattice p i1 i2 i3 O S))))
+      (@AddCommGroup.toAddCommMonoid.{0}
+        (@New.Lift.GalLattice.Carrier p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+          (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+            (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+            (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+          (@New.Period.GroupOverGp.group p ⋯ i2) (@New.Lift.KummerChart.PairingSide.paramLattice p i1 i2 i3 O S))
+        (@New.Lift.GalLattice.addCommGroup p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+          (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+            (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+            (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+          (@New.Period.GroupOverGp.group p ⋯ i2) (@New.Lift.KummerChart.PairingSide.paramLattice p i1 i2 i3 O S)))
+      (@New.Lift.GalLattice.moduleO p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+        (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+        (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+          (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+        (@New.Period.GroupOverGp.group p ⋯ i2)
+        (@New.Lift.KummerChart.JumpLattice.toGalLattice p i1 i2 i3 O
+          (@New.Lift.KummerChart.PairingSide.kerLattice p i1 i2 i3 O S)))
+      (@New.Lift.GalLattice.moduleO p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O)
+        (@New.Period.GroupOverGp.G p ⋯ i2) (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+        (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+          (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+          (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+        (@New.Period.GroupOverGp.group p ⋯ i2) (@New.Lift.KummerChart.PairingSide.paramLattice p i1 i2 i3 O S))))
+  (Prod.{0, 0}
+    (@New.Lift.GalLattice.Carrier p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) (@New.Period.GroupOverGp.G p ⋯ i2)
+      (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+      (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+        (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+        (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+      (@New.Period.GroupOverGp.group p ⋯ i2)
+      (@New.Lift.KummerChart.JumpLattice.toGalLattice p i1 i2 i3 O
+        (@New.Lift.KummerChart.PairingSide.kerLattice p i1 i2 i3 O S)))
+    (@New.Lift.GalLattice.Carrier p i1 (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) (@New.Period.GroupOverGp.G p ⋯ i2)
+      (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+      (@New.PadicIntegerRing.toAlgebra.{0} (@New.Lift.KummerChart.Coeffs.O p i1 i2 i3 O) p ⋯
+        (@New.Lift.KummerChart.Coeffs.commRing p i1 i2 i3 O)
+        (@New.Lift.KummerChart.Coeffs.padicIntegerRing p i1 i2 i3 O))
+      (@New.Period.GroupOverGp.group p ⋯ i2) (@New.Lift.KummerChart.PairingSide.paramLattice p i1 i2 i3 O S))) := inferInstance
+
 @[expose] public section
 
 /-!
