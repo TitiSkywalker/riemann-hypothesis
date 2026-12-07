@@ -1,16 +1,15 @@
 # Treant performance run: how this tree was optimized
 
-> Treant is an optimizer for Lean projects. This fork holds its result on this project, one stage per branch (`treant/01`…`treant/12`), starting from `686902ae1d`, the 806-file version before the community's clean-up. Every number is instructions retired by Lean's own elaboration, measured module by module, so it does not depend on machine load.
+> Treant is an optimizer for Lean projects. This fork holds its result on this project, one stage per branch (`treant/01`…`treant/09`), starting from `686902ae1d`, the 806-file version before the community's clean-up. Every number is instructions retired by Lean's own elaboration, measured module by module, so it does not depend on machine load.
 
 ## Result
 
-**The optimized tree needs 5.74% fewer instructions and 46.0% less aggregated RSS to elaborate than `686902ae1d`, with the same root statements and base axioms; the disk usage drops by 13.3%.**
+**The optimized tree needs 5.94% fewer instructions and 44.5% less aggregated RSS to elaborate than `686902ae1d`, with the same root statements and base axioms; the build disk drops by 13.3%.**
 
 | tree | instructions | peak RSS mean | peak RSS p99 | peak RSS max | build disk |
 |---|---|---|---|---|---|
-| `686902ae1d` (base) | 84.58T | 6.81 GiB | 7.67 GiB | 9.54 GiB | 7.64 GB |
-| performance line without `module` conversion (09) | 82.61T (−2.33%) | 6.78 GiB (−0.4%) | 7.55 GiB (−1.6%) | 9.57 GiB (+0.3%) | 7.64 GB (0.0%) |
-| **final (`treant/12-imports`)** | **79.72T (−5.74%)** | **3.68 GiB (−46.0%)** | **4.22 GiB (−45.0%)** | **7.71 GiB (−19.2%)** | **6.63 GB (−13.3%)** |
+| `686902ae1d` (base) | 84.57T | 6.87 GiB | 7.69 GiB | 9.63 GiB | 7.54 GB |
+| **final (`treant/09-instances`)** | **79.55T (−5.94%)** | **3.81 GiB (−44.5%)** | **4.36 GiB (−43.3%)** | **7.75 GiB (−19.5%)** | **6.54 GB (−13.3%)** |
 
 Peak RSS is the largest peak resident set of a single module; aggregated RSS is the sum of every module's peak, each compiled alone. Import loading falls 17.49% and elaboration 4.45%. The memory drop is the `module` conversion: an ordinary file that imports Mathlib also loads Mathlib's private parts (3.45 GiB); a `module` file loads only the public ones (1.69 GiB).
 
@@ -18,24 +17,22 @@ Peak RSS is the largest peak resident set of a single module; aggregated RSS is 
 
 ## What was optimized
 
-Ten operations, in the order they ran. Instructions are that step's own share of the whole-project cost.
+Nine operations, in the order they ran. Instructions are that step's own share of the whole-project cost.
 
 | operation | what it does | edits | instructions | peak RSS mean | peak RSS p99 | peak RSS max | build disk |
 |---|---|---|---|---|---|---|---|
-| dead_modules | deletes modules no kept file reaches | 0 modules | 84.58T (0) | — | — | — | — |
-| dead_commands | deletes inert commands (`#check`, …) | 1 command | 84.58T (0) | — | — | — | — |
-| dead_theorems | deletes theorems and definitions nothing kept reaches | 356 declarations in 155 files | 84.04T (−0.64%) | — | — | — | — |
-| merge | folds thin wrapper modules into what they wrap | 2 of 3 wrappers | 84.01T (−0.03%) | — | — | — | — |
-| speedup_trials | drops `simp` arguments that do not change the goal, `simpa` → term, `grind` → `tauto`, `nlinarith` → `linarith`, kept only if the file gets measurably cheaper | 1,259 edits in 522 files | 82.79T (−1.46%) | — | — | — | — |
-| imports | gives each file the exact set of imported modules it uses | 372 edits in 88 files | 82.78T (−0.01%) | — | — | — | — |
-| dead_modules (second pass) | deletes what the import edits orphaned | 1 module | 82.77T (−0.01%) | — | — | — | — |
-| instances | adds shortcut instances for slow, repeated typeclass searches | 2 shortcuts | 82.73T (−0.05%) | — | — | — | — |
-| kernel | re-proves a slowly checked `rfl` as `by ext <;> rfl` | 1 proof | 82.59T (−0.17%) | — | 7.55 GiB (−1.6%) | 9.57 GiB (+0.3%) | 7.64 GB (0.0%) |
-| modularize | turns `Lib` and `New` into `module` files, repairing the proofs the module system breaks | 798 files, 50 repairs | 79.71T (−3.49%) | 3.68 GiB (−46.0%) | 4.22 GiB (−45.0%) | 7.71 GiB (−19.2%) | 6.63 GB (−13.2%) |
-| merge (second pass) | folds what the conversion left thin | 1 wrapper | 79.71T (−0.01%) | 3.68 GiB (−46.0%) | 4.22 GiB (−45.0%) | 7.71 GiB (−19.2%) | 6.63 GB (−13.2%) |
-| imports (second pass) | re-plans over `module` files, where imports can also be private | 4,187 edits in 173 files | 79.71T (−0.0006%) | 3.68 GiB (−46.0%) | 4.22 GiB (−45.0%) | 7.71 GiB (−19.2%) | 6.63 GB (−13.2%) |
+| dead_modules | deletes modules no kept file reaches | 0 of 804 modules | 84.56T (−0.02%) | 6.86 GiB | 7.64 GiB | 9.63 GiB | 7.10 GB |
+| dead_commands | deletes inert commands (`#check`, …) | 1 command | 84.56T (+0.00%) | 6.86 GiB | 7.72 GiB | 9.63 GiB | 7.10 GB |
+| dead_theorems | deletes theorems and definitions nothing kept reaches | 356 declarations in 155 files | 84.01T (−0.64%) | 6.86 GiB | 7.71 GiB | 9.62 GiB | 7.09 GB |
+| speedup_trials | drops `simp` arguments that do not change the goal, `simpa` → term, `nlinarith` → `linarith`, kept only if the file gets measurably cheaper | 1,403 edits in 542 files | 82.69T (−1.57%) | 6.85 GiB | 7.63 GiB | 9.62 GiB | 7.08 GB |
+| modularize | turns `Lib` and `New` into `module` files, repairing the proofs the module system breaks | 802 files, 53 repairs in 28 | 79.69T (−3.63%) | 3.82 GiB | 4.34 GiB | 7.75 GiB | 6.20 GB |
+| merge | folds thin wrapper modules into what they wrap | 1 wrapper | 79.68T (−0.01%) | 3.82 GiB | 4.35 GiB | 7.75 GiB | 6.20 GB |
+| imports | gives each file the exact set of imported modules it uses | 3,907 edits in 172 files (629 reverted) | 79.67T (−0.01%) | 3.81 GiB | 4.34 GiB | 7.75 GiB | 6.44 GB |
+| dead_modules (second pass) | deletes what the import edits orphaned | 0 of 803 modules | 79.67T (+0.00%) | 3.81 GiB | 4.34 GiB | 7.75 GiB | 6.44 GB |
+| instances | adds shortcut instances for slow, repeated typeclass searches | 12 shortcuts in 12 modules (every module traced) | 79.55T (−0.15%) | 3.81 GiB | 4.36 GiB | 7.75 GiB | 6.54 GB |
+| **whole tree, after stage 09** |  |  | **79.55T (−5.94%)** | **3.81 GiB (−44.5%)** | **4.36 GiB (−43.3%)** | **7.75 GiB (−19.5%)** | **6.54 GB (−13.3%)** |
 
-Memory and disk were measured at three checkpoints only, base, after stage 09 and final (base: peak RSS mean 6.81, p99 7.67, max 9.54 GiB, aggregated 5,439 GiB, disk 7.64 GB): the per-module runs that produced the instruction tables of stages 01–09 predate the RSS column. Measured across stages 01–09 together, aggregated RSS moved −0.36% and the build disk not at all, so the table's figures carry the memory and disk story: the drop is stage 10, where `module` files stop loading Mathlib's private parts and shrink Lake's `.setup.json` from 5.49 to 4.46 GB.
+Every stage was measured on its own rebuilt tree — instructions (full and header-only), per-module peak RSS and build disk — not only at checkpoints. The stage trees were reconstructed by reverse-applying the stage patches, each built green before measuring, and the numbers reproduce to within 0.04%. The base row's import figure reads about 0.3% high because import cost depends slightly on the tree's absolute path length and the base was built elsewhere.
 
 The two structural operations dominate: deleting unused theorems and definitions, and converting to `module` files. Once `module` files are in place, re-running `merge` and `imports` adds almost nothing.
 
