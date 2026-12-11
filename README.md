@@ -86,3 +86,7 @@ Branches `treant/01`…`treant/12`, each with its own README: what it changed, i
 The experiment artifacts (per-step patches and reports, measurement tables, configs, scripts) are under `experiments/treant-perf/`.
 
 The project's original README is [here](https://github.com/leanprover-community/riemann-hypothesis/blob/main/README.md) (the text this fork's `a18a350c3e` carried).
+
+## License
+
+This fork is licensed under the Apache License, Version 2.0 (see [LICENSE](LICENSE)), the license of the upstream project. The modifications made in this fork are Copyright 2026 Guchan Li and are released under the same license; [NOTICE](NOTICE) keeps the upstream copyright and attribution notices and describes the modifications.
