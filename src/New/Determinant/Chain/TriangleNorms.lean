@@ -54,7 +54,7 @@ variable {N T : Type}
 /-- A matrix indexed by `BlockIndex N T (j + 1) = BlockIndex N T j ⊕ T`, the union of `N` and
 `j + 1` copies of `T`, is block upper triangular for the numbering `blockNumber` of the blocks
 exactly when its upper left corner is block upper triangular and its lower left corner vanishes. -/
-lemma blockTriangular_fromBlocks_blockNumber_succ_iff {R : Type*} [Zero R] {j : ℕ}
+private lemma blockTriangular_fromBlocks_blockNumber_succ_iff {R : Type*} [Zero R] {j : ℕ}
     {A : Matrix (BlockIndex N T j) (BlockIndex N T j) R} {B : Matrix (BlockIndex N T j) T R}
     {C : Matrix T (BlockIndex N T j) R} {D : Matrix T T R} :
     (fromBlocks A B C D).BlockTriangular (blockNumber (R := N) (T := T) (j + 1)) ↔
@@ -72,7 +72,7 @@ variable (N T) [Fintype N] [Fintype T] [DecidableEq T] [DecidableEq N]
 /-- An invertible block upper triangular matrix with blocks `N` and `j + 1` copies of `T` is a
 triple: such a matrix with `j` copies of `T`, an arbitrary upper right block and an invertible last
 diagonal block. Hence the orders multiply. -/
-lemma card_parabolic_blockNumber_succ (R : Type*) [CommRing R] (j : ℕ) :
+private lemma card_parabolic_blockNumber_succ (R : Type*) [CommRing R] (j : ℕ) :
     Nat.card (parabolic (R := R) (blockNumber (R := N) (T := T) (j + 1))) =
       Nat.card (parabolic (R := R) (blockNumber (R := N) (T := T) j)) *
         (Nat.card (Matrix (BlockIndex N T j) T R) * Nat.card (GL T R)) := by
