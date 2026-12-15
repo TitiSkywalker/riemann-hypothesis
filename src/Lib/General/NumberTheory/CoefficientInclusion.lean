@@ -1,4 +1,9 @@
-import Lib.General.NumberTheory.GaussValuation
+module
+public import Lib.General.NumberTheory.GaussValuation
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Coefficient rings inside the ring of all integral elements

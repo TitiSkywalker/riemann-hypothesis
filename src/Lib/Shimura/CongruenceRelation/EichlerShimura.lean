@@ -1,4 +1,9 @@
-import Lib.Cohomology.SmoothBaseChange
+module
+public import Lib.Cohomology.SmoothBaseChange
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The congruence relation and the trivial action of inertia on ℓ-adic cohomology

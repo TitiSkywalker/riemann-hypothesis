@@ -1,5 +1,10 @@
-import Lib.SiegelWeil.Formula.LagrangianZeroTerms
-import Lib.SiegelWeil.SingularForms.UnimodularCoefficients
+module
+public import Lib.SiegelWeil.Formula.LagrangianZeroTerms
+public import Lib.SiegelWeil.SingularForms.UnimodularCoefficients
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Strong approximation and constancy of automorphic functions in equal rank

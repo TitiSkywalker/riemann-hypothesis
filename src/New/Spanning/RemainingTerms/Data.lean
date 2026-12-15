@@ -1,6 +1,11 @@
-import New.Spanning.RemainingTerms.BorderedDeterminant
-import New.Spanning.RemainingTerms.Discriminants
-import New.Spanning.RemainingTerms.OrbitSize
+module
+public import New.Spanning.RemainingTerms.BorderedDeterminant
+public import New.Spanning.RemainingTerms.Discriminants
+public import New.Spanning.RemainingTerms.OrbitSize
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The data of a term and of a pair of terms

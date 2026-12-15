@@ -1,5 +1,10 @@
-import Lib.DiscreteSeries.Holomorphic.HighestVectorExtension
-import Lib.General.LinearAlgebra.Eigenvalues
+module
+public import Lib.DiscreteSeries.Holomorphic.HighestVectorExtension
+public import Lib.General.LinearAlgebra.Eigenvalues
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # K-highest vectors, norm bounds, Casimir growth on the filtration, and analytic vectors

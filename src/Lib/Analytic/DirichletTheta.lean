@@ -1,4 +1,9 @@
-import Lib.Analytic.PolyaVinogradov
+module
+public import Lib.Analytic.PolyaVinogradov
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Theta series of Dirichlet characters, Poisson summation, and `L(s, χ)` as a Mellin transform

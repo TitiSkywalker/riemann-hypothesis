@@ -1,8 +1,13 @@
-import Lib.Cohomology.WoodsHole
-import Lib.PadicComparison.CrystallineFrobenius
-import Lib.PadicHodge.Limit.CrystallineLimit
-import Lib.Shimura.CongruenceRelation.EichlerShimura
-import Lib.Shimura.Transfer.Lefschetz
+module
+public import Lib.Cohomology.WoodsHole
+public import Lib.PadicComparison.CrystallineFrobenius
+public import Lib.PadicHodge.Limit.CrystallineLimit
+public import Lib.Shimura.CongruenceRelation.EichlerShimura
+public import Lib.Shimura.Transfer.Lefschetz
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Eigenquotients for Hecke eigensystems and the Galois representations they cut out

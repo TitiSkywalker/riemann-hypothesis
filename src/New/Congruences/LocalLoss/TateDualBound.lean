@@ -1,4 +1,9 @@
-import New.Congruences.LocalLoss.CrystallineCocycles
+module
+public import New.Congruences.LocalLoss.CrystallineCocycles
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # A bound for non-crystalline cocycles modulo `ℓ ^ m` by the Tate dual lattice

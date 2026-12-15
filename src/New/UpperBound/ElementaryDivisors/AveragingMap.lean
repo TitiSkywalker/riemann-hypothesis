@@ -1,5 +1,10 @@
-import New.UpperBound.ElementaryDivisors.Edges
-import New.UpperBound.ElementaryDivisors.FrobeniusFactors
+module
+public import New.UpperBound.ElementaryDivisors.Edges
+public import New.UpperBound.ElementaryDivisors.FrobeniusFactors
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Averaging: removing the terms of large defect in all Levi translates at once

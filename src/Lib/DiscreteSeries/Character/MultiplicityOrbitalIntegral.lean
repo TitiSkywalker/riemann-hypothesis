@@ -1,5 +1,11 @@
-import Lib.DiscreteSeries.Character.WeylCharacterFormula
-import Lib.DiscreteSeries.Rigidity.KernelFixes
+module
+public import Lib.DiscreteSeries.Character.WeylCharacterFormula
+public import Lib.DiscreteSeries.Rigidity.KernelFixes
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # K-type multiplicities of the discrete series and orbital integrals as Laurent polynomials

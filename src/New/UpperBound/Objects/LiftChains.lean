@@ -1,9 +1,14 @@
-import Lib.General.LinearAlgebra.BlockEmbeddings
-import Lib.Shimura.HeckeTower.HeckeData
-import Lib.Weil.CompactLift.ThetaKernelDefs
-import New.Reduction.Data.Sizes
-import New.UpperBound.Objects.LabelsAndIndexTypes
-import New.UpperBound.Objects.LiftLawsModuloN
+module
+public import Lib.General.LinearAlgebra.BlockEmbeddings
+public import Lib.Shimura.HeckeTower.HeckeData
+public import Lib.Weil.CompactLift.ThetaKernelDefs
+public import New.Reduction.Data.Sizes
+public import New.UpperBound.Objects.LabelsAndIndexTypes
+public import New.UpperBound.Objects.LiftLawsModuloN
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Chains of theta lifts, jointly invariant combinations, and free levels

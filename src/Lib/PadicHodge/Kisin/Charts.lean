@@ -1,4 +1,9 @@
-import Lib.PadicHodge.PeriodRings.DeRhamPeriods
+module
+public import Lib.PadicHodge.PeriodRings.DeRhamPeriods
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Power series charts Λ⟦z⟧ in A_inf: Weierstrass division and fixed elements

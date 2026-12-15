@@ -1,6 +1,11 @@
-import Lib.Cyclotomic.OddSha
-import Lib.GaloisRep.TaylorWiles
-import New.Congruences.FirstOrder.KummerMaps
+module
+public import Lib.Cyclotomic.OddSha
+public import Lib.GaloisRep.TaylorWiles
+public import New.Congruences.FirstOrder.KummerMaps
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Taylor–Wiles places in a triangle for the even classes, with prescribed Frobenii

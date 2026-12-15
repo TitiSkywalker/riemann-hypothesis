@@ -1,5 +1,10 @@
-import Lib.Adelic.AutomorphicForms.PAdicGauge
-import Lib.GaloisRep.Pseudocharacter.Pseudorepresentations
+module
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.GaloisRep.Pseudocharacter.Pseudorepresentations
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # ℓ-adic models of algebraic forms and congruences that change the weight

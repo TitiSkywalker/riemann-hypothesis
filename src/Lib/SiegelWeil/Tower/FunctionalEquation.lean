@@ -1,5 +1,10 @@
-import Lib.SiegelWeil.Tower.LargeSideConstantTerm
-import Lib.SiegelWeil.Tower.TestVector
+module
+public import Lib.SiegelWeil.Tower.LargeSideConstantTerm
+public import Lib.SiegelWeil.Tower.TestVector
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The functional equation of the `L`-function of a tamely ramified character

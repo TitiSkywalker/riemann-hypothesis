@@ -1,5 +1,10 @@
-import Lib.Adelic.Witt.WittTheorem
-import New.Appendix.DiscreteSeries.SteepParameters
+module
+public import Lib.Adelic.Witt.WittTheorem
+public import New.Appendix.DiscreteSeries.SteepParameters
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Positions of a smaller unitary group, and the two traces

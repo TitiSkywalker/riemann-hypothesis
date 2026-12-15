@@ -1,7 +1,12 @@
-import Lib.ClassField.Global.CMSplittingCharacters
-import Lib.General.LinearAlgebra.Eigenvalues
-import Lib.General.NumberTheory.CMFields
-import Lib.Shimura.HeckeTower.HeckeData
+module
+public import Lib.ClassField.Global.CMSplittingCharacters
+public import Lib.General.LinearAlgebra.Eigenvalues
+public import Lib.General.NumberTheory.CMFields
+public import Lib.Shimura.HeckeTower.HeckeData
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Types of frames with a similitude, and the permutation of orbits that changes signs

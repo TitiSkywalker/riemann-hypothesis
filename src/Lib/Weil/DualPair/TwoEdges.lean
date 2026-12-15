@@ -1,6 +1,11 @@
-import Lib.General.LinearAlgebra.TensorChains
-import Lib.Weil.CompactLift.ThetaKernelDefs
-import Lib.Weil.DualPair.Flip
+module
+public import Lib.General.LinearAlgebra.TensorChains
+public import Lib.Weil.CompactLift.ThetaKernelDefs
+public import Lib.Weil.DualPair.Flip
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Two edges V → V′ → V″ joined into one datum of the pair (V′, V⁻ ⊕ V″)

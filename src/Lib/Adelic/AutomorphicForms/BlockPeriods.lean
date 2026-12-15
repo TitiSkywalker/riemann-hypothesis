@@ -1,5 +1,10 @@
-import Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
-import Lib.GLn.Branching.IntegralMap
+module
+public import Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
+public import Lib.GLn.Branching.IntegralMap
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Periods of algebraic forms over a block subgroup as class sums via branching

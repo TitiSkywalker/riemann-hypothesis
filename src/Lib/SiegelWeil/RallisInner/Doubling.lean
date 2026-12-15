@@ -1,5 +1,10 @@
-import Lib.SiegelWeil.Formula.WeilRange
-import Lib.SiegelWeil.UnramifiedSeries.VacuumCoefficients
+module
+public import Lib.SiegelWeil.Formula.WeilRange
+public import Lib.SiegelWeil.UnramifiedSeries.VacuumCoefficients
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Doubling: clean data, the doubling identity and the inner product formula

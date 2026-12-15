@@ -1,5 +1,10 @@
-import Lib.Adelic.TraceFormula.FibreIntegral
-import Lib.General.LinearAlgebra.Eigenvalues
+module
+public import Lib.Adelic.TraceFormula.FibreIntegral
+public import Lib.General.LinearAlgebra.Eigenvalues
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Coprime factors

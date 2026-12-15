@@ -1,4 +1,9 @@
-import Lib.PadicComparison.Descent.TestCovers
+module
+public import Lib.PadicComparison.Descent.TestCovers
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Perfect algebras, étale algebras over perfect rings, and constant Laurent polynomials

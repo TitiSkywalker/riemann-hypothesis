@@ -1,4 +1,9 @@
-import Lib.Weil.DualPair.WeilAction
+module
+public import Lib.Weil.DualPair.WeilAction
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Mixed models and zero terms of a pair with one split space: Levi and radical laws

@@ -1,6 +1,12 @@
-import Lib.Adelic.Witt.WittTheorem
-import Lib.DiscreteSeries.Haar.GramPolar
-import Lib.General.Analysis.PackingAndSobolev
+module
+public import Lib.Adelic.Witt.WittTheorem
+public import Lib.DiscreteSeries.Haar.GramPolar
+public import Lib.General.Analysis.PackingAndSobolev
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Haar measure on U(J): U(n) has mass one, covering bounds for norm balls

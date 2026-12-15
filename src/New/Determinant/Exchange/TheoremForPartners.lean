@@ -1,6 +1,11 @@
-import Lib.Weil.DualPair.Flip
-import New.Determinant.Exchange.RealVectors
-import New.Determinant.Exchange.VanishingDescends
+module
+public import Lib.Weil.DualPair.Flip
+public import New.Determinant.Exchange.RealVectors
+public import New.Determinant.Exchange.VanishingDescends
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Exchange of theta integrals for matched functions and for data modulo an ideal

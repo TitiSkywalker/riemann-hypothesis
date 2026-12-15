@@ -1,5 +1,10 @@
-import New.Derivatives.Divisibility.Count
-import New.Derivatives.Sharpness.NearPairs
+module
+public import New.Derivatives.Divisibility.Count
+public import New.Derivatives.Sharpness.NearPairs
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # A lower bound for the divisibility bound by the gain

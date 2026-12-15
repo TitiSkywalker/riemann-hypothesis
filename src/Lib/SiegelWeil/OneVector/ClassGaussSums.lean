@@ -1,4 +1,9 @@
-import Lib.SiegelWeil.OneVector.ResidueClasses
+module
+public import Lib.SiegelWeil.OneVector.ResidueClasses
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Gauss sums of classes modulo a lattice at a finite place

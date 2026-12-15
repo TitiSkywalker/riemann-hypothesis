@@ -1,4 +1,9 @@
-import Lib.CM.FormalGroup.FormalParameter
+module
+public import Lib.CM.FormalGroup.FormalParameter
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Frobenius congruence for `θ` and the coefficient of `z ^ (p - 1)` in `x`

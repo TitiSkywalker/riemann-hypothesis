@@ -1,5 +1,10 @@
-import New.Congruences.Selmer.ClassSums
-import New.Congruences.Selmer.StickelbergerSystems
+module
+public import New.Congruences.Selmer.ClassSums
+public import New.Congruences.Selmer.StickelbergerSystems
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The Stickelberger systems of the L-values

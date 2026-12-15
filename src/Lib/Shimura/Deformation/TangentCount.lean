@@ -1,4 +1,9 @@
-import Lib.Shimura.CongruenceRelation.KernelReduction
+module
+public import Lib.Shimura.CongruenceRelation.KernelReduction
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Counting w-torsion points bounds a space of natural semilinear functions by n − 1

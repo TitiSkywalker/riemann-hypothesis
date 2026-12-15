@@ -1,5 +1,10 @@
-import New.Congruences.Lifting.LongGap
-import New.Congruences.Lifting.SafeMoves
+module
+public import New.Congruences.Lifting.LongGap
+public import New.Congruences.Lifting.SafeMoves
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Exponent bounds by cuts for paired sides of a Kummer chart: sparse thick letters, two sizes

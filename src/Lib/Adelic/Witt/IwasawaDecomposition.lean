@@ -1,7 +1,12 @@
-import Lib.Adelic.Landherr
-import Lib.Cohomology.Etale.Basic
-import Lib.General.LinearAlgebra.PolarDecomposition
-import Lib.Weil.MixedModel.IsotropicSplitting
+module
+public import Lib.Adelic.Landherr
+public import Lib.Cohomology.Etale.Basic
+public import Lib.General.LinearAlgebra.PolarDecomposition
+public import Lib.Weil.MixedModel.IsotropicSplitting
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Maximal compact subgroup, splittings of isotropic frames and the Iwasawa decomposition

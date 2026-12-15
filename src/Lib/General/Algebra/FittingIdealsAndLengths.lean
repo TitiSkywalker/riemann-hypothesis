@@ -1,4 +1,9 @@
-import Lib.General.LinearAlgebra.HermiteForm
+module
+public import Lib.General.LinearAlgebra.HermiteForm
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Relations, relative lengths and Fitting ideals for Selmer group estimates

@@ -1,6 +1,11 @@
-import Lib.Adelic.Reduction.FiniteVolume
-import Lib.Shimura.AbelianScheme.Basic
-import Lib.Shimura.Transfer.MarkedPairs
+module
+public import Lib.Adelic.Reduction.FiniteVolume
+public import Lib.Shimura.AbelianScheme.Basic
+public import Lib.Shimura.Transfer.MarkedPairs
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Trace formula for algebraic forms, finiteness of signed frame classes, the definite side

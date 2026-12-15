@@ -1,5 +1,11 @@
-import Lib.Shimura.ThetaModuli.PELThetaTori
-import Lib.Shimura.Transfer.MarkedPairs
+module
+public import Lib.Shimura.ThetaModuli.PELThetaTori
+public import Lib.Shimura.Transfer.MarkedPairs
+import all Mathlib.Basic.Complex.Basic
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Period signatures, analytic families of theta tori and the ball chart of moduli points

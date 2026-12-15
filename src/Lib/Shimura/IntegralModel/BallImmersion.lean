@@ -1,6 +1,11 @@
-import Lib.Shimura.IntegralModel.UniversalFamily
-import Lib.Shimura.TraceFormula.DefiniteTrace
-import Lib.Shimura.Uniformisation.ModelExists
+module
+public import Lib.Shimura.IntegralModel.UniversalFamily
+public import Lib.Shimura.TraceFormula.DefiniteTrace
+public import Lib.Shimura.Uniformisation.ModelExists
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Balls immerse; holomorphy, arcs and complex points of the covers

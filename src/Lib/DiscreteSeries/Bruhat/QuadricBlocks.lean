@@ -1,6 +1,11 @@
-import Mathlib.Probability.Kernel.Composition.MeasureCompProd
-import Lib.DiscreteSeries.Bruhat.FloorGroups
-import Lib.General.Measure.QuadricDisintegration
+module
+public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
+public import Lib.DiscreteSeries.Bruhat.FloorGroups
+public import Lib.General.Measure.QuadricDisintegration
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Solving the equation of a quadric in a block of coordinates

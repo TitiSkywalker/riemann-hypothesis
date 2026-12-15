@@ -1,6 +1,11 @@
-import Lib.General.Analysis.HolomorphicIntegrals
-import Lib.Shimura.AbelianScheme.Pairings
-import Lib.Shimura.Uniformisation.HolomorphicFamilies
+module
+public import Lib.General.Analysis.HolomorphicIntegrals
+public import Lib.Shimura.AbelianScheme.Pairings
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Existence in Appell–Humbert: projective embeddings are given by theta functions

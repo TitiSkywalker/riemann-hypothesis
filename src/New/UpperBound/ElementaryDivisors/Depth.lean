@@ -1,5 +1,10 @@
-import Lib.General.Algebra.MultivariatePolynomials
-import New.UpperBound.ElementaryDivisors.TwistingData
+module
+public import Lib.General.Algebra.MultivariatePolynomials
+public import New.UpperBound.ElementaryDivisors.TwistingData
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Few forms have only deep translates

@@ -1,4 +1,9 @@
-import New.Determinant.Exchange.MatchingPartners
+module
+public import New.Determinant.Exchange.MatchingPartners
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Criteria for a function with a matched function to lie in a stable space; vanishing of lifts

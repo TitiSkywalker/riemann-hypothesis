@@ -1,6 +1,12 @@
-import Lib.General.NumberTheory.FrobeniusOrbits
-import Lib.Weil.Construction.FiniteMultiplier
-import Lib.Weil.Construction.WeilOperators
+module
+public import Lib.General.NumberTheory.FrobeniusOrbits
+public import Lib.Weil.Construction.FiniteMultiplier
+public import Lib.Weil.Construction.WeilOperators
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The finite cocycle as a finite Gauss sum, and its triviality

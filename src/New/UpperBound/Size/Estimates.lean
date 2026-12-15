@@ -1,4 +1,9 @@
-import New.UpperBound.Size.ClassCount
+module
+public import New.UpperBound.Size.ClassCount
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Numerical inequalities between the parameters of the data

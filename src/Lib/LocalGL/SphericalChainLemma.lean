@@ -1,5 +1,10 @@
-import Lib.GaloisRep.Main.Defs
-import Lib.LocalGL.Iwahori.HeckeDegrees
+module
+public import Lib.GaloisRep.Main.Defs
+public import Lib.LocalGL.Iwahori.HeckeDegrees
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Chains of roots of the Hecke polynomial of a spherical vector

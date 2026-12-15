@@ -1,4 +1,10 @@
-import Lib.Adelic.Reduction.DefiniteClassSums
+module
+public import Lib.Adelic.Reduction.DefiniteClassSums
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Automorphic forms on adelic unitary groups, the Petersson product and rapid decay

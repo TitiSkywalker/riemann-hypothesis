@@ -1,4 +1,9 @@
-import New.Reduction.Data.AdmissibleData
+module
+public import New.Reduction.Data.AdmissibleData
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Logarithmic bounds for the sizes of the data

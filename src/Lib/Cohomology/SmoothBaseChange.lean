@@ -1,5 +1,10 @@
-import Lib.Cohomology.ProjectiveLine.ConstantLineFormula
-import Lib.PadicComparison.Duality.GoodPairs
+module
+public import Lib.Cohomology.ProjectiveLine.ConstantLineFormula
+public import Lib.PadicComparison.Duality.GoodPairs
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Charted varieties, and smooth base change from a valuation ring to its fraction field

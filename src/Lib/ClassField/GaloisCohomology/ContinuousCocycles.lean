@@ -1,4 +1,9 @@
-import Lib.ClassField.Places.GaloisDefs
+module
+public import Lib.ClassField.Places.GaloisDefs
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Continuous cohomology of discrete modules: cocycles, H², cyclic classes, local Artin map

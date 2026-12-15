@@ -1,7 +1,12 @@
-import Lib.Adelic.Adeles.StrongApproximation
-import Lib.Cohomology.Etale.Basic
-import Lib.General.Measure.HaarModulus
-import Lib.Shimura.ComplexTheta.AppellHumbertData
+module
+public import Lib.Adelic.Adeles.StrongApproximation
+public import Lib.Cohomology.Etale.Basic
+public import Lib.General.Measure.HaarModulus
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Adelic frames over a CM field, torsion classes, period lattices and period maps

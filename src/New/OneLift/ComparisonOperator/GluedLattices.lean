@@ -1,5 +1,10 @@
-import New.OneLift.ComparisonOperator.OneExchange
-import New.OneLift.TestedForms
+module
+public import New.OneLift.ComparisonOperator.OneExchange
+public import New.OneLift.TestedForms
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Gluing: residue rings, divided lattices, the congruence group and glued lattices

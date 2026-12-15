@@ -1,4 +1,9 @@
-import New.Determinant.Exchange.LargeTriple
+module
+public import New.Determinant.Exchange.LargeTriple
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Change of point and sign, and descent of the exchange identity by removing hyperbolic planes

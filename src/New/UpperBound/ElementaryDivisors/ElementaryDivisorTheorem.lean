@@ -1,7 +1,12 @@
-import New.Reduction.Lattices.Colength
-import New.UpperBound.ElementaryDivisors.AveragingMap
-import New.UpperBound.ElementaryDivisors.DefectCount
-import New.UpperBound.ElementaryDivisors.Depth
+module
+public import New.Reduction.Lattices.Colength
+public import New.UpperBound.ElementaryDivisors.AveragingMap
+public import New.UpperBound.ElementaryDivisors.DefectCount
+public import New.UpperBound.ElementaryDivisors.Depth
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Elementary divisors of the edge Hecke operator

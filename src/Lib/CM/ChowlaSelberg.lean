@@ -1,9 +1,14 @@
-import Lib.Analytic.EntireLFunction
-import Lib.CM.ConjugateCurve
-import Lib.CM.Integrality.IsogenyIntegrality
-import Lib.CM.KroneckerLimit
-import Lib.ClassField.HeckeL.EulerProduct
-import Lib.ClassField.Places.ValuationSubrings
+module
+public import Lib.Analytic.EntireLFunction
+public import Lib.CM.ConjugateCurve
+public import Lib.CM.Integrality.IsogenyIntegrality
+public import Lib.CM.KroneckerLimit
+public import Lib.ClassField.HeckeL.EulerProduct
+public import Lib.ClassField.Places.ValuationSubrings
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Odd class number, ζ_K = ζ·L(s, χ), theta functions with CM and Chowla–Selberg

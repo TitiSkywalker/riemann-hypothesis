@@ -1,4 +1,9 @@
-import Mathlib
+module
+public import Mathlib
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Speed settings

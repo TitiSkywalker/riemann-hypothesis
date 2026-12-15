@@ -1,7 +1,12 @@
-import Lib.Cohomology.Hodge.FixedPointFormula
-import Lib.Cohomology.PointClass.ProjectiveSpace
-import Lib.Cohomology.ProjectiveLine.TiltedLineFormula
-import Lib.PadicComparison.HodgeTate.Map
+module
+public import Lib.Cohomology.Hodge.FixedPointFormula
+public import Lib.Cohomology.PointClass.ProjectiveSpace
+public import Lib.Cohomology.ProjectiveLine.TiltedLineFormula
+public import Lib.PadicComparison.HodgeTate.Map
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The Hodge–Tate map does not kill point classes of the projective line and space

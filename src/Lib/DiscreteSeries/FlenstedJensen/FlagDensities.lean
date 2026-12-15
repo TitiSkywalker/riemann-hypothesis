@@ -1,4 +1,9 @@
-import Lib.DiscreteSeries.Holomorphic.HighestVectorExtension
+module
+public import Lib.DiscreteSeries.Holomorphic.HighestVectorExtension
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Integrals of densities over unitary groups and over the flag variety of `K_ℂ`

@@ -1,6 +1,11 @@
-import Lib.Adelic.AutomorphicForms.HeckeEigenforms
-import Lib.Adelic.TraceFormula.LevelCut
-import Lib.Adelic.TraceFormula.TraceComparison
+module
+public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
+public import Lib.Adelic.TraceFormula.LevelCut
+public import Lib.Adelic.TraceFormula.TraceComparison
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Comparison of traces for a cuspidal test function

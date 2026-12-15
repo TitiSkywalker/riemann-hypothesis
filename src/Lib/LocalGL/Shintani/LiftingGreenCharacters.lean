@@ -1,4 +1,9 @@
-import Lib.LocalGL.Green.LabelCharacters
+module
+public import Lib.LocalGL.Green.LabelCharacters
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Shintani lifting of Green's characters along extensions of prime degree

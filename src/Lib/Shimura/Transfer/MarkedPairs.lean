@@ -1,4 +1,9 @@
-import Lib.Adelic.TraceFormula.ChangingSigns
+module
+public import Lib.Adelic.TraceFormula.ChangingSigns
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Eigenline reflections of a separable matrix, and the term of the count at a marked triple

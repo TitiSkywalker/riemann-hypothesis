@@ -1,4 +1,9 @@
-import New.Reduction.OneSidedBound
+module
+public import New.Reduction.OneSidedBound
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # From non-vanishing in Re s > 1/2 to zeros on the critical line

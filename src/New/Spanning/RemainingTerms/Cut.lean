@@ -1,5 +1,10 @@
-import New.Spanning.RemainingTerms.LinkLattice
-import New.Spanning.RemainingTerms.LinkVectors
+module
+public import New.Spanning.RemainingTerms.LinkLattice
+public import New.Spanning.RemainingTerms.LinkVectors
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The cut: from the lattice of a link to the vectors common to two links

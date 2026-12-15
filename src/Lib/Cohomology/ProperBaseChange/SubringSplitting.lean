@@ -1,4 +1,9 @@
-import Lib.Cohomology.ProperBaseChange.LineCharts
+module
+public import Lib.Cohomology.ProperBaseChange.LineCharts
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Splitting absolutely integrally closed subrings with a Mayer–Vietoris sequence

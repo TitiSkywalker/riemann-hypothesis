@@ -1,4 +1,9 @@
-import New.UpperBound.Objects.Rows
+module
+public import New.UpperBound.Objects.Rows
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The chain of theta lifts ι_μ along the spaces Y_j: level, character and 𝖦-equivariance

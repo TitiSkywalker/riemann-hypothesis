@@ -1,6 +1,11 @@
-import Lib.Adelic.Hecke.ClassSums
-import Lib.ClassField.GaloisCohomology.ShapiroCorestriction
-import Lib.ClassField.Places.LocalFields
+module
+public import Lib.Adelic.Hecke.ClassSums
+public import Lib.ClassField.GaloisCohomology.ShapiroCorestriction
+public import Lib.ClassField.Places.LocalFields
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Cup products, Hilbert 90, Kummer cocycles and cyclic symbols in Galois cohomology

@@ -1,4 +1,9 @@
-import Lib.PadicComparison.HodgeTate.Map
+module
+public import Lib.PadicComparison.HodgeTate.Map
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Galois twists and the weight of the Hodge–Tate map

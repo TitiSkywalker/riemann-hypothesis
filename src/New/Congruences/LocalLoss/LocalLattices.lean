@@ -1,5 +1,10 @@
-import New.Congruences.GaloisRepresentations.SelmerHypotheses
-import New.Congruences.LocalLoss.CrystallineCocycles
+module
+public import New.Congruences.GaloisRepresentations.SelmerHypotheses
+public import New.Congruences.LocalLoss.CrystallineCocycles
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Tame classes from roots of unity and lattices read at a place above ℓ

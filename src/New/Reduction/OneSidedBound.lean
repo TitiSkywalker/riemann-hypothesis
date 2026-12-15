@@ -1,8 +1,13 @@
-import New.Reduction.Data.Existence
-import New.Reduction.MainInequality
-import New.Reduction.Zeros.Criterion
-import New.Reduction.Zeros.PrimeNumberTheorem
-import Statements
+module
+public import New.Reduction.Data.Existence
+public import New.Reduction.MainInequality
+public import New.Reduction.Zeros.Criterion
+public import New.Reduction.Zeros.PrimeNumberTheorem
+public import Statements
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The one-sided bound, and the theorem in half-plane form

@@ -1,4 +1,9 @@
-import New.Derivatives.Field.ChosenPlaces
+module
+public import New.Derivatives.Field.ChosenPlaces
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Tight frames in `𝔞₀`

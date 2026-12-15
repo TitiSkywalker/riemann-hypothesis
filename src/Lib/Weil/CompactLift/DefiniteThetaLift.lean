@@ -1,7 +1,12 @@
-import Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
-import Lib.Shimura.Uniformisation.HolomorphicFamilies
-import Lib.Weil.CompactLift.ThetaKernelDefs
-import Lib.Weil.Lift
+module
+public import Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import Lib.Weil.CompactLift.ThetaKernelDefs
+public import Lib.Weil.Lift
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Theta lifts between definite unitary groups and algebraic lifts by jets

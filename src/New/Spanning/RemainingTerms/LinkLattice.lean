@@ -1,6 +1,11 @@
-import New.Spanning.RemainingTerms.Discriminants
-import New.Spanning.RemainingTerms.OrthogonalLifts
-import New.Spanning.Unfolding.ReducedPoints
+module
+public import New.Spanning.RemainingTerms.Discriminants
+public import New.Spanning.RemainingTerms.OrthogonalLifts
+public import New.Spanning.Unfolding.ReducedPoints
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The lattice of a link

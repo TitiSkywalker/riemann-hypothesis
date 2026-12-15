@@ -1,5 +1,10 @@
-import New.Determinant.Twist.LongForms
-import New.Reduction.ShortAndEnough
+module
+public import New.Determinant.Twist.LongForms
+public import New.Reduction.ShortAndEnough
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The main inequality

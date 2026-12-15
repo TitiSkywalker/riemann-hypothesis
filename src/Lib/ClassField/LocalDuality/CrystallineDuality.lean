@@ -1,7 +1,12 @@
-import Lib.GaloisRep.Main.Defs
-import Lib.PadicComparison.Descent.TestCategory
-import Lib.PadicHodge.BlochKato
-import Lib.PadicHodge.Crystalline.Regularity
+module
+public import Lib.GaloisRep.Main.Defs
+public import Lib.PadicComparison.Descent.TestCategory
+public import Lib.PadicHodge.BlochKato
+public import Lib.PadicHodge.Crystalline.Regularity
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Classes of Galois lattices, pairings and local duality for crystalline cocycles

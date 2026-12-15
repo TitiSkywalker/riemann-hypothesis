@@ -1,4 +1,9 @@
-import Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability
+module
+public import Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The idempotent e_λ, the operator π(e_λ), and rigidity of highest vectors of type Λ

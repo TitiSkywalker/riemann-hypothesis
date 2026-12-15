@@ -1,6 +1,11 @@
-import Lib.General.LinearAlgebra.BlockEmbeddings
-import New.Appendix.DiscreteSeries.GaussianShape
-import New.Appendix.DiscreteSeries.Localization
+module
+public import Lib.General.LinearAlgebra.BlockEmbeddings
+public import New.Appendix.DiscreteSeries.GaussianShape
+public import New.Appendix.DiscreteSeries.Localization
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Lower bounds for periods by Laplace's method

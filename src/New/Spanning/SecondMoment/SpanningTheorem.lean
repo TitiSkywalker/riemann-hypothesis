@@ -1,8 +1,13 @@
-import New.Determinant.AuxiliaryForms.RegularParameters
-import New.Spanning.MainTerm.BadTypes
-import New.Spanning.Multiplicities.EqualMultiplicities
-import New.Spanning.Unfolding.Moments
-import New.Spanning.Unfolding.SeriesPeriod
+module
+public import New.Determinant.AuxiliaryForms.RegularParameters
+public import New.Spanning.MainTerm.BadTypes
+public import New.Spanning.Multiplicities.EqualMultiplicities
+public import New.Spanning.Unfolding.Moments
+public import New.Spanning.Unfolding.SeriesPeriod
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The dimension of the target and one good translate of the Poincaré map

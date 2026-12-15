@@ -1,4 +1,9 @@
-import Lib.Shimura.HeckeTower.Model
+module
+public import Lib.Shimura.HeckeTower.Model
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Reduction of isogeny kernels: Cartier density, the tangent line and torsion sections

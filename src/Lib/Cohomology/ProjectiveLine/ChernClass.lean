@@ -1,4 +1,9 @@
-import Lib.Cohomology.TorsionTheories
+module
+public import Lib.Cohomology.TorsionTheories
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Tate module, Kummer sequence and the first Chern class of O(1) on the projective line

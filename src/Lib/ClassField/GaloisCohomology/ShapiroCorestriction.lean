@@ -1,4 +1,9 @@
-import Lib.General.Groups.ProfiniteCharacters
+module
+public import Lib.General.Groups.ProfiniteCharacters
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Shapiro's lemma, corestriction and reduction of H² statements to steps of prime index

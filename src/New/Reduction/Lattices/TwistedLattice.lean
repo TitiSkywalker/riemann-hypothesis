@@ -1,6 +1,11 @@
-import Lib.General.LinearAlgebra.GramDeterminant
-import New.Reduction.Lattices.Colength
-import New.Reduction.Lattices.Heights
+module
+public import Lib.General.LinearAlgebra.GramDeterminant
+public import New.Reduction.Lattices.Colength
+public import New.Reduction.Lattices.Heights
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Twisted lattices

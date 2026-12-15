@@ -1,4 +1,9 @@
-import New.Spanning.RemainingTerms.FrameParts
+module
+public import New.Spanning.RemainingTerms.FrameParts
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Counting frames over a lattice of small discriminant

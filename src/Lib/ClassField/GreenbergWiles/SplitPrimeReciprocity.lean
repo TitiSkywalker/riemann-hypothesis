@@ -1,4 +1,9 @@
-import Lib.ClassField.GreenbergWiles.SelmerLevels
+module
+public import Lib.ClassField.GreenbergWiles.SelmerLevels
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Trivialised cocycles and power residue relations at split primes

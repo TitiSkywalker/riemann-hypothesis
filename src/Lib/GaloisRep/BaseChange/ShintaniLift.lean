@@ -1,5 +1,10 @@
-import Lib.GaloisRep.BaseChange.PrimeDegreeTransfer
-import Lib.LocalGL.Shintani.LiftingGreenCharacters
+module
+public import Lib.GaloisRep.BaseChange.PrimeDegreeTransfer
+public import Lib.LocalGL.Shintani.LiftingGreenCharacters
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Base change at an inert place carries a label to its Shintani lift

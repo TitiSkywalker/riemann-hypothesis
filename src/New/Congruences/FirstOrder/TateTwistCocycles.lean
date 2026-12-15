@@ -1,6 +1,11 @@
-import Lib.PadicHodge.BlochKato
-import New.Congruences.FirstOrder.EvenClasses
-import New.Congruences.FirstOrder.FittingBlock
+module
+public import Lib.PadicHodge.BlochKato
+public import New.Congruences.FirstOrder.EvenClasses
+public import New.Congruences.FirstOrder.FittingBlock
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Cocycles of Tate twists: the even part and the triangle cost

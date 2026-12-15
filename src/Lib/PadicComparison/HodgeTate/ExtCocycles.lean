@@ -1,4 +1,10 @@
-import Lib.Cohomology.Hodge.Site
+module
+public import Lib.Cohomology.Hodge.Site
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Ext¹ classes of cocycles of functors, and contraction on exterior algebras

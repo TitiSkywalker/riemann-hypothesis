@@ -1,4 +1,9 @@
-import Lib.CM.Sigma.ThetaSections
+module
+public import Lib.CM.Sigma.ThetaSections
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # CM lattices as multiples of fractional ideals, and good reduction of CM curves

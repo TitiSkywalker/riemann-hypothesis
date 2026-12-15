@@ -1,7 +1,12 @@
-import Lib.ClassField.GaloisCohomology.TameSelmerCocycles
-import Lib.ClassField.GreenbergWiles.SelmerLevels
-import Lib.General.NumberTheory.CoefficientRings
-import New.Congruences.Selmer.AuxiliaryPrimes
+module
+public import Lib.ClassField.GaloisCohomology.TameSelmerCocycles
+public import Lib.ClassField.GreenbergWiles.SelmerLevels
+public import Lib.General.NumberTheory.CoefficientRings
+public import New.Congruences.Selmer.AuxiliaryPrimes
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Selmer data, tied Selmer groups and classes as functions

@@ -1,4 +1,9 @@
-import Lib.Adelic.Witt.WittTheorem
+module
+public import Lib.Adelic.Witt.WittTheorem
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Hermite forms over valuation pairs and integral matrices over valued fields

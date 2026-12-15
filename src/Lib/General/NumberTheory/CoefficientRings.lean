@@ -1,5 +1,10 @@
-import Lib.General.Algebra.AdicCompletion
-import Lib.General.Algebra.FittingIdealsAndLengths
+module
+public import Lib.General.Algebra.AdicCompletion
+public import Lib.General.Algebra.FittingIdealsAndLengths
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Coefficient rings of ℓ-adic lattices, and length versus cardinality of modules

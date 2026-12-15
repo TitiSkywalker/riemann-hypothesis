@@ -1,5 +1,10 @@
-import Lib.SiegelWeil.Formula.LagrangianZeroTerms
-import Lib.Weil.DualPair.ThetaIntegrals
+module
+public import Lib.SiegelWeil.Formula.LagrangianZeroTerms
+public import Lib.Weil.DualPair.ThetaIntegrals
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Siegel sets and the Siegel–Weil formula in Weil's range

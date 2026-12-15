@@ -1,4 +1,9 @@
-import Lib.PadicHodge.PeriodRings.Ainf
+module
+public import Lib.PadicHodge.PeriodRings.Ainf
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The period rings A, B⁺, B and B_dR⁺: θ, Frobenius, domains and contraction

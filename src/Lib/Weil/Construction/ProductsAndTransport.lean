@@ -1,4 +1,9 @@
-import Lib.Weil.Construction.VacuumProjections
+module
+public import Lib.Weil.Construction.VacuumProjections
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Products of data along a splitting of coordinates, and changes of coordinates

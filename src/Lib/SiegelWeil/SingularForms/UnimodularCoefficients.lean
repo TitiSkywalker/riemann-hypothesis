@@ -1,5 +1,10 @@
-import Lib.SiegelWeil.SingularForms.CentreCoefficients
-import Lib.Weil.MixedModel.AdaptedSplitting
+module
+public import Lib.SiegelWeil.SingularForms.CentreCoefficients
+public import Lib.Weil.MixedModel.AdaptedSplitting
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Singular forms governed by unimodular coefficients

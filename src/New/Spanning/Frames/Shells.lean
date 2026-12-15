@@ -1,4 +1,9 @@
-import New.Spanning.Frames.Gains
+module
+public import New.Spanning.Frames.Gains
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The sum over the shells

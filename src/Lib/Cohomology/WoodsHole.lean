@@ -1,4 +1,9 @@
-import Lib.Cohomology.PointClass.LinearIndependence
+module
+public import Lib.Cohomology.PointClass.LinearIndependence
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Woods Hole (half of Atiyah–Bott): maps killed under λ_h on Hodge classes are h-null

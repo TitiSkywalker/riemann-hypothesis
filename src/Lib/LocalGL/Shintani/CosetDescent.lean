@@ -1,6 +1,11 @@
-import Lib.Adelic.Unitary.ComponentsAndBlockSums
-import Lib.LocalGL.Green.CuspidalFunctions
-import Lib.LocalGL.Shintani.CosetRootChoice
+module
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.LocalGL.Green.CuspidalFunctions
+public import Lib.LocalGL.Shintani.CosetRootChoice
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Descent of class functions along a coset and lifts from GL_n(k') ⋊ Gal(k'/k)

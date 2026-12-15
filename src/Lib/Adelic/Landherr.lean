@@ -1,4 +1,9 @@
-import Lib.ClassField.Global.CMSplittingCharacters
+module
+public import Lib.ClassField.Global.CMSplittingCharacters
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Sums of two squares, Landherr's theorem and the Hasse principle for unitary cocycles

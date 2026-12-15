@@ -1,6 +1,11 @@
-import Lib.General.Algebra.LevelModulus
-import Lib.SiegelWeil.RallisInner.Doubling
-import Lib.SiegelWeil.UnramifiedSeries.RallisSeries
+module
+public import Lib.General.Algebra.LevelModulus
+public import Lib.SiegelWeil.RallisInner.Doubling
+public import Lib.SiegelWeil.UnramifiedSeries.RallisSeries
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Rallis' inner product formula for sharp data and injectivity of the theta lift

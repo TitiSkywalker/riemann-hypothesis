@@ -1,4 +1,9 @@
-import Lib.Shimura.AbelianScheme.Pairings
+module
+public import Lib.Shimura.AbelianScheme.Pairings
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Lifts of morphisms to sections of line bundles, and theta structures on abelian schemes

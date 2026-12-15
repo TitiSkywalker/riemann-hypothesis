@@ -1,5 +1,10 @@
-import New.UpperBound.Divisibility.ChainValuation
-import New.UpperBound.Objects.CharactersAtLevel
+module
+public import New.UpperBound.Divisibility.ChainValuation
+public import New.UpperBound.Objects.CharactersAtLevel
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Valuations of lifts at non-split primes

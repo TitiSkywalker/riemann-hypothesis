@@ -1,4 +1,9 @@
-import New.Spanning.Frames.StandardLevel
+module
+public import New.Spanning.Frames.StandardLevel
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Fiber measures of the standard form, and the top quadric by its last entry

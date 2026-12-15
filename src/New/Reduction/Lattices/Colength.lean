@@ -1,4 +1,9 @@
-import Lib.General.Algebra.FittingIdealsAndLengths
+module
+public import Lib.General.Algebra.FittingIdealsAndLengths
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Colength of modules, and endomorphisms surjective up to a bounded colength

@@ -1,6 +1,11 @@
-import Lib.SiegelWeil.Tower.ConstantTerm
-import Lib.SiegelWeil.Tower.FiniteTateIntegral
-import Lib.SiegelWeil.Tower.LineGaussSums
+module
+public import Lib.SiegelWeil.Tower.ConstantTerm
+public import Lib.SiegelWeil.Tower.FiniteTateIntegral
+public import Lib.SiegelWeil.Tower.LineGaussSums
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Removing a plane: the constant term on the side of the large space

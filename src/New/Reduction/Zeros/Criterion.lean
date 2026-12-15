@@ -1,6 +1,11 @@
-import Lib.Analytic.Landau
-import Lib.Analytic.QuadraticTwist
-import New.Reduction.Zeros.PrimeError
+module
+public import Lib.Analytic.Landau
+public import Lib.Analytic.QuadraticTwist
+public import New.Reduction.Zeros.PrimeError
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The one-sided criterion for a zero-free half-plane

@@ -1,4 +1,9 @@
-import New.OneLift.FalseLifts.HyperbolicPlaneStep
+module
+public import New.OneLift.FalseLifts.HyperbolicPlaneStep
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The tower of descents and the periods of false lifts

@@ -1,6 +1,11 @@
-import Lib.Weil.Seesaw
-import New.Determinant.Chain.SquareLaw
-import New.Determinant.Exchange.TheoremForPartners
+module
+public import Lib.Weil.Seesaw
+public import New.Determinant.Chain.SquareLaw
+public import New.Determinant.Exchange.TheoremForPartners
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # One square: up then down against down then up

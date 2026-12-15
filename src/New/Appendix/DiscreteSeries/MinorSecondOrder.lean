@@ -1,4 +1,9 @@
-import Lib.General.LinearAlgebra.MatricesNearIdentity
+module
+public import Lib.General.LinearAlgebra.MatricesNearIdentity
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # One minor of a product of three exponentials, to second order

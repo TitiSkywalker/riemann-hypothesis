@@ -1,4 +1,9 @@
-import Lib.ClassField.Local.ArtinMap
+module
+public import Lib.ClassField.Local.ArtinMap
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The global Artin map: product of local symbols, continuity, splitting and norms

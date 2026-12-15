@@ -1,7 +1,12 @@
-import Lib.GaloisRep.Pseudocharacter.Pseudorepresentations
-import Lib.PadicHodge.Characters
-import Lib.PadicHodge.Limit.TraceLimit
-import Lib.Shimura.HeckeTower.HeckeData
+module
+public import Lib.GaloisRep.Pseudocharacter.Pseudorepresentations
+public import Lib.PadicHodge.Characters
+public import Lib.PadicHodge.Limit.TraceLimit
+public import Lib.Shimura.HeckeTower.HeckeData
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Cuspidal types, multiplicity-free sums and the Hodge–Tate cocharacter

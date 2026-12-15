@@ -1,6 +1,11 @@
-import Lib.DiscreteSeries.Bruhat.ComplexPlace
-import New.OneLift.ComparisonOperator.ThetaKernelEstimates
-import New.OneLift.ComparisonOperator.ThreeExchanges
+module
+public import Lib.DiscreteSeries.Bruhat.ComplexPlace
+public import New.OneLift.ComparisonOperator.ThetaKernelEstimates
+public import New.OneLift.ComparisonOperator.ThreeExchanges
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Products span

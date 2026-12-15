@@ -1,4 +1,9 @@
-import Lib.Adelic.QuotientMeasure.Basic
+module
+public import Lib.Adelic.QuotientMeasure.Basic
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Moving a quotient from one variable to another

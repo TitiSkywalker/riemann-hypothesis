@@ -1,4 +1,9 @@
-import New.Spanning.Frames.BesselVector
+module
+public import New.Spanning.Frames.BesselVector
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Scaled orbital integrals of the finite Bessel vector on the floor group

@@ -1,4 +1,9 @@
-import Lib.ClassField.Global.CMSplittingCharacters
+module
+public import Lib.ClassField.Global.CMSplittingCharacters
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Selmer groups unramified outside a set and cocycles of tamely ramified actions

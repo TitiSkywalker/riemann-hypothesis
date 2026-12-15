@@ -1,8 +1,13 @@
-import Lib.General.LinearAlgebra.BlockEmbeddings
-import Lib.General.LinearAlgebra.TensorChains
-import New.Spanning.Frames.FiniteShells
-import New.Spanning.MainTerm.FillingLevel
-import New.Spanning.Unfolding.Climbing
+module
+public import Lib.General.LinearAlgebra.BlockEmbeddings
+public import Lib.General.LinearAlgebra.TensorChains
+public import New.Spanning.Frames.FiniteShells
+public import New.Spanning.MainTerm.FillingLevel
+public import New.Spanning.Unfolding.Climbing
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Groups that fix given vectors at chosen places have a small mass integral

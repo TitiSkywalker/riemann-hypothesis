@@ -1,5 +1,10 @@
-import Lib.Cohomology.Etale.Basic
-import New.Spanning.Frames.RealShells
+module
+public import Lib.Cohomology.Etale.Basic
+public import New.Spanning.Frames.RealShells
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The normalized cell integral Ξ and the local bounds at ℂ for cut Bessel functions

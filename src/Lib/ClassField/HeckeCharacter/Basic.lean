@@ -1,6 +1,11 @@
-import Lib.ClassField.GaloisCohomology.KummerCyclicClasses
-import Lib.ClassField.Places.Ideles
-import Lib.GaloisRep.Hilbert90.UnitaryGroups
+module
+public import Lib.ClassField.GaloisCohomology.KummerCyclicClasses
+public import Lib.ClassField.Places.Ideles
+public import Lib.GaloisRep.Hilbert90.UnitaryGroups
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Characters of U(1) of a CM field: existence, weights and conjugates

@@ -1,6 +1,11 @@
-import New.Appendix.DiscreteSeries.SteepParameters
-import New.UpperBound.Objects.Columns
-import New.UpperBound.Objects.Parameters
+module
+public import New.Appendix.DiscreteSeries.SteepParameters
+public import New.UpperBound.Objects.Columns
+public import New.UpperBound.Objects.Parameters
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Steep parameters of Y₀ and Ỹ^0_0; periods of Poincaré series of deep level

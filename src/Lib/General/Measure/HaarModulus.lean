@@ -1,4 +1,9 @@
-import Lib.General.LinearAlgebra.IntegralLattices
+module
+public import Lib.General.LinearAlgebra.IntegralLattices
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Pushforward of Haar measures, the modulus of GL_n and the generalised index

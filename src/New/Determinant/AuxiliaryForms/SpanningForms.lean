@@ -1,7 +1,12 @@
-import New.Determinant.AuxiliaryForms.DiagonalTurns
-import New.Determinant.AuxiliaryForms.FirstPath
-import New.Determinant.AuxiliaryForms.LastPath
-import New.OneLift.ComparisonOperator.FirstFactors
+module
+public import New.Determinant.AuxiliaryForms.DiagonalTurns
+public import New.Determinant.AuxiliaryForms.FirstPath
+public import New.Determinant.AuxiliaryForms.LastPath
+public import New.OneLift.ComparisonOperator.FirstFactors
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Denominators and sizes on the last path, and the auxiliary forms

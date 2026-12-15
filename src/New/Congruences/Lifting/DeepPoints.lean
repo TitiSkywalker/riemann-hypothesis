@@ -1,4 +1,9 @@
-import New.Congruences.Lifting.SafeMoves
+module
+public import New.Congruences.Lifting.SafeMoves
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Deep points and scaled cup coboundaries for a gap below zero or nonpositive jumps

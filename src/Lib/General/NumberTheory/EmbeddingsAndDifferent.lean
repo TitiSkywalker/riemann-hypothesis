@@ -1,4 +1,11 @@
-import Lib.Adelic.Adeles.AdditiveCharacter
+module
+public import Lib.Adelic.Adeles.AdditiveCharacter
+import all Mathlib.NumberTheory.NumberField.Discriminant.Basic
+
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Embeddings, differents and the maximal real subfield of a CM field

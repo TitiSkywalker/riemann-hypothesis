@@ -1,5 +1,10 @@
-import New.Appendix.DiscreteSeries.Periods
-import New.Appendix.DiscreteSeries.StationaryPosition
+module
+public import New.Appendix.DiscreteSeries.Periods
+public import New.Appendix.DiscreteSeries.StationaryPosition
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The group of a position

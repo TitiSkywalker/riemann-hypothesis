@@ -1,5 +1,10 @@
-import Lib.Adelic.Unitary.ComponentsAndBlockSums
-import Lib.General.LinearAlgebra.HermiteForm
+module
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.General.LinearAlgebra.HermiteForm
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Rows and columns of integral matrices, primitive matrices and the law of partners

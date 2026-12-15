@@ -1,7 +1,12 @@
-import Lib.General.Groups.IndexOfProduct
-import Lib.SiegelWeil.RallisInner.SharpData
-import New.OneLift.HeckeValues.CharacterLift
-import New.Spanning.Multiplicities.HeckeEigensystems
+module
+public import Lib.General.Groups.IndexOfProduct
+public import Lib.SiegelWeil.RallisInner.SharpData
+public import New.OneLift.HeckeValues.CharacterLift
+public import New.Spanning.Multiplicities.HeckeEigensystems
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The lift Θ_W, its adjoint and its norm

@@ -1,5 +1,10 @@
-import New.Congruences.FirstOrder.RibetLemma
-import New.Congruences.FirstOrder.TraceRelations
+module
+public import New.Congruences.FirstOrder.RibetLemma
+public import New.Congruences.FirstOrder.TraceRelations
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Ribet's element for conjugate self-dual representations

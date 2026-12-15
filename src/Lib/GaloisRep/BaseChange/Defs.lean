@@ -1,4 +1,9 @@
-import Lib.Adelic.Unitary.Defs
+module
+public import Lib.Adelic.Unitary.Defs
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Twisted norms, matching pairs and base change maps for unitary groups

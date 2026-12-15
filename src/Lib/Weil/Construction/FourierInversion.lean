@@ -1,4 +1,9 @@
-import Lib.Weil.Construction.ThetaDictionary
+module
+public import Lib.Weil.Construction.ThetaDictionary
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Fourier inversion for theta functions

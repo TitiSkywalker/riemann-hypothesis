@@ -1,5 +1,10 @@
-import Lib.DiscreteSeries.Bessel.Basic
-import Lib.DiscreteSeries.FlenstedJensen.RightDerivatives
+module
+public import Lib.DiscreteSeries.Bessel.Basic
+public import Lib.DiscreteSeries.FlenstedJensen.RightDerivatives
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Haar measures on the Bessel unipotent groups 𝖴⁰ ⊆ 𝖴 and σ-finiteness on G₁

@@ -1,5 +1,10 @@
-import Lib.LocalGL.Green.LabelCharacters
-import New.Reduction.Data.LevelAndTwists
+module
+public import Lib.LocalGL.Green.LabelCharacters
+public import New.Reduction.Data.LevelAndTwists
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Good labels, index types of hermitian spaces, the group 𝖦 and idempotent e₀

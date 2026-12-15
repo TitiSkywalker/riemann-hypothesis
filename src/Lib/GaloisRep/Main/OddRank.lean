@@ -1,5 +1,10 @@
-import Lib.GaloisRep.BaseChange.PrimeDegreeTransfer
-import Lib.GaloisRep.Main.SplitCase
+module
+public import Lib.GaloisRep.BaseChange.PrimeDegreeTransfer
+public import Lib.GaloisRep.Main.SplitCase
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Attached Galois representations in odd rank and their descent along weak base change

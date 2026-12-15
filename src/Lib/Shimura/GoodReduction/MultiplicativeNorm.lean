@@ -1,6 +1,11 @@
-import Lib.General.NumberTheory.SUnitsAndClassNumber
-import Lib.Shimura.GoodReduction.GaussSums
-import Lib.Shimura.ThetaModuli.PELThetaTori
+module
+public import Lib.General.NumberTheory.SUnitsAndClassNumber
+public import Lib.Shimura.GoodReduction.GaussSums
+public import Lib.Shimura.ThetaModuli.PELThetaTori
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Good reduction of theta tori from shift bounds on kernels of multiplications

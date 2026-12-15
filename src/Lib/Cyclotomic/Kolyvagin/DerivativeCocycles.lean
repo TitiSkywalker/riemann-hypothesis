@@ -1,5 +1,10 @@
-import Lib.ClassField.GreenbergWiles.SelmerLevels
-import Lib.Cyclotomic.Stickelberger
+module
+public import Lib.ClassField.GreenbergWiles.SelmerLevels
+public import Lib.Cyclotomic.Stickelberger
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Kolyvagin's derivative cocycles from Gauss sums, for one set of primes

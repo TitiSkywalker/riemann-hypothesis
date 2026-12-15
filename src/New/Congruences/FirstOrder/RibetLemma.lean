@@ -1,5 +1,10 @@
-import New.Congruences.FirstOrder.RibetMatrices
-import New.Congruences.FirstOrder.RibetMethod
+module
+public import New.Congruences.FirstOrder.RibetMatrices
+public import New.Congruences.FirstOrder.RibetMethod
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Ribet's method to first order over a discrete valuation ring

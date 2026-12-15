@@ -1,7 +1,12 @@
-import Lib.GLn.SchurModule.Polarisation
-import New.Determinant.Exchange.TheoremForPartners
-import New.OneLift.ComparisonOperator.DeterminantProducts
-import New.OneLift.ComparisonOperator.OneExchange
+module
+public import Lib.GLn.SchurModule.Polarisation
+public import New.Determinant.Exchange.TheoremForPartners
+public import New.OneLift.ComparisonOperator.DeterminantProducts
+public import New.OneLift.ComparisonOperator.OneExchange
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Explicit real data: the exchange identity for a definite space with determinant data

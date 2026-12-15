@@ -1,5 +1,10 @@
-import Lib.DiscreteSeries.FlenstedJensen.PsiKTypes
-import Lib.DiscreteSeries.Rigidity.HighestVectorsAndFiltration
+module
+public import Lib.DiscreteSeries.FlenstedJensen.PsiKTypes
+public import Lib.DiscreteSeries.Rigidity.HighestVectorsAndFiltration
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Decay, tail bounds and the L² model of the discrete series coefficient c_λ

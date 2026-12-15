@@ -1,4 +1,9 @@
-import Lib.General.NumberTheory.PadicLimitsValuation
+module
+public import Lib.General.NumberTheory.PadicLimitsValuation
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The Gauss valuation of a polynomial over the ring of integers of ℚ̄_ℓ

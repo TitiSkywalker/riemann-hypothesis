@@ -1,5 +1,10 @@
-import Lib.DiscreteSeries.Bruhat.BigCell
-import New.Spanning.Unfolding.Terms
+module
+public import Lib.DiscreteSeries.Bruhat.BigCell
+public import New.Spanning.Unfolding.Terms
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Links of isometries, the link isometry Υ_γ, and invariance under `besselU`

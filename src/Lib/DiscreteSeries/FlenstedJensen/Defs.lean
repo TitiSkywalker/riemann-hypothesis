@@ -1,4 +1,9 @@
-import Lib.DiscreteSeries.Haar.CayleyChart
+module
+public import Lib.DiscreteSeries.Haar.CayleyChart
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Harish-Chandra parameters, c_λ, deg_λ, e_λ and holomorphic discrete series

@@ -1,5 +1,11 @@
-import Lib.Adelic.Unitary.RationalPoints
-import Lib.DiscreteSeries.Rigidity.KernelFixes
+module
+public import Lib.Adelic.Unitary.RationalPoints
+public import Lib.DiscreteSeries.Rigidity.KernelFixes
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Graded hermitian spaces X ⊕ J_s, Bessel subgroups, the map T, and c_λ in a frame

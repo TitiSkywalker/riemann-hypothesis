@@ -1,6 +1,11 @@
-import Lib.Adelic.Reduction.MinkowskiTheorems
-import Lib.Adelic.Unitary.WeakApproximation
-import Lib.General.NumberTheory.SUnitsAndClassNumber
+module
+public import Lib.Adelic.Reduction.MinkowskiTheorems
+public import Lib.Adelic.Unitary.WeakApproximation
+public import Lib.General.NumberTheory.SUnitsAndClassNumber
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Adelic reduction theory, Mahler's criterion and finite volume of the arithmetic quotient

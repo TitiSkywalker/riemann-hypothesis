@@ -1,5 +1,10 @@
-import New.OneLift.ComparisonOperator.FirstFactors
-import New.UpperBound.Divisibility.ChainValuation
+module
+public import New.OneLift.ComparisonOperator.FirstFactors
+public import New.UpperBound.Divisibility.ChainValuation
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The lift of a character: denominators, and one group ring element for all twists

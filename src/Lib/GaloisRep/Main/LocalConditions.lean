@@ -1,6 +1,11 @@
-import Lib.GaloisRep.Main.Defs
-import Lib.PadicHodge.Crystalline.HodgeTateJumps
-import Lib.PadicHodge.Crystalline.Regularity
+module
+public import Lib.GaloisRep.Main.Defs
+public import Lib.PadicHodge.Crystalline.HodgeTateJumps
+public import Lib.PadicHodge.Crystalline.Regularity
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Local conditions on ℓ-adic Galois representations and their passage to retracts

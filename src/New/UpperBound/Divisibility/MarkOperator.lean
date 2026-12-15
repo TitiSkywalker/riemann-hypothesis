@@ -1,4 +1,9 @@
-import New.UpperBound.Divisibility.HeckeEdges
+module
+public import New.UpperBound.Divisibility.HeckeEdges
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Elementary divisors of one scaled Hecke operator on the integral source forms

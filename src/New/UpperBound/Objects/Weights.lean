@@ -1,4 +1,9 @@
-import New.Reduction.Data.LevelAndTwists
+module
+public import New.Reduction.Data.LevelAndTwists
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Harish-Chandra parameters, weights and lift diagrams of the definite spaces

@@ -1,5 +1,10 @@
-import Lib.DiscreteSeries.Holomorphic.MaximalCompactMinors
-import Lib.Weil.Construction.WeilData
+module
+public import Lib.DiscreteSeries.Holomorphic.MaximalCompactMinors
+public import Lib.Weil.Construction.WeilData
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Gram–Schmidt, tight frames, polar decomposition in U(p,q), forms representing one

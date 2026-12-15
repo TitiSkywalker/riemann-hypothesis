@@ -1,4 +1,9 @@
-import Lib.Weil.DualPair.FiniteAction
+module
+public import Lib.Weil.DualPair.FiniteAction
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Semilinear maps intertwining the Weil action up to σΔ/Δ

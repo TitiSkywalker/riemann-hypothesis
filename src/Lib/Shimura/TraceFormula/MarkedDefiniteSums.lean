@@ -1,7 +1,12 @@
-import Lib.General.Combinatorics
-import Lib.General.LinearAlgebra.IdempotentRadical
-import Lib.Shimura.HeckeTower.Model
-import Lib.Shimura.Transfer.MarkedPairs
+module
+public import Lib.General.Combinatorics
+public import Lib.General.LinearAlgebra.IdempotentRadical
+public import Lib.Shimura.HeckeTower.Model
+public import Lib.Shimura.Transfer.MarkedPairs
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # For a function with a cuspidal type at one place, marked and definite orbit sums agree

@@ -1,6 +1,11 @@
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
-import Lib.Weil.DualPair.Defs
-import Lib.Weil.Unramified.HeckeGL
+module
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+public import Lib.Weil.DualPair.Defs
+public import Lib.Weil.Unramified.HeckeGL
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Extending columns, block matrices and block embeddings

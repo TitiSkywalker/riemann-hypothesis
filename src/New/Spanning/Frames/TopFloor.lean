@@ -1,5 +1,10 @@
-import New.Spanning.Frames.FiberMeasures
-import New.Spanning.Frames.TopCorrelation
+module
+public import New.Spanning.Frames.FiberMeasures
+public import New.Spanning.Frames.TopCorrelation
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The density at the last entry

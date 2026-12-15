@@ -1,4 +1,9 @@
-import New.UpperBound.Kernels.JetConjugatesAndBounds
+module
+public import New.UpperBound.Kernels.JetConjugatesAndBounds
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Weights of regular parameters and bounds on boxes

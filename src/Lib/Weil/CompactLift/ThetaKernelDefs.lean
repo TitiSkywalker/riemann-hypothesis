@@ -1,4 +1,9 @@
-import Lib.Weil.DualPair.WeilAction
+module
+public import Lib.Weil.DualPair.WeilAction
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The jet matrix of a definite pair is a kernel for algebraic forms

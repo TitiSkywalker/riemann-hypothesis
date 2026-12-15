@@ -1,5 +1,10 @@
-import Lib.Adelic.Landherr
-import Lib.Weil.MixedModel.ThetaInvariance
+module
+public import Lib.Adelic.Landherr
+public import Lib.Weil.MixedModel.ThetaInvariance
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Independence of the theta functional of the chosen group element; transport and sums

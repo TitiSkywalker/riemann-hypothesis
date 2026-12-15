@@ -1,6 +1,11 @@
-import Lib.General.LinearAlgebra.MatrixPolynomials
-import Lib.General.NumberTheory.FrobeniusOrbits
-import Lib.LocalGL.Green.HallAlgebra
+module
+public import Lib.General.LinearAlgebra.MatrixPolynomials
+public import Lib.General.NumberTheory.FrobeniusOrbits
+public import Lib.LocalGL.Green.HallAlgebra
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Cuspidal class functions on GL_n over a finite field: μ, supports, values, inner products

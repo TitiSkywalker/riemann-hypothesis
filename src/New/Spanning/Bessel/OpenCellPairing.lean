@@ -1,4 +1,9 @@
-import New.Spanning.Bessel.OpenCellBound
+module
+public import New.Spanning.Bessel.OpenCellBound
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # One pairing on the open cell, at all places together

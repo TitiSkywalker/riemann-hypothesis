@@ -1,6 +1,11 @@
-import Lib.Adelic.AutomorphicForms.RealConvolution
-import Lib.Adelic.TraceFormula.Stretch
-import Lib.Adelic.TraceFormula.TestFunction
+module
+public import Lib.Adelic.AutomorphicForms.RealConvolution
+public import Lib.Adelic.TraceFormula.Stretch
+public import Lib.Adelic.TraceFormula.TestFunction
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The sum of a majorant over the rational points

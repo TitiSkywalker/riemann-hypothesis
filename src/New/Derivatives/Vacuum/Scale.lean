@@ -1,5 +1,10 @@
-import New.Derivatives.FormalGroup.Resolution
-import New.Derivatives.Vacuum.IntegralVacuum
+module
+public import New.Derivatives.FormalGroup.Resolution
+public import New.Derivatives.Vacuum.IntegralVacuum
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The scale of the Taylor series of a vector

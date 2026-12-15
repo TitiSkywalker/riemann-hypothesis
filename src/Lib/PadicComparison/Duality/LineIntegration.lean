@@ -1,4 +1,9 @@
-import Lib.Cohomology.ProjectiveLine.ChernClass
+module
+public import Lib.Cohomology.ProjectiveLine.ChernClass
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Integration over ℙ¹, compared cohomology theories, and moving kernel classes in (ℙ¹)^d

@@ -1,6 +1,11 @@
-import Lib.Weil.DualPair.FiniteAction
-import Lib.Weil.Periods.GradedLattice
-import New.UpperBound.Seesaw.StandardLines
+module
+public import Lib.Weil.DualPair.FiniteAction
+public import Lib.Weil.Periods.GradedLattice
+public import New.UpperBound.Seesaw.StandardLines
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Bounds for the lattices of points on graded spaces

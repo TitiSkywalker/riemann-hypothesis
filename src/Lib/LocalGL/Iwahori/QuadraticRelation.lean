@@ -1,7 +1,12 @@
-import Lib.Adelic.Unitary.ComponentsAndBlockSums
-import Lib.General.LinearAlgebra.Eigenvalues
-import Lib.LocalGL.Iwahori.ParahoricStructure
-import Lib.Shimura.Uniformisation.HolomorphicFamilies
+module
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+public import Lib.General.LinearAlgebra.Eigenvalues
+public import Lib.LocalGL.Iwahori.ParahoricStructure
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Quadratic relation and injectivity of U_t at pro-p Iwahori level

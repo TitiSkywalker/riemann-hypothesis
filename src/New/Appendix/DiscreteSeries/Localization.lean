@@ -1,5 +1,10 @@
-import Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability
-import New.Appendix.DiscreteSeries.SteepParameters
+module
+public import Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability
+public import New.Appendix.DiscreteSeries.SteepParameters
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Localizing products of discrete series coefficients near the compact subgroups

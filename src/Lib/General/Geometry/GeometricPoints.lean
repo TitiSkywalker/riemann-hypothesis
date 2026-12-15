@@ -1,6 +1,11 @@
-import Lib.Cohomology.Etale.Basic
-import Lib.General.Geometry.DenseComplexPoints
-import Lib.Shimura.AbelianScheme.Basic
+module
+public import Lib.Cohomology.Etale.Basic
+public import Lib.General.Geometry.DenseComplexPoints
+public import Lib.Shimura.AbelianScheme.Basic
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Geometric points, specialisation, separating products and integral abelian varieties

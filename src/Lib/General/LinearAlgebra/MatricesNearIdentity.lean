@@ -1,5 +1,10 @@
-import Lib.DiscreteSeries.FlenstedJensen.Defs
-import Lib.Shimura.ComplexTheta.AppellHumbertData
+module
+public import Lib.DiscreteSeries.FlenstedJensen.Defs
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Matrices near the identity: Jacobi's formula and norm estimates

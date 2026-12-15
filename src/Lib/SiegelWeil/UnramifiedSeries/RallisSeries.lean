@@ -1,5 +1,10 @@
-import Mathlib.LinearAlgebra.Projectivization.Cardinality
-import Lib.SiegelWeil.UnramifiedSeries.VacuumCoefficients
+module
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
+public import Lib.SiegelWeil.UnramifiedSeries.VacuumCoefficients
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The series of translates weighted by the coefficients of the vacuum

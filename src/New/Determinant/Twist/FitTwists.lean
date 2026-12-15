@@ -1,6 +1,11 @@
-import New.OneLift.HeckeValues.CharacterLiftNorm
-import New.OneLift.TestedForms
-import New.Reduction.Lattices.Heights
+module
+public import New.OneLift.HeckeValues.CharacterLiftNorm
+public import New.OneLift.TestedForms
+public import New.Reduction.Lattices.Heights
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The ratio of twisted to untwisted Hecke L-values, main pairs and regular families of twists

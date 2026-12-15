@@ -1,8 +1,13 @@
-import New.Reduction.IntegralTargetForms
-import New.Spanning.SecondMoment.SpanningTheorem
-import New.UpperBound.Divisibility.LocalDivisibility
-import New.UpperBound.Seesaw.SeesawIdentity
-import New.UpperBound.Size.ArchimedeanSize
+module
+public import New.Reduction.IntegralTargetForms
+public import New.Spanning.SecondMoment.SpanningTheorem
+public import New.UpperBound.Divisibility.LocalDivisibility
+public import New.UpperBound.Seesaw.SeesawIdentity
+public import New.UpperBound.Size.ArchimedeanSize
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Theorem A (short forms) and Theorem B (enough forms)

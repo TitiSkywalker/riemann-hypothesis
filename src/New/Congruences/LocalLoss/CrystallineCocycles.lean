@@ -1,5 +1,10 @@
-import New.Congruences.Lifting.CupOrthogonalityBounds
-import New.Congruences.LocalLoss.Basic
+module
+public import New.Congruences.Lifting.CupOrthogonalityBounds
+public import New.Congruences.LocalLoss.Basic
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Crystalline cocycles and the defect of a crystalline lattice at a place above ℓ

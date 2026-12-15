@@ -1,5 +1,10 @@
-import New.Congruences.Selmer.OneSystem
-import New.Congruences.Selmer.StickelbergerSystems
+module
+public import New.Congruences.Selmer.OneSystem
+public import New.Congruences.Selmer.StickelbergerSystems
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Stickelberger systems on a line

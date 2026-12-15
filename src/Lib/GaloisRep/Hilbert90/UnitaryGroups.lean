@@ -1,4 +1,9 @@
-import Lib.GaloisRep.Hilbert90.TameActions
+module
+public import Lib.GaloisRep.Hilbert90.TameActions
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Hilbert 90 for unitary groups over profinite rings and for finite ideles

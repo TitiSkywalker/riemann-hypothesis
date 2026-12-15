@@ -1,4 +1,9 @@
-import Lib.GLn.SchurModule.LeadingRows
+module
+public import Lib.GLn.SchurModule.LeadingRows
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Branching from GL(n+1) to GL(n) × GL(1): the branching vector and the norm bound

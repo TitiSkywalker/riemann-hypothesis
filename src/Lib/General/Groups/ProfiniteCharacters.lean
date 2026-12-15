@@ -1,5 +1,10 @@
-import Lib.ClassField.GaloisCohomology.ContinuousCocycles
-import Lib.General.Topology
+module
+public import Lib.ClassField.GaloisCohomology.ContinuousCocycles
+public import Lib.General.Topology
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # ℚ/ℤ, characters of profinite groups, and extension of homomorphisms

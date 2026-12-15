@@ -1,4 +1,9 @@
-import Lib.Weil.DualPair.KernelLaws
+module
+public import Lib.Weil.DualPair.KernelLaws
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Flipping a dual pair by adjoints: Weil actions and theta kernels modulo ideals

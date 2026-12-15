@@ -1,8 +1,13 @@
-import Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
-import Lib.ClassField.HeckeCharacter.TameModulus
-import Lib.GLn.Dual
-import Lib.General.Algebra.LevelModulus
-import Lib.Weil.Unramified.HeckeTransfer
+module
+public import Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
+public import Lib.ClassField.HeckeCharacter.TameModulus
+public import Lib.GLn.Dual
+public import Lib.General.Algebra.LevelModulus
+public import Lib.Weil.Unramified.HeckeTransfer
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Descent pairs: descent data for theta lifts to definite unitary groups

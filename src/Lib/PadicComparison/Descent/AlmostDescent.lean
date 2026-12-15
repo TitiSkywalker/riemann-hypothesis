@@ -1,5 +1,10 @@
-import Lib.Cohomology.Etale.RelativeChains
-import Lib.General.Algebra.PerfectAlgebras
+module
+public import Lib.Cohomology.Etale.RelativeChains
+public import Lib.General.Algebra.PerfectAlgebras
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Almost coefficients, v-descent for perfect algebras and acyclicity of tilt points

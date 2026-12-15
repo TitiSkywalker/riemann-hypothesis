@@ -1,4 +1,9 @@
-import Lib.Weil.Construction.HeisenbergModel
+module
+public import Lib.Weil.Construction.HeisenbergModel
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Weil operators, orthogonal sums and transport of the reproducing model

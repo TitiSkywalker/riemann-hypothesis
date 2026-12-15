@@ -1,4 +1,9 @@
-import Lib.GLn.Branching.NormBound
+module
+public import Lib.GLn.Branching.NormBound
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Branching from GL(n+1) to GL(n) × GL(1): integral equivariant branching maps

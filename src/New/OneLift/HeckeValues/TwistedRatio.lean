@@ -1,5 +1,10 @@
-import Lib.SiegelWeil.Tower.FiniteTateIntegral
-import New.Determinant.Twist.FitTwists
+module
+public import Lib.SiegelWeil.Tower.FiniteTateIntegral
+public import New.Determinant.Twist.FitTwists
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The algebraic part as a Hecke L-value, and products of L-values of twists

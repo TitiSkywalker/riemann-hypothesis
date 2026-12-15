@@ -1,8 +1,13 @@
-import Lib.ClassField.Avatar.HeckeBaseChange
-import Lib.General.Combinatorics
-import Lib.General.LinearAlgebra.BlockEmbeddings
-import Lib.Weil.DualPair.FiniteAction
-import Lib.Weil.Lift
+module
+public import Lib.ClassField.Avatar.HeckeBaseChange
+public import Lib.General.Combinatorics
+public import Lib.General.LinearAlgebra.BlockEmbeddings
+public import Lib.Weil.DualPair.FiniteAction
+public import Lib.Weil.Lift
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Hecke polynomials pass through a theta lift

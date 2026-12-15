@@ -1,6 +1,11 @@
-import Lib.Cohomology.ProperBaseChange.PlaceSpace
-import Lib.General.Geometry.EtaleCharts
-import Lib.Shimura.AbelianScheme.Basic
+module
+public import Lib.Cohomology.ProperBaseChange.PlaceSpace
+public import Lib.General.Geometry.EtaleCharts
+public import Lib.Shimura.AbelianScheme.Basic
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Functors of points of proper schemes: closed loci, atlases and descent of relations

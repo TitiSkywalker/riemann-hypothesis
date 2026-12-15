@@ -1,4 +1,9 @@
-import Lib.Cohomology.Etale.Basic
+module
+public import Lib.Cohomology.Etale.Basic
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Long exact sequences, four and five lemmas, and Ext with disjoint unions and products

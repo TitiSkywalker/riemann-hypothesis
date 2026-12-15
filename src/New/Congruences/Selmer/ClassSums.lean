@@ -1,9 +1,14 @@
-import New.Congruences.GaloisRepresentations.SelmerHypotheses
-import New.Congruences.Selmer.AuxiliaryPrimes
-import New.OneLift.ComparisonOperator.ThreeExchanges
-import New.OneLift.HeckeValues.AlgebraicPartIntegrality
-import New.OneLift.HeckeValues.PeriodAtOne
-import New.OneLift.HeckeValues.TwistedRatio
+module
+public import New.Congruences.GaloisRepresentations.SelmerHypotheses
+public import New.Congruences.Selmer.AuxiliaryPrimes
+public import New.OneLift.ComparisonOperator.ThreeExchanges
+public import New.OneLift.HeckeValues.AlgebraicPartIntegrality
+public import New.OneLift.HeckeValues.PeriodAtOne
+public import New.OneLift.HeckeValues.TwistedRatio
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # L-values of a pair as integral measures, and avatars of tame characters

@@ -1,4 +1,9 @@
-import Lib.Weil.Periods.PointLattice
+module
+public import Lib.Weil.Periods.PointLattice
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Iwasawa decomposition for the flag of the grades

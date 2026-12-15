@@ -1,4 +1,9 @@
-import Lib.Base
+module
+public import Lib.Base
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Level spaces, Hecke operators, stabilisers and class sums

@@ -1,6 +1,11 @@
-import Lib.Adelic.TraceFormula.ChangingSigns
-import Lib.Adelic.TraceFormula.ReduciblePolynomials
-import Lib.Weil.Periods.Grading
+module
+public import Lib.Adelic.TraceFormula.ChangingSigns
+public import Lib.Adelic.TraceFormula.ReduciblePolynomials
+public import Lib.Weil.Periods.Grading
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Kernels of levels as forms, and unfolding of orbital integrals

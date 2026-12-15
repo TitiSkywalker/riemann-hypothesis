@@ -1,8 +1,13 @@
-import Lib.GaloisRep.LocalGlobal.LabelCompatibility
-import Lib.GaloisRep.Main.DivisibleSelmerModules
-import New.Congruences.LocalLoss.Basic
-import New.OneLift.TestedForms
-import New.UpperBound.Objects.Rows
+module
+public import Lib.GaloisRep.LocalGlobal.LabelCompatibility
+public import Lib.GaloisRep.Main.DivisibleSelmerModules
+public import New.Congruences.LocalLoss.Basic
+public import New.OneLift.TestedForms
+public import New.UpperBound.Objects.Rows
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Bad places, ℓ-adic avatars and hypotheses on conjugate self-dual representations

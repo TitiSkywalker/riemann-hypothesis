@@ -1,4 +1,9 @@
-import New.Congruences.FirstOrder.FittingBlock
+module
+public import New.Congruences.FirstOrder.FittingBlock
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Tied rows and the matrices of Ribet's method to first order

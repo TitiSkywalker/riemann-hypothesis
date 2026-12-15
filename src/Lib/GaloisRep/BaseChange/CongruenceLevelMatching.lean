@@ -1,5 +1,10 @@
-import Lib.Adelic.AutomorphicForms.HeckeEigenforms
-import Lib.GaloisRep.BaseChange.CommutingHeckeFamilies
+module
+public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
+public import Lib.GaloisRep.BaseChange.CommutingHeckeFamilies
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Matching unit pairs at congruence levels and at unramified places of a step

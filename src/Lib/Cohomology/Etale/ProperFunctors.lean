@@ -1,7 +1,12 @@
-import Lib.Cohomology.Etale.EllAdicCohomology
-import Lib.Cohomology.Etale.RelativeChains
-import Lib.General.Geometry.GeometricPoints
-import Lib.General.Geometry.PointsOfProperSchemes
+module
+public import Lib.Cohomology.Etale.EllAdicCohomology
+public import Lib.Cohomology.Etale.RelativeChains
+public import Lib.General.Geometry.GeometricPoints
+public import Lib.General.Geometry.PointsOfProperSchemes
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Local-to-global principle, density criteria and proper functors for cohomology on test rings

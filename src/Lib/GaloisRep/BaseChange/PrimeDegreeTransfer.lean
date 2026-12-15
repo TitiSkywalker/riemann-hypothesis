@@ -1,6 +1,11 @@
-import Lib.GaloisRep.BaseChange.CongruenceLevelMatching
-import Lib.GaloisRep.BaseChange.StepMatchingPairs
-import Lib.GaloisRep.BaseChange.TwistedTraceIdentity
+module
+public import Lib.GaloisRep.BaseChange.CongruenceLevelMatching
+public import Lib.GaloisRep.BaseChange.StepMatchingPairs
+public import Lib.GaloisRep.BaseChange.TwistedTraceIdentity
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Base change in prime degree for definite U(n): a weak base change eigenform

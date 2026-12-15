@@ -1,6 +1,11 @@
-import New.Derivatives.FormalGroup.Resolution
-import New.Derivatives.Vacuum.IntegralVacuum
-import New.UpperBound.Seesaw.AdmissibleCombinations
+module
+public import New.Derivatives.FormalGroup.Resolution
+public import New.Derivatives.Vacuum.IntegralVacuum
+public import New.UpperBound.Seesaw.AdmissibleCombinations
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Integrality of jets of theta products and stability of standard data

@@ -1,4 +1,9 @@
-import New.UpperBound.Divisibility.MarkedPrimes
+module
+public import New.UpperBound.Divisibility.MarkedPrimes
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The places `Σ_N` above N and the set-up at p = N

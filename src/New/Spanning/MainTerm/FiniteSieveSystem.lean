@@ -1,5 +1,11 @@
-import New.Spanning.Frames.FixedLines
-import New.Spanning.MainTerm.SiegelTopBound
+module
+public import New.Spanning.Frames.FixedLines
+public import New.Spanning.MainTerm.SiegelTopBound
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The sieve system at the finite places

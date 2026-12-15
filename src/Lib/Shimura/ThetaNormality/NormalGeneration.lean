@@ -1,4 +1,9 @@
-import Lib.Shimura.GoodReduction.TorsionSizes
+module
+public import Lib.Shimura.GoodReduction.TorsionSizes
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Orthogonality of theta translates and balls of integral theta functions

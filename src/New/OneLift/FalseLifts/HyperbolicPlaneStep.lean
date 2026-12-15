@@ -1,7 +1,12 @@
-import Lib.DiscreteSeries.Bruhat.ComplexPlace
-import Lib.SiegelWeil.Formula.LagrangianZeroTerms
-import New.OneLift.ComparisonOperator.GluedLattices
-import New.OneLift.FalseLifts.BottomOfTower
+module
+public import Lib.DiscreteSeries.Bruhat.ComplexPlace
+public import Lib.SiegelWeil.Formula.LagrangianZeroTerms
+public import New.OneLift.ComparisonOperator.GluedLattices
+public import New.OneLift.FalseLifts.BottomOfTower
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Vanishing of theta descents from W to W plus hyperbolic planes

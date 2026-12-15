@@ -1,7 +1,13 @@
-import Lib.Weil.DualPair.TwoEdges
-import Lib.Weil.MixedModel.AdaptedSplitting
-import Lib.Weil.Periods.ConstantTerm
-import New.UpperBound.Objects.Rows
+module
+public import Lib.Weil.DualPair.TwoEdges
+public import Lib.Weil.MixedModel.AdaptedSplitting
+public import Lib.Weil.Periods.ConstantTerm
+public import New.UpperBound.Objects.Rows
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Finite zero terms and the evaluation of pairs of edges in the tower of spaces `Y_k`

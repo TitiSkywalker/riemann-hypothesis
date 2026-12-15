@@ -1,6 +1,11 @@
-import Lib.DiscreteSeries.Holomorphic.ModelFunction
-import Lib.SiegelWeil.RallisInner.SharpData
-import Lib.Weil.DualPair.HolomorphicData
+module
+public import Lib.DiscreteSeries.Holomorphic.ModelFunction
+public import Lib.SiegelWeil.RallisInner.SharpData
+public import Lib.Weil.DualPair.HolomorphicData
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Holomorphic Fock vectors and a reproducing formula by theta lifts

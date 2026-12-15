@@ -1,5 +1,11 @@
-import New.Spanning.Bessel.Basic
-import New.Spanning.Frames.Depth
+module
+public import New.Spanning.Bessel.Basic
+public import New.Spanning.Frames.Depth
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The densities as integrals over pairs of frames

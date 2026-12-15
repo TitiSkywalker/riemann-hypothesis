@@ -1,4 +1,9 @@
-import Lib.PadicHodge.Kisin.FrameTheorem
+module
+public import Lib.PadicHodge.Kisin.FrameTheorem
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Lattices with prescribed orders, depth steps and the depth lemma

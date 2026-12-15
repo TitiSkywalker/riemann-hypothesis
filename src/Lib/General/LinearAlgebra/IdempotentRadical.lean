@@ -1,4 +1,9 @@
-import Lib.General.LinearAlgebra.MatrixPolynomials
+module
+public import Lib.General.LinearAlgebra.MatrixPolynomials
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The unipotent radical attached to an idempotent matrix

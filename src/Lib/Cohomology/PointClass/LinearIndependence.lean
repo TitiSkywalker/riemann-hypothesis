@@ -1,4 +1,10 @@
-import Lib.Cohomology.PointClass.ProjectiveNonvanishing
+module
+public import Lib.Cohomology.PointClass.ProjectiveNonvanishing
+import all Mathlib.FieldTheory.IsAlgClosed.Basic
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The Hodge–Tate map keeps classes of points on a projective variety linearly independent

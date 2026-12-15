@@ -1,5 +1,10 @@
-import Lib.General.Algebra.SeriesCongruences
-import New.Derivatives.FormalGroup.FrobeniusCongruence
+module
+public import Lib.General.Algebra.SeriesCongruences
+public import New.Derivatives.FormalGroup.FrobeniusCongruence
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The exponent on one curve

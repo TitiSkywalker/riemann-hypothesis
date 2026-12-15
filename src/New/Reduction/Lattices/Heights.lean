@@ -1,4 +1,9 @@
-import Lib.General.NumberTheory.PadicLimitsValuation
+module
+public import Lib.General.NumberTheory.PadicLimitsValuation
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The height of a family over all places: products, monotonicity and the product formula

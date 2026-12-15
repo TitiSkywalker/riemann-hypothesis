@@ -1,5 +1,10 @@
-import Lib.Adelic.Adeles.SemilocalProducts
-import New.Spanning.Unfolding.Setup
+module
+public import Lib.Adelic.Adeles.SemilocalProducts
+public import New.Spanning.Unfolding.Setup
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The box

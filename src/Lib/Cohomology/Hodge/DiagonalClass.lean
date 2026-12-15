@@ -1,4 +1,9 @@
-import Lib.Cohomology.Hodge.GrothendieckSymbol
+module
+public import Lib.Cohomology.Hodge.GrothendieckSymbol
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The Hodge class of the diagonal of a variety with an atlas, with its local description

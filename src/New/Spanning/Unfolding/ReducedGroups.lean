@@ -1,4 +1,9 @@
-import New.Spanning.Unfolding.Climbing
+module
+public import New.Spanning.Unfolding.Climbing
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The finite groups `Ū`, `H̄` and `R̄`

@@ -1,8 +1,13 @@
-import Lib.Adelic.TraceFormula.OrbitalUnfolding
-import New.Appendix.DiscreteSeries.PositionGroup
-import New.Determinant.AuxiliaryForms.DeepLevelPoincarePeriod
-import New.Determinant.AuxiliaryForms.PathData
-import New.UpperBound.Objects.RowChain
+module
+public import Lib.Adelic.TraceFormula.OrbitalUnfolding
+public import New.Appendix.DiscreteSeries.PositionGroup
+public import New.Determinant.AuxiliaryForms.DeepLevelPoincarePeriod
+public import New.Determinant.AuxiliaryForms.PathData
+public import New.UpperBound.Objects.RowChain
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Vanishing of forms on Y₀ orthogonal to the deep level on Ỹ^0_0

@@ -1,5 +1,10 @@
-import New.Determinant.Chain.ChainNorms
-import New.Spanning.Multiplicities.EqualMultiplicities
+module
+public import New.Determinant.Chain.ChainNorms
+public import New.Spanning.Multiplicities.EqualMultiplicities
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The volume of ι on the target forms as a product of volumes of theta lifts

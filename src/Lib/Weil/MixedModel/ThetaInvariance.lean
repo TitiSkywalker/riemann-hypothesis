@@ -1,4 +1,9 @@
-import Lib.Weil.MixedModel.ZeroTerm
+module
+public import Lib.Weil.MixedModel.ZeroTerm
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Mixed model of the Weil representation: Levi intertwining and invariance of θ

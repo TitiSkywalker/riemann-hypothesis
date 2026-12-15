@@ -1,7 +1,12 @@
-import Lib.DiscreteSeries.Rigidity.KernelFixes
-import Lib.DiscreteSeries.Theta.CasimirComparison
-import Lib.DiscreteSeries.Theta.FockJointHarmonics
-import Lib.Weil.Fock.OscillatorPair
+module
+public import Lib.DiscreteSeries.Rigidity.KernelFixes
+public import Lib.DiscreteSeries.Theta.CasimirComparison
+public import Lib.DiscreteSeries.Theta.FockJointHarmonics
+public import Lib.Weil.Fock.OscillatorPair
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Existence of joint harmonics, Howe's argument and the local theta correspondence

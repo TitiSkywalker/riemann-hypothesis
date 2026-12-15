@@ -1,5 +1,10 @@
-import Lib.PadicComparison.Completion
-import Lib.PadicComparison.ToricTower
+module
+public import Lib.PadicComparison.Completion
+public import Lib.PadicComparison.ToricTower
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Divided power envelopes, lifts modulo divided powers, and one divided power variable

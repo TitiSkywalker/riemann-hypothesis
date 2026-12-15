@@ -1,4 +1,9 @@
-import New.UpperBound.ElementaryDivisors.RootLemma
+module
+public import New.UpperBound.ElementaryDivisors.RootLemma
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The substitution by Frobenius powers of generic matrices; weight and defect

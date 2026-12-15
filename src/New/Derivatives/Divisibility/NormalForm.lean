@@ -1,6 +1,11 @@
-import Lib.General.Algebra.SeriesBounds
-import Lib.General.Algebra.SeriesCongruences
-import Lib.General.NumberTheory.PadicLimitsValuation
+module
+public import Lib.General.Algebra.SeriesBounds
+public import Lib.General.Algebra.SeriesCongruences
+public import Lib.General.NumberTheory.PadicLimitsValuation
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Couplings and the normal form

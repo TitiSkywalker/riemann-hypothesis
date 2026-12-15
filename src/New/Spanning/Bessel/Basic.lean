@@ -1,5 +1,10 @@
-import Lib.DiscreteSeries.Bessel.Basic
-import New.Spanning.MainTerm.SieveSystem
+module
+public import Lib.DiscreteSeries.Bessel.Basic
+public import New.Spanning.MainTerm.SieveSystem
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Bessel systems at a real place: length and norm bounds, lattice basis, discriminant

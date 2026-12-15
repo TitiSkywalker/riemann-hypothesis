@@ -1,8 +1,13 @@
-import Lib.Shimura.AbelianScheme.IsogenyFlatness
-import Lib.Shimura.HeckeTower.HeckeData
-import Lib.Shimura.ThetaModuli.ThetaFamilyRigidity
-import Lib.Shimura.Uniformisation.LieExponential
-import Lib.Weil.Unramified.SplitHecke
+module
+public import Lib.Shimura.AbelianScheme.IsogenyFlatness
+public import Lib.Shimura.HeckeTower.HeckeData
+public import Lib.Shimura.ThetaModuli.ThetaFamilyRigidity
+public import Lib.Shimura.Uniformisation.LieExponential
+public import Lib.Weil.Unramified.SplitHecke
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Properties of a Kuga–Sato tower, Hecke operators at split places, torsion counts and levels

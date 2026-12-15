@@ -1,8 +1,13 @@
-import Lib.General.NumberTheory.LargeResidueField
-import New.Congruences.FirstOrder.EvenClasses
-import New.Congruences.Selmer.GeneralTheorem
-import New.Congruences.Selmer.LValueSystems
-import New.Congruences.Selmer.MainSummands
+module
+public import Lib.General.NumberTheory.LargeResidueField
+public import New.Congruences.FirstOrder.EvenClasses
+public import New.Congruences.Selmer.GeneralTheorem
+public import New.Congruences.Selmer.LValueSystems
+public import New.Congruences.Selmer.MainSummands
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The twisting theorem

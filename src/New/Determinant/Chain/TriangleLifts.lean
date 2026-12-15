@@ -1,5 +1,10 @@
-import New.Determinant.AuxiliaryForms.PathData
-import New.Determinant.Exchange.RemovingPlanes
+module
+public import New.Determinant.AuxiliaryForms.PathData
+public import New.Determinant.Exchange.RemovingPlanes
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Theta lifts as a triangle of arrows: spaces, lifts, descents and the first lift

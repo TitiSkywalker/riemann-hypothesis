@@ -1,4 +1,9 @@
-import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+module
+public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Splitting characters

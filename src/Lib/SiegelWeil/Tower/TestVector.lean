@@ -1,4 +1,9 @@
-import Lib.SiegelWeil.Tower.RealConeIntegral
+module
+public import Lib.SiegelWeil.Tower.RealConeIntegral
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The test vector of the zeta integral

@@ -1,4 +1,9 @@
-import Lib.General.NumberTheory.GaussValuation
+module
+public import Lib.General.NumberTheory.GaussValuation
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Roots of unity `ζ` with polynomials hardly more divisible at `ζ - 1` than at given points

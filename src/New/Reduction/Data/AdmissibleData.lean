@@ -1,5 +1,10 @@
-import New.Derivatives.Vacuum.IntegralVacuum
-import New.Reduction.Zeros.PrimeError
+module
+public import New.Derivatives.Vacuum.IntegralVacuum
+public import New.Reduction.Zeros.PrimeError
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Admissible data

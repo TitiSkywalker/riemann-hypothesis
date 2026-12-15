@@ -1,4 +1,9 @@
-import Lib.Analytic.PrimeNumberTheorem.ZeroFreeRegion
+module
+public import Lib.Analytic.PrimeNumberTheorem.ZeroFreeRegion
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Primes congruent to `1` modulo `M ^ k` with logarithm in a prescribed window

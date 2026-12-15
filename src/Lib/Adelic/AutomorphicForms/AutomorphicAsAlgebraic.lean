@@ -1,5 +1,10 @@
-import Lib.Adelic.AutomorphicForms.RealConvolution
-import Lib.GLn.SchurModule.SchurNorm
+module
+public import Lib.Adelic.AutomorphicForms.RealConvolution
+public import Lib.GLn.SchurModule.SchurNorm
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Automorphic forms on standard definite spaces as algebraic forms

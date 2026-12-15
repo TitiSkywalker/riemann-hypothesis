@@ -1,5 +1,10 @@
-import Lib.Weil.DualPair.ThetaLiftConvergence
-import Lib.Weil.Periods.ConstantTerm
+module
+public import Lib.Weil.DualPair.ThetaLiftConvergence
+public import Lib.Weil.Periods.ConstantTerm
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # One step of the seesaw unfolding of the theta integral over the Bessel group

@@ -1,4 +1,9 @@
-import Lib.General.Groups.CongruenceSubgroups
+module
+public import Lib.General.Groups.CongruenceSubgroups
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Eigenvalues: traces of powers, common eigenvectors, Amitsur's theorem, Sylvester's law

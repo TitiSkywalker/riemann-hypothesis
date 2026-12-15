@@ -1,4 +1,9 @@
-import New.UpperBound.Kernels.DefiniteKernelSize
+module
+public import New.UpperBound.Kernels.DefiniteKernelSize
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The period of a determinant theta kernel (used in rank two for the L-value at z = 1)

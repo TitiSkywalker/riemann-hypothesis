@@ -1,6 +1,11 @@
-import New.Spanning.RemainingTerms.Count
-import New.Spanning.RemainingTerms.Denominators
-import New.Spanning.RemainingTerms.Size
+module
+public import New.Spanning.RemainingTerms.Count
+public import New.Spanning.RemainingTerms.Denominators
+public import New.Spanning.RemainingTerms.Size
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The remaining terms: a bound for their sum

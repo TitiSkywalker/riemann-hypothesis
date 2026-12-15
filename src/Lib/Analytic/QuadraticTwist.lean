@@ -1,5 +1,10 @@
-import Lib.Analytic.DirichletTheta
-import Lib.Analytic.EntireLFunction
+module
+public import Lib.Analytic.DirichletTheta
+public import Lib.Analytic.EntireLFunction
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # A prime `d` in a class whose quadratic twists have no zero in a box

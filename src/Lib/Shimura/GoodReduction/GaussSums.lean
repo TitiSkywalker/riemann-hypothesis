@@ -1,5 +1,10 @@
-import Lib.Shimura.GoodReduction.TorsionSizes
-import Lib.Shimura.Uniformisation.HolomorphicFamilies
+module
+public import Lib.Shimura.GoodReduction.TorsionSizes
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Hermitian tori with multiplications, Gauss sums and unfolding of the Poincaré kernel

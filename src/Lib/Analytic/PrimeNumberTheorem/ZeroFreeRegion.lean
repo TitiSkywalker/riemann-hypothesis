@@ -1,4 +1,9 @@
-import Lib.Analytic.PrimeNumberTheorem.LFunctionGrowth
+module
+public import Lib.Analytic.PrimeNumberTheorem.LFunctionGrowth
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # A zero-free region for Dirichlet L-functions

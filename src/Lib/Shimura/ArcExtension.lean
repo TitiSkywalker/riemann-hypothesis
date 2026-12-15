@@ -1,7 +1,12 @@
-import Lib.General.Geometry.GeometricPoints
-import Lib.Shimura.ThetaGroup
-import Lib.Shimura.ThetaNormality.NormalGeneration
-import Lib.Shimura.Uniformisation.HolomorphicFamilies
+module
+public import Lib.General.Geometry.GeometricPoints
+public import Lib.Shimura.ThetaGroup
+public import Lib.Shimura.ThetaNormality.NormalGeneration
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Uniformisations over an arc: theta coordinates, Weil pairing and extension of maps

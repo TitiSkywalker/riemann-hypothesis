@@ -1,4 +1,9 @@
-import Lib.DiscreteSeries.Character.WeylCharacterFormula
+module
+public import Lib.DiscreteSeries.Character.WeylCharacterFormula
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Orbital integrals of discrete series coefficients and Weyl characters of U(n)

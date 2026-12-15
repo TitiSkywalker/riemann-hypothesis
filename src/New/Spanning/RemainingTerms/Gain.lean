@@ -1,4 +1,9 @@
-import New.Spanning.RemainingTerms.Cut
+module
+public import New.Spanning.RemainingTerms.Cut
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The gain: a discriminant bound for the common lattice of two terms over one block

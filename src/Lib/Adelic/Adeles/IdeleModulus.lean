@@ -1,5 +1,10 @@
-import Lib.ClassField.Places.Ideles
-import Lib.Weil.DualPair.Kronecker
+module
+public import Lib.ClassField.Places.Ideles
+public import Lib.Weil.DualPair.Kronecker
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The module of an idele, Haar measure scaling and the norm map on finite adeles

@@ -1,7 +1,12 @@
-import Mathlib.LinearAlgebra.Projectivization.Cardinality
-import Lib.Adelic.AutomorphicForms.PAdicGauge
-import Lib.ClassField.HeckeCharacter.TameModulus
-import Lib.SiegelWeil.NeighbourLattices
+module
+public import Mathlib.LinearAlgebra.Projectivization.Cardinality
+public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.ClassField.HeckeCharacter.TameModulus
+public import Lib.SiegelWeil.NeighbourLattices
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Vacuum coefficients, coset representatives and the weight of steps through neighbours

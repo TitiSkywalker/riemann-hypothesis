@@ -1,6 +1,11 @@
-import Mathlib.Probability.Kernel.Composition.IntegralCompProd
-import Lib.DiscreteSeries.Bruhat.FloorMeasures
-import Lib.DiscreteSeries.Bruhat.QuadricBlocks
+module
+public import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+public import Lib.DiscreteSeries.Bruhat.FloorMeasures
+public import Lib.DiscreteSeries.Bruhat.QuadricBlocks
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Fourier kernels between solved measures

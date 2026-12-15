@@ -1,6 +1,11 @@
-import New.Determinant.AuxiliaryForms.GridPaths
-import New.OneLift.ComparisonOperator.ExchangeData
-import New.OneLift.HeckeValues.TwistedRatio
+module
+public import New.Determinant.AuxiliaryForms.GridPaths
+public import New.OneLift.ComparisonOperator.ExchangeData
+public import New.OneLift.HeckeValues.TwistedRatio
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Ratios of Hecke values and heights of functions of the twist

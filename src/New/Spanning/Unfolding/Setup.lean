@@ -1,5 +1,10 @@
-import Lib.Adelic.Reduction.DefiniteClassSums
-import New.Spanning.Bessel.Basic
+module
+public import Lib.Adelic.Reduction.DefiniteClassSums
+public import New.Spanning.Bessel.Basic
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The data, standing hypotheses and amplitudes of the filling theorem

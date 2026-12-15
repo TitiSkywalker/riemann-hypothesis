@@ -1,5 +1,10 @@
-import Lib.ClassField.HeckeCharacter.SplitTameCharacters
-import New.Derivatives.Field.ChosenPlaces
+module
+public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+public import New.Derivatives.Field.ChosenPlaces
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Weight bounds, the level N, and twists and m-fold twists for chains of lifts

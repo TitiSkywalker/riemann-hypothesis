@@ -1,5 +1,10 @@
-import Lib.Adelic.Witt.WittTheorem
-import Lib.GLn.SchurModule.WeylKernel
+module
+public import Lib.Adelic.Witt.WittTheorem
+public import Lib.GLn.SchurModule.WeylKernel
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Fock pairing, Hermitian norm and Cartan products for the Gram matrix of the Weyl kernel

@@ -1,6 +1,11 @@
-import Lib.Adelic.Adeles.AdditiveCharacter
-import Lib.Adelic.Hecke.Basic
-import Lib.General.Topology
+module
+public import Lib.Adelic.Adeles.AdditiveCharacter
+public import Lib.Adelic.Hecke.Basic
+public import Lib.General.Topology
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Adelic unitary groups over a CM field: levels, hermitian spaces, lattices and mass

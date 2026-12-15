@@ -1,5 +1,10 @@
-import New.UpperBound.Divisibility.MarkedPrimes
-import New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem
+module
+public import New.UpperBound.Divisibility.MarkedPrimes
+public import New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Elementary divisor bound for the scaled Hecke operator via edges

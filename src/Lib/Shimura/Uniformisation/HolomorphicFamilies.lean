@@ -1,8 +1,13 @@
-import Lib.GLn.SchurModule.Basic
-import Lib.General.Geometry.ProjectiveSpace
-import Lib.PadicComparison.Descent.TestCategory
-import Lib.Shimura.AbelianScheme.TangentCoordinates
-import Lib.Shimura.ComplexTheta.AppellHumbertData
+module
+public import Lib.GLn.SchurModule.Basic
+public import Lib.General.Geometry.ProjectiveSpace
+public import Lib.PadicComparison.Descent.TestCategory
+public import Lib.Shimura.AbelianScheme.TangentCoordinates
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Holomorphic families of complex points, jets, uniformisations and theta coordinates

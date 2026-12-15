@@ -1,9 +1,14 @@
-import Lib.Cyclotomic.OddSha
-import New.Congruences.FirstOrder.TateTwistCocycles
-import New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels
-import New.Congruences.LocalLoss.CrystallineDefect
-import New.Congruences.LocalLoss.LocalLattices
-import New.Congruences.LocalLoss.TateDualBound
+module
+public import Lib.Cyclotomic.OddSha
+public import New.Congruences.FirstOrder.TateTwistCocycles
+public import New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels
+public import New.Congruences.LocalLoss.CrystallineDefect
+public import New.Congruences.LocalLoss.LocalLattices
+public import New.Congruences.LocalLoss.TateDualBound
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Constants, trace relations, lattices and local defects for Ribet's method

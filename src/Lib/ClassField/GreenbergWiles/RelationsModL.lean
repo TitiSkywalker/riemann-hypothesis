@@ -1,4 +1,9 @@
-import Lib.ClassField.GreenbergWiles.Relations
+module
+public import Lib.ClassField.GreenbergWiles.Relations
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Relations modulo ℓ

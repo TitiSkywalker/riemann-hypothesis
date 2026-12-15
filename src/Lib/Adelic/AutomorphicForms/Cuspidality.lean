@@ -1,7 +1,13 @@
-import Lib.Adelic.Adeles.SemilocalProducts
-import Lib.Adelic.AutomorphicForms.UnipotentRadical
-import Lib.Weil.Construction.AdelicRepresentation
-import Lib.Weil.Unramified.HeckeGL
+module
+public import Lib.Adelic.Adeles.SemilocalProducts
+public import Lib.Adelic.AutomorphicForms.UnipotentRadical
+public import Lib.Weil.Construction.AdelicRepresentation
+public import Lib.Weil.Unramified.HeckeGL
+import all Mathlib.NumberTheory.NumberField.Discriminant.Basic
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Cuspidality bounds, unipotent reduction, rapid decay and finite dimension of forms

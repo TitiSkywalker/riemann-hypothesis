@@ -1,7 +1,12 @@
-import Lib.Adelic.TraceFormula.LevelAlgebra
-import Lib.Adelic.TraceFormula.LineDeterminant
-import Lib.Adelic.TraceFormula.LineStabiliser
-import Lib.Adelic.TraceFormula.OffPlace
+module
+public import Lib.Adelic.TraceFormula.LevelAlgebra
+public import Lib.Adelic.TraceFormula.LineDeterminant
+public import Lib.Adelic.TraceFormula.LineStabiliser
+public import Lib.Adelic.TraceFormula.OffPlace
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Passage to the stabiliser of a line at an auxiliary place

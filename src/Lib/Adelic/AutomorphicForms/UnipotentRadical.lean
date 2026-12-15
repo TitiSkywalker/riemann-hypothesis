@@ -1,5 +1,10 @@
-import Lib.Adelic.AutomorphicForms.RealConvolution
-import Lib.DiscreteSeries.CuspKernel
+module
+public import Lib.Adelic.AutomorphicForms.RealConvolution
+public import Lib.DiscreteSeries.CuspKernel
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The mean along a unipotent radical vanishes; reduction in the radical

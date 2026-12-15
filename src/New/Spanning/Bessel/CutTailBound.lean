@@ -1,4 +1,9 @@
-import New.Spanning.Bessel.LargeFunction
+module
+public import New.Spanning.Bessel.LargeFunction
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The Bessel function at a real place: decay and cut

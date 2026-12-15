@@ -1,4 +1,9 @@
-import New.UpperBound.Seesaw.NeighbourVacuum
+module
+public import New.UpperBound.Seesaw.NeighbourVacuum
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Finite evaluation of edge pairs takes translates of the vacuum to admissible combinations

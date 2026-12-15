@@ -1,5 +1,10 @@
-import New.Spanning.Frames.StandardLevel
-import New.Spanning.MainTerm.GlobalSieve
+module
+public import New.Spanning.Frames.StandardLevel
+public import New.Spanning.MainTerm.GlobalSieve
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The place and level of a set of primes, orbit sums and the set of entries

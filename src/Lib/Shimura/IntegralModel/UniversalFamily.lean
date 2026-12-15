@@ -1,7 +1,13 @@
-import Lib.General.Geometry.GaloisCovers
-import Lib.General.Geometry.SerreTheorem
-import Lib.Shimura.HeckeTower.Model
-import Lib.Shimura.Uniformisation.TorusModel
+module
+public import Lib.General.Geometry.GaloisCovers
+public import Lib.General.Geometry.SerreTheorem
+public import Lib.Shimura.HeckeTower.Model
+public import Lib.Shimura.Uniformisation.TorusModel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The universal family: models along arcs, rigid fibres and points of linear data

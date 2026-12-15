@@ -1,4 +1,9 @@
-import New.Congruences.Lifting.CupProductBound
+module
+public import New.Congruences.Lifting.CupProductBound
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Tame Kummer charts and the power of p that kills cokernels of Kisin modules

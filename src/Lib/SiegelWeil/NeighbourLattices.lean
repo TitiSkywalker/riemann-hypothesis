@@ -1,6 +1,11 @@
-import Mathlib.LinearAlgebra.Projectivization.Basic
-import Lib.Weil.Construction.FiniteMultiplier
-import Lib.Weil.Unramified.HeckeGL
+module
+public import Mathlib.LinearAlgebra.Projectivization.Basic
+public import Lib.Weil.Construction.FiniteMultiplier
+public import Lib.Weil.Unramified.HeckeGL
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Neighbours of the standard lattice

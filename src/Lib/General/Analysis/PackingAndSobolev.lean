@@ -1,4 +1,9 @@
-import Lib.General.Measure.IntegralOperators
+module
+public import Lib.General.Measure.IntegralOperators
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Packing bounds for separated points and Sobolev trace inequalities

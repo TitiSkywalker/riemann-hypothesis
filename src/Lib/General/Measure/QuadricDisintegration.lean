@@ -1,4 +1,10 @@
-import Lib.Adelic.Witt.WittTheorem
+module
+public import Lib.Adelic.Witt.WittTheorem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Measures on hermitian quadrics: existence and uniqueness of disintegrations

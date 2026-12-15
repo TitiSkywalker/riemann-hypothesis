@@ -1,4 +1,9 @@
-import Lib.General.LinearAlgebra.Eigenvalues
+module
+public import Lib.General.LinearAlgebra.Eigenvalues
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Amitsur's formula and Ribet's method for matrices over an algebra

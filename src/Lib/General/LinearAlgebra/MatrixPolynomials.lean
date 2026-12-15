@@ -1,4 +1,9 @@
-import Lib.GaloisRep.BaseChange.Defs
+module
+public import Lib.GaloisRep.BaseChange.Defs
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Minors, polynomials of matrices and twisted norms

@@ -1,4 +1,9 @@
-import New.UpperBound.Divisibility.ChainValuation
+module
+public import New.UpperBound.Divisibility.ChainValuation
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Two invariant sums of translates attached to a chain datum

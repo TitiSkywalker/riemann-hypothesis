@@ -1,6 +1,11 @@
-import Lib.GaloisRep.Main.SelmerModules
-import Lib.General.Geometry.GaloisCovers
-import Lib.General.NumberTheory.CoefficientRings
+module
+public import Lib.GaloisRep.Main.SelmerModules
+public import Lib.General.Geometry.GaloisCovers
+public import Lib.General.NumberTheory.CoefficientRings
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Algebraicity from ℓ-adic bounds, roots of unity as limits, and the ℓ-adic valuation

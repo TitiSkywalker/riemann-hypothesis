@@ -1,7 +1,12 @@
-import Lib.Adelic.AutomorphicForms.Cuspidality
-import Lib.DiscreteSeries.Theta.BlockRule
-import Lib.DiscreteSeries.Theta.LocalCorrespondence
-import Lib.Weil.DualPair.ThetaLiftConvergence
+module
+public import Lib.Adelic.AutomorphicForms.Cuspidality
+public import Lib.DiscreteSeries.Theta.BlockRule
+public import Lib.DiscreteSeries.Theta.LocalCorrespondence
+public import Lib.Weil.DualPair.ThetaLiftConvergence
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Theta lifts of forms: products of minors, edges, arrows between spaces of forms

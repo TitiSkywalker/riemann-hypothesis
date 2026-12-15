@@ -1,5 +1,10 @@
-import Lib.ClassField.GaloisCohomology.KummerCyclicClasses
-import Lib.PadicHodge.Crystalline.Basic
+module
+public import Lib.ClassField.GaloisCohomology.KummerCyclicClasses
+public import Lib.PadicHodge.Crystalline.Basic
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Tame inertia, Frobenius on roots of unity over ℚ_p, the cyclotomic character, Weil pairs

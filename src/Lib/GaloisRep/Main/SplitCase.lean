@@ -1,6 +1,11 @@
-import Lib.GaloisRep.Main.AttachedRepresentations
-import Lib.GaloisRep.Main.SeedRepresentation
-import Lib.GaloisRep.WeightCongruence
+module
+public import Lib.GaloisRep.Main.AttachedRepresentations
+public import Lib.GaloisRep.Main.SeedRepresentation
+public import Lib.GaloisRep.WeightCongruence
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Attached Galois representations in odd rank: the split case

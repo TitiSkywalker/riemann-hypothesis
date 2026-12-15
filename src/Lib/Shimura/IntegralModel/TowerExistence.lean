@@ -1,6 +1,11 @@
-import Lib.General.Combinatorics
-import Lib.Shimura.CongruenceRelation.HeckeNeighbours
-import Lib.Shimura.IntegralModel.BallImmersion
+module
+public import Lib.General.Combinatorics
+public import Lib.Shimura.CongruenceRelation.HeckeNeighbours
+public import Lib.Shimura.IntegralModel.BallImmersion
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Existence of the model: the tower of Kuga–Sato covers with its congruence relation

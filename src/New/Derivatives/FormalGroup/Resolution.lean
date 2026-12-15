@@ -1,5 +1,10 @@
-import Lib.CM.Integrality.LogTheta
-import Lib.Weil.Construction.ThetaJets
+module
+public import Lib.CM.Integrality.LogTheta
+public import Lib.Weil.Construction.ThetaJets
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Resolutions of the identity and power series in the compositions `y(μ_i z)`

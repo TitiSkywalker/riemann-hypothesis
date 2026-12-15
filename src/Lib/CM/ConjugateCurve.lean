@@ -1,4 +1,9 @@
-import Lib.CM.GoodReduction
+module
+public import Lib.CM.GoodReduction
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Galois conjugates of CM curves: conjugate sections, isogenies and translates of θ

@@ -1,7 +1,12 @@
-import Lib.General.LinearAlgebra.HermitianMatrices
-import Lib.General.Measure.HaarModulus
-import Lib.General.Measure.IntegralOperators
-import Lib.Weil.Construction.WeilOperators
+module
+public import Lib.General.LinearAlgebra.HermitianMatrices
+public import Lib.General.Measure.HaarModulus
+public import Lib.General.Measure.IntegralOperators
+public import Lib.Weil.Construction.WeilOperators
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The Fock model of the Weil representation of U(ε) at a real place

@@ -1,5 +1,10 @@
-import Lib.ClassField.HeckeL.EulerProduct
-import Lib.General.Analysis.PackingAndSobolev
+module
+public import Lib.ClassField.HeckeL.EulerProduct
+public import Lib.General.Analysis.PackingAndSobolev
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Sums over frequencies

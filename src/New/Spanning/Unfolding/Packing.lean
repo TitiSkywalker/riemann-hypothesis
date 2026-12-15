@@ -1,4 +1,9 @@
-import New.Spanning.Unfolding.ReducedPoints
+module
+public import New.Spanning.Unfolding.ReducedPoints
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Class cutoffs and counting frames in boxes

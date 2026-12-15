@@ -1,5 +1,10 @@
-import Lib.GaloisRep.Hilbert90.TameActions
-import Lib.LocalGL.Green.HallAlgebra
+module
+public import Lib.GaloisRep.Hilbert90.TameActions
+public import Lib.LocalGL.Green.HallAlgebra
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Root choices in a coset, induction, and extension of invariant characters

@@ -1,6 +1,11 @@
-import Lib.PadicComparison.Completion
-import Lib.PadicComparison.Descent.TestCovers
-import Lib.PadicHodge.PeriodRings.CrystallineRings
+module
+public import Lib.PadicComparison.Completion
+public import Lib.PadicComparison.Descent.TestCovers
+public import Lib.PadicHodge.PeriodRings.CrystallineRings
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The ring R[1/p] of a p-adic test and the square-zero extension W(R♭)[1/p]/(ker θ)²

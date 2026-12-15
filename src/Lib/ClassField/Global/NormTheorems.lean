@@ -1,4 +1,9 @@
-import Lib.ClassField.Global.ArtinReciprocity
+module
+public import Lib.ClassField.Global.ArtinReciprocity
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Surjectivity of the Artin map, Hasse's norm theorem and norm groups of cyclic extensions

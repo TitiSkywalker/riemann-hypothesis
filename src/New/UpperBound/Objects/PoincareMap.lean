@@ -1,4 +1,9 @@
-import New.UpperBound.Seesaw.EdgePairEvaluation
+module
+public import New.UpperBound.Seesaw.EdgePairEvaluation
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The Poincaré map

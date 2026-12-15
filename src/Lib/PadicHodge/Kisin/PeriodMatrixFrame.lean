@@ -1,4 +1,9 @@
-import Lib.PadicHodge.Kisin.PeriodMatrixBasis
+module
+public import Lib.PadicHodge.Kisin.PeriodMatrixBasis
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The frame theorem for a period matrix, with Frobenius and Galois action on the frame

@@ -1,6 +1,11 @@
-import Lib.GaloisRep.TaylorWiles
-import New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels
-import New.OneLift.FalseLifts.BottomOfTower
+module
+public import Lib.GaloisRep.TaylorWiles
+public import New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels
+public import New.OneLift.FalseLifts.BottomOfTower
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Base data whose forms contain those with given labels in a lift setting

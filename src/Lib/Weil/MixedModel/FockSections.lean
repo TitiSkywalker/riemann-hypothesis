@@ -1,5 +1,10 @@
-import Lib.General.Analysis.MeanValueAndTaylor
-import Lib.Weil.Fock.WeightedNorms
+module
+public import Lib.General.Analysis.MeanValueAndTaylor
+public import Lib.Weil.Fock.WeightedNorms
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Mixed Schrödinger–Fock models and rapid sections with prescribed values

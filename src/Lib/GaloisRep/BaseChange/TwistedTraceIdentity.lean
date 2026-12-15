@@ -1,7 +1,12 @@
-import Lib.Adelic.AutomorphicForms.HeckeEigenforms
-import Lib.Adelic.Landherr
-import Lib.GaloisRep.BaseChange.GlobalRoot
-import Lib.Shimura.TraceFormula.DefiniteTrace
+module
+public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
+public import Lib.Adelic.Landherr
+public import Lib.GaloisRep.BaseChange.GlobalRoot
+public import Lib.Shimura.TraceFormula.DefiniteTrace
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Twisted trace identity for a step E'/E of CM fields of prime degree

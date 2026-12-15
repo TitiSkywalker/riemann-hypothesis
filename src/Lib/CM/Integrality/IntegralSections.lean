@@ -1,4 +1,9 @@
-import Lib.CM.FormalGroup.IntegralParameter
+module
+public import Lib.CM.FormalGroup.IntegralParameter
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The integrality principle in one variable

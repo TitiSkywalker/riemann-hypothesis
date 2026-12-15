@@ -1,6 +1,11 @@
-import New.Spanning.MainTerm.FiniteSieveSystem
-import New.Spanning.RemainingTerms.Size
-import New.UpperBound.Objects.LabelsAndIndexTypes
+module
+public import New.Spanning.MainTerm.FiniteSieveSystem
+public import New.Spanning.RemainingTerms.Size
+public import New.UpperBound.Objects.LabelsAndIndexTypes
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Main-term bound for the second moment over open reductions fixing given vectors

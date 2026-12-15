@@ -1,5 +1,10 @@
-import New.Spanning.RemainingTerms.Data
-import New.Spanning.Unfolding.TermStructure
+module
+public import New.Spanning.RemainingTerms.Data
+public import New.Spanning.Unfolding.TermStructure
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The vectors `z⁺` and `Υ_γ⁻¹ z⁺`

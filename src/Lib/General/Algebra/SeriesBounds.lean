@@ -1,5 +1,10 @@
-import Lib.CM.FormalGroup.IntegralParameter
-import Lib.General.Algebra.AbsIntegrallyClosed
+module
+public import Lib.CM.FormalGroup.IntegralParameter
+public import Lib.General.Algebra.AbsIntegrallyClosed
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Integrality of exponentials, logarithms and roots of power series

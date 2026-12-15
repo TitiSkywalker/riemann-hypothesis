@@ -1,6 +1,11 @@
-import Lib.GaloisRep.Main.AttachedRepresentations
-import Lib.General.NumberTheory.GaussValuation
-import New.Congruences.Selmer.AuxiliaryPrimes
+module
+public import Lib.GaloisRep.Main.AttachedRepresentations
+public import Lib.General.NumberTheory.GaussValuation
+public import New.Congruences.Selmer.AuxiliaryPrimes
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Stickelberger systems

@@ -1,6 +1,11 @@
-import New.Reduction.Lattices.Colength
-import New.UpperBound.Divisibility.SetupAtLevel
-import New.UpperBound.Objects.Rows
+module
+public import New.Reduction.Lattices.Colength
+public import New.UpperBound.Divisibility.SetupAtLevel
+public import New.UpperBound.Objects.Rows
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The colength of source forms at p = N

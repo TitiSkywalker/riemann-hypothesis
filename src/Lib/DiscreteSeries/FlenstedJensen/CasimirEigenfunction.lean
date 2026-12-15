@@ -1,4 +1,9 @@
-import Lib.DiscreteSeries.FlenstedJensen.FlagDensities
+module
+public import Lib.DiscreteSeries.FlenstedJensen.FlagDensities
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Flensted-Jensen's integral, analyticity of c_λ and its Casimir eigenvalue

@@ -1,6 +1,11 @@
-import Lib.General.Combinatorics
-import Lib.Shimura.HeckeTower.Model
-import Lib.Shimura.Transfer.MarkedPairs
+module
+public import Lib.General.Combinatorics
+public import Lib.Shimura.HeckeTower.Model
+public import Lib.Shimura.Transfer.MarkedPairs
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # h-null Hecke elements and the Lefschetz formula as a sum over marked pairs

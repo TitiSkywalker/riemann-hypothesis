@@ -1,4 +1,9 @@
-import Lib.Analytic.EntireLFunction
+module
+public import Lib.Analytic.EntireLFunction
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Landau's lemma

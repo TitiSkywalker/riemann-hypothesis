@@ -1,6 +1,11 @@
-import Lib.SiegelWeil.Tower.FunctionalEquation
-import New.Determinant.Exchange.ConeImage
-import New.Determinant.Exchange.RemovingPlanes
+module
+public import Lib.SiegelWeil.Tower.FunctionalEquation
+public import New.Determinant.Exchange.ConeImage
+public import New.Determinant.Exchange.RemovingPlanes
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Vanishing of theta integrals descends along hyperbolic planes

@@ -1,4 +1,9 @@
-import Lib.Weil.MixedModel.NamedData
+module
+public import Lib.Weil.MixedModel.NamedData
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Hom(S,T), the Weil representation and theta kernel of a pair, and data modulo an ideal

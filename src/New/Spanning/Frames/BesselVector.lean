@@ -1,5 +1,10 @@
-import New.Spanning.Frames.Densities
-import New.Spanning.Frames.StandardLevel
+module
+public import New.Spanning.Frames.Densities
+public import New.Spanning.Frames.StandardLevel
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The Bessel vector at the finite places

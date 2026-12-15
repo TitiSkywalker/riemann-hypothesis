@@ -1,6 +1,11 @@
-import Lib.GaloisRep.Main.LocalConditions
-import Lib.General.NumberTheory.PadicLimitsValuation
-import New.Reduction.Data.AdmissibleData
+module
+public import Lib.GaloisRep.Main.LocalConditions
+public import Lib.General.NumberTheory.PadicLimitsValuation
+public import New.Reduction.Data.AdmissibleData
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Local loss above ℓ: main summand weights, b-places, crystalline relations and crystalline colength

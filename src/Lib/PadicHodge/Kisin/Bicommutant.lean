@@ -1,4 +1,9 @@
-import Lib.PadicHodge.Kisin.Charts
+module
+public import Lib.PadicHodge.Kisin.Charts
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The ring S_B of a chart and extension of S-linear maps of A_inf to B^+

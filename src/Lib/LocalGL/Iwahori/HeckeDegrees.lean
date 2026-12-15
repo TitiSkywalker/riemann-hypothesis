@@ -1,5 +1,10 @@
-import Lib.LocalGL.Iwahori.QuadraticRelation
-import Lib.Weil.Unramified.HeckeGL
+module
+public import Lib.LocalGL.Iwahori.QuadraticRelation
+public import Lib.Weil.Unramified.HeckeGL
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Iwahori degrees, partial Hecke sums and Satake's formula

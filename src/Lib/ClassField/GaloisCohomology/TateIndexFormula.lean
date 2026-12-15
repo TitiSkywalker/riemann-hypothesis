@@ -1,4 +1,9 @@
-import Lib.ClassField.Places.DecompositionCyclotomic
+module
+public import Lib.ClassField.Places.DecompositionCyclotomic
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Coker/ker indices and Tate's index formula for cyclic actions of prime order

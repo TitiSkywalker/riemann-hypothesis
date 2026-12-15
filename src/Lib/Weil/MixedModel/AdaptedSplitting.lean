@@ -1,4 +1,9 @@
-import Lib.Weil.DualPair.MixedModel
+module
+public import Lib.Weil.DualPair.MixedModel
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Adapted splittings: hyperbolic polarisation, Hom spaces, composition and stages

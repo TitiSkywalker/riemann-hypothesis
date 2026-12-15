@@ -1,6 +1,11 @@
-import Lib.Weil.DualPair.HolomorphicData
-import New.OneLift.HeckeValues.CharacterLift
-import New.UpperBound.Objects.Rows
+module
+public import Lib.Weil.DualPair.HolomorphicData
+public import New.OneLift.HeckeValues.CharacterLift
+public import New.UpperBound.Objects.Rows
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Data of the three exchanges: the carrier, the choices and the functions 𝖥_i

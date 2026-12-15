@@ -1,4 +1,9 @@
-import Lib.PadicComparison.Primitive.PeriodCoefficients
+module
+public import Lib.PadicComparison.Primitive.PeriodCoefficients
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The perfect projective line glued from two perfect discs has the cohomology of a point

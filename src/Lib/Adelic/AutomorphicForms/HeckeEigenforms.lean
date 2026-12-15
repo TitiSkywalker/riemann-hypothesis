@@ -1,4 +1,9 @@
-import Lib.GLn.SchurModule.SchurNorm
+module
+public import Lib.GLn.SchurModule.SchurNorm
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Algebraic modular forms: delta forms, unitary translation and spanning by Hecke eigenforms

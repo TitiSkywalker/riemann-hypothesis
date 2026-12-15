@@ -1,6 +1,11 @@
-import Lib.Cohomology.Hodge.DepthVanishing
-import Lib.General.Groups.CongruenceSubgroups
-import Lib.PadicComparison.HodgeTate.ExtCocycles
+module
+public import Lib.Cohomology.Hodge.DepthVanishing
+public import Lib.General.Groups.CongruenceSubgroups
+public import Lib.PadicComparison.HodgeTate.ExtCocycles
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Grothendieck's symbol [dT/T], cut-out loci and Hodge classes of points

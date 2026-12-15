@@ -1,5 +1,10 @@
-import Lib.ClassField.GaloisCohomology.TameSelmerCocycles
-import Lib.Cyclotomic.Kolyvagin.ReciprocityComponentBounds
+module
+public import Lib.ClassField.GaloisCohomology.TameSelmerCocycles
+public import Lib.Cyclotomic.Kolyvagin.ReciprocityComponentBounds
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Detecting unramified cocycles and a uniform bound for a model of the odd part of Ш

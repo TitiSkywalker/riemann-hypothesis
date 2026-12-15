@@ -1,5 +1,10 @@
-import New.Congruences.GaloisRepresentations.AttachedRepresentations
-import New.Congruences.Selmer.AuxiliaryPrimes
+module
+public import New.Congruences.GaloisRepresentations.AttachedRepresentations
+public import New.Congruences.Selmer.AuxiliaryPrimes
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Main summands and conjugate self-dual representations from type polynomials

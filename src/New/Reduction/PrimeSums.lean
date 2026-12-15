@@ -1,4 +1,9 @@
-import New.Reduction.Data.Sizes
+module
+public import New.Reduction.Data.Sizes
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Prime sums: main amount, expected value and total remainder

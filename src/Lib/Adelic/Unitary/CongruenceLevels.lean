@@ -1,4 +1,10 @@
-import Lib.Adelic.Unitary.ComponentsAndBlockSums
+module
+public import Lib.Adelic.Unitary.ComponentsAndBlockSums
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Principal levels and levels defined by reductions in the finite adelic unitary group

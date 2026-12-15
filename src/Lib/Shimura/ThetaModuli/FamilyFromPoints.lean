@@ -1,6 +1,11 @@
-import Lib.General.Geometry.SerreTheorem
-import Lib.Shimura.ThetaNormality.RiemannRelation
-import Lib.Shimura.Uniformisation.TorusModel
+module
+public import Lib.General.Geometry.SerreTheorem
+public import Lib.Shimura.ThetaNormality.RiemannRelation
+public import Lib.Shimura.Uniformisation.TorusModel
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Linear systems and theta families from dense complex points carrying theta tori

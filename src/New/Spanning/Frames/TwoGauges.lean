@@ -1,4 +1,9 @@
-import New.Spanning.Frames.Lengths
+module
+public import New.Spanning.Frames.Lengths
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Comparing the lengths at two points; minors and heads

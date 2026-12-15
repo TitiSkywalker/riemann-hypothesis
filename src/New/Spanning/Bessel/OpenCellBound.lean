@@ -1,5 +1,10 @@
-import New.Spanning.Bessel.SobolevBound
-import New.Spanning.Unfolding.Link
+module
+public import New.Spanning.Bessel.SobolevBound
+public import New.Spanning.Unfolding.Link
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Bounds near a point of Ω and the open cell bound for a Bessel system

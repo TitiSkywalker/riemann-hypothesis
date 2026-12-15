@@ -1,5 +1,10 @@
-import New.OneLift.ComparisonOperator.GluingMaps
-import New.OneLift.HeckeValues.TwistedValueHeights
+module
+public import New.OneLift.ComparisonOperator.GluingMaps
+public import New.OneLift.HeckeValues.TwistedValueHeights
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The cost of one lift: a height bound for Z_j(1)/Z_j(ξ^j)

@@ -1,5 +1,11 @@
-import Lib.Cohomology.PointClass.NoetherNormalization
-import Lib.PadicComparison.Primitive.PeriodCoefficients
+module
+public import Lib.Cohomology.PointClass.NoetherNormalization
+public import Lib.PadicComparison.Primitive.PeriodCoefficients
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Projective space as a functor, and injective pull-back along Noether normalisation

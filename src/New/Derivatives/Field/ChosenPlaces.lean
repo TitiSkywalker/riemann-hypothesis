@@ -1,4 +1,9 @@
-import New.Reduction.Data.Magnitudes
+module
+public import New.Reduction.Data.Magnitudes
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Chosen places, characters of given weight, finiteness of pairs and sizes of the different

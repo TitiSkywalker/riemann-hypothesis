@@ -1,6 +1,11 @@
-import Lib.Adelic.AutomorphicForms.HeckeEigenforms
-import Lib.General.LinearAlgebra.MatrixNormBounds
-import Lib.PadicComparison.Descent.TestCategory
+module
+public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
+public import Lib.General.LinearAlgebra.MatrixNormBounds
+public import Lib.PadicComparison.Descent.TestCategory
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The p-adic gauge of algebraic forms, class sums, and integral forms of a level

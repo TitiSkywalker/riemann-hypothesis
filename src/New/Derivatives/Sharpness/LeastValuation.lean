@@ -1,4 +1,9 @@
-import New.Derivatives.Sharpness.OneCurve
+module
+public import New.Derivatives.Sharpness.OneCurve
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Least valuations of coefficients of theta products

@@ -1,8 +1,13 @@
-import New.Congruences.FirstOrder.DenominatorBound
-import New.Congruences.GaloisRepresentations.RowsFromEigensystems
-import New.Congruences.Selmer.TwistingTheorem
-import New.Determinant.Chain.NormOfChain
-import New.OneLift.HeckeValues.CentralAction
+module
+public import New.Congruences.FirstOrder.DenominatorBound
+public import New.Congruences.GaloisRepresentations.RowsFromEigensystems
+public import New.Congruences.Selmer.TwistingTheorem
+public import New.Determinant.Chain.NormOfChain
+public import New.OneLift.HeckeValues.CentralAction
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # All data have regular families of m-fold twists

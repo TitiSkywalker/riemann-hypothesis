@@ -1,4 +1,9 @@
-import New.Spanning.RemainingTerms.FrameCount
+module
+public import New.Spanning.RemainingTerms.FrameCount
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The covolume of the lattice of columns

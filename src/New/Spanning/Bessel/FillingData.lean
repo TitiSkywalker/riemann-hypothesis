@@ -1,10 +1,15 @@
-import Lib.DiscreteSeries.Character.FormalDegree
-import New.Determinant.AuxiliaryForms.DeepLevelPoincarePeriod
-import New.Spanning.Bessel.CutTailBound
-import New.Spanning.Bessel.SchurBound
-import New.Spanning.Frames.RealBandLimits
-import New.Spanning.Unfolding.Climbing
-import New.UpperBound.Objects.Rows
+module
+public import Lib.DiscreteSeries.Character.FormalDegree
+public import New.Determinant.AuxiliaryForms.DeepLevelPoincarePeriod
+public import New.Spanning.Bessel.CutTailBound
+public import New.Spanning.Bessel.SchurBound
+public import New.Spanning.Frames.RealBandLimits
+public import New.Spanning.Unfolding.Climbing
+public import New.UpperBound.Objects.Rows
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Filling data from admissible data, with Bessel systems at the real places

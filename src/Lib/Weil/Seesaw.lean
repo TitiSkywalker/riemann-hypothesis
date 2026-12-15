@@ -1,5 +1,11 @@
-import Lib.Weil.DualPair.KernelLaws
-import Lib.Weil.Lift
+module
+public import Lib.Weil.DualPair.KernelLaws
+public import Lib.Weil.Lift
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Theta lifts for families of characters over a real edge and the seesaw of periods

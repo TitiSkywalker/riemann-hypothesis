@@ -1,5 +1,10 @@
-import Lib.ClassField.Local.InvariantMap
-import Lib.General.Algebra.CartanMap
+module
+public import Lib.ClassField.Local.InvariantMap
+public import Lib.General.Algebra.CartanMap
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The inequality of local Tate duality for orthogonal groups of cocycles

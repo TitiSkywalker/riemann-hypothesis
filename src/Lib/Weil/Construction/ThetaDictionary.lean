@@ -1,5 +1,10 @@
-import Lib.Shimura.Uniformisation.AdelicFrames
-import Lib.Weil.Construction.ThetaJets
+module
+public import Lib.Shimura.Uniformisation.AdelicFrames
+public import Lib.Weil.Construction.ThetaJets
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The dictionary between vectors and theta functions

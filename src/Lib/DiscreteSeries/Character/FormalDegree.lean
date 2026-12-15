@@ -1,5 +1,10 @@
-import Lib.DiscreteSeries.Character.MultiplicityOrbitalIntegral
-import Lib.DiscreteSeries.Character.OpenOrbitIntegral
+module
+public import Lib.DiscreteSeries.Character.MultiplicityOrbitalIntegral
+public import Lib.DiscreteSeries.Character.OpenOrbitIntegral
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Harish-Chandra's formula for formal degrees and stable orbital integrals

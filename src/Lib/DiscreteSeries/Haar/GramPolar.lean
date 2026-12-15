@@ -1,4 +1,9 @@
-import Lib.DiscreteSeries.Haar.GramCoordinates
+module
+public import Lib.DiscreteSeries.Haar.GramCoordinates
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The polar formula for the Gram map on bases

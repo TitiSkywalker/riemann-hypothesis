@@ -1,4 +1,9 @@
-import Lib.CM.Sigma.Basic
+module
+public import Lib.CM.Sigma.Basic
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Circle means, Taylor series at zero, a power bound, and smooth matrix operations

@@ -1,6 +1,11 @@
-import Lib.ClassField.Global.ArtinMap
-import Lib.ClassField.HeckeL.ContinuationAtOne
-import Lib.General.NumberTheory.SUnitsAndClassNumber
+module
+public import Lib.ClassField.Global.ArtinMap
+public import Lib.ClassField.HeckeL.ContinuationAtOne
+public import Lib.General.NumberTheory.SUnitsAndClassNumber
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Real place symbols, the second inequality and Albert–Brauer–Hasse–Noether

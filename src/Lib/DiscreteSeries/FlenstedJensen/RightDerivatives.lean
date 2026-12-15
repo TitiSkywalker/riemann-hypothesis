@@ -1,6 +1,12 @@
-import Lib.DiscreteSeries.Haar.TotalMass
-import Lib.DiscreteSeries.Rigidity.RepresentationsAndCasimirs
-import Lib.General.Analysis.HolomorphicIntegrals
+module
+public import Lib.DiscreteSeries.Haar.TotalMass
+public import Lib.DiscreteSeries.Rigidity.RepresentationsAndCasimirs
+public import Lib.General.Analysis.HolomorphicIntegrals
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Right derivatives and bump convolution for smooth functions on U(p,q)

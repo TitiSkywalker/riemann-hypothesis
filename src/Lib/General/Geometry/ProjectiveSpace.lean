@@ -1,4 +1,9 @@
-import Lib.General.Geometry.LineBundles
+module
+public import Lib.General.Geometry.LineBundles
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Projective space, linear systems and projective embeddings, with Segre and Veronese

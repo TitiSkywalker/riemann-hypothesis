@@ -1,4 +1,9 @@
-import Lib.CM.Integrality.IntegralSections
+module
+public import Lib.CM.Integrality.IntegralSections
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Isogenies and translates act integrally on expansions

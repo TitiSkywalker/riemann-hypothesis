@@ -1,7 +1,13 @@
-import Lib.SiegelWeil.Tower.LineTerms
-import Lib.Weil.DualPair.ThetaIntegrals
-import Lib.Weil.MixedModel.FockSections
-import Lib.Weil.TameGaussSum
+module
+public import Lib.SiegelWeil.Tower.LineTerms
+public import Lib.Weil.DualPair.ThetaIntegrals
+public import Lib.Weil.MixedModel.FockSections
+public import Lib.Weil.TameGaussSum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Real, named and finite slices of data in the mixed model of an adapted splitting

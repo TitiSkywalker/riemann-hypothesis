@@ -1,5 +1,10 @@
-import Lib.DiscreteSeries.FlenstedJensen.RightDerivatives
-import Lib.General.LinearAlgebra.MinorProducts
+module
+public import Lib.DiscreteSeries.FlenstedJensen.RightDerivatives
+public import Lib.General.LinearAlgebra.MinorProducts
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Maximal compact subgroup, block diagonal matrices and equivariance of minors

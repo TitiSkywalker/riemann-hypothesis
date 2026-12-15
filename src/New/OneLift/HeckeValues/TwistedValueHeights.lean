@@ -1,9 +1,14 @@
-import New.Congruences.GaloisRepresentations.SelmerHypotheses
-import New.Derivatives.Sharpness.BoundAttained
-import New.OneLift.ComparisonOperator.ThreeExchanges
-import New.OneLift.FalseLifts.PeriodsOfFalseLifts
-import New.OneLift.HeckeValues.AlgebraicPartSize
-import New.OneLift.HeckeValues.CentralAction
+module
+public import New.Congruences.GaloisRepresentations.SelmerHypotheses
+public import New.Derivatives.Sharpness.BoundAttained
+public import New.OneLift.ComparisonOperator.ThreeExchanges
+public import New.OneLift.FalseLifts.PeriodsOfFalseLifts
+public import New.OneLift.HeckeValues.AlgebraicPartSize
+public import New.OneLift.HeckeValues.CentralAction
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Heights of ratios of twisted to untwisted Hecke values via rank-one theta lifts

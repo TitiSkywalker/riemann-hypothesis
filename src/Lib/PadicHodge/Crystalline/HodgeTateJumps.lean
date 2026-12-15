@@ -1,4 +1,9 @@
-import Lib.PadicHodge.Crystalline.HodgeTateForms
+module
+public import Lib.PadicHodge.Crystalline.HodgeTateForms
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Hodge frames and Hodge–Tate jumps under operations on representations

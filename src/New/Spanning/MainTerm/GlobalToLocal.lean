@@ -1,7 +1,12 @@
-import New.Spanning.Frames.TopCorrelation
-import New.Spanning.MainTerm.FillingLevel
-import New.Spanning.MainTerm.KloostermanSum
-import New.Spanning.Unfolding.AmplitudeSums
+module
+public import New.Spanning.Frames.TopCorrelation
+public import New.Spanning.MainTerm.FillingLevel
+public import New.Spanning.MainTerm.KloostermanSum
+public import New.Spanning.Unfolding.AmplitudeSums
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Class sums as orbit sums, and unfolding at a set of primes

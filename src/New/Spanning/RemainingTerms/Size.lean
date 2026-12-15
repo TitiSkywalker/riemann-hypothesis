@@ -1,6 +1,11 @@
-import New.Spanning.Bessel.OpenCellPairing
-import New.Spanning.RemainingTerms.SchurOrbit
-import New.Spanning.Unfolding.TermStructure
+module
+public import New.Spanning.Bessel.OpenCellPairing
+public import New.Spanning.RemainingTerms.SchurOrbit
+public import New.Spanning.Unfolding.TermStructure
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The orbit bound: a bound for a block of amplitudes; the second moment of a set of terms

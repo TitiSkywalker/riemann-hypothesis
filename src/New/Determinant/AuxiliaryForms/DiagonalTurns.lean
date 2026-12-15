@@ -1,4 +1,9 @@
-import New.Determinant.AuxiliaryForms.Turns
+module
+public import New.Determinant.AuxiliaryForms.Turns
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Turns on the diagonal, and the transfer of periods from the first path to the last

@@ -1,7 +1,12 @@
-import New.Spanning.RemainingTerms.ColumnLattice
-import New.Spanning.RemainingTerms.FrameParts
-import New.Spanning.RemainingTerms.LinkLattice
-import New.Spanning.RemainingTerms.SchurTest
+module
+public import New.Spanning.RemainingTerms.ColumnLattice
+public import New.Spanning.RemainingTerms.FrameParts
+public import New.Spanning.RemainingTerms.LinkLattice
+public import New.Spanning.RemainingTerms.SchurTest
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Schur's test for one orbit

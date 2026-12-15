@@ -1,5 +1,10 @@
-import Lib.General.Algebra.BlockFittingBound
-import New.Congruences.LocalLoss.Basic
+module
+public import Lib.General.Algebra.BlockFittingBound
+public import New.Congruences.LocalLoss.Basic
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Modules of functions, Fitting ideals and trace ideals for Ribet's method

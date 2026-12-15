@@ -1,4 +1,9 @@
-import Lib.Analytic.ZeroSymmetry
+module
+public import Lib.Analytic.ZeroSymmetry
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # A small nonzero integer in all Stickelberger ideals via Voronoi's congruence

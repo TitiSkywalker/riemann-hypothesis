@@ -1,5 +1,10 @@
-import Lib.Cohomology.Etale.FilteredLimits
-import Lib.PadicComparison.Completion
+module
+public import Lib.Cohomology.Etale.FilteredLimits
+public import Lib.PadicComparison.Completion
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # ℓ-adic cohomology with its Galois action; finiteness and bijectivity from coefficients mod ℓ

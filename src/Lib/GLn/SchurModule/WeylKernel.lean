@@ -1,6 +1,11 @@
-import Lib.Adelic.Unitary.Defs
-import Lib.GLn.SchurModule.TensorModel
-import Lib.Shimura.ComplexTheta.AppellHumbertData
+module
+public import Lib.Adelic.Unitary.Defs
+public import Lib.GLn.SchurModule.TensorModel
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The Weyl kernel and its Gram matrix: the hook number bound, positivity, Schur's lemma

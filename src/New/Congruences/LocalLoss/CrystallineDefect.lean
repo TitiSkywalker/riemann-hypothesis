@@ -1,5 +1,10 @@
-import New.Congruences.LocalLoss.CrystallineCocycles
-import New.Reduction.Data.Magnitudes
+module
+public import New.Congruences.LocalLoss.CrystallineCocycles
+public import New.Reduction.Data.Magnitudes
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The defect of the dual of a summand at a place above ℓ

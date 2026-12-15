@@ -1,4 +1,9 @@
-import Lib.GLn.SchurModule.GramMatrix
+module
+public import Lib.GLn.SchurModule.GramMatrix
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Fillings whose columns begin with the leading rows

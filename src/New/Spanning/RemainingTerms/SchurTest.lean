@@ -1,5 +1,10 @@
-import New.Spanning.RemainingTerms.OneRealPlace
-import New.Spanning.Unfolding.AmplitudeSums
+module
+public import New.Spanning.RemainingTerms.OneRealPlace
+public import New.Spanning.Unfolding.AmplitudeSums
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Schur's test: Cauchy–Schwarz and integration in stages

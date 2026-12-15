@@ -1,6 +1,11 @@
-import Lib.DiscreteSeries.Holomorphic.ModelFunction
-import Lib.DiscreteSeries.Holomorphic.PeaksAwayFromCusp
-import New.OneLift.ComparisonOperator.ExchangeData
+module
+public import Lib.DiscreteSeries.Holomorphic.ModelFunction
+public import Lib.DiscreteSeries.Holomorphic.PeaksAwayFromCusp
+public import New.OneLift.ComparisonOperator.ExchangeData
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Decay of Fock matrix coefficients, sparse theta sums and the isolation estimate

@@ -1,6 +1,11 @@
-import New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels
-import New.OneLift.ComparisonOperator.ExchangeData
-import New.Spanning.SecondMoment.SpanningTheorem
+module
+public import New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels
+public import New.OneLift.ComparisonOperator.ExchangeData
+public import New.Spanning.SecondMoment.SpanningTheorem
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Main summand conditions on Hodge–Tate jumps and existence of main summands for Hecke eigensystems

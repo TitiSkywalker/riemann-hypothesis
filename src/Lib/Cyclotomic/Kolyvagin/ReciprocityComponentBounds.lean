@@ -1,6 +1,11 @@
-import Lib.ClassField.Global.Chebotarev
-import Lib.Cyclotomic.Kolyvagin.DerivativeCocycles
-import Lib.PadicComparison.Descent.TestCategory
+module
+public import Lib.ClassField.Global.Chebotarev
+public import Lib.Cyclotomic.Kolyvagin.DerivativeCocycles
+public import Lib.PadicComparison.Descent.TestCategory
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Reciprocity laws and Stickelberger and Kolyvagin bounds for odd-part cocycles

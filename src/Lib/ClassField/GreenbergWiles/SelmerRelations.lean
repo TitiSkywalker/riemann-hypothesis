@@ -1,5 +1,10 @@
-import Lib.ClassField.Global.Chebotarev
-import Lib.ClassField.GreenbergWiles.SplitPrimeReciprocity
+module
+public import Lib.ClassField.Global.Chebotarev
+public import Lib.ClassField.GreenbergWiles.SplitPrimeReciprocity
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Relations at split primes and their number (Greenberg–Wiles)

@@ -1,4 +1,9 @@
-import New.UpperBound.Objects.RowChain
+module
+public import New.UpperBound.Objects.RowChain
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Orders of block triangular groups and Gram forms of chains in triangles

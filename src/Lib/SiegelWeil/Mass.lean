@@ -1,6 +1,11 @@
-import Lib.Adelic.Reduction.DefiniteClassSums
-import Lib.ClassField.HeckeL.EulerProduct
-import Lib.Weil.Construction.FiniteMultiplier
+module
+public import Lib.Adelic.Reduction.DefiniteClassSums
+public import Lib.ClassField.HeckeL.EulerProduct
+public import Lib.Weil.Construction.FiniteMultiplier
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Masses of definite hermitian lattices and ideal zeta bounds for adelic Gauss sums

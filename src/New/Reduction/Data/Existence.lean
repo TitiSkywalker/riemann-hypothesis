@@ -1,5 +1,11 @@
-import Lib.Analytic.Primes
-import New.Reduction.Data.AdmissibleData
+module
+public import Lib.Analytic.Primes
+public import New.Reduction.Data.AdmissibleData
+import all Mathlib.Analysis.Complex.Exponential
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Admissible data exist at every large x

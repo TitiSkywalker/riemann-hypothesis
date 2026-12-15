@@ -1,4 +1,9 @@
-import Lib.PadicHodge.Kisin.PeriodMatrixBasis
+module
+public import Lib.PadicHodge.Kisin.PeriodMatrixBasis
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Kummer charts: the different, the primes φ^a E of A_inf and their images in B_dR

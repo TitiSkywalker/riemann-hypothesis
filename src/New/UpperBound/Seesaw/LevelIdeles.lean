@@ -1,5 +1,10 @@
-import New.OneLift.ComparisonOperator.ExchangeData
-import New.UpperBound.Seesaw.EdgePairEvaluation
+module
+public import New.OneLift.ComparisonOperator.ExchangeData
+public import New.UpperBound.Seesaw.EdgePairEvaluation
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Valuations of the chosen ideles, and lattices and levels at the chosen places

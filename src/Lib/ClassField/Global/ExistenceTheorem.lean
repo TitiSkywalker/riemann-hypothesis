@@ -1,4 +1,9 @@
-import Lib.ClassField.Global.NormTheorems
+module
+public import Lib.ClassField.Global.NormTheorems
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Kummer characters, power indices and the existence theorem for totally complex fields

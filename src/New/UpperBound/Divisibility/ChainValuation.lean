@@ -1,5 +1,10 @@
-import New.UpperBound.Divisibility.MarkedPrimes
-import New.UpperBound.Kernels.ThetaLiftGauge
+module
+public import New.UpperBound.Divisibility.MarkedPrimes
+public import New.UpperBound.Kernels.ThetaLiftGauge
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # p-adic gauge bounds for chains of theta lifts and restrictions to `Y_m`

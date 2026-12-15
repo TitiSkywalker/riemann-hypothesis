@@ -1,5 +1,10 @@
-import New.Spanning.SecondMoment.FewTranslates
-import New.Spanning.Unfolding.MomentBounds
+module
+public import New.Spanning.SecondMoment.FewTranslates
+public import New.Spanning.Unfolding.MomentBounds
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The second moments of the operators `P* s P`, and good forms

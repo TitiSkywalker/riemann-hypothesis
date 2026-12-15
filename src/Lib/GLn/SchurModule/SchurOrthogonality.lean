@@ -1,5 +1,10 @@
-import Lib.DiscreteSeries.FlenstedJensen.PsiKTypes
-import Lib.GLn.SchurModule.GramMatrix
+module
+public import Lib.DiscreteSeries.FlenstedJensen.PsiKTypes
+public import Lib.GLn.SchurModule.GramMatrix
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Algebraic representations of GL(n) on unitary groups: Schur orthogonality

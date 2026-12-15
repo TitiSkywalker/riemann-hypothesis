@@ -1,5 +1,10 @@
-import Lib.CM.FormalGroup.PrimeNotation
-import Lib.CM.Integrality.IsogenyIntegrality
+module
+public import Lib.CM.FormalGroup.PrimeNotation
+public import Lib.CM.Integrality.IsogenyIntegrality
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The inseparable degree

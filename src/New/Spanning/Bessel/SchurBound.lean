@@ -1,4 +1,9 @@
-import New.Spanning.Bessel.LargeFunction
+module
+public import New.Spanning.Bessel.LargeFunction
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Schur's bound for a Bessel function and its derivatives

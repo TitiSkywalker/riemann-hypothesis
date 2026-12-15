@@ -1,5 +1,10 @@
-import Lib.SiegelWeil.Mass
-import New.Spanning.RemainingTerms.SiegelLemma
+module
+public import Lib.SiegelWeil.Mass
+public import New.Spanning.RemainingTerms.SiegelLemma
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Discriminants of lattices and sums over sublattices

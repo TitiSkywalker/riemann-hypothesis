@@ -1,4 +1,9 @@
-import New.OneLift.ComparisonOperator.GluedLattices
+module
+public import New.OneLift.ComparisonOperator.GluedLattices
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Gluing: the descent of product forms and the denominators

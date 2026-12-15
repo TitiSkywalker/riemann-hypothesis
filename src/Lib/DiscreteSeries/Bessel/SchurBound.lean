@@ -1,4 +1,9 @@
-import Lib.DiscreteSeries.Bessel.Basic
+module
+public import Lib.DiscreteSeries.Bessel.Basic
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Traces and L² bounds for Bessel functions

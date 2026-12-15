@@ -1,4 +1,9 @@
-import New.UpperBound.Divisibility.JetExponent
+module
+public import New.UpperBound.Divisibility.JetExponent
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Marked primes above `p`, full marks and the scaled Hecke operator

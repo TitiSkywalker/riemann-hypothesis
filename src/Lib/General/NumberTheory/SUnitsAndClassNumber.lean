@@ -1,5 +1,10 @@
-import Lib.CM.Sigma.Basic
-import Lib.ClassField.Places.Ideles
+module
+public import Lib.CM.Sigma.Basic
+public import Lib.ClassField.Places.Ideles
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Principal ideal powers, S-units and a class number bound

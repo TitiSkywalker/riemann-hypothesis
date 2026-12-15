@@ -1,8 +1,13 @@
-import Lib.Weil.DualPair.Flip
-import New.Determinant.AuxiliaryForms.GridPaths
-import New.Determinant.Chain.SquareLaw
-import New.Determinant.Twist.FitTwists
-import New.OneLift.ComparisonOperator.ExchangeData
+module
+public import Lib.Weil.DualPair.Flip
+public import New.Determinant.AuxiliaryForms.GridPaths
+public import New.Determinant.Chain.SquareLaw
+public import New.Determinant.Twist.FitTwists
+public import New.OneLift.ComparisonOperator.ExchangeData
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Moduli, spaces, moves, path data and periods on the two grids

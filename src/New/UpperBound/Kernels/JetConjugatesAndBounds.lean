@@ -1,8 +1,13 @@
-import Lib.ClassField.HeckeCharacter.SplitTameCharacters
-import Lib.Weil.CompactLift.ThetaKernelDefs
-import Lib.Weil.DualPair.GaloisLaw
-import New.Derivatives.Vacuum.ShortVectors
-import New.UpperBound.Seesaw.AdmissibleCombinations
+module
+public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+public import Lib.Weil.CompactLift.ThetaKernelDefs
+public import Lib.Weil.DualPair.GaloisLaw
+public import New.Derivatives.Vacuum.ShortVectors
+public import New.UpperBound.Seesaw.AdmissibleCombinations
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Galois conjugates of jets of theta functions and archimedean bounds for jets

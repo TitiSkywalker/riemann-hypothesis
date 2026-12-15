@@ -1,4 +1,9 @@
-import Lib.Adelic.Adeles.LocalFactors
+module
+public import Lib.Adelic.Adeles.LocalFactors
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Tame local characters, integral frames and the local Gauss sum

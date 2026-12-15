@@ -1,10 +1,16 @@
-import Lib.CM.Sigma.Basic
-import Lib.DiscreteSeries.Bessel.FrameFibre
-import Lib.DiscreteSeries.Bruhat.FloorFibre
-import Lib.DiscreteSeries.Bruhat.SphereFibres
-import Lib.Weil.Construction.HeisenbergModel
-import New.Spanning.Bessel.Basic
-import New.Spanning.Frames.Correlations
+module
+public import Lib.CM.Sigma.Basic
+public import Lib.DiscreteSeries.Bessel.FrameFibre
+public import Lib.DiscreteSeries.Bruhat.FloorFibre
+public import Lib.DiscreteSeries.Bruhat.SphereFibres
+public import Lib.Weil.Construction.HeisenbergModel
+public import New.Spanning.Bessel.Basic
+public import New.Spanning.Frames.Correlations
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Floor measures at the complex place: Haar measure, place datum and gauge

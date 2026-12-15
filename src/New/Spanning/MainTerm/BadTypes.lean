@@ -1,6 +1,11 @@
-import Lib.Analytic.Primes
-import New.Spanning.RemainingTerms.Size
-import New.UpperBound.Objects.LabelsAndIndexTypes
+module
+public import Lib.Analytic.Primes
+public import New.Spanning.RemainingTerms.Size
+public import New.UpperBound.Objects.LabelsAndIndexTypes
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The share of non-allowed polynomials and the bad share

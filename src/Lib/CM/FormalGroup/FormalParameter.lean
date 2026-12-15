@@ -1,5 +1,10 @@
-import Lib.CM.FormalGroup.InseparableDegree
-import Lib.CM.Integrality.LogTheta
+module
+public import Lib.CM.FormalGroup.InseparableDegree
+public import Lib.CM.Integrality.LogTheta
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The formal parameter

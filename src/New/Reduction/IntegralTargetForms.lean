@@ -1,5 +1,10 @@
-import New.Determinant.Chain.NormOfChain
-import New.Reduction.Lattices.TwistedLattice
+module
+public import New.Determinant.Chain.NormOfChain
+public import New.Reduction.Lattices.TwistedLattice
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The target forms as a twisted lattice

@@ -1,6 +1,11 @@
-import New.Determinant.AuxiliaryForms.DeepLevelVanishing
-import New.Determinant.AuxiliaryForms.GridFirstColumns
-import New.Determinant.Chain.ChainNorms
+module
+public import New.Determinant.AuxiliaryForms.DeepLevelVanishing
+public import New.Determinant.AuxiliaryForms.GridFirstColumns
+public import New.Determinant.Chain.ChainNorms
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The maps `Θ^♭` and `res^♭`, and the first path

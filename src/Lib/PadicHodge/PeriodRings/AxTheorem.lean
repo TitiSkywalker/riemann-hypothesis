@@ -1,6 +1,11 @@
-import Lib.ClassField.Places.ProfiniteGalois
-import Lib.General.Algebra.AbsIntegrallyClosed
-import Lib.General.Algebra.AdicCompletion
+module
+public import Lib.ClassField.Places.ProfiniteGalois
+public import Lib.General.Algebra.AbsIntegrallyClosed
+public import Lib.General.Algebra.AdicCompletion
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Tilting, Fontaine's θ, the ring O_C and Ax's theorem on Galois invariants in ℂ_p

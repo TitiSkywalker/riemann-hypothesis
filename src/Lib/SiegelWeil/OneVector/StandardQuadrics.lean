@@ -1,5 +1,10 @@
-import Lib.DiscreteSeries.Bruhat.QuadricBlocks
-import Lib.SiegelWeil.OneVector.SemilocalDensityBounds
+module
+public import Lib.DiscreteSeries.Bruhat.QuadricBlocks
+public import Lib.SiegelWeil.OneVector.SemilocalDensityBounds
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The quadrics of the standard form at a finite place

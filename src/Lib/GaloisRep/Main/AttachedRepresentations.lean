@@ -1,6 +1,12 @@
-import Lib.GLn.SchurModule.SchurNorm
-import Lib.PadicHodge.Characters
-import Lib.Weil.DualPair.FiniteAction
+module
+public import Lib.GLn.SchurModule.SchurNorm
+public import Lib.PadicHodge.Characters
+public import Lib.Weil.DualPair.FiniteAction
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Attached Galois representations: traces, characteristic polynomials and rank one

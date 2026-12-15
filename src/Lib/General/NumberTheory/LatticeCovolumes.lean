@@ -1,5 +1,10 @@
-import Lib.Adelic.Reduction.MinkowskiTheorems
-import Lib.Shimura.Uniformisation.AdelicFrames
+module
+public import Lib.Adelic.Reduction.MinkowskiTheorems
+public import Lib.Shimura.Uniformisation.AdelicFrames
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Lattice indices, primitive matrices, Jacobi's identity and covolumes of fundamental domains

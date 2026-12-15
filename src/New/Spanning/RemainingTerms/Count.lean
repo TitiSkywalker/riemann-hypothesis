@@ -1,5 +1,10 @@
-import New.Spanning.RemainingTerms.Gain
-import New.Spanning.RemainingTerms.LatticesOfCorank
+module
+public import New.Spanning.RemainingTerms.Gain
+public import New.Spanning.RemainingTerms.LatticesOfCorank
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The sum over pairs of near terms

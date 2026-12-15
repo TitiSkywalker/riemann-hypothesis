@@ -1,4 +1,9 @@
-import Lib.SiegelWeil.Mass
+module
+public import Lib.SiegelWeil.Mass
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Products of completions at finite sets of places and approximation of adeles by elements of E

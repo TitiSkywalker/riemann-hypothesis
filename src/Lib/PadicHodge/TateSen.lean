@@ -1,5 +1,10 @@
-import Lib.ClassField.Places.TameInertia
-import Lib.General.Groups.CongruenceSubgroups
+module
+public import Lib.ClassField.Places.TameInertia
+public import Lib.General.Groups.CongruenceSubgroups
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Tate's vanishing theorem, Hodge–Tate elimination and the filtration of B_dR

@@ -1,5 +1,10 @@
-import Lib.SiegelWeil.RallisInner.SharpData
-import Lib.Weil.CompactLift.DefiniteThetaLift
+module
+public import Lib.SiegelWeil.RallisInner.SharpData
+public import Lib.Weil.CompactLift.DefiniteThetaLift
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Theta lift of an algebraic form to a larger definite unitary group and its Hecke polynomials

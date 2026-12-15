@@ -1,5 +1,10 @@
-import Lib.Adelic.Hecke.ClassSums
-import Lib.General.LinearAlgebra.HermiteForm
+module
+public import Lib.Adelic.Hecke.ClassSums
+public import Lib.General.LinearAlgebra.HermiteForm
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Parahoric and pro-p Iwahori subgroups of GL_n over a local field and U_t operators

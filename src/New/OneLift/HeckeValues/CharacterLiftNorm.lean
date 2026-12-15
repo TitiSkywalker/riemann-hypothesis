@@ -1,4 +1,9 @@
-import New.Determinant.Norms.AdjointThetaLift
+module
+public import New.Determinant.Norms.AdjointThetaLift
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The lift of a character and its squared norm as a Hecke L-value

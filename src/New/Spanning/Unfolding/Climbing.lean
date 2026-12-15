@@ -1,5 +1,12 @@
-import Lib.Adelic.QuotientMeasure.UnfoldingInStages
-import New.Spanning.Unfolding.AmplitudeSums
+module
+public import Lib.Adelic.QuotientMeasure.UnfoldingInStages
+public import New.Spanning.Unfolding.AmplitudeSums
+set_option synthInstance.maxHeartbeats 200000
+
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Residue lifts, lattice charts and common flag vectors: which filling terms contribute

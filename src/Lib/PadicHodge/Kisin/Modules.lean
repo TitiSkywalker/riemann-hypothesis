@@ -1,6 +1,11 @@
-import Lib.ClassField.LocalDuality.CrystallineDuality
-import Lib.PadicHodge.ArtinSchreierSequence
-import Lib.PadicHodge.Kisin.KummerChartDeRham
+module
+public import Lib.ClassField.LocalDuality.CrystallineDuality
+public import Lib.PadicHodge.ArtinSchreierSequence
+public import Lib.PadicHodge.Kisin.KummerChartDeRham
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Kisin modules of Kummer charts: lattices with jump sets, letter projectors, invariant forms

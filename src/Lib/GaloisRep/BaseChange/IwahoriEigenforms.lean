@@ -1,6 +1,11 @@
-import Lib.GaloisRep.BaseChange.PrimeDegreeTransfer
-import Lib.GaloisRep.LocalGlobal.LocalFormTypes
-import Lib.LocalGL.Iwahori.HeckeDegrees
+module
+public import Lib.GaloisRep.BaseChange.PrimeDegreeTransfer
+public import Lib.GaloisRep.LocalGlobal.LocalFormTypes
+public import Lib.LocalGL.Iwahori.HeckeDegrees
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Hilbert 90 for the pro-p Iwahori group and base change of Iwahori eigenforms

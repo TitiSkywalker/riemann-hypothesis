@@ -1,5 +1,10 @@
-import Lib.GaloisRep.BaseChange.ShintaniLift
-import Lib.GaloisRep.LocalGlobal.IwahoriCompatibility
+module
+public import Lib.GaloisRep.BaseChange.ShintaniLift
+public import Lib.GaloisRep.LocalGlobal.IwahoriCompatibility
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Tame exponents of inertia and local-global compatibility for labelled forms

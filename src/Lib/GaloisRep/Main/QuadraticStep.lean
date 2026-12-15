@@ -1,5 +1,10 @@
-import Lib.Adelic.Reduction.FirstMinimumShortBases
-import Lib.ClassField.Grunwald
+module
+public import Lib.Adelic.Reduction.FirstMinimumShortBases
+public import Lib.ClassField.Grunwald
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Split places over ℚ(√−d) and quadratic steps with prescribed splitting

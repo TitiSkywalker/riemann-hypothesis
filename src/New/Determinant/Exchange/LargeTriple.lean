@@ -1,8 +1,13 @@
-import Lib.SiegelWeil.Formula.StrongApproximation
-import Lib.SiegelWeil.Tower.LargeSideConstantTerm
-import New.Determinant.Exchange.EquivariantDifference
-import New.Determinant.Exchange.NegativeIndices
-import New.Determinant.Exchange.StableSpacesStandardData
+module
+public import Lib.SiegelWeil.Formula.StrongApproximation
+public import Lib.SiegelWeil.Tower.LargeSideConstantTerm
+public import New.Determinant.Exchange.EquivariantDifference
+public import New.Determinant.Exchange.NegativeIndices
+public import New.Determinant.Exchange.StableSpacesStandardData
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Parabolic theta terms, equal ranks, and the exchange identity for the large triple

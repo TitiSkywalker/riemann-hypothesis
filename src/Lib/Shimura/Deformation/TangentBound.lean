@@ -1,5 +1,10 @@
-import Lib.General.Geometry.SerreTheorem
-import Lib.Shimura.Deformation.TangentCount
+module
+public import Lib.General.Geometry.SerreTheorem
+public import Lib.Shimura.Deformation.TangentCount
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Drinfeld lifting over k[ε] and a bound on the tangent space of the moduli scheme

@@ -1,7 +1,12 @@
-import Lib.Adelic.Adeles.LocalFactors
-import Lib.ClassField.Global.AlbertBrauerHasseNoether
-import Lib.Cyclotomic.Voronoi
-import Lib.General.Algebra.FittingIdealsAndLengths
+module
+public import Lib.Adelic.Adeles.LocalFactors
+public import Lib.ClassField.Global.AlbertBrauerHasseNoether
+public import Lib.Cyclotomic.Voronoi
+public import Lib.General.Algebra.FittingIdealsAndLengths
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Selmer modules, Tate twists, components of cocycles and places above a prime

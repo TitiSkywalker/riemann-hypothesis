@@ -1,6 +1,12 @@
-import Lib.Adelic.Adeles.LocalFactors
-import Lib.General.NumberTheory.LatticeCovolumes
-import New.Spanning.Unfolding.Setup
+module
+public import Lib.Adelic.Adeles.LocalFactors
+public import Lib.General.NumberTheory.LatticeCovolumes
+public import New.Spanning.Unfolding.Setup
+import all Mathlib.NumberTheory.NumberField.Discriminant.Basic
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Discriminants of sublattices, Siegel's lemma and a height zeta function of subspaces

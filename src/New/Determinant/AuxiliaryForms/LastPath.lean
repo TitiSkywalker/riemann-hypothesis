@@ -1,5 +1,10 @@
-import New.Determinant.AuxiliaryForms.GridFirstColumns
-import New.Determinant.AuxiliaryForms.RegularParameters
+module
+public import New.Determinant.AuxiliaryForms.GridFirstColumns
+public import New.Determinant.AuxiliaryForms.RegularParameters
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The branching pairing and the periods on the last path

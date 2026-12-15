@@ -1,5 +1,10 @@
-import Lib.GLn.SchurModule.Basic
-import Lib.General.Groups.BesselGroups
+module
+public import Lib.GLn.SchurModule.Basic
+public import Lib.General.Groups.BesselGroups
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Frobenius cycles, the twisted action of GL_k(W), depth and defect

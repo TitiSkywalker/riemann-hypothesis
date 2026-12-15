@@ -1,6 +1,11 @@
-import Lib.GaloisRep.Main.DivisibleSelmerModules
-import New.Congruences.Selmer.Mirror
-import New.Congruences.Selmer.OneSystem
+module
+public import Lib.GaloisRep.Main.DivisibleSelmerModules
+public import New.Congruences.Selmer.Mirror
+public import New.Congruences.Selmer.OneSystem
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The descent

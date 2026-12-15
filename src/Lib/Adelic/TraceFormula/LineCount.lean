@@ -1,4 +1,9 @@
-import Lib.General.Groups.BesselGroups
+module
+public import Lib.General.Groups.BesselGroups
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Lines and hyperplanes over a field

@@ -1,4 +1,9 @@
-import Lib.Adelic.Reduction.FirstMinimumShortBases
+module
+public import Lib.Adelic.Reduction.FirstMinimumShortBases
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The stabiliser of an isotropic subspace

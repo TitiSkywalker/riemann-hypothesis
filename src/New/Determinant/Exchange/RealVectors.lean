@@ -1,4 +1,9 @@
-import New.Determinant.Exchange.LargeTriple
+module
+public import New.Determinant.Exchange.LargeTriple
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Smooth local Witt theorem and the exchange identity for `V' ⊕ W₁` and `V'`

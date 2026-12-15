@@ -1,5 +1,10 @@
-import Lib.ClassField.GreenbergWiles.Relations
-import New.Congruences.Selmer.SelmerData
+module
+public import Lib.ClassField.GreenbergWiles.Relations
+public import New.Congruences.Selmer.SelmerData
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The dual of a tied Selmer group and the count

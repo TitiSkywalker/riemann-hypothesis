@@ -1,5 +1,10 @@
-import Lib.General.Analysis.HolomorphicIntegrals
-import Lib.Shimura.ComplexTheta.AppellHumbertData
+module
+public import Lib.General.Analysis.HolomorphicIntegrals
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Theta functions on complex tori: dimension formula, base points, multipliers

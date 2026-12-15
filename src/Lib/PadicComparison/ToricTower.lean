@@ -1,4 +1,9 @@
-import Lib.PadicComparison.Descent.AlmostDescent
+module
+public import Lib.PadicComparison.Descent.AlmostDescent
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Wang sequence on C × Bℕ, lines, and root systems of units via periodic sequences

@@ -1,4 +1,9 @@
-import New.Congruences.Lifting.DeepPoints
+module
+public import New.Congruences.Lifting.DeepPoints
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Few low jumps: length lost to depth and a submodule cupping to zero

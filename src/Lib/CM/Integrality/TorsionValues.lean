@@ -1,5 +1,10 @@
-import Lib.CM.GoodReduction
-import Lib.CM.Integrality.Doubling
+module
+public import Lib.CM.GoodReduction
+public import Lib.CM.Integrality.Doubling
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Integrality of values of sections at torsion points

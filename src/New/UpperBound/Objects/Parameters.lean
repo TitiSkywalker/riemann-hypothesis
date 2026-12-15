@@ -1,6 +1,11 @@
-import Lib.Weil.Lift
-import New.UpperBound.Objects.InsertBlock
-import New.UpperBound.Objects.LabelsAndIndexTypes
+module
+public import Lib.Weil.Lift
+public import New.UpperBound.Objects.InsertBlock
+public import New.UpperBound.Objects.LabelsAndIndexTypes
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Index sets, signs and parameters of the grids; the parameters of every step correspond

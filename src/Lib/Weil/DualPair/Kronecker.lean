@@ -1,4 +1,9 @@
-import Lib.General.Groups.CongruenceSubgroups
+module
+public import Lib.General.Groups.CongruenceSubgroups
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The action x ↦ hxg⁻¹ on matrices as a map of unitary groups

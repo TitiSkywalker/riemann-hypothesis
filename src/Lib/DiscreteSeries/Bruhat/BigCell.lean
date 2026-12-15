@@ -1,4 +1,9 @@
-import Lib.DiscreteSeries.Bruhat.FloorMeasures
+module
+public import Lib.DiscreteSeries.Bruhat.FloorMeasures
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The big cell: Bruhat decomposition of terms with non-zero leading minors, and its freeness

@@ -1,4 +1,9 @@
-import Lib.ClassField.HeckeCharacter.TameModulus
+module
+public import Lib.ClassField.HeckeCharacter.TameModulus
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Holomorphic data, functions of a level, and theta kernels modulo 𝔪 as level multipliers

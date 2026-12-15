@@ -1,6 +1,11 @@
-import Lib.ClassField.Global.ExistenceTheorem
-import Lib.GaloisRep.Main.LocalConditions
-import Lib.General.NumberTheory.PadicLimitsValuation
+module
+public import Lib.ClassField.Global.ExistenceTheorem
+public import Lib.GaloisRep.Main.LocalConditions
+public import Lib.General.NumberTheory.PadicLimitsValuation
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # p-adic avatars of Hecke characters and local conditions for twists and characters

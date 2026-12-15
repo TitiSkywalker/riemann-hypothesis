@@ -1,6 +1,11 @@
-import Lib.CM.Sigma.Basic
-import Lib.GLn.SchurModule.Basic
-import Lib.General.Algebra.AdicCompletion
+module
+public import Lib.CM.Sigma.Basic
+public import Lib.GLn.SchurModule.Basic
+public import Lib.General.Algebra.AdicCompletion
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Integral power series over ℂ_p: jets, the chain rule and the exponential

@@ -1,8 +1,13 @@
-import New.Reduction.PrimeSums
-import New.Spanning.Unfolding.FillingAdmissible
-import New.UpperBound.Divisibility.ChainDatumExpansion
-import New.UpperBound.Objects.RowChain
-import New.UpperBound.Size.Estimates
+module
+public import New.Reduction.PrimeSums
+public import New.Spanning.Unfolding.FillingAdmissible
+public import New.UpperBound.Divisibility.ChainDatumExpansion
+public import New.UpperBound.Objects.RowChain
+public import New.UpperBound.Size.Estimates
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Archimedean size of the composite lift, and passage to target forms by the good projection

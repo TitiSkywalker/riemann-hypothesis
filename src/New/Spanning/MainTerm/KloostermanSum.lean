@@ -1,4 +1,9 @@
-import New.Spanning.Frames.BesselVector
+module
+public import New.Spanning.Frames.BesselVector
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The orbital integral at the finite places is a Kloosterman sum

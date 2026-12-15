@@ -1,4 +1,9 @@
-import Lib.SiegelWeil.OneVector.ClassGaussSums
+module
+public import Lib.SiegelWeil.OneVector.ClassGaussSums
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Bounds for local densities at finitely many finite places

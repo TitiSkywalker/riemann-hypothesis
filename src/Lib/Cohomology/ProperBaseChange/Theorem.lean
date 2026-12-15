@@ -1,6 +1,11 @@
-import Lib.Cohomology.Etale.ProperFunctors
-import Lib.Cohomology.ProjectiveLine.ChernClass
-import Lib.Cohomology.ProperBaseChange.SubringSplitting
+module
+public import Lib.Cohomology.Etale.ProperFunctors
+public import Lib.Cohomology.ProjectiveLine.ChernClass
+public import Lib.Cohomology.ProperBaseChange.SubringSplitting
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Proper base change over AIC valuation rings and its consequences for ℤ/ℓ-cohomology

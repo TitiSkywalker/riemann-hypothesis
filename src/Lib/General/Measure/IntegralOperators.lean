@@ -1,4 +1,9 @@
-import Lib.Adelic.QuotientMeasure.Basic
+module
+public import Lib.Adelic.QuotientMeasure.Basic
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Product measures, layer cake bounds, cocompact subgroups and L² bounds of integral operators

@@ -1,4 +1,9 @@
-import Lib.Weil.Periods.DescentVanishing
+module
+public import Lib.Weil.Periods.DescentVanishing
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Theta coefficients vanish off negative forms
