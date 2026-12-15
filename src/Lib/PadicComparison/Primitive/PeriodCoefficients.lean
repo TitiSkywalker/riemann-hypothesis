@@ -2,6 +2,7 @@ module
 public import Lib.Cohomology.TorsionTheories
 public import Lib.PadicComparison.Descent.AlmostDescent
 public import Lib.PadicComparison.HodgeTate.GenericFibre
+public import Lib.PadicComparison.Completion
 public import Lib.PadicHodge.ArtinSchreierSequence
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,8 +1,8 @@
 module
-public import Lib.General.Algebra.MultivariatePolynomials
+import Lib.General.Algebra.MultivariatePolynomials
 public import Lib.General.Geometry.PointsOfProperSchemes
 public import Lib.General.Geometry.ProjectiveSpace
-public import Lib.PadicComparison.Descent.TestCategory
+import Lib.PadicComparison.Descent.TestCategory
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

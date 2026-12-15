@@ -1,6 +1,12 @@
 module
 public import Lib.Cyclotomic.OddSha
 public import Lib.GaloisRep.TaylorWiles
+public import Lib.ClassField.HeckeCharacter.SplittingCharacters
+public import Lib.GaloisRep.BaseChange.StepMatchingPairs
+public import Lib.GaloisRep.Main.ThetaLift
+public import Lib.General.Algebra.LevelModulus
+public import Lib.Weil.CompactLift.DefiniteThetaLift
+public import Lib.Weil.DualPair.ThetaIntegrals
 public import New.Congruences.FirstOrder.KummerMaps
 set_option Elab.async true
 set_option backward.privateInPublic true

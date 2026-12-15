@@ -2,6 +2,7 @@ module
 public import Lib.Cohomology.Etale.Basic
 public import Lib.General.Geometry.DenseComplexPoints
 public import Lib.Shimura.AbelianScheme.Basic
+import Lib.General.Groups.CongruenceSubgroups
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

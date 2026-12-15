@@ -1,5 +1,10 @@
 module
 public import Lib.SiegelWeil.OneVector.SiegelClassSum
+public import Lib.Analytic.EntireLFunction
+public import Lib.ClassField.Avatar.HeckeBaseChange
+public import Lib.Weil.Construction.CanonicalTheta
+public import Lib.Weil.DualPair.FiniteAction
+public import Lib.Weil.DualPair.ThetaIntegrals
 public import New.Spanning.Frames.TopFloor
 public import New.Spanning.MainTerm.GlobalToLocal
 public import New.Spanning.Unfolding.ReducedGroups

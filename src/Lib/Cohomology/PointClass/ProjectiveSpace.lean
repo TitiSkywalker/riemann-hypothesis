@@ -1,5 +1,6 @@
 module
 public import Lib.Cohomology.PointClass.NoetherNormalization
+public import Lib.General.Algebra.MultivariatePolynomials
 public import Lib.PadicComparison.Primitive.PeriodCoefficients
 set_option backward.proofsInPublic true
 set_option Elab.async true

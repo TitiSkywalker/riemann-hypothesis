@@ -1,8 +1,8 @@
 module
 public import Lib.General.Analysis.GaussianIntegral
-public import Lib.General.Groups.CongruenceSubgroups
-public import Lib.General.Measure.HaarNormalisation
-public import Lib.General.Topology
+import Lib.General.Groups.CongruenceSubgroups
+import Lib.General.Measure.HaarNormalisation
+import Lib.General.Topology
 import all Mathlib.NumberTheory.Padics.Measure.Basic
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -2,6 +2,7 @@ module
 public import Lib.GLn.SchurModule.SchurNorm
 public import Lib.PadicHodge.Characters
 public import Lib.Weil.DualPair.FiniteAction
+public import Lib.Weil.Construction.CanonicalTheta
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

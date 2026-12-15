@@ -1,7 +1,9 @@
 module
 public import Lib.Cohomology.Hodge.DepthVanishing
-public import Lib.General.Groups.CongruenceSubgroups
-public import Lib.PadicComparison.HodgeTate.ExtCocycles
+public import Lib.Cohomology.Etale.RelativeChains
+import Lib.PadicComparison.Descent.TestCategory
+import Lib.General.Groups.CongruenceSubgroups
+import Lib.PadicComparison.HodgeTate.ExtCocycles
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

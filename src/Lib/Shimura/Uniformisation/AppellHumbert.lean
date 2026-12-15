@@ -1,6 +1,9 @@
 module
 public import Lib.General.Analysis.HolomorphicIntegrals
+public import Lib.General.Measure.HaarNormalisation
 public import Lib.Shimura.AbelianScheme.Pairings
+public import Lib.Adelic.Unitary.Defs
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
 set_option Elab.async true
 set_option backward.privateInPublic true

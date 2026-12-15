@@ -2,6 +2,7 @@ module
 public import Lib.Adelic.Unitary.GramMatrix
 public import Lib.ClassField.HeckeCharacter.Basic
 public import Lib.Weil.Construction.HeisenbergModel
+public import Lib.General.Measure.HaarNormalisation
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

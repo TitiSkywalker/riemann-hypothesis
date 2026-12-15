@@ -2,6 +2,9 @@ module
 public import Lib.Analytic.Primes
 public import New.Spanning.RemainingTerms.Size
 public import New.UpperBound.Objects.LabelsAndIndexTypes
+public import Lib.CM.FiniteLattices
+public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
+public import Lib.Weil.Construction.CanonicalTheta
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

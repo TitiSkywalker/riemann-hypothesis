@@ -1,5 +1,6 @@
 module
 public import Lib.GaloisRep.BaseChange.PrimeDegreeTransfer
+public import Lib.GaloisRep.BaseChange.StepMatchingPairs
 public import Lib.GaloisRep.LocalGlobal.LocalFormTypes
 public import Lib.LocalGL.Iwahori.HeckeDegrees
 set_option Elab.async true

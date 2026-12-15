@@ -2,6 +2,7 @@ module
 public import New.Spanning.MainTerm.FiniteSieveSystem
 public import New.Spanning.RemainingTerms.Size
 public import New.UpperBound.Objects.LabelsAndIndexTypes
+public import Lib.CM.FiniteLattices
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

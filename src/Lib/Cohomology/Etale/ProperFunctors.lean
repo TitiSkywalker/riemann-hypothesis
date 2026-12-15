@@ -1,7 +1,8 @@
 module
 public import Lib.Cohomology.Etale.EllAdicCohomology
 public import Lib.Cohomology.Etale.RelativeChains
-public import Lib.General.Geometry.GeometricPoints
+import Lib.General.Geometry.GeometricPoints
+import Lib.General.Groups.CongruenceSubgroups
 public import Lib.General.Geometry.PointsOfProperSchemes
 set_option Elab.async true
 set_option backward.privateInPublic true

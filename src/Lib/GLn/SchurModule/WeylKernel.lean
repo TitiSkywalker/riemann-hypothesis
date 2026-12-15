@@ -1,6 +1,7 @@
 module
 public import Lib.Adelic.Unitary.Defs
 public import Lib.GLn.SchurModule.TensorModel
+public import Lib.General.Analysis.HolomorphicIntegrals
 public import Lib.Shimura.ComplexTheta.AppellHumbertData
 set_option Elab.async true
 set_option backward.privateInPublic true

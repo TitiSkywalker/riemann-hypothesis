@@ -1,5 +1,6 @@
 module
 public import Lib.General.LinearAlgebra.HermitianMatrices
+public import Lib.General.Analysis.GaussianIntegral
 public import Lib.General.Measure.HaarNormalisation
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,5 +1,6 @@
 module
 public import Lib.General.LinearAlgebra.BlockEmbeddings
+public import Lib.Weil.Fock.PolynomialVectors
 public import New.Appendix.DiscreteSeries.GaussianShape
 public import New.Appendix.DiscreteSeries.Localization
 set_option Elab.async true

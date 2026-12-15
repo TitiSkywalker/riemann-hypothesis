@@ -1,7 +1,9 @@
 module
 public import Lib.DiscreteSeries.Holomorphic.MaximalCompactMinors
 public import Lib.Weil.MixedModel.NamedData
+public import Lib.Weil.Fock.PolynomialVectors
 public import Lib.Weil.MixedModel.RealTheta
+public import Lib.General.LinearAlgebra.Eigenvalues
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

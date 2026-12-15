@@ -1,5 +1,5 @@
 module
-public import Lib.General.Algebra.MultivariatePolynomials
+import Lib.General.Algebra.MultivariatePolynomials
 public import Lib.PadicComparison.Descent.TestCategory
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,5 +1,7 @@
 module
 public import Lib.Cohomology.Hodge.DepthVanishing
+public import Lib.Cohomology.Etale.RelativeChains
+import Lib.General.Algebra.CohomologyBaseChange
 public import Lib.Cohomology.LerayHirsch
 set_option Elab.async true
 set_option backward.privateInPublic true

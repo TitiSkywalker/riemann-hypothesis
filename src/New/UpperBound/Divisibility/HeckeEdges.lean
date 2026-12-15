@@ -1,5 +1,14 @@
 module
 public import New.UpperBound.Divisibility.MarkedPrimes
+public import Lib.CM.FiniteLattices
+public import Lib.ClassField.Avatar.HeckeBaseChange
+public import Lib.ClassField.HeckeCharacter.SplittingCharacters
+public import Lib.GLn.Dual
+public import Lib.Shimura.HeckeTower.HeckeData
+public import Lib.Weil.Construction.CanonicalTheta
+public import Lib.Weil.DualPair.ThetaLiftConvergence
+public import New.Reduction.Data.Sizes
+public import New.UpperBound.Kernels.JetConjugatesAndBounds
 public import New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem
 set_option Elab.async true
 set_option backward.privateInPublic true

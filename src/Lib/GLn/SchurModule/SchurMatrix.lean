@@ -1,6 +1,6 @@
 module
 public import Lib.GLn.SchurModule.MinorBasis
-public import Lib.General.Groups.CongruenceSubgroups
+import Lib.General.Groups.CongruenceSubgroups
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

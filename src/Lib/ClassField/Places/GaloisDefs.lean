@@ -1,6 +1,7 @@
 module
 
-public import Lib.Base
+public import Lib.Speed
+import Mathlib
 
 set_option Elab.async true
 set_option backward.privateInPublic true

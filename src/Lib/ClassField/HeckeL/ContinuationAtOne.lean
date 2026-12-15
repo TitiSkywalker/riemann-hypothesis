@@ -2,6 +2,7 @@ module
 public import Lib.ClassField.HeckeL.EulerProduct
 public import Lib.ClassField.HeckeL.IdelicThetaSum
 public import Lib.General.Analysis.HolomorphicIntegrals
+public import Lib.General.Measure.HaarNormalisation
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

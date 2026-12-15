@@ -3,6 +3,7 @@ public import New.Reduction.Lattices.Colength
 public import New.UpperBound.ElementaryDivisors.AveragingMap
 public import New.UpperBound.ElementaryDivisors.DefectCount
 public import New.UpperBound.ElementaryDivisors.Depth
+public import Lib.General.Algebra.MultivariatePolynomials
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

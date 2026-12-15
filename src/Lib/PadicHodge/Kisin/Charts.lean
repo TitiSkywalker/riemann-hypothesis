@@ -1,5 +1,6 @@
 module
 public import Lib.PadicHodge.PeriodRings.DeRhamPeriods
+import Lib.General.Topology
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

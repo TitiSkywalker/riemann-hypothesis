@@ -2,6 +2,8 @@ module
 public import Lib.GaloisRep.Main.LocalConditions
 public import Lib.General.NumberTheory.PadicLimitsValuation
 public import New.Reduction.Data.AdmissibleData
+public import Lib.CM.FiniteLattices
+public import Lib.Weil.Construction.CanonicalTheta
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

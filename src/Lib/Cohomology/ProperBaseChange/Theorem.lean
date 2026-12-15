@@ -1,7 +1,9 @@
 module
 public import Lib.Cohomology.Etale.ProperFunctors
+public import Lib.General.Geometry.GeometricPoints
 public import Lib.Cohomology.ProjectiveLine.ChernClass
 public import Lib.Cohomology.ProperBaseChange.SubringSplitting
+public import Lib.General.Algebra.MultivariatePolynomials
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

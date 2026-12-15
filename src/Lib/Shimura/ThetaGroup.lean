@@ -1,5 +1,7 @@
 module
 public import Lib.Shimura.AbelianScheme.Pairings
+public import Lib.Adelic.Unitary.Defs
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

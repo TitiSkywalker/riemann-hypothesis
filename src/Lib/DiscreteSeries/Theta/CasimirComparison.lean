@@ -1,6 +1,7 @@
 module
 public import Lib.DiscreteSeries.FlenstedJensen.CasimirEigenfunction
 public import Lib.DiscreteSeries.Theta.FockDualPair
+public import Lib.General.Algebra.MultivariatePolynomials
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

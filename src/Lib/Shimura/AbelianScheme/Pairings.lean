@@ -1,8 +1,8 @@
 module
-public import Lib.Adelic.Unitary.Defs
+import Lib.General.Measure.IdempotentKernel
+import Lib.General.Groups.CongruenceSubgroups
 public import Lib.Cohomology.Etale.Basic
 public import Lib.General.Geometry.ProjectiveSpace
-public import Lib.General.NumberTheory.EmbeddingsAndDifferent
 public import Lib.Shimura.AbelianScheme.Basic
 set_option Elab.async true
 set_option backward.privateInPublic true

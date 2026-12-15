@@ -2,6 +2,14 @@ module
 public import Lib.Cyclotomic.OddSha
 public import New.Congruences.FirstOrder.TateTwistCocycles
 public import New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels
+public import Lib.ClassField.HeckeCharacter.SplittingCharacters
+public import Lib.GaloisRep.BaseChange.ShintaniLift
+public import Lib.GaloisRep.Main.ThetaLift
+public import Lib.General.Groups.IndexOfProduct
+public import Lib.LocalGL.Iwahori.SortedExponents
+public import Lib.Weil.CompactLift.DefiniteThetaLift
+public import Lib.Weil.Seesaw
+public import New.Reduction.Data.Sizes
 public import New.Congruences.LocalLoss.CrystallineDefect
 public import New.Congruences.LocalLoss.LocalLattices
 public import New.Congruences.LocalLoss.TateDualBound

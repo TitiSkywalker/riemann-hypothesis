@@ -1,6 +1,6 @@
 module
 public import Lib.DiscreteSeries.FlenstedJensen.Defs
-public import Lib.General.Analysis.HolomorphicIntegrals
+import Lib.General.Analysis.HolomorphicIntegrals
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

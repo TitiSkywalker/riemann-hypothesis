@@ -1,5 +1,7 @@
 module
 public import Lib.Cohomology.Hodge.GrothendieckSymbol
+import Lib.General.Groups.CongruenceSubgroups
+import Lib.PadicComparison.Descent.TestCategory
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

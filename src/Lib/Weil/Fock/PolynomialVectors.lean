@@ -1,5 +1,8 @@
 module
 public import Lib.DiscreteSeries.Theta.FockDualPair
+public import Lib.General.Algebra.MultivariatePolynomials
+public import Lib.General.Measure.HaarModulus
+public import Lib.General.Measure.IntegralOperators
 public import Lib.General.LinearAlgebra.MatricesNearIdentity
 public import Lib.Weil.Fock.WeightedNorms
 set_option Elab.async true

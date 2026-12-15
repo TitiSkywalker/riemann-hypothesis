@@ -1,6 +1,7 @@
 module
 public import Lib.Adelic.Reduction.FirstMinimumShortBases
 public import Lib.Weil.DualPair.Defs
+public import Lib.Weil.Fock.PolynomialVectors
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

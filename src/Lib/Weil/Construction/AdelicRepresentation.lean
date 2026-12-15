@@ -2,6 +2,7 @@ module
 public import Lib.Adelic.Unitary.RationalPoints
 public import Lib.Weil.Construction.FiniteCocycle
 public import Lib.Weil.Fock.Basic
+public import Lib.General.Measure.IntegralOperators
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

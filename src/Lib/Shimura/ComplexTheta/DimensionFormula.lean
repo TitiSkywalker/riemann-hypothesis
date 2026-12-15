@@ -1,5 +1,6 @@
 module
 public import Lib.General.Analysis.HolomorphicIntegrals
+public import Lib.General.Measure.HaarNormalisation
 public import Lib.Shimura.ComplexTheta.AppellHumbertData
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,5 +1,6 @@
 module
-public import Lib.DiscreteSeries.FlenstedJensen.Defs
+public import Lib.Speed
+import Mathlib
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

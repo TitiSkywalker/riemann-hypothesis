@@ -1,6 +1,8 @@
 module
 public import Lib.Adelic.Unitary.Defs
 public import Lib.Cohomology.Hodge.DiagonalClass
+public import Lib.PadicComparison.Descent.AlmostDescent
+public import Lib.PadicComparison.HodgeTate.ExtCocycles
 public import Lib.Cohomology.Hodge.Kunneth
 public import Lib.General.Algebra.MultivariatePolynomials
 set_option Elab.async true

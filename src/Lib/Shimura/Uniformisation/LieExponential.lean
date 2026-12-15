@@ -1,5 +1,6 @@
 module
 public import Lib.General.Analysis.HolomorphicIntegrals
+public import Lib.General.Measure.HaarNormalisation
 public import Lib.General.Geometry.GeometricPoints
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
 set_option Elab.async true

@@ -1,8 +1,10 @@
 module
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.General.LinearAlgebra.MatrixNormBounds
 public import Lib.CM.ChowlaSelberg
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
 public import Lib.Weil.Construction.FourierInversion
+public import Lib.Shimura.Uniformisation.AdelicFrames
 public import New.Derivatives.Field.WeilData
 set_option Elab.async true
 set_option backward.privateInPublic true

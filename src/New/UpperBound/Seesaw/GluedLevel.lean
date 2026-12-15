@@ -1,6 +1,9 @@
 module
 public import New.Spanning.Unfolding.Climbing
 public import New.UpperBound.Seesaw.AdmissibleCombinations
+public import Lib.ClassField.HeckeCharacter.AlgebraicValues
+public import Lib.General.LinearAlgebra.MatrixNormBounds
+public import Lib.PadicComparison.Descent.TestCategory
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

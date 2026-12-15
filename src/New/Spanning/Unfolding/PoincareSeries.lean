@@ -2,6 +2,13 @@ module
 public import New.Spanning.Bessel.LargeFunction
 public import New.Spanning.Unfolding.AmplitudeSums
 public import New.UpperBound.Objects.Rows
+public import Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
+public import Lib.CM.FiniteLattices
+public import Lib.ClassField.Avatar.HeckeBaseChange
+public import Lib.ClassField.HeckeCharacter.SplittingCharacters
+public import Lib.Weil.Construction.CanonicalTheta
+public import Lib.Weil.Seesaw
+public import New.Reduction.Data.Sizes
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

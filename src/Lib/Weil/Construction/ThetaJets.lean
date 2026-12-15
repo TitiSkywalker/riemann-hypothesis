@@ -2,7 +2,9 @@ module
 public import Lib.General.LinearAlgebra.PolarDecomposition
 public import Lib.Shimura.ComplexTheta.DimensionFormula
 public import Lib.Weil.DualPair.Defs
+public import Lib.Weil.Fock.PolynomialVectors
 public import Lib.Weil.MixedModel.RealTheta
+public import Lib.General.LinearAlgebra.Eigenvalues
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

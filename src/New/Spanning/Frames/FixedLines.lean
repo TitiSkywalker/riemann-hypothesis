@@ -1,5 +1,6 @@
 module
 public import Lib.General.LinearAlgebra.BlockEmbeddings
+public import Lib.Weil.Fock.PolynomialVectors
 public import Lib.General.LinearAlgebra.TensorChains
 public import New.Spanning.Frames.FiniteShells
 public import New.Spanning.MainTerm.FillingLevel

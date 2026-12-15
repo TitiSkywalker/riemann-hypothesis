@@ -3,6 +3,8 @@ public import Lib.General.LinearAlgebra.HermitianMatrices
 public import Lib.General.Measure.HaarModulus
 public import Lib.General.Measure.IntegralOperators
 public import Lib.Weil.Construction.WeilOperators
+public import Lib.General.Measure.HaarNormalisation
+public import Lib.General.Topology
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

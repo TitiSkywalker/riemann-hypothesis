@@ -1,5 +1,6 @@
 module
 public import Lib.GaloisRep.BaseChange.PrimeDegreeTransfer
+public import Lib.GaloisRep.BaseChange.StepMatchingPairs
 public import Lib.LocalGL.Shintani.LiftingGreenCharacters
 set_option Elab.async true
 set_option backward.privateInPublic true

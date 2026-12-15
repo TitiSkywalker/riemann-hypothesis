@@ -1,5 +1,5 @@
 module
-public import Lib.ClassField.Places.DecompositionCyclotomic
+import Lib.ClassField.Places.DecompositionCyclotomic
 public import Lib.PadicHodge.PeriodRings.CrystallineRings
 set_option Elab.async true
 set_option backward.privateInPublic true
