@@ -140,8 +140,6 @@ variable {H X W Y : Type*} [MeasurableSpace H] [MeasurableSpace X] [MeasurableSp
 
 namespace New
 
-to_additive_name_hint Quot AddQuot
-
 /-- A measure that unfolds to `μ` computes the quotient measure. Suppose that the action of `H` on
 `X` has a cutoff for `ν` (a weight with integral one over each orbit), let `σ` carry `ρ` to `ν`, and
 let `(z, l) ↦ σ l • T z` carry `m × ρ` to `μ`, with `T` measurable. Then a measurable `H`-invariant
