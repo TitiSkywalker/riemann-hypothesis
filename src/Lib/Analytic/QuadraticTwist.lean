@@ -595,7 +595,7 @@ lemma sum_integral_norm_thetaSeries_div_le (j : Fin 2) {δ : ℝ} (hδ : 0 < δ)
       _ = √C * T ^ 2 * u ^ (-δ) := by
         rw [mul_left_comm, sqrt_mul' _ (by positivity), mul_assoc]
         rw [show T ^ 2 * (T ^ 2 * u ^ (-2 * δ)) = (T ^ 2 * u ^ (-δ)) ^ 2 by
-          simp [field, mul_pow, ← rpow_mul_natCast hu_pos.le, mul_comm δ], sqrt_sq (by positivity)]
+          simp [field, ← rpow_mul_natCast hu_pos.le, mul_comm δ], sqrt_sq (by positivity)]
   calc ∑ v ∈ Ioc 0 ⌊T ^ 2⌋₊, ∫ u : ℝ in Set.Ioi T⁻¹, ‖θ v u‖ / u
     _ = ∫ u : ℝ in Set.Ioi T⁻¹, ∑ v ∈ Ioc 0 ⌊T ^ 2⌋₊, ‖θ v u‖ / u :=
       (integral_finsetSum _ fun v _ ↦ h_int v).symm

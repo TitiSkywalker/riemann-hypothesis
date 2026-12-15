@@ -299,7 +299,7 @@ lemma seriesMap_injective : Function.Injective c.seriesMap := by
     have h_nonunit : ¬IsUnit (c.seriesMap X) := c.not_isUnit_z
     ext (_ | n)
     · -- The first coordinate is the residue of `ϖ^♭`, which is not a unit.
-      simp_all [seriesMap_X, toWittResidue, (residue_eq_zero_iff _).mpr,
+      simp_all [toWittResidue, (residue_eq_zero_iff _).mpr,
         isUnit_iff_isUnit_constantCoeff]
     · -- The higher coordinates of a Teichmüller lift are zero.
       simp [seriesMap_X, toWittResidue]
@@ -435,7 +435,7 @@ lemma exists_adicBasis_coord_eq_self :
         isUnit_iff_isUnit_constantCoeff, z] using c.not_isUnit_z
     rw [linearIndepOn_iff_notMem_span]
     intro i hi
-    simpa [mem_singleton_iff.mp hi, Submodule.Quotient.mk_eq_zero] using h_one
+    simpa [mem_singleton_iff.mp hi] using h_one
   -- `z` is regular modulo `p`, because `p` is prime and does not divide `z`.
   have z_reg (a b : Ainf) (h_eq : c.z • a = (p : c.S) • b) : ∃ a' : Ainf, a = (p : c.S) • a' :=
     (prime_p.dvd_or_dvd ⟨b, h_eq⟩).resolve_left c.not_p_dvd_z
@@ -780,7 +780,7 @@ lemma eventually_exists_coeff_eq_of_fixed {y : OFlat}
     let s_S : c.S := ⟨s, s.property⟩
     have h_fix_val : g • c.thetaPhiInvS n s_S = c.thetaPhiInvS n s_S :=
       hg n _ ⟨s_S, rfl⟩ (subset_adjoin (mem_iSup_of_mem n ⟨s_S, rfl⟩))
-    simpa [s_S, Subtype.ext_iff, sub_eq_zero] using h_fix_val
+    simpa [Subtype.ext_iff, sub_eq_zero] using h_fix_val
   -- Clear denominators: `a • x` lies in the `ℤ_[p]`-algebra, the increasing union of the ranges.
   obtain ⟨⟨a, ha⟩, ax_mem⟩ : ∃ a : ℤ_[p]⁰,
       a • (x : ℂ_[p]) ∈ adjoin ℤ_[p] (SetLike.coe (⨆ n, (c.thetaPhiInvS n).range)) :=

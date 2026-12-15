@@ -1204,8 +1204,7 @@ lemma RealPlaceSizes.mem_stableProducts_iff (hF : RealPlaceSizes 𝔰 ρ s b) {a
     c ∈ hF.complexData.stableProducts a x y ↔
       ∃ ω ω' : 𝔰.BesselIndex → ℂ, IsOrthogonalBelow a ω ∧ ω (eStar a) = c ∧ CongrBelow a ω ω' ∧
         lengthAt x ω ^ 2 + lengthAt (x * y) ω' ^ 2 < 1 := by
-  simp only [PlaceData.stableProducts, PlaceData.IsStable, complexData_closePairs, lengthAt,
-    mem_image,
+  simp only [PlaceData.stableProducts, PlaceData.IsStable, complexData_closePairs, mem_image,
     mem_ofPred_eq]
   tauto
 

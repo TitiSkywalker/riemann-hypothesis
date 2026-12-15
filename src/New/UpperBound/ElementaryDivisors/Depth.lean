@@ -233,7 +233,7 @@ lemma _root_.New.det_X_pow_ne_zero {ι σ R : Type*} [Fintype ι] [DecidableEq �
         ∑ π : Equiv.Perm ι, π.sign • monomial (d π) 1 := by
       simp [det_apply, d, X_pow_eq_monomial, monomial_sum_one]
     rw [h_expand, coeff_sum, Finset.sum_eq_single 1 (fun π _ hπ ↦ by
-      simp [coeff_monomial, mt (h_distinct π) hπ]) (by simp)]
+      simp [mt (h_distinct π) hπ]) (by simp)]
     simp
   exact fun h_zero ↦ by simp [h_zero] at h_coeff
 
@@ -441,8 +441,7 @@ lemma exists_specializeShallow_polyAction_X_eq_sub [NeZero N]
           Finset.sum_comm (α := Fin r × Fin (m + 1)), apply_ite (DFunLike.coe _)]
     rw [polyAction_X, h_matrix, h_sum]
     cases h_even : T.isEven v.2 <;>
-      simp [add_mul, sub_mul, sum_add_distrib, sum_sub_distrib, Matrix.one_apply,
-        apply_ite (DFunLike.coe _)]
+      simp [add_mul, sub_mul, sum_add_distrib, sum_sub_distrib, Matrix.one_apply]
   -- The coefficients involve only variables that are not deep.
   have h_coeff (t : Fin r × Fin (m + 1)) :
       T.specializeShallow r x (T.entryCoeff hm v t) = C (x (T.entryCoeff hm v t)) := by

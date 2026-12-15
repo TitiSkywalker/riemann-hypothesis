@@ -272,7 +272,7 @@ theorem IsHolOfWeight.apply_mul_diagTorus {u : Φ → n → ℤ} {F : (Φ → US
     simpa [z, diagTorus, diagChar] using (hF' h (fun _ ↦ diagTorus ε t) (fun _ ↦ by
       simp [IsBorelMatrix, diagTorus, blockTriangular_diagonal, prod_eq_zero_iff]) (by simp)).right
   have as_unitary : F' z = F (h * fun _ ↦ diagTorus ε t) := by
-    simpa [z, Pi.mul_def, diagChar] using (hF' (fun τ ↦ h τ * diagTorus ε t) 1
+    simpa [Pi.mul_def, diagChar] using (hF' (fun τ ↦ h τ * diagTorus ε t) 1
       (by simp [IsBorelMatrix, blockTriangular_one]) (by simp)).right
   rw [← as_unitary, as_triangular]
 
@@ -762,7 +762,7 @@ theorem IsHolOfWeight.integral_mul_conj_weightMinors {F : (Unit → USign ε) �
       simp [T, ← coe_inv_eq_conj, diagTorus, zpow_ne_zero, GeneralLinearGroup.det_ne_zero]
     have k_mem : (k.val : Matrix n n ℂ) ∈ blockDiagAlg ε := mem_maxCompactU.1 k.property
     simp only [conj_translate]
-    simpa [T, diagTorus] using hF.circle_mean_weightMinors ho (g := fun _ ↦ k) (hε := .inr rfl)
+    simpa [T] using hF.circle_mean_weightMinors ho (g := fun _ ↦ k) (hε := .inr rfl)
       (hu := fun _ ↦ hw) (hg := fun _ ↦ k_mem) (q := fun _ ↦ conj (weightMinors w k.val))
       (hq := analyticOnNhd_const)
   calc ∫ k : maxCompactU ε, F (fun _ ↦ k) * conj (weightMinors w k) ∂haarK ε

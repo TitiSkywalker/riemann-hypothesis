@@ -602,7 +602,7 @@ lemma IsAdmissible.of_bilinear (hσ : IsAdmissible σ F) (hρ : IsAdmissible ρ 
       (baseChangePairing B) h_fixed_pair (1 ⊗ₜ x) (1 ⊗ₜ y) (hσ.ge trivial) (hρ.ge trivial)
   refine isAdmissible_of_one_tmul_mem_span (h_surj.forall.mpr fun z ↦ ?_)
   induction z with
-  | tmul x y => simpa using h_pure x y
+  | tmul x y => exact h_pure x y
   | add z z' hz hz' => simpa [tmul_add] using add_mem hz hz'
 
 include h hs v in

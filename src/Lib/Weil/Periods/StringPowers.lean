@@ -130,7 +130,7 @@ lemma stringMap_mulVec_stringPower (Y' : Grading V' N X' (s - 1))
   · simp [stringPower]
   · -- At the string index `b` both sides are `Y'.powerCoeff i` if `b = i`, else `0`.
     by_cases hb : b.val = i <;>
-      simp [stringPower, hb, ← Y.stringMap_factor_mul_powerCoeff Y' hc i]
+      simp [stringPower, ← Y.stringMap_factor_mul_powerCoeff Y' hc i]
 
 /-- The vector `∑ i < s, t i • 𝔢 ^ i` over the finite adeles, with coefficients `t`. -/
 def stringSum (t : ℕ → 𝔸f E) : ι → 𝔸f E :=
@@ -170,7 +170,7 @@ lemma stringMapFin_stringPower {Y' : Grading V' N X' (s - 1)}
   have h_adele : (Y.stringMap Y' *ᵥ toAdele ∘ Y.stringPower i) k = toAdele (Y'.stringPower i k) :=
     congrFun (Y.stringMap_mulVec_stringPower Y' hc i) k
   -- Take the finite component.
-  simpa [stringMapFin, mulVec, dotProduct, Prod.snd_sum, toAdele] using congrArg Prod.snd h_adele
+  simpa [stringMapFin, mulVec, dotProduct, Prod.snd_sum] using congrArg Prod.snd h_adele
 
 /-- For gradings `Y` and `Y'` of string lengths `s` and `s - 1` with the same constant `c`, the map
 `Y.stringMapFin Y'`, the finite part of `Y.stringMap Y'`, acts on the sums `∑ t i • 𝔢 ^ i` as the

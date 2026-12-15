@@ -190,7 +190,7 @@ lemma coe_mem_saturatedLattice (h_inv : H' * H = 1) {V : Submodule E (κ → E)}
   obtain ⟨t, rfl⟩ : ∃ t : Fin (finrank E V) → E, y *ᵥ t = v := hy.ge hv
   obtain ⟨s, hs⟩ : ∃ s : Fin (finrank E V) → 𝔸f E, m *ᵥ s = ((↑) : E → 𝔸f E) ∘ (y *ᵥ t) :=
     ⟨a⁻¹.val *ᵥ (((↑) : E → 𝔸f E) ∘ t), funext fun i ↦ by
-      simp [hm, Matrix.mul_assoc, (algebraMap E (𝔸f E)).map_mulVec]⟩
+      simp [hm, (algebraMap E (𝔸f E)).map_mulVec]⟩
   have hs_int : p *ᵥ H *ᵥ m *ᵥ s ∈ intVectors (Ô E) (Fin (finrank E V)) := by
     rw [hs]
     exact hp_int.mulVec hv_int
@@ -387,7 +387,7 @@ lemma exists_isLift {c c' : S.Classes} {γ : S.G E} {r : ℕ} {y : Matrix 𝔰.�
       IsIntMatrix (Ô E) (finAdeleMatrix w * a.val) ∧ lift * w = -((framePartX₀ γ)ᴴ * y) := by
     refine exists_mul_eq_of_finAdeleMatrix_mul_eq (U := {s | IsIntMatrix (Ô E) (s * a.val)})
       (isOpen_Ô.matrix.preimage (by fun_prop)) (s := -(W * a⁻¹.val))
-      (by simpa [Matrix.mul_assoc] using hW_int.neg) ?_
+      (by simpa using hW_int.neg) ?_
     rw [Matrix.mul_neg, ← Matrix.mul_assoc, hW]
     simp [Matrix.mul_assoc, finAdeleMatrix_conjTranspose, Matrix.map_neg]
   exact ⟨w, hw_int, by rw [← Matrix.smul_mul, hw, add_neg_cancel]⟩
@@ -533,7 +533,7 @@ lemma HasCellRank.sum_norm_sq_sub_mul_inv_lt_one (hγ : S.HasCellRank j γ)
   have h_short : 5 * ∑ i : 𝔰.κ, ‖Φ w (y γ i)‖ ^ 2 ≤ 1 :=
     (hγ.mulVec_eStar_eq_zero_and_sum_indexX₀_le k hk_top).right w
   have h_short' : 5 * ∑ i : 𝔰.κ, ‖Φ w (y γ' i)‖ ^ 2 ≤ 1 := by
-    simpa only [y, hZ] using (hγ'.mulVec_eStar_eq_zero_and_sum_indexX₀_le k hk_top).right w
+    simpa only [hZ] using (hγ'.mulVec_eStar_eq_zero_and_sum_indexX₀_le k hk_top).right w
   have h_col (i : 𝔰.κ) : ((framePartX₀ γ' - framePartX₀ γ) *
       (paddedLeading j (S.frameProducts γ))⁻¹) i k = y γ' i - y γ i := by
     rw [Matrix.sub_mul]
@@ -681,7 +681,7 @@ lemma IsNear.genIndex_frameModulus_le {j : Fin (𝔰.ϱ + 2)} {γ : S.G E} (h_ne
   have hb : 1 ≤ S.b := S.one_le_b
   calc ‖Φ v (S.frameModulus j (S.frameProducts γ))‖ ^ 2
       = (S.M * ‖Φ v (leadingMinor (S.frameProducts γ) j)‖ ^ 2) ^ 2 := by
-        simp [frameModulus, sq, mul_assoc]
+        simp [frameModulus, sq]
     _ ≤ (S.b ^ 23 * S.b ^ (270 * 𝔰.n ^ 2)) ^ 2 := by
         grw [M_le_b_pow, h_near.norm_map_leadingMinor_sq_le]
     _ ≤ S.b ^ (2 * 𝔰.n ^ 3) := by

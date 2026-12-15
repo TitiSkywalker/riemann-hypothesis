@@ -106,7 +106,7 @@ theorem exists_stableProducts_eq_unit_mul_integers (a : Fin 𝔰.ϱ) (x y : T.G)
     grind
   have h_alone : ∀ l : 𝔰.BesselIndex ⊕ 𝔰.BesselIndex,
       wt l = wt (.inl (eStar a)) → l = .inl (eStar a) := by
-    simp only [wt, BesselIndex.level, Sum.forall, Sum.elim_inl, Sum.elim_inr, Sum.inl.injEq]
+    simp only [wt, BesselIndex.level, Sum.forall, Sum.elim_inl, Sum.inl.injEq]
     grind
   obtain ⟨c, hc⟩ : ∃ c : Aˣ, ∀ t : A,
       (∃ v : 𝔰.BesselIndex ⊕ 𝔰.BesselIndex → A, X *ᵥ v ∈ intVectors P.integers _ ∧
@@ -489,7 +489,7 @@ theorem exists_volume_stableProducts_le {F : PlaceData ι T (m + 1)} [h : IsLarg
   -- `Gauge.hasMatrixSize_sub_one_of_stableProducts` the matrix `(x - 1) / g` has size `99 * 𝔰.n`.
   have h_scale : (α ^ (10 * 𝔰.n) * C).val ∈ integers := mul_mem (pow_mem hα_mem _) hC
   let Γ' : Gauge F :=
-    h.gauge (α ^ (10 * 𝔰.n) * C) h_scale (by simp [hα_star, hC_star, mul_comm])
+    h.gauge (α ^ (10 * 𝔰.n) * C) h_scale (by simp [hα_star, hC_star])
   have h_subset : Γ.ofSize (10 * 𝔰.n) ⊆ Γ'.ofSize 1 := by
     intro b hb
     have hb_int : α.val ^ (10 * 𝔰.n) * b ∈ integers := by simpa [hΓ] using hb

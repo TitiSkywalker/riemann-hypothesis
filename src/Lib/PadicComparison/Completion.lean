@@ -201,7 +201,7 @@ lemma IsDerivedComplete.cohomology (h_complete : ∀ A : C, IsDerivedComplete a 
         pushHom N P (moduleCoeff Φ) n (π j) x -
           pushHom N P (moduleCoeff Φ) n (π (j + 1) ≫ End.asHom (act a)) x := by
       rw [_root_.map_sub, AddMonoidHom.sub_apply]
-    simp only [shiftDiff, smul_eq_push, ← push_comp, π, δ]
+    simp only [shiftDiff, smul_eq_push, ← push_comp, π]
     exact h_sub.symm
   have push_δ : Bijective (push N δ n) := push_bijective_of_isIso δ_iso n
   have push_π : Bijective fun (x : H N P n) (j : ℕ) ↦ push N (π j) n x := pi_bijective n
@@ -261,7 +261,7 @@ lemma IsDerivedComplete.eq_zero_of_mem_of_isSMulDivisible (hX : IsDerivedComplet
     obtain ⟨z, hz⟩ := hK y
     exact ⟨0, z, by simp [← hz]⟩
   obtain ⟨e, he⟩ := hX.exists_apply_eq_of_approx hX 0 K.subtype h_approx ⟨x, hx⟩
-  simpa using he.symm
+  exact he.symm
 
 /-- The adic step. Let `α : N' ⟶ φ ⋙ N`, let `0 → Φ → Φ → G → 0` and `0 → Φ' → Φ' → G' → 0` be exact
 with first maps multiplication by `a`, and let `β : φ ⋙ Φ ⟶ Φ'` induce `γ : φ ⋙ G ⟶ G'` on the

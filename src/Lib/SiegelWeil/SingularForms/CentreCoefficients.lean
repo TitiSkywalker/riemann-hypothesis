@@ -140,7 +140,7 @@ lemma centreCoeff_rat_mul (T : Matrix p p E) {γ : G E s} (hγ : γ ∈ W.Γ) (c
   have hrat : ∀ M ∈ ratMatrices E p p, φ M ∈ ratMatrices E p p := by
     rintro M ⟨N, rfl⟩
     exact ⟨c * (N * cᴴ), by simp [φ, ha, Matrix.map_mul]⟩
-  have hsurj : Function.Surjective φ := fun M ↦ ⟨(a⁻¹).val * M * aᴴ⁻¹, by simp [φ, mul_assoc]⟩
+  have hsurj : Function.Surjective φ := fun M ↦ ⟨(a⁻¹).val * M * aᴴ⁻¹, by simp [φ]⟩
   -- Move γ to the left (z(a M aᴴ) γ = γ z(M)), absorb it in D, and cycle the trace.
   have h_move (M : Matrix p p (𝔸 E)) :
       D (H.radicalCentre (φ M) * (γ * g)) = D (H.radicalCentre M * g) := by

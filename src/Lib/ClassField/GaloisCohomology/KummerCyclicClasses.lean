@@ -373,7 +373,7 @@ lemma mk_eq_neg_cyclicClass_ofZModCocycle {n : ℕ} [NeZero n]
   suffices h_coeff : (ξ.val h).val • (unitsRep g a - a) +
       (ofZMod n (ξ.val g)).carry (ofZMod n (ξ.val h)) • n • a =
     (ξ.val h).val • unitsRep g a - (ξ.val g + ξ.val h).val • a + (ξ.val g).val • a by
-    simpa [hz, ofZModCocycle, hξ_cocycle, ← ha] using h_coeff
+    simpa [hz, hξ_cocycle, ← ha] using h_coeff
   linear_combination (norm := module) carry_eq (ξ.val g) (ξ.val h) • a
 
 include K
@@ -566,7 +566,7 @@ lemma QZChar.exists_eq_cyclicClass_of_resH2_eq_zero (χ : ↥(QZChar Γ)) (x : (
     funext q
     have hD_ha : D (fun _ ↦ z.val (g, l)) q = D (N.ρ g (a l) - a (g * l) + a g) q := by rw [ha g l]
     linear_combination (norm :=
-      (simp [N, D, smul_eq, mul_assoc, sub_eq_zero]
+      (simp [N, D, smul_eq, mul_assoc]
        abel)) hD_ha
   -- Hilbert 90 for `U`, with Shapiro's lemma.
   obtain ⟨ε, hε : ∀ g : Γ, D (a g) = N.ρ g ε - ε⟩ :=
@@ -598,7 +598,7 @@ lemma QZChar.exists_eq_cyclicClass_of_resH2_eq_zero (χ : ↥(QZChar Γ)) (x : (
   -- Evaluate `ha g l` at `γ` and replace `a l (g⁻¹ • γ)` by `h_diff_eq`.
   have ha_γ : z.val (g, l) = N.ρ g (a l) γ - a (g * l) γ + a g γ := congrFun (ha g l) γ
   linear_combination (norm :=
-    (simp [N, c, χ_eq, sum, Finset.smul_sum, sub_eq_zero]
+    (simp [N, c, χ_eq, sum, sub_eq_zero]
      abel)) ha_γ + c g l • sum_invariant (g * l) + congrArg (M.ρ g) h_diff_eq
 
 include K in

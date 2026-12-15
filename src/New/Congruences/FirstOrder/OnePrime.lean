@@ -399,7 +399,7 @@ lemma mem_residueLineStabilizer {g : GL (Fin N) F} :
     g ∈ residueLineStabilizer F N ↔ ∀ i ≠ 0, g i 0 = 0 := by
   change (∀ i j : Fin N, min 1 j.val < min 1 i.val → g i j = 0) ↔ ∀ i ≠ 0, g i 0 = 0
   refine ⟨fun hg i hi ↦ hg i 0 (by grind), fun hg i j hij ↦ ?_⟩
-  obtain ⟨rfl, hi⟩ : j = 0 ∧ i ≠ 0 := by grind
+  obtain ⟨rfl, hi⟩ : j = 0 ∧ i ≠ 0 := by aesop
   exact hg i hi
 
 /-- If `p` stabilises the line of the first basis vector, then the first column of `h p` is the
@@ -818,7 +818,7 @@ lemma map_valMinAbs_eq_zero_of_shift {k : ℕ} (hσ : IsReductionMod σ m (2 * k
     (intCast_zmod_eq_zero_iff_dvd _ m).1 (by push_cast [f, coe_valMinAbs]; ring)
   choose d hd using f_dvd
   have f_diff : (fun x ↦ f (x - k)) - f + (2 * k) • valMinAbs = m • d :=
-    funext fun x ↦ by simpa using hd x
+    funext fun x ↦ hd x
   refine hσ (C valMinAbs) (C d) ?_
   rw [← map_nsmul, ← map_nsmul, ← f_diff, map_add, hC, zero_add]
 

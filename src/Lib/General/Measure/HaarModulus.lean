@@ -228,7 +228,7 @@ lemma map_addHaar_eq_smul_of_semiconj (μ : Measure B) [μ.IsAddHaarMeasure] {ν
   calc μ.map φ = ((μ.map e).map ψ).map e.symm := by
         rw [hφ, Measure.map_map hψ (by fun_prop), Measure.map_map (by fun_prop) (by fun_prop)]
     _ = c • (μ.map e).map e.symm := by simp (disch := fun_prop) only [h_map, Measure.map_smul]
-    _ = c • μ := by simp (disch := fun_prop) [Measure.map_map, comp_def]
+    _ = c • μ := by simp (disch := fun_prop) [Measure.map_map]
 
 /-- The action of `a : G` pushes a Haar measure `ν` on `A` forward to `ν` divided by
 `distribHaarChar A a`, the factor by which `a` scales Haar measure. -/
@@ -300,7 +300,7 @@ lemma genIndex_eq_card (hO_open : IsOpen (O : Set R)) (hO_compact : IsCompact (O
     ext ⟨x, hx⟩
     suffices (∃ r ∈ O, r * u = x) ↔ ∃ r ∈ O, u * r = x by
       simpa [L, Ideal.mem_span_singleton', mem_addSubgroupOf, mem_smul_pointwise_iff_exists,
-        Subtype.ext_iff, Units.smul_def]
+        Units.smul_def]
     simp only [mul_comm]
   rw [genIndex_eq_relIndex_div L hO_open hO_compact u, relIndex_eq_one.2 h_le, Nat.cast_one,
     div_one, relIndex, ← h_span]
@@ -439,7 +439,7 @@ lemma genIndex_star [hR : IsAdelic R] (a : A) : genIndex (star a) = genIndex a :
   have h_map (b : Aˣ) : σ • star b • L = b • L := by
     ext x
     suffices (∃ r ∈ R, b * star r = x) ↔ ∃ r ∈ R, b * r = x by
-      simpa [L, σ, mem_smul_pointwise_iff_exists, Units.smul_def]
+      simpa [σ, mem_smul_pointwise_iff_exists, Units.smul_def]
     exact ⟨fun ⟨r, hr, h_eq⟩ ↦ ⟨star r, hR.star_mem hr, h_eq⟩,
       fun ⟨r, hr, h_eq⟩ ↦ ⟨star r, hR.star_mem hr, by rwa [star_star]⟩⟩
   have h_fix : σ • L = L := by simpa using h_map 1

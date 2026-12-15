@@ -252,7 +252,7 @@ lemma integral_pairTheta_radicalCentre_mul (h_int : D.HasIntegrableTerms V a b f
   have h_swap : ∑' x : Matrix m p E, ∫ h, χ x * (D.thetaTerm V a b f g x h * y h) ∂V.quotMeasure =
       ∫ h, ∑' x : Matrix m p E, χ x * (D.thetaTerm V a b f g x h * y h) ∂V.quotMeasure :=
     (hasSum_integral_of_lintegral_tsum_lt_top
-      (by simpa [← ofReal_norm, χ, Circle.norm_coe] using h_int) -- since `|χ x| = 1`
+      (by simpa [χ, Circle.norm_coe] using h_int) -- since `|χ x| = 1`
       fun x ↦ .const_mul (by fun_prop [thetaTerm]) (χ x)).tsum_eq
   simp_rw [h_expand, ← h_swap, integral_const_mul, χ]
 
@@ -592,7 +592,7 @@ lemma mem_map_Gamma_secondBlock (k : G E (1 : n → ℤˣ)) :
   have h_fix (γ : U (stdSpace E n).J) : (stdSpace E n).ratEmbed γ ∈ (secondBlock o hs).range ↔
       (γ : Matrix n n E) * inclMatrix E (o ∘ .inl) = inclMatrix E (o ∘ .inl) := by
     rw [mem_range_secondBlock]
-    simp [adeleMatrix_ratEmbed, firstFrame, inclMatrix, Matrix.mul_apply, ← ext_iff,
+    simp [adeleMatrix_ratEmbed, firstFrame, Matrix.mul_apply, ← ext_iff,
       ← (toAdele (E := E)).injective.eq_iff]
   rw [← comap_Gamma_secondBlock o hs, map_comap_eq, mem_inf]
   constructor

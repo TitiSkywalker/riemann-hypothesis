@@ -292,7 +292,7 @@ lemma exists_gp_eq_algHom (γ : PadicAlgCl p →ₐ[ℤ_[p]] ℂ_[p]) :
   let γ' : PadicAlgCl p →ₐ[ℚ_[p]] ℂ_[p] := γ.extendScalarsOfIsLocalization ℚ_[p] ℤ_[p]⁰
   refine ⟨γ'.restrictNormal' (PadicAlgCl p), fun x ↦ ?_⟩
   -- The restriction followed by the inclusion into `ℂ_[p]` is `γ'`, which agrees with `γ`.
-  simp [γ', restrictNormal', PadicComplex.coe_eq, AlgHom.restrictNormal_commutes]
+  simp [γ', restrictNormal', PadicComplex.coe_eq]
 
 variable (Γ) in
 /-- The filter of neighbourhoods of `1` in `Gp p` is finer than the image under `j` of the filter
@@ -579,7 +579,7 @@ lemma isAdmissible_of_cyclotomicGp_zpow (c : ℤ)
   -- `ρ` is the twist by `χ ^ c` of the trivial representation, for which every `1 ⊗ x` is fixed.
   have h_trivial : IsAdmissible (1 : Representation R Γ T) F :=
     isAdmissible_of_one_tmul_mem_span fun x ↦ subset_span (by simp [fixedPeriods, tensorAction])
-  exact h_trivial.tate_twist c (by simpa using h_act)
+  exact h_trivial.tate_twist c (h_act)
 
 /-! ### Pull-back and the filter of elements near 1 -/
 

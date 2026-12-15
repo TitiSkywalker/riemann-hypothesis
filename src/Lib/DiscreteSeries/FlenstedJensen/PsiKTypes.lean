@@ -81,7 +81,7 @@ theorem dsCoeff_one : l.dsCoeff 1 = 1 := by
   -- At the identity the integrand of `flenstedJensen` is `|m_Λ(k)|²`, with integral `kTypeNormSq`.
   have h_norm : ∫ k : maxCompactU ε, weightMinors l.lowestKType k *
       conj (weightMinors l.lowestKType k) ∂haarK ε = (l.lowestKType.kTypeNormSq : ℂ) := by
-    simp [RCLike.mul_conj, kTypeNormSq, ← integral_complex_ofReal]
+    simp [RCLike.mul_conj, ← integral_complex_ofReal]
   simp [dsCoeff, flenstedJensen, ← maxCompactU.coe_inv, h_norm, ne_of_gt]
 
 /-- For a parameter l = 2λ of gap h (`l.HasGap h`), p, q in K = U(diag ε)∩U(n) and z in U(diag ε)
@@ -115,7 +115,7 @@ theorem dsCoeff_inv (hg : l.HasGap h) (g : USign ε) : l.dsCoeff ↑g⁻¹ = con
     simpa [mul_assoc, Matrix.mul_inv_rev, GeneralLinearGroup.det_ne_zero] using
       weightMinors_unitary_inv ((u : USign ε)⁻¹ * z * (u : USign ε)) w
   have h_self : l.dsCoeff ↑(k * z) = (∫ u, F u ∂haarK ε) / l.lowestKType.kTypeNormSq := by
-    simpa [F] using dsCoeff_polar hg k 1 hz
+    simpa using dsCoeff_polar hg k 1 hz
   have h_inv : l.dsCoeff ↑(k * z)⁻¹ = (∫ u, conj (F u) ∂haarK ε) / l.lowestKType.kTypeNormSq := by
     simpa [F, mul_assoc, mul_comm, ← maxCompactU.coe_inv, Matrix.mul_inv_rev, h_denom] using
       dsCoeff_polar hg 1 k (z := z⁻¹) (by simpa using hz)
@@ -137,14 +137,13 @@ theorem dsCoeff_neg (hg : l.HasGap h) (g : USign ε) : (-l).dsCoeff g = conj (l.
     conj (weightMinors l.lowestKType u) /
     weightMinors (-paramAddRho l) ((u : Matrix n n ℂ)ᴴ * z * u)
   have h_pos : l.dsCoeff ↑(k * z) = (∫ u, F u ∂haarK ε) / l.lowestKType.kTypeNormSq := by
-    simpa [F] using dsCoeff_polar hg k 1 hz
+    simpa using dsCoeff_polar hg k 1 hz
   have h_conj (u : maxCompactU ε) :
       weightMinors (paramAddRho l) ((u : Matrix n n ℂ)⁻¹ * z * u) =
         conj (weightMinors (-paramAddRho l) ((u : Matrix n n ℂ)⁻¹ * z * u)) := by
     simpa using weightMinors_unitary_neg (u⁻¹ * z * u : USign ε) (-paramAddRho l)
   have h_num (u : maxCompactU ε) : weightMinors (-l.lowestKType) (k * u.val) =
-      conj (weightMinors l.lowestKType (k * u.val)) := by
-    simpa using weightMinors_unitary_neg (k * u : USign ε) l.lowestKType
+      conj (weightMinors l.lowestKType (k * u.val)) := weightMinors_unitary_neg (k * u : USign ε) l.lowestKType
   have h_neg : (-l).dsCoeff ↑(k * z) = (∫ u, conj (F u) ∂haarK ε) / l.lowestKType.kTypeNormSq := by
     simpa [F, h_mu, h_num, h_conj, ← maxCompactU.coe_inv, kTypeNormSq,
       weightMinors_unitary_neg] using dsCoeff_polar hg.neg k 1 hz
@@ -270,7 +269,7 @@ private theorem New.integral_circle_weightMinors_div {o ν Λ μ : n → ℤ} {N
       weightMinors ν ((k : Matrix n n ℂ) * (T θ.toCircle * (j : Matrix n n ℂ)⁻¹)) *
         (((θ.toCircle : ℂ) ^ (o ⬝ᵥ ν))⁻¹ * q θ.toCircle) =
       q 0 * weightMinors ν (j : Matrix n n ℂ)⁻¹ * weightMinors ν k := by
-    simpa [T, diagTorus, dotProduct, ← _root_.zpow_mul, ← zpow_sum_of_ne_zero] using
+    simpa [diagTorus, dotProduct, ← _root_.zpow_mul, ← zpow_sum_of_ne_zero] using
       h_hol.circle_mean_weightMinors ho (.inr rfl) (fun _ ↦ hν)
         (fun _ ↦ mem_maxCompactU.1 j⁻¹.property) q hq
   -- `h_circle` evaluates the mean; it remains to match its two sides with those of the goal.
@@ -405,7 +404,7 @@ private theorem New.eventually_integral_conj_weightMinors_mul_dsCoeff (hg : l.Ha
       fun s hs ↦ hA_acc k s hs j
   let c : ℂ := l.lowestKType.kTypeNormSq
   have h_x : l.dsCoeff x = (∫ j, G j j 1 ∂haarK ε) / c := by
-    simp [HCParam.dsCoeff, HCParam.flenstedJensen, G, S, c, mul_assoc]
+    simp [HCParam.dsCoeff, HCParam.flenstedJensen, G, S, c]
   have h_b : l.dsCoeff b = (∫ k, F k ∂haarK ε) / c := by
     simp [dsCoeff_eq_flenstedJensen hg (one_mem _) (by simpa using hb_acc 1),
       HCParam.flenstedJensen, F, S, c]

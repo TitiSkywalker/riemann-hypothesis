@@ -348,8 +348,7 @@ lemma IsHeckeFunction.heckeFun_adjoint (hf : IsHeckeFunction (intGL n O.toSubrin
   set K : Subgroup (GL n F) := intGL n O.toSubring
   have transpose_term_eq (g : GL n F) :
       f (invTransposeGL g)⁻¹ = f g ∧ B v (π' (invTransposeGL g) v') = B (π g v) v' := by
-    obtain ⟨k, hk, hg⟩ : ∃ k ∈ K, invTransposeGL g = invTransposeGL k * g⁻¹ * k := by
-      simpa using exists_invTransposeGL_inv_eq (isValuationPair_valuationSubring O) g⁻¹
+    obtain ⟨k, hk, hg⟩ : ∃ k ∈ K, invTransposeGL g = invTransposeGL k * g⁻¹ * k := exists_invTransposeGL_inv_eq (isValuationPair_valuationSubring O) g⁻¹
     have hk' : invTransposeGL k ∈ K := (invTransposeGL_mem_intGL k).2 hk
     -- Move `invTransposeGL k` and `g⁻¹` to the left side of `B`; `k` fixes `v'` and
     -- `(invTransposeGL k)⁻¹` fixes `v`.
@@ -418,7 +417,7 @@ lemma IsHeckeFunction.heckeFun_comm (hf : IsHeckeFunction (intGL n O.toSubring) 
   -- convolutions term by term.
   let e : GL n F ⧸ K ≃ GL n F ⧸ K :=
     Quotient.congr (invTransposeGL.toEquiv.trans (.mulLeft (x * b))) fun g g' ↦ by
-      simp [leftRel_apply, K, ← invTransposeGL_mem_intGL (g⁻¹ * g'), mul_assoc]
+      simp [leftRel_apply, K, ← invTransposeGL_mem_intGL (g⁻¹ * g')]
   have e_mk (g : GL n F) : e ↑g = ↑(x * b * invTransposeGL g) := rfl
   refine .trans (finsum_congr fun q ↦ ?_) (finsum_comp_equiv e)
   obtain ⟨k, hk⟩ : ∃ k : K, (e q).out = x * b * invTransposeGL q.out * k := by

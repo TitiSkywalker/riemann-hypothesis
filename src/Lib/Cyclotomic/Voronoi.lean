@@ -279,7 +279,7 @@ theorem voronoi_congruence_bernoulli {O : Type*} [CommRing O] [HasUniqueDiv O]
           ∑ t : ZMod (N * m), ↑(c * t.val / (N * m)) * (χ t.val * t.val ^ e) :=
     voronoi_congruence N e χ (f := N * m) rfl hcm hcN
   refine ⟨(c ^ (e + 1) - 1) * w - (e + 2)! * N ^ 2 * v, nsmul_right_injective (ne m) ?_⟩
-  simp only [h_range, natCast_zmod_val, nsmul_eq_mul, Nat.cast_mul, mul_comm _ (χ _)] at hw hv ⊢
+  simp only [h_range, natCast_zmod_val, Nat.cast_mul, mul_comm _ (χ _)] at hw hv ⊢
   linear_combination (c ^ (e + 1) - 1) * hw - (e + 2)! * hv
 
 /-- A matrix whose entry at `(s, t)` depends only on `t / s` has every character as an
@@ -297,7 +297,7 @@ lemma mulVec_mulChar_eq_sum_smul (g : ZMod N → ℤ) (O : Type) [CommRing O] (�
     simp [ψ.map_nonunit h_not_unit]
   · -- The term at `s i` is the term at `i` once `s` cancels in `(s i) / s`.
     intro i _
-    simp [mul_div_cancel_left s i]
+    simp
     ring
 
 /-- Such a matrix has nonzero determinant if no complex eigenvalue `∑ χ t * g t` is zero. -/
@@ -429,7 +429,7 @@ lemma exists_isStickelbergerBound (he : e ≠ 0) :
   · have hb_lt (t : ℕ) (ht : t ≤ N) : |b t| < M * 17 := by
       have h_bound : |bernoulliFun (e + 1) (t / N)| < (e + 1)! * 17 :=
         abs_bernoulliFun_lt e he ⟨by positivity, div_le_one_of_le₀ (mod_cast ht) (by positivity)⟩
-      simpa [← Int.cast_lt (R := ℝ), M, hb ℝ, abs_mul, mul_assoc, bernoulliFun] using
+      simpa [← Int.cast_lt (R := ℝ), M, hb ℝ, mul_assoc, bernoulliFun] using
         mul_lt_mul_of_pos_left h_bound (by positivity : (0 : ℝ) < (e + 2)! * N ^ (e + 1))
     -- The entries of `T` are at most `34 M + 2 ≤ 64 M`.
     have h_entry (s t : (ZMod N)ˣ) : |T s t| ≤ M * 2 ^ 6 := by

@@ -101,7 +101,7 @@ lemma range_selmerModuleMapOfInjective {a : O} {f : QuotSpan a →ₗ[O] B}
       exact smul_quot_eq_zero_of_dvd dvd_rfl _
     rw [mem_torsionBy_iff, ← hz, ← map_smul, hz_smul, map_zero]
   · intro hy
-    have hy_smul : a • y = 0 := by simpa [Subtype.ext_iff] using hy
+    have hy_smul : a • y = 0 := by simpa using hy
     have h_lift (g : Gal(Ω/E)) (i : n) : ∃ x : QuotSpan a, f x = y g i :=
       h_onto (y g i) (congrFun₂ hy_smul g i)
     choose z hz using h_lift

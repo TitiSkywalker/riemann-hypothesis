@@ -234,7 +234,7 @@ lemma isMatch_std_iff :
       fun r ↦ by simpa only [isMatchedPair_std_iff, hrow] using h.left r,
       fun c ↦ by simpa only [isMatchedPair_std_iff, centredParam_swap_std, abs_neg] using h.right c⟩
   · intro ⟨hgap, hgap', hrows, hcols⟩
-    exact ⟨by simpa [add_comm] using hgap', by simpa [add_comm] using hgap.neg,
+    exact ⟨by simpa [add_comm] using hgap', by simpa using hgap.neg,
       fun r ↦ by simpa only [isMatchedPair_std_iff, hrow] using hrows r,
       fun c ↦ by simpa only [isMatchedPair_std_iff, centredParam_swap_std, abs_neg] using hcols c⟩
 

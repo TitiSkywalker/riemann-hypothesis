@@ -112,7 +112,7 @@ lemma exists_mulVec_eq_of_orthogonal [Fintype τ] [StarRing A] {J : GL π A} {F 
   have h_apply : (J⁻¹.val * (B * B')ᴴ * J.val) *ᵥ v = v := by simp [h_right]
   refine ⟨Qᴴ *ᵥ J.val *ᵥ v, ?_⟩
   simpa [← mulVec_mulVec, B, B', P, Q, h_herm, hv, Matrix.mul_assoc, fromCols_mul_fromRows,
-    Matrix.mul_add, add_mulVec, neg_mulVec, sub_eq_add_neg] using h_apply
+    Matrix.mul_add, add_mulVec, neg_mulVec] using h_apply
 
 variable [Fintype τ]
 
@@ -185,7 +185,7 @@ lemma hasLeftInv_of_genIndex_det_ne_zero [DecidableEq ρ] {N : Matrix (σ ⊕ ρ
   let e : Matrix (σ ⊕ ρ) σ A := fromRows (1 : Matrix σ σ A) (0 : Matrix ρ σ A)
   -- The first block column of `N` is `(F | p)ᴴ * J * F`.
   have h_col : N * e = (fromCols F p)ᴴ * J * F := by
-    simp [e, hN, Matrix.add_mul, Matrix.mul_assoc, fromCols_mul_fromRows, fromBlocks_mul_fromRows]
+    simp [e, hN, Matrix.add_mul, fromCols_mul_fromRows, fromBlocks_mul_fromRows]
   have h_cancel : N⁻¹ * ((fromCols F p)ᴴ * J * F) = e := by
     rw [← h_col, N.nonsing_inv_mul_cancel_left e (genIndex.apply_ne_zero_iff.1 h_det)]
   -- the definition of `toRows₁` has to unfold, hence `using!`
@@ -226,7 +226,7 @@ lemma one_add_fromRows_mul_fromCols_eq [DecidableEq ρ] {u : GL π A} {a : GL σ
   have hN_blocks : N = fromBlocks (Fᴴ * u.1 * F) (Fᴴ * u.1 * p) (pᴴ * u.1 * F)
       (pᴴ * u.1 * p + c • 1) := by
     simp [hN, conjTranspose_fromCols_eq_fromRows_conjTranspose, fromRows_mul, fromBlocks_add]
-  have hPu : u⁻¹.1 * Pᴴ = F * a.1 := by simp [P, h_herm, ← Matrix.mul_assoc]
+  have hPu : u⁻¹.1 * Pᴴ = F * a.1 := by simp [P, h_herm]
   have h₁₁ : 1 + P * (u⁻¹.1 * Pᴴ - Q) = a.1ᴴ * (Fᴴ * u.1 * F) * a.1 := by
     rw [hPu, Matrix.mul_sub, hPQ]
     simp [P, Matrix.mul_assoc]

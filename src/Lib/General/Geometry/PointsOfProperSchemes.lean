@@ -181,7 +181,7 @@ lemma New.Variety.exists_locallyOfFiniteType_forall_factors [IsProper s] :
   obtain ⟨t, ht⟩ := finite_cover_nhds fun x ↦ (C x).isOpen.mem_nhds (mem_C x)
   obtain ⟨D, hD_le, hD_sup, hD_disj⟩ := exists_disjointed_le fun x : t ↦ C x
   have hD_cover : ⨆ x : t, Scheme.Hom.opensRange (Opens.ι (D x).toOpens) = ⊤ := by
-    simp_all [Clopens.ext_iff, iUnion_subtype]
+    simp_all [Clopens.ext_iff]
   obtain ⟨c⟩ : Nonempty (IsColimit (Cofan.mk (Spec O) fun x ↦ Opens.ι (D x).toOpens)) :=
     nonempty_isColimit_cofanMk_of _ hD_cover (hD_disj.mono (by simp [← Opens.coe_disjoint]))
   -- Lift `z` on each piece and glue along the coproduct `c`; equality is checked piece by piece.

@@ -204,9 +204,9 @@ lemma gluedGram_mul_eq_one [Fintype X] {K : Type*} [CommRing K] (p : K) :
     simp only [fromBlocks_multiply, this, fromBlocks_one]
   by_cases hs : Odd s
   · constructor
-    · simp [A, C, J, hs, eq_rev_iff_of_odd hs, ← ext_iff, mul_apply, one_apply, diagonal]
+    · simp [A, C, J, eq_rev_iff_of_odd hs, ← ext_iff, mul_apply, one_apply, diagonal]
       grind
-    · simp [A, C, J, hs, eq_rev_iff_of_odd hs, ← ext_iff, mul_apply, diagonal, ← Fin.rev_eq_iff]
+    · simp [A, C, J, hs, ← ext_iff, mul_apply, diagonal, ← Fin.rev_eq_iff]
       grind
   · simp [A, C, J, hs, ne_rev_of_not_odd hs, ← ext_iff, mul_apply, one_apply, diagonal]
     grind
@@ -264,7 +264,7 @@ lemma gram_gradedLatticeBasis_eq_gluedGram (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) {
     · simp [T, Z, G, hs, eq_rev_iff_of_odd hs, apply_ite star, diagonal, ← ext_iff,
         mul_apply]
       grind [star_mul, star_one, Units.mul_inv, map_natCast]
-    · simp [T, Z, G, hs, ne_rev_of_not_odd hs, diagonal, ← ext_iff, one_apply, mul_apply]
+    · simp [T, Z, hs, ne_rev_of_not_odd hs, diagonal, ← ext_iff, one_apply, mul_apply]
   have h_mixed : Zᴴ * G * D = C ∧ Dᴴ * G * Z = Cᵀ := by
     by_cases hs : Odd s
     · simp [Z, D, G, C, hs, eq_rev_iff_of_odd hs, apply_ite star, diagonal, ← ext_iff, mul_apply]
@@ -276,7 +276,7 @@ lemma gram_gradedLatticeBasis_eq_gluedGram (e : (X ⊕ Unit) ⊕ Fin s ≃ ι) {
     grind [star_mul, star_one, Units.mul_inv, map_natCast]
   have h_basis : gradedLatticeBasis e a π u = reindex e e (fromBlocks T 0 Z D) := rfl
   have h_form : (gradedGram e (N : S)).map f = reindex e e (fromBlocks 1 0 0 G) := by
-    simp [gradedGram, G, ← ext_iff, reindex_equiv e, apply_ite f, one_apply]
+    simp [gradedGram, G, ← ext_iff, reindex_equiv e, one_apply]
   have h_blocks : (fromBlocks T 0 Z D)ᴴ * fromBlocks 1 0 0 G * fromBlocks T 0 Z D =
       fromBlocks (Tᴴ * T + Zᴴ * G * Z) (Zᴴ * G * D) (Dᴴ * G * Z) (Dᴴ * G * D) := by
     simp [fromBlocks_conjTranspose, fromBlocks_multiply]
@@ -372,8 +372,7 @@ lemma gram_stringFrame_eq_signMatrix {s N : ℕ} (hN : 0 < N) :
     · -- Column `b` vanishes at the middle index.
       rw [h_col b hb]
       grind
-  · simp only [h_col a ha, add_mul, Finset.sum_add_distrib, ite_mul, zero_mul, Fintype.sum_ite_eq',
-      Fin.rev_rev]
+  · simp only [h_col a ha, add_mul, Finset.sum_add_distrib, ite_mul, zero_mul, Fintype.sum_ite_eq']
     by_cases hb : b = b.rev
     · -- The middle column vanishes at `a` and `a.rev`.
       simp only [h_col_mid b hb]
@@ -814,8 +813,7 @@ lemma star_idem_smul_mem_translations {q : ℕ} (𝔪 : Modulus E) {d : Ô E}
     star (idem 𝔪.places • (↑𝔪.generator⁻¹ : 𝔸f E) • (↑) ∘ z : n → 𝔸f E) ∈
       translations n q (star (d : 𝔸f E)) := by
   intro i w hw
-  have h_dq : (↑𝔪.generator⁻¹ : 𝔸f E) * (d * q) ∈ Ô E := by
-    simpa using (𝔪.reduction_eq_zero_iff_generator_inv_mul_mem (d * q)).1 hd
+  have h_dq : (↑𝔪.generator⁻¹ : 𝔸f E) * (d * q) ∈ Ô E := (𝔪.reduction_eq_zero_iff_generator_inv_mul_mem (d * q)).1 hd
   -- Let `t` be `star d` times the entry. Then `q t` is the conjugate of an integral adele, and
   -- `q` is a unit at `w`.
   let t : 𝔸f E := star (d : 𝔸f E) * star (idem 𝔪.places * (↑𝔪.generator⁻¹ * (z i : 𝔸f E)))

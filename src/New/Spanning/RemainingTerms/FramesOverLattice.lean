@@ -501,7 +501,7 @@ private lemma IsFrameSet.encard_le_of_frameProducts_eq (hB : S.IsFrameSet c B)
     exact pow_le_pow_right₀ hb (by lia)
   have h_minor : leadingMinor (S.frameProducts p₀.2) j ≠ 0 :=
     (h_cellRank p₀ hp₀).leadingMinor_ne_zero
-  have hM_ne : (S.M : E) ≠ 0 := by simp [S.levelPrime_prime_and_ne, Nat.Prime.ne_zero]
+  have hM_ne : (S.M : E) ≠ 0 := by simp [Nat.Prime.ne_zero]
   let d : (𝔸f E)ˣ := principalIdele
     (Units.mk0 (S.M * leadingMinor (S.frameProducts p₀.2) j) (mul_ne_zero hM_ne h_minor))
   let d' : (𝔸f E)ˣ := principalIdele

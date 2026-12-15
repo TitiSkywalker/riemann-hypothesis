@@ -266,14 +266,14 @@ lemma IsMainSummandLike.exists_mem_inertiaAbove_eq_smul_one_isUnit
   obtain ⟨i⟩ := hrow.nonempty
   obtain ⟨Φ, hΦ_inj, hΦ_u : ∀ g, Φ (u g) = R g, -⟩ := hu.exists_algHom
   obtain ⟨γ, hγ, y, hRγ : (R γ).1 = y • 1, hy⟩ := hrow.exists_scalar_inertia
-  have hy_unit : ‖y ^ 2 - 1‖ = 1 := by simpa using hy 0 2 ⟨one_le_two, le_add_self⟩
+  have hy_unit : ‖y ^ 2 - 1‖ = 1 := hy 0 2 ⟨one_le_two, le_add_self⟩
   -- The scalar `y` lies in `O`, being a diagonal entry of `u γ`, a conjugate of `R γ`.
   obtain ⟨ζ, rfl⟩ : ∃ ζ : ↑O, (ζ : PadicAlgCl ℓ) = y := by
     obtain ⟨Q, hQ⟩ := hu
     have h_conj : (u γ).map O.val.val = y • 1 := (hQ γ).symm.trans (by simp [hRγ])
     exact ⟨u γ i i, by simpa using congrFun₂ h_conj i i⟩
   exact ⟨γ, hγ, ζ, hΦ_inj (by simpa [hΦ_u]),
-    (O.isUnit_iff_norm_eq_one _).2 (by simpa using hy_unit)⟩
+    (O.isUnit_iff_norm_eq_one _).2 (hy_unit)⟩
 
 /-- Main summands are Selmer data. Let `D` be the data for the parameters `P`, with field `D.E`, and
 let `n` be a finite index type. Fix a prime `ℓ` and an isomorphism `ℂ ≃ ℚ̄_ℓ` (`PadicIso ℓ`). Let

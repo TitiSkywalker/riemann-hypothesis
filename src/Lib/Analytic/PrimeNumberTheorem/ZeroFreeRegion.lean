@@ -127,7 +127,7 @@ lemma norm_logDeriv_regularL_le (χ : DirichletCharacter ℂ N) {s : ℂ} {l : �
   have bounds (z : ℂ) (hz : z ∈ closedBall s (2 * η)) :
       1 - 1 / l / 2 ≤ z.re ∧ ‖z‖ ≤ 2 * rexp l := by
     rw [mem_closedBall_iff_norm] at hz
-    have h_dist : |z.re - s.re| ≤ ‖z - s‖ := by simpa using abs_re_le_norm (z - s)
+    have h_dist : |z.re - s.re| ≤ ‖z - s‖ := abs_re_le_norm (z - s)
     exact ⟨by linarith [(abs_le.1 h_dist).1], by linarith [norm_le_norm_sub_add z s]⟩
   have deriv_le (z : ℂ) (hz : z ∈ closedBall s (2 * η)) : ‖deriv (regularL χ) z‖ ≤ 2 * l ^ 3 :=
     norm_deriv_regularL_le χ hl hN (bounds z hz).1 (bounds z hz).2

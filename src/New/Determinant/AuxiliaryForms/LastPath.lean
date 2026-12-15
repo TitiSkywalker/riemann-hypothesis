@@ -161,7 +161,7 @@ lemma exists_add_eq_of_interlace {N : ℕ} (hN : 0 < N)
       simp only [d, diagramWeight_eq_add_succ τ hq_lt,
         diagramWeight_eq_add_succ τ (Nat.succ_lt_succ hq_lt)]
       lia
-    simp only [γ, κ₁, add_tsub_cancel_right]
+    simp only [γ, κ₁]
     grind [hd τ q, hd τ (q + 1)]
   · have h_diff : d τ (N - 1) = e₀ τ - e τ := by
       simp (disch := lia) [d, diagramWeight_eq_zero_of_le_succ]
@@ -577,7 +577,7 @@ lemma boxes_lastPathColumns_le_natB_mul (z : Bool) {j : ℕ} (hj : j ≤ D.m) :
         boxes_le_card_mul_of_isHCParam (D.isHCParam_lastPathColumns z hj) h_entry
     _ ≤ card D.Φ * (2 * D.n D.m) * ⌈20 * D.b⌉₊ := by grw [card_lastPathIndex_le z hj]
     -- This compares orders of magnitude of the constants of `D`.
-    _ ≤ D.natB * D.r ^ 4 := by simpa using D.nat_le_of_hasLogBound
+    _ ≤ D.natB * D.r ^ 4 := D.nat_le_of_hasLogBound
 
 section Twist
 
@@ -949,7 +949,7 @@ theorem exists_lastPathPeriod_mem_smul_norm_le {ϑ : D.MFoldTwist} {N : ℕ} {Ψ
       have h_ends : (a D.m).val =
           U.block (D.gridDiagEquiv D.m) ((1 : lastPathLevel ϑ false D.m).val, 1) := by
         simp [ha, Prod.mk_one_one]
-      simpa [data, Prod.mk_one_one] using hΨ.sum_lastPathPairing_omega_invariant (Bool.rec 1 a)
+      simpa [Prod.mk_one_one] using hΨ.sum_lastPathPairing_omega_invariant (Bool.rec 1 a)
         h_ends β β'
     exact h_inv.sum_chain_mem_nsmul (lastPathKernel ϑ true) (fun j hj ↦ h_free true j hj.le)
       (hy true) (IsReached true) (fun S _ ↦ h_step S true) (h_start true)
@@ -971,7 +971,7 @@ theorem exists_lastPathPeriod_mem_smul_norm_le {ϑ : D.MFoldTwist} {N : ℕ} {Ψ
       have h_ends : (1 : lastPathLevel ϑ true D.m).val =
           U.block (D.gridDiagEquiv D.m) ((a D.m).val, 1) := by
         simp [ha, Prod.mk_one_one]
-      simpa [hβ', data, Prod.mk_one_one] using hΨ.sum_lastPathPairing_omega_invariant (Bool.rec a 1)
+      simpa [hβ', Prod.mk_one_one] using hΨ.sum_lastPathPairing_omega_invariant (Bool.rec a 1)
         h_ends β β'
     exact h_inv.sum_chain_mem_nsmul (lastPathKernel ϑ false) (fun j hj ↦ h_free false j hj.le)
       (hy false) (IsReached false) (fun S _ ↦ h_step S false) (h_start false) (h_sum_tilde_chain g)

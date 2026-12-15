@@ -114,7 +114,7 @@ lemma Gf.eventually_atPlace_mem_localIntGL :
   have h_entries (k : Gf E n) (i j : n) :
       ∀ᶠ w : FinPlace E in cofinite, (k.atPlace w).val i j ∈ LocInt w := (k.val i j).property
   -- keep `∀ᶠ` folded, and the inverse as a unit, so that `mem_intGL` applies
-  simpa [-eventually_cofinite, -coe_units_inv, mem_intGL, map_inv]
+  simpa [-eventually_cofinite, mem_intGL, map_inv]
     using And.intro (h_entries g) (h_entries g⁻¹)
 
 /-- An element lies in the integral subgroup `stdLevel` if and only if each of its components lies

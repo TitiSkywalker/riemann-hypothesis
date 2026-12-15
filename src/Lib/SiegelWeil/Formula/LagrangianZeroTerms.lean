@@ -360,7 +360,7 @@ lemma norm_mixedValue_normalisedTorus (y : Matrix m p (𝔸 E)) (f : 𝒮 (S.hom
     ‖mixedValue T P y (normalisedTorus T P x f)‖ =
       ‖mixedValue T P (y * (dyadicDiag fun i : p ↦ x i : GL p (𝔸 E)).val) f‖ := by
   simp [normalisedTorus, mixedValue_splitWeil_levi, ideleAbs_det_dyadicDiag_natCast,
-    Real.sqrt_sq_eq_abs, Circle.norm_coe, field]
+    Real.sqrt_sq_eq_abs, Circle.norm_coe]
 
 /-- Let `P` be a complete splitting of `S` into `p` planes and let the rank of `T` exceed `2 p`.
 There is a measurable function `N` on the group of `T`, with finite integral for `T.quotMeasure`
@@ -492,7 +492,7 @@ lemma _root_.New.Space.Splitting.exists_slice_omega_vacElem_of_isEmpty {n₀ : T
   have h_sum : z + zᴴ = b + bᴴ := by
     rw [hz, ← add_smul, ← map_add, ← two_mul, mul_inv_cancel₀ two_ne_zero, map_one, one_smul]
   have h_centre : D.radicalElement c₀ b = D.radicalElement 0 z :=
-    G.ext_adeleMatrix (by simp only [radicalElement, G.adeleMatrix_ofMatrix, h_sum,
+    G.ext_adeleMatrix (by simp only [radicalElement, h_sum,
       Subsingleton.elim c₀ 0])
   obtain rfl : g₀ = 1 := G.ext_adeleMatrix (Subsingleton.elim _ _)
   refine ⟨(chiAdelic γ.det)⁻¹ * c, z, γ,
@@ -698,7 +698,7 @@ lemma New.SiegelWeil.norm_qPochhammer_mul_norm_eq_norm_sum {p k : ℕ}
       ((hasWeight_upsilonU1_pow p).charUnramifiedAt rfl rfl)
       (HasWeight.one.charUnramifiedAt rfl rfl) hw hf coeff (finRightRep E s) 1 equivariant
   have h_source : (upsilonU1 ^ p).frobValue n w = (√w.q : ℂ) ^ (2 * p) := by
-    simp [frobValue, AutChar.spaceChar, ← pow_mul, atUniformizer, finPart, hn, -map_inv]
+    simp [frobValue, AutChar.spaceChar, ← pow_mul, atUniformizer, hn, -map_inv]
   have h_target : frobValue (1 : AutChar E) m w =
       (υ.atUniformizer w ^ Fintype.card m : ℂ)⁻¹ * (√w.q : ℂ) ^ Fintype.card m := by
     simp [frobValue, AutChar.spaceChar, atUniformizer, finPart, -map_inv]
@@ -732,8 +732,7 @@ lemma New.SiegelWeil.norm_transferWeight (p k : ℕ) (U : Submodule (ResField w)
     field_simp
     ring
   rw [transferWeight, norm_mul, h_hecke, ← h_ratio]
-  simp [heckePolyCoeff, card_ResField, abs_of_pos hq_pos,
-    show ‖υ.atUniformizer w‖ = 1 from Circle.norm_coe _]
+  simp [heckePolyCoeff, card_ResField, abs_of_pos hq_pos]
 
 omit [DecidableEq n] in
 /-- If `card n = 2 * p`, `p` and `k` are positive and `N = 2 * p + k`, the total weight
@@ -833,7 +832,7 @@ lemma New.SiegelWeil.exists_zeroTerm_transferPoint_eq (hw : w.IsSplit) (L : Lagr
       starRingEnd ℂ (chiAdelic δ) • (S.hom T).schrodingerOp {w} Ψ (vacElem (S.hom T)) := by
     rw [← (S.hom T).omega_schrodingerOp_of_mem_supportedOn h_disj hκ_supp,
       schrodingerOp_boxIndicator h_disj, projOn_vacElem]
-  obtain ⟨ρ, hρ, h_term⟩ := hv Ψ fun x ↦ by simp [Ψ, boxIndicator, ite_nonneg]
+  obtain ⟨ρ, hρ, h_term⟩ := hv Ψ fun x ↦ by simp [Ψ, ite_nonneg]
   have h_char : pairChar (1 * upsilonU1 ^ (Fintype.card n / 2)) 1
       (g * transferPoint s hw U, (1 : G E t)) = 1 := by simp [pairChar]
   have cancel : (υ.val δ : ℂ) =
@@ -841,7 +840,7 @@ lemma New.SiegelWeil.exists_zeroTerm_transferPoint_eq (hw : w.IsSplit) (L : Lagr
     -- `υ` is unramified at `w`, and the determinant of `basicCosetRep U` has order `dim U`.
     obtain ⟨⟨-, h_order⟩, -⟩ := basicCosetRep_mem_and_residueKer_eq U
     simp [δ, κ, transferPoint, ← coe_singleton, detOn_eq_prod, det_kronecker, h_order,
-      (charUnramifiedAt_upsilon _).apply_locFullIdele, atUniformizer, finPart, _root_.zpow_mul]
+      (charUnramifiedAt_upsilon _).apply_locFullIdele, atUniformizer, _root_.zpow_mul]
   have h_chi : (υ.val δ : ℂ) * starRingEnd ℂ (chiAdelic δ) = (√(ideleAbs δ))⁻¹ := by
     simp [chiAdelic, ← Circle.coe_inv_eq_conj]
   refine ⟨(√(ideleAbs δ))⁻¹ * ρ, by positivity, ?_⟩

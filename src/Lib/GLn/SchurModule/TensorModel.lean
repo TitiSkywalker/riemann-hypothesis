@@ -90,8 +90,7 @@ lemma det_sum_smul_X (τ : Φ) {h : ℕ} (c : Matrix (Fin h) (n τ) R) :
   rw [hproduct, det_mul_eq_sum_increasing]
   -- Both sides are products of the same minors, by the definition of the matrix of variables.
   exact Finset.sum_congr rfl fun I _ ↦ by
-    simp [smul_eq_C_mul, RingHom.map_det, minor, Matrix.submatrix, Matrix.map,
-      Function.comp_def]
+    simp [smul_eq_C_mul, RingHom.map_det, minor, Matrix.submatrix, Matrix.map]
 
 variable (n κ) in
 /-- The index set of the basis tensors for the diagram with `κ τ h` columns of height `h` at `τ`,
@@ -158,7 +157,7 @@ lemma rowSubst_prod_tableauPoly (z : ∀ τ : Φ, Matrix (n τ) (n τ) R)
     rowSubst z (∏ τ : Φ, tableauPoly R (Sigma.mk τ) (U τ)) =
       ∑ T : ColumnFilling n κ, (∏ τ : Φ, ∏ h : Fin (rankAt n τ), ∏ j : Fin (κ τ h),
         ((z τ).submatrix (U τ h j) (fillingRows T τ h j)).det) • fillingPoly R T := by
-  simp only [fillingPoly, tableauPoly, map_prod, rowSubst_minor_comp_sigmaMk, Fintype.prod_sum,
+  simp only [tableauPoly, map_prod, rowSubst_minor_comp_sigmaMk, Fintype.prod_sum,
     Finset.prod_smul]
   -- The rows of the column filling are `fillingRows T` by definition.
   rfl

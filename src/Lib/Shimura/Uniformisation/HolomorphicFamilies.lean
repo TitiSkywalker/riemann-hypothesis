@@ -347,7 +347,7 @@ lemma of_isHomogeneousCoords {s : X ⟶ Spec R} {φ : T → (Spec (CommRingCat.o
     have affine_coords (j : ι) : N.transition i j (CommRingCat.of ℂ) (φ w) = p w j / p w i := by
       rw [(coords_w i).right j p_ne.isUnit, Ring.inverse_eq_inv', div_eq_mul_inv]
     rw [ev_π in_chart_w, h_over, funext affine_coords]
-    simp [MvPolynomial.aeval_eq_eval, MvPolynomial.eval_map]
+    simp [MvPolynomial.eval_map]
   exact p_comp (.aeval_mvPolynomial coord (F.map (preimage b).hom)) ev_F
 
 /-- Let `W` be proper over `Spec R`, with finitely many maps `π l` to projectively embedded
@@ -827,7 +827,7 @@ lemma pull (h : HasThetaCoords L e N B χ θ) {S' : AlgebraicGeometry.Scheme} {L
     HasThetaCoords L' e' (N.pull f) (B.pullForm F) (χ ∘ F) (θ ∘ F) where
   isLinearSystem := h.isLinearSystem.pull f
   isAppellHumbert :=
-    { re_symm v w := by simpa using h.isAppellHumbert.re_symm (F v) (F w)
+    { re_symm v w := h.isAppellHumbert.re_symm (F v) (F w)
       norm_eq_one l hl := h.isAppellHumbert.norm_eq_one (F l) (hF l hl)
       semicharacter l hl m hm := by
         simpa [riemannForm_def] using h.isAppellHumbert.semicharacter _ (hF l hl) _ (hF m hm) }
@@ -909,7 +909,7 @@ lemma exists_theta_of_isSection (h : HasThetaCoords L e N B χ θ)
     obtain ⟨θp_ne, θ'p_ne⟩ := (h_landsIn_iff (p z) z).mp (hp z)
     obtain ⟨-, θ'q_ne⟩ := (h_landsIn_iff q z).mp hq
     -- The transition function is `θ z q.1 / θ z (p z).1 * (θ' z (p z).2 / θ' z q.2)`.
-    simp [G, hw_cocycle (p z) q _ (e z) (hp z) hq,
+    simp [hw_cocycle (p z) q _ (e z) (hp z) hq,
       (h.hasFieldCoords z (p z).1).right q.1 θp_ne.isUnit,
       (h'.hasFieldCoords z q.2).right (p z).2 θ'q_ne.isUnit, field]
   have θ_add (i : ι) (l : V) (hl : l ∈ L) (z : V) :

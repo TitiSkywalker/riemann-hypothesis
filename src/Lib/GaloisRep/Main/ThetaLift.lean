@@ -49,7 +49,7 @@ lemma New.eval_heckePoly {E n : Type*} [Field E] [NumberField E] [Fintype n] (w 
   -- Term by term, `x ^ (n - j) = x ^ n * x⁻¹ ^ j` for `j ≤ n`.
   rw [heckePoly, heckePolyEval, Polynomial.eval_finsetSum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun j hj ↦ ?_
-  simp [pow_sub₀ x hx_ne (Finset.mem_range_succ_iff.mp hj), neg_pow x⁻¹]
+  simp [pow_sub₀ x hx_ne (Finset.mem_range_succ_iff.mp hj)]
   ring
 
 /-!
@@ -168,7 +168,7 @@ private lemma weilMatrixCoeff_finHeisenbergOp_eq_zero {m : Type} [Fintype m] [De
   have h_pt : (((1, g), 1) : G E (1 : n → ℤˣ) × G E (1 : m → ℤˣ)) = ((1, g), 1, 1) := rfl
   rw [weilMatrixCoeff, pairWeil_apply, h_pt, onHom_fin, omega_finHeisenbergOp, omega_vacElem,
     ← dataInner_finHeisenbergOp _ (-matrixToVec (z • x))]
-  simp [finHeisenbergOp_finHeisenbergOp, Prod.mk_one_one, onHom_snd, mulVec_smul]
+  simp [finHeisenbergOp_finHeisenbergOp, Prod.mk_one_one, mulVec_smul]
   -- `simp` leaves a product of scalars and an inner product; it is enough that the last vanishes:
   -- the inner product of the vacuum with a translate of `ω(g) P ω(g⁻¹)` of the vacuum.
   refine .inr (.inr (.inr ?_))
@@ -183,7 +183,7 @@ private lemma weilMatrixCoeff_finHeisenbergOp_eq_zero {m : Type} [Fintype m] [De
     ← ContinuousLinearMap.comp_apply (projOn _ ⊤),
     map_projOn_eq_const _ (projOn _ ⊤ ∘L finHeisenbergOp _ _ ∘L _) (c := 0), map_zero]
   simp [rep_apply_apply, stdLattice.mem_stdLattice, onHom_snd, Prod.mk_one_one,
-    finHeisenbergOp_finHeisenbergOp, matrixToVec, projOn_finHeisenbergOp, mem_integralBox]
+    finHeisenbergOp_finHeisenbergOp, projOn_finHeisenbergOp, mem_integralBox]
   show ∀ u : m × n → 𝔸f E, (∀ (a : m) (b : n), u (a, b) ∈ Ô E) →
     (∀ (a : m) (b : n),
       -(z * x a b) +
@@ -313,7 +313,7 @@ private lemma paramsCorrespond_of_isHCParam {κ κ' : InfinitePlace E → ℕ �
       hcParameter κ' (fun τ ↦ c τ + (κ' τ (card n) : ℤ)) (card n) w p =
         hcParameter κ e (card n) w p := by
     have h_sum : (Finset.Ioo p (card n)).sum (κ' w) = (Finset.Ioo p (card n)).sum (κ w) :=
-      Finset.sum_congr rfl fun h hh ↦ by grind
+      Finset.sum_congr rfl fun h hh ↦ by aesop
     have h_top : c w + (κ' w (card n) : ℤ) = e w := by grind [Pi.le_def]
     simp only [hcParameter, diagramWeight_apply, h_sum, h_top]
   have hl_weight : IsHCParam (n := n) κ' (fun τ ↦ c τ + (κ' τ (card n) : ℤ)) l := by

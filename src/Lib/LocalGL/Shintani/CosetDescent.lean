@@ -685,7 +685,7 @@ private lemma descendsTo_induceClassFn_of_rankInner_eq (φ : k' ⊗[k] L →ₐ[
       -- `inl γ` lies over `1`, whose order is one
       map_apply := by simp [hρ]
       pow_orderOf := by simp
-      map_conj := by simp [← map_inv, ← map_mul]
+      map_conj := by simp [← map_inv]
       -- the kernel of `rightHom` is the image of `inl`
       mem_range_of_conj := by simp +contextual [hρ, range_inl_eq_ker_rightHom] }
   have h_comm (t : (k' ⊗[k] L)ˣ) :

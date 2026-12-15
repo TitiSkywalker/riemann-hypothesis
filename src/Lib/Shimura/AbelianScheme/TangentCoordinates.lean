@@ -480,7 +480,7 @@ lemma IsInfinitesimal.eq_zero_of_isUnit_and_nsmul_eq_zero_of_cast_eq_zero (hy : 
   have h_in := h_lie.zero_landsIn h_base
   -- The coordinates are additive on infinitesimal points, so those of `m • y` are `m` times
   -- those of `y`.
-  have h_nsmul (k : ℕ) : IsInfinitesimal ψ (k • y) := by simpa using hy.smul (k : ℤ)
+  have h_nsmul (k : ℕ) : IsInfinitesimal ψ (k • y) := hy.smul (k : ℤ)
   have h_add (k : ℕ) :
       tangentCoords z (k • y + y) = tangentCoords z (k • y) + tangentCoords z y :=
     h_lie.tangentCoords_add h_base (h_nsmul k) hy

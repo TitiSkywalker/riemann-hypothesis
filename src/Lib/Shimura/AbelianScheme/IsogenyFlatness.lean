@@ -188,7 +188,7 @@ lemma flat_left_of_isPullback_flat {R : Type} [CommRing R] {A B : Over (Spec ⟨
   have m_surj : Surjective m.left := fst_comp_add_snd_comp_left_mem u hf_surj D_surj
   have m_flat : Flat m.left := by
     -- `↓`: `comp_left` must fire before simp unfolds the braiding
-    simpa [m, v, add_comm, ↓← comp_left, comp_add] using
+    simpa [v, add_comm, ↓← comp_left, comp_add] using
       comp (β_ A _).hom.left _ (hg := fst_comp_add_snd_comp_left_mem f u_flat inferInstance)
   have m_qc : QuasiCompact m.left :=
     fst_comp_add_snd_comp_left_mem u hf_qc (quasiCompact_of_compactSpace (map _))

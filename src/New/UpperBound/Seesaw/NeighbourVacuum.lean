@@ -348,10 +348,10 @@ theorem isAdmissibleCombination_finHeisenbergOp_sum_neighbourCosetRep
   have h_mean : arrowTensor.leftInverse (∑ q : AwayLatticeQuotient X' hπ hκ, classTerm q) =
       ∑ q : AwayLatticeQuotient X' hπ hκ,
         (1 / K : ℂ) • (K : ℂ) • arrowTensor.leftInverse (classTerm q) := by
-    simp [K, smul_smul]
+    simp [K]
   have h_int : (Nat.card (PairIndex X X'' × X' → Ô E ⧸ Ideal.span {β}) : ℂ) * (1 / K) ∈
       integralAway n := by
-    simpa [K, div_eq_mul_inv] using
+    simpa [div_eq_mul_inv] using
       div_mem_integralAway ((card_awayLatticeQuotient_dvd (X' := X') hπ hκ).mul_right (n ^ 0))
   have h_size (σ : ℂ ≃+* ℂ) : ∑ _q : AwayLatticeQuotient X' hπ hκ, ‖σ (1 / K)‖ ≤ 1 := by
     simp [K]

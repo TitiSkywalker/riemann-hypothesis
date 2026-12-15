@@ -193,7 +193,7 @@ lemma GaugesDifferLe.hasMatrixSize_sub_one (hr_star : star r.val = r)
     obtain rfl : ω = ω' := funext fun m ↦ (h_congr m (Nat.zero_le _)).symm
     have h_entry : N n k = -(r⁻¹.val • (g⁻¹.val.val *ᵥ ω - (g * x)⁻¹.val.val *ᵥ ω)) n := by
       simp only [hN, hω, mulVec_mulVec]
-      simp [mul_sub, Matrix.mul_assoc]
+      simp [mul_sub]
     rw [h_entry, ← zero_add i]
     exact neg_mem_ofSize (h_agree n)
   have h_adj : T.splitGram * (r⁻¹.val • (x.val.val - 1)) = Nᴴ * T.splitGram := by
@@ -387,7 +387,7 @@ lemma hasMatrixSize_inv_of_mem_unipotentBelow {d : ℕ} (hj : j ≤ 𝔰.ϱ)
         s.val.val *ᵥ Pi.single (eStar a) 1 ∈ S.vecsOfSize c := by
       rw [one_mulVec, mulVec_single_one]
       exact sub_mem_vecsOfSize (single_mem_vecsOfSize (eStar a)) (h_col a ha)
-    exact ⟨Pi.single (eStar a) 1, fun b hb ↦ Pi.single_eq_of_ne (by grind) 1, by simp,
+    exact ⟨Pi.single (eStar a) 1, fun b hb ↦ Pi.single_eq_of_ne (by aesop) 1, by simp,
       lengthLeAt_one_iff.2 (single_mem_vecsOfSize (eStar a)), Pi.single (eStar a) 1, .refl _ _,
       by simpa using h_diff⟩
   have h_differ : S.GaugesDifferLe 1 (1 : T.G) (1 * s⁻¹) 0 (0 + (4 * c + 12) * j) :=

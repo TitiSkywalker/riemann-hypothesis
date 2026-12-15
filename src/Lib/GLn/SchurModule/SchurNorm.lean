@@ -233,7 +233,7 @@ lemma weylNormSq_schur_le (hF : FitsRanks n n' κ) (z : ∀ τ : Φ, Matrix (n' 
   let D (τ : Φ) : Matrix (n τ) (n τ) ℂ := diagonal fun a : n τ ↦ (d τ a : ℂ)
   let U (τ : Φ) : Matrix (n τ) (n τ) ℂ := (h_herm τ).eigenvectorUnitary
   have h_spec (τ : Φ) : U τ * (D τ * star (U τ)) = (z τ)ᴴ * z τ := by
-    simpa [mul_assoc, U, D, hd, Function.comp_def] using (h_herm τ).spectral_theorem.symm
+    simpa [mul_assoc, D, hd, Function.comp_def] using (h_herm τ).spectral_theorem.symm
   -- The columns of height `#(n τ)` give powers of `det (zᴴ z)`, the product of all eigenvalues.
   let c : NNReal := ∏ τ : Φ, (∏ a : n τ, d τ a) ^ schurDetExp n n' κ τ
   have h_det : ∏ τ : Φ, ((z τ)ᴴ * z τ).det ^ schurDetExp n n' κ τ = c := by
@@ -332,7 +332,7 @@ lemma gramForm_conjWeylRep {κ : T → ℕ → ℕ} {e : T → ℤ} (x : T → U
   -- `conjWeylRep` acts through the entrywise conjugates `g τ` of the `x τ`, again unitary.
   let g (τ : T) : Matrix n n ℂ := (x τ : Matrix n n ℂ).map conj
   have h_unitary (τ : T) : (g τ)ᴴ * g τ = 1 := by
-    simpa [U.map, g] using mem_U.mp (U.map conj (by simp) rfl (x τ)).prop
+    simpa [U.map] using mem_U.mp (U.map conj (by simp) rfl (x τ)).prop
   have h_det (τ : T) : (g τ).det * conj (g τ).det = 1 := by
     simpa [mul_comm] using congrArg det (h_unitary τ)
   have h_rep (ζ : WeylIndex n κ → ℂ) :
@@ -364,7 +364,7 @@ lemma gramForm_map_weightRep (σ : ℂ →+* ℂ) (γ : U (stdSpace E n).J) (u v
   -- `γ` acts as `x` does in `conjWeylRep`, because embeddings of the CM field commute with
   -- conjugation.
   let x (τ : NumberField.InfinitePlace E) : USign (1 : n → ℤˣ) :=
-    U.map (σ.comp (Φ τ)) (by simp) (by simp [stdSpace]) γ
+    U.map (σ.comp (Φ τ)) (by simp) (by simp) γ
   have h_rep (w : WeylIndex n κ → ℂ) :
       σ ∘ (stdSpace E n).weightRep κ e γ w = conjWeylRep κ e x (σ ∘ w) := by
     rw [map_weightRep]

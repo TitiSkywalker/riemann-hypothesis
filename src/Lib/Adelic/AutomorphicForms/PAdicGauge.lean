@@ -99,7 +99,7 @@ lemma exists_mul_mem_integralAbove (V : Space E n 1 := stdSpace E n) :
   -- The finite component of the product of `γ` and `(1, h)` is `V.embFin γ * h`.
   replace h_int : V.embFin γ * h * g ∈ stdLevel E n := by simpa [embFin] using h_int
   replace h_conj : d * (V.embFin γ * h * g) * d⁻¹ ∈ stdLevel E n := by simpa [embFin] using h_conj
-  have h_triv : ∀ w : FinPlace E, ↑p ∈ w.1 → h.atPlace w = 1 := by simpa [Gf.trivialOn] using hh
+  have h_triv : ∀ w : FinPlace E, ↑p ∈ w.1 → h.atPlace w = 1 := by simpa using hh
   refine ⟨γ, mem_localLevel.2 fun w hw ↦ ?_, mem_localLevel.2 fun w hw ↦ ?_⟩
   · simpa [h_triv w hw] using mem_stdLevel_iff.1 h_int w
   · simpa [h_triv w hw] using mem_stdLevel_iff.1 h_conj w

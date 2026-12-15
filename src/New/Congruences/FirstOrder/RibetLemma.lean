@@ -193,7 +193,7 @@ lemma det_linearCombination_sub_one_eq_zero {r : Type} {t : ℕ} [NeZero t]
   have h_column (g : G) (i : σ) :
       u x g i (blockEquiv (inr 0)) = (1 : Matrix σ σ O) i (blockEquiv (inr 0)) := by
     obtain ⟨i | i, rfl⟩ := blockEquiv.surjective i
-    · simp [hu, one_apply]
+    · simp [hu]
     · simp +contextual [hu, hξ₀, one_apply, diagonal_apply]
   refine det_eq_zero_of_column_eq_zero (blockEquiv (inr 0)) fun i ↦ ?_
   simp [Finsupp.linearCombination_apply, Finsupp.sum, Matrix.sum_apply, h_column]
@@ -288,7 +288,7 @@ lemma exists_traceIdeal_multiplier_eq_sum_det [Fintype J] {r : Type} [Fintype r]
     have h_chars (i : κ) (e : Fin t) : ((1 - k) • B₀ + k • M i).map (η e) = (M i).map (η e) := by
       ext1
       simp [η, hkξ]
-    simp [hf_eq, hκS_apply, h_block, h_chars, map_sum, ψ, η, Λ]
+    simp [hf_eq, hκS_apply, h_block, h_chars, ψ, η, Λ]
 
 /-- The projector to the characters: if every block `ρ x` has an element `γ x` acting by a scalar
 `y x` with `y x - 1` a unit, on which every character is `1`, then some element of `O[X j][G]` is
@@ -415,7 +415,7 @@ lemma comp_mem_ribetCocyclesIn_iff (u : Y → G →* Matrix σ σ O) {r : Type} 
   have h_lc (θ : G →₀ O) : linearCombination O (fun (g : G) (i : r) ↦ f (c g i)) θ =
       fun i : r ↦ f (linearCombination O c θ i) := by
     ext i
-    simp [Finsupp.linearCombination_apply, Finsupp.sum, map_sum, map_smul]
+    simp [Finsupp.linearCombination_apply, Finsupp.sum, map_smul]
   have h_obey : (fun (g : G) (i : r) ↦ f (c g i)) ∈ obeying (cocycleRelations ρ) B' ↔
       c ∈ obeying (cocycleRelations ρ) B := by
     rw [comp_mem_obeying_iff, mem_obeying]

@@ -94,7 +94,7 @@ lemma mem_aPlaces_iff_of_mul_mem_bPlaces {n : ℕ} {τ : D.Φ}
     (map_mul _ _ _).symm.trans (D.placeClass_of_mem_bPlaces _ hτ)
   calc τ ∈ D.aPlaces ↔ P.placeClass h_dvd τ = 1 := by rw [aPlaces, mem_filter_univ]
     _ ↔ P.placeClass h_dvd (D.placeOfInt (-n)) = -1 := by rw [← h_class, left_eq_mul]
-    _ ↔ (n : ZMod P.q₀) = 1 := by simp [placeClass_placeOfInt_eq_neg_one_iff]
+    _ ↔ (n : ZMod P.q₀) = 1 := by simp
 
 /-- As `τ` runs over the `a`-places `D.aPlaces`, the place `-n τ = D.placeOfInt (-n) * τ` lies in
 `D.bPlaces` for `#D.bPlaces` values of `τ` if `n ≡ 1` modulo `q₀`, and for none otherwise. -/
@@ -104,7 +104,7 @@ lemma card_filter_mem_bPlaces (n : ℕ) :
   split_ifs with hn
   · refine card_equiv (Equiv.mulLeft (D.placeOfInt (-n))) fun τ ↦ ?_
     simpa using fun hτ ↦ (D.mem_aPlaces_iff_of_mul_mem_bPlaces hτ).2 hn
-  · simpa [filter_eq_empty_iff] using
+  · simpa using
       fun τ hτa hτb ↦ hn ((D.mem_aPlaces_iff_of_mul_mem_bPlaces (τ := τ) hτb).1 hτa)
 
 /-- The contribution of one integer `n` to the sum of the prime sums `D.primeSum D.a τ` over the

@@ -99,7 +99,7 @@ theorem isUniformiser_iff_of_isEquiv (h_equiv : (A.valuation.comap (algebraMap K
   have h_le (x : K) :
       A.valuation (algebraMap K Ω x) ≤ A.valuation (algebraMap K Ω π) ↔ w x ≤ w π :=
     h_equiv x π
-  simp only [IsUniformiser, valuationVia, h_lt, h_le]
+  simp only [IsUniformiser, h_lt, h_le]
   obtain ⟨p, hp⟩ := h_exists
   refine ⟨fun h_unif ↦ ?_, fun h_π x ↦ by rw [h_π]⟩
   -- Test with `x = π` and with `x = p`, of valuation `exp (-1)`.
@@ -310,8 +310,7 @@ lemma finite_ramified {U : Subgroup Γ} (hU : U.IsOpen) :
   have h_small : A.valuation (σ • (x : Ω) - (x : Ω) ^ 1) < 1 :=
     h_ine x (A.valuation_le_one ⟨_, algebraMap_ringOfIntegers_mem A x⟩)
   have h_mem : g • x - (1 : Γ) • x ∈ centrePrime Ω A := by
-    simpa [mem_centrePrime, hσ, valuationVia, ← RingOfIntegers.coe_eq_algebraMap,
-      New.smul_algebraMap_eq_algebraMap_smul] using h_small
+    simpa [mem_centrePrime, hσ, valuationVia, New.smul_algebraMap_eq_algebraMap_smul] using h_small
   -- So `v`, the prime of `𝓞 K` under the centre of `A`, contains `I`.
   have hI_le : I ≤ v.asIdeal := by
     rw [hA.centrePrime_liesOver.over]
@@ -361,7 +360,7 @@ lemma IsPlaceOver.exists_smul (hA' : IsPlaceOver A' v) : ∃ g : Γ, g • A = A
         algebraMap (𝓞 F) (𝓞 Ω) y ∈ centrePrime Ω A' := by rw [hg]
     have h_coe : ((algebraMap (𝓞 F) (𝓞 Ω) y : 𝓞 Ω) : Ω) = ((y : F) : Ω) := rfl
     simpa [mem_centrePrime, ← hw_A' _, mem_pointwise_smul_iff_inv_smul_mem,
-      ← smul_apply_smul_lt_one_iff g (A := A), algebraMap.smul', valuationVia,
+      ← smul_apply_smul_lt_one_iff g (A := A), valuationVia,
       ← RingOfIntegers.coe_eq_algebraMap, h_coe] using h_centre
   -- Both valuations restrict on `F` to one equivalent to that of `w`; compare `x` with `1`.
   simpa using hw_gA.isEquiv.trans hw_A'.isEquiv.symm ⟨x, fun σ ↦ σ.property⟩ 1

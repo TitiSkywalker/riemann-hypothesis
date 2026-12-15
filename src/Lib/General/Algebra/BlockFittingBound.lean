@@ -143,7 +143,7 @@ lemma addVal_le_length_torsionBy {X : Type} [AddCommGroup X] [Module O X] {a : O
   let mulW : O →ₗ[O] torsionBy O X a := LinearMap.toSpanSingleton O _ w
   have h_ker : Ideal.span {a} = LinearMap.ker mulW := by
     ext t
-    have h_smul : t • w = 0 ↔ a * c ∣ t * c := by simp [w, Subtype.ext_iff, smul_smul, hb]
+    have h_smul : t • w = 0 ↔ a * c ∣ t * c := by simp [w, smul_smul, hb]
     simp [mulW, h_smul, Ideal.mem_span_singleton, mul_dvd_mul_iff_right hc]
   rw [← length_quot_span_eq_addVal]
   exact length_le_of_injective ((Ideal.span {a}).liftQ mulW h_ker.le)

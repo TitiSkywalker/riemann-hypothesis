@@ -413,7 +413,7 @@ lemma pderiv_linSubst {σ m R : Type} [CommRing R] [Fintype m] (z : Matrix m σ 
   classical
   -- By induction from the variables; the step for `p * X j` is the Leibniz rule.
   induction p using MvPolynomial.induction_on with
-  | C r => simp [linSubst]
+  | C r => simp
   | add p q hp hq => simp [hp, hq, sum_add_distrib]
   | mul_X p j hp =>
     have h_X : linSubst z (X j) = ∑ t : m, z t j • X t := by simp [linSubst]
@@ -608,7 +608,7 @@ lemma rowSubst_mem_nabla {f : MatrixPoly ((τ : Φ) × n' τ) R} (hf : f ∈ nab
   let zy (y' : ((τ : Φ) × n τ) × ℕ → S) (x : ((τ : Φ) × n' τ) × ℕ) : S :=
     ∑ a : n x.fst.fst, z x.fst.fst x.fst.snd a • y' (⟨x.fst.fst, a⟩, x.snd)
   have h_subst (y' : ((τ : Φ) × n τ) × ℕ → S) : aeval y' (rowSubst z f) = aeval (zy y') f := by
-    simp [zy, rowSubst, aeval_bind₁, Algebra.smul_def]
+    simp [zy, rowSubst, aeval_bind₁]
   -- `z` combines rows of one colour, so it commutes with the right multiplication `borelMul`.
   have h_comm : zy (borelMul fst b y) = borelMul fst b (zy y) := by
     ext x
@@ -668,7 +668,7 @@ lemma fockPairing_rowSubst [∀ τ : Φ, DecidableEq (n τ)] (p : MatrixPoly ((�
   have h_chain (q : MatrixPoly ((τ : Φ) × n τ) R) (τ : Φ) (b : n' τ) (k : ℕ) :
       (w q).pderiv (⟨τ, b⟩, k) = ∑ a : n τ, z τ b a • w (q.pderiv (⟨τ, a⟩, k)) := by
     induction q using MvPolynomial.induction_on with
-    | C a => simp [w, rowSubst]
+    | C a => simp [w]
     | add q₁ q₂ h₁ h₂ => simp [h₁, h₂, sum_add_distrib, smul_add]
     | mul_X q j h_q =>
       -- The Leibniz rule for `w q * w (X j)`; the derivative of `w (X j)` is an entry of `z`.

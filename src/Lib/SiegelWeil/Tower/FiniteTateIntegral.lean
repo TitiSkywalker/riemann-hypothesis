@@ -73,7 +73,7 @@ theorem SplitTameChar.L_ne_zero {z : ℝ} (hz : 1 ≤ z) : 𝔠.character.L 𝔠
 
 theorem lSharp_pos {z : ℝ} (hz : 1 ≤ z) : 0 < lSharp 𝔠 z :=
   mul_pos (norm_pos_iff.2 (𝔠.L_ne_zero hz))
-    (Finset.prod_pos fun w _ ↦ rpow_pos_of_pos (by simp [FinPlace.q_bounds]) _)
+    (Finset.prod_pos fun w _ ↦ rpow_pos_of_pos (by simp) _)
 
 /-- The recursion `L_*(z + 1) = L♯(z + 1) ^ 2 * L_*(z)` for natural `z`. -/
 theorem lValueProd_succ (z : ℕ) :
@@ -167,7 +167,7 @@ lemma valuation_of_lineFinFactor_ne_zero {a : 𝔸f E} (ha : lineFinFactor 𝔠 
     a ∈ Ô E ∧
       IsIntegralUnit (evalPlaces 𝔠.ramifiedPlaces a) ∧ IsIntegralUnit
         (evalPlaces 𝔠.ramifiedPlaces (star a)) := by
-    simp only [lineFinFactor, invOnUnits, mul_one] at ha
+    simp only [lineFinFactor, invOnUnits] at ha
     grind
   rw [isIntegralUnit_iff_v_eq_one] at h_unit h_unit_star
   refine ⟨idem_mul_mem_Ô.1 h_int, fun w hw ↦ hw.elim (fun hw ↦ h_unit ⟨w, hw⟩) fun hw ↦ ?_⟩
@@ -191,7 +191,7 @@ lemma lineFinFactor_congr {a a' : 𝔸f E} (ha : a ∈ Ô E) (ha' : a' ∈ Ô E)
   have h_eval : evalPlaces 𝔠.ramifiedPlaces a' = evalPlaces 𝔠.ramifiedPlaces a := funext fun w ↦
     h_eq w (by simp)
   have h_eval_star : evalPlaces 𝔠.ramifiedPlaces (star a') = evalPlaces 𝔠.ramifiedPlaces (star a) :=
-    funext fun w ↦ by simp [evalPlaces, evalAt_apply, finAdele_star_apply, h_eq]
+    funext fun w ↦ by simp [evalPlaces, evalAt_apply, h_eq]
   have h_int {x : 𝔸f E} (hx : x ∈ Ô E) :
       idem (conjClosure (𝔠.ramifiedPlaces : Set (FinPlace E)))ᶜ * x ∈ Ô E :=
     idem_mul_mem_Ô.2 fun w _ ↦ mem_Ô.1 hx w

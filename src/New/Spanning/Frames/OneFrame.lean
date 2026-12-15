@@ -769,7 +769,7 @@ theorem Gauge.headDensity_mul_lintegral_le_mul_pairingNormSq {p q : ℕ → Aˣ}
   have h_floors : Γ'.loss ^ 𝔰.n * V ≤ C * Γ'.loss ^ (25000 * 𝔰.n ^ 2) := by
     have h_exp : 𝔰.n + 4900 * 𝔰.n * 𝔰.ϱ ≤ 25000 * 𝔰.n ^ 2 := by nlinarith
     grw [← pow_le_pow_right₀ Γ'.one_le_loss h_exp]
-    simp only [C, V, prod_mul_distrib, prod_const, card_range, ← pow_mul, pow_add]
+    simp only [C, V, prod_mul_distrib, prod_const, card_range, pow_add]
     exact le_of_eq (by ring)
   -- It remains to collect the constants; `h_rank` and `h_floors` bound those that come from `Γ'`.
   rw [← ENNReal.pow_le_pow_left_iff two_ne_zero, mul_pow]

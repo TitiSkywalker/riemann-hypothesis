@@ -204,7 +204,7 @@ lemma closurePart_radicalElement (c : Matrix n₁ p (𝔸 E)) (z : Matrix p p (�
       D.radicalElement (idemAdele S.conjClosure • c) (idemAdele S.conjClosure • z) := by
   apply ext_adeleMatrix
   simp only [radicalElement, adeleMatrix_closurePart, adeleMatrix_ofMatrix, conjTranspose_smul,
-    star_idemAdele_conjClosure, idemAdele_conjClosure_mul_self, Matrix.mul_assoc, smul_add,
+    star_idemAdele_conjClosure, idemAdele_conjClosure_mul_self, smul_add,
       smul_smul, Matrix.mul_add,
     Matrix.mul_smul, Matrix.add_mul, smul_mul]
   module
@@ -218,7 +218,7 @@ lemma closurePart_radicalCentre (M : Matrix p p (𝔸 E)) :
   apply ext_adeleMatrix
   simp only [adeleMatrix_closurePart, adeleMatrix_radicalCentre, conjTranspose_smul,
     star_idemAdele_conjClosure,
-    Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_assoc, smul_add, Matrix.mul_smul, smul_mul]
+    Matrix.mul_sub, Matrix.sub_mul, smul_add, Matrix.mul_smul, smul_mul]
   module
 
 /-! ### Fourier coefficients -/
@@ -461,7 +461,7 @@ lemma isIntMatrix_closureIntegers_of_actsOnFrame [IsBaseAdapted D] {k : G E s}
   have hk_int : IsIntMatrix O k.adeleMatrix := mem_stdLevel.1 hk
   -- Read in the integral frame of `D`, `k` is the matrix `a`.
   have ha_int : IsIntMatrix O a := by
-    simpa [ha, ← Matrix.mul_assoc] using (isIntMatrix_kAdelic_and_lCoord D.symm).2.mul
+    simpa [ha] using (isIntMatrix_kAdelic_and_lCoord D.symm).2.mul
       (hk_int.mul (isIntMatrix_kAdelic_and_lCoord D).1)
   intro i j
   simpa [closureIntegers] using mul_mem (idem_mem_Ô S.conjClosure) (ha_int i j)

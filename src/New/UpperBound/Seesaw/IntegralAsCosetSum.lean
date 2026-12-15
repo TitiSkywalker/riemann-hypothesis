@@ -136,7 +136,7 @@ lemma exists_index_stabilizer_dvd_pow {S A J : Subgroup (Gf E ι)} [hA : IsLevel
     have hZ_le : Z ≤ A'.subgroupOf S := by
       intro z hz
       rw [mem_subgroupOf, Subgroup.mem_pointwise_smul_iff_inv_smul_mem]
-      simpa using hJA (h_conj hz)
+      exact hJA (h_conj hz)
     have hA'_compact : IsCompact (A' : Set (Gf E ι)) := hA.isCompact.smul (ConjAct.toConjAct x)
     have h_relIndex : (A.subgroupOf S).relIndex (A'.subgroupOf S) ≠ 0 :=
       relIndex_comap_ne_zero S.subtype (hA'_compact.relIndex_ne_zero hA.isOpen)
@@ -248,7 +248,7 @@ lemma integral_indicator_smul_quotient {J : Subgroup (Gf E ι)} [hJ : IsLevel J]
   have h_index : stdLevelIndex J ≠ 0 := isCompact_stdLevel.relIndex_ne_zero hJ.isOpen
   -- `stdLevel E ι` has volume one, so `J` has volume one over its index.
   have h_vol : volume (J : Set (Gf E ι)) = (↑(stdLevelIndex J))⁻¹ := by
-    simpa [inter_eq_left.mpr hJ.le, stdLevelIndex] using
+    simpa [inter_eq_left.mpr hJ.le] using
       measure_inter_eq_inv_relIndex (H := J) isCompact_stdLevel hJ.isOpen volume (by simp)
   -- Push forward to `Gf E ι ⧸ J`, where each point has mass `volume J`.
   set μ : Measure (Gf E ι ⧸ J) := volume.map QuotientGroup.mk with hμ
@@ -305,7 +305,7 @@ lemma lintegral_besselGroup_cutoff_mul {β : G E ε → ENNReal} (hβ_meas : Mea
       rw [lintegral_lintegral_swap (by fun_prop)]
       refine lintegral_congr fun ⟨r, hr⟩ ↦ ?_
       rw [← lintegral_mul_left_eq_self _ (⟨r.2, Y.snd_mem_besselFin hr⟩ : Y.besselFin)]
-      simp [mul_assoc, Prod.mul_def]
+      simp [Prod.mul_def]
     _ = _ := by
       rw [lintegral_lintegral_swap (by fun_prop)]
       refine lintegral_congr fun u ↦ ?_

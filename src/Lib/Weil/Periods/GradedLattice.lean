@@ -308,7 +308,7 @@ lemma exists_isGraded [Fintype X] [HasPrimitiveRoot5040 E] (x : Gf E ι) :
   obtain ⟨g, hg⟩ : ∃ g : Gf E ι, V.ratCoordMatrixFin g = v := by
     refine ⟨U.of isUnit_one (V.xFin⁻¹.val * v * V.xFin.val) ?_, ?_⟩
     · rw [gram_mul, gram_mul, gram_inv_of_gram_eq V.gram_xFin, hv_gram, V.gram_xFin]
-    · simp [Space.ratCoordMatrixFin, U.of, mul_assoc]
+    · simp [Space.ratCoordMatrixFin, mul_assoc]
   have hg_mem : ((1, g) : G E ε) ∈ Y.unipotent := Y.mem_unipotent.2 fun i k h_lt ↦ by
     -- The matrix of `(1, g)` is `1` at the infinite places and `v` at the finite places.
     simpa [V.ratCoordMatrix_inr, hg, Prod.ext_iff, Matrix.one_apply, apply_ite Prod.fst,
@@ -317,7 +317,7 @@ lemma exists_isGraded [Fintype X] [HasPrimitiveRoot5040 E] (x : Gf E ι) :
     rw [← Space.mulVec_mem_lattice_mul (g := g), mul_inv_cancel_left, hg,
       ← mulVec_mem_intVectors_iff (mul_mem hb_int hn_int)]
     simp [Space.mem_lattice, v, intVectors, mul_assoc]
-  refine ⟨g⁻¹, by simpa using inv_mem hg_mem, fun e y hy ↦ ?_⟩
+  refine ⟨g⁻¹, inv_mem hg_mem, fun e y hy ↦ ?_⟩
   rw [h_lattice] at hy ⊢
   rw [Y.degreeZeroPart_mulVec_gradeProj]
   intro i

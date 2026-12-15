@@ -191,7 +191,7 @@ lemma evalAtOne_conjSubst {k : ℕ} {W O : Type} [CommRing W] [CommRing O] (ι :
     calc _ = ∑ s : Fin k, ι (a⁻¹.val i s) * ι (a.val s j) := by
           simp [conjSubst, linSubst, sum_prod_type, Matrix.one_apply]
       _ = ι ((a⁻¹ * a).val i j) := by simp only [Units.val_mul, Matrix.mul_apply, map_sum, map_mul]
-      _ = _ := by simp [Matrix.one_apply, apply_ite ι, eq_comm]
+      _ = _ := by simp [Matrix.one_apply, eq_comm]
   simpa [evalAtOne] using congrArg (c * ·) (AlgHom.congr_fun hev ψ)
 
 /-- A product of integer powers of one element of a commutative group adds the exponents. -/
@@ -501,7 +501,7 @@ lemma dualOperator_monomial_mulVec_single_eq_zero {k : ℕ} {O : Type} [CommRing
   have h_zero (i : Fin d → Fin k) : (leviTensor O τ d i j).coeff α = 0 :=
     by_contra fun h ↦ h_ne (weight_eq_of_coeff_leviTensor_ne_zero τ i j α _ h)
   ext i
-  simp [dualOperator_monomial, mulVec_single, h_zero]
+  simp [dualOperator_monomial, h_zero]
 
 /-- The trace of the `d`-th tensor power of the generic block matrix is the `d`-th power of the sum
 of the diagonal variables, written here as the linear form with coefficients the matrix `1`. -/

@@ -181,7 +181,7 @@ lemma congruence_relation [IsProper W.hom] {g : Γ} (hg : IsFrob A (p ^ f) g) {I
         simpa [σ] using (hg.pow (e i)).right (σ i a) (by simp)
       have h_zero : ω (a - σ i a ^ (p ^ f) ^ e i) = 0 := z.property _ <| by
         show A.valuation ((a : Ω) - ((σ i a ^ (p ^ f) ^ e i : A) : Ω)) < 1
-        simpa using h_val
+        exact h_val
       simpa [sub_eq_zero, ← pow_mul'] using h_zero
     -- so `F i z = (Frob (u i w), ω)`, and these points cancel by the congruence relation
     have hk_char : CharP k p := (CharP.charP_iff_prime_eq_zero Fact.out).mpr (h_char _ z)

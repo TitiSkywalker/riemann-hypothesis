@@ -125,7 +125,7 @@ lemma New.exists_regularL_eq_of_sq_eq_one {M k : ℕ} [NeZero M] (hM : 4 ∣ M) 
     by_cases hχ₀_one : χ₀ = 1
     · subst χ₀
       by_cases hz : z = 1 <;>
-        simp [entireL, LFunctionTrivChar₁, LFunctionTrivChar, h_one.2 rfl, hz, h_primes,
+        simp [entireL, LFunctionTrivChar, h_one.2 rfl, hz, h_primes,
           ← h_LFunction]
     · simp [entireL, hχ₀_one, mt h_one.1 hχ₀_one, h_LFunction (.inl hχ₀_one)]
   exact ⟨χ₀, funext fun z ↦ by by_cases h : χ₀ = 1 <;> simp [regularL, ← h_entire, h_one, h]⟩
@@ -159,7 +159,7 @@ lemma New.eventually_norm_logDeriv_entireL_le_near_one (A : ℕ) {M : ℕ} [NeZe
   have h_re_lower : 1 - 1 / l ^ 25 ≤ s.re := by
     have h_inv_le : X⁻¹ ≤ 1 / l ^ 25 := by
       simpa using inv_anti₀ hl_pow (show l ^ 25 ≤ X by linarith)
-    have h_re : |s.re - 1| ≤ X⁻¹ := by simpa using (abs_re_le_norm (s - 1)).trans hs
+    have h_re : |s.re - 1| ≤ X⁻¹ := (abs_re_le_norm (s - 1)).trans hs
     linarith [abs_le.1 h_re]
   have h_norm : ‖s‖ ≤ 2 := by
     linarith [norm_le_norm_sub_add s 1, norm_one (α := ℂ),
@@ -447,7 +447,7 @@ theorem New.exists_prime_modEq_one_log_mem (M A : ℕ) [NeZero M] (hM : 4 ∣ M)
   -- In the window no `n ≡ 1` is prime, so `Λ` on the class is at most `Λ` on the non-primes.
   by_cases h_prime : n.Prime
   · have h_class : (n : ZMod q) ≠ 1 := fun h ↦ h_none ⟨n, h_prime, h, hn⟩
-    simp [residueClass, h_class]
+    simp [h_class]
   · simpa [b, h_prime, abs_of_nonneg, residueClass_nonneg] using residueClass_le (1 : ZMod q) n
 
 end AuxiliaryPrimes

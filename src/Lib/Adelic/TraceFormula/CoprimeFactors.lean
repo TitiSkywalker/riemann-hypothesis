@@ -203,7 +203,7 @@ lemma columnSpace_coordProjector_map (T : Finset n) (σ : Equiv.Perm n) :
       (permGL (R := k) σ).1 * coordProjector T := by
     ext i j
     obtain rfl | hij := eq_or_ne (σ.symm i) j <;>
-      simp [coordProjector, permMatrixHom, PEquiv.toMatrix_apply, Equiv.Perm.inv_def, *]
+      simp [coordProjector, PEquiv.toMatrix_apply, Equiv.Perm.inv_def, *]
   exact columnSpace_eq_smul (permGL σ) (permGL σ) h_comm
 
 end ColumnSpace
@@ -217,7 +217,7 @@ matrix `1 + ε`, which is `2` on the image of `ε` and `1` on its kernel. -/
 lemma isConj_mul_self_of_mem_range_radicalHom [CharZero F] {ε : Matrix n n F}
     (hε : IsIdempotentElem ε) {m : GL n F} (hm : m ∈ (radicalHom hε).range) : IsConj m (m * m) := by
   have h_inv : (1 + ε) * (1 - (2⁻¹ : F) • ε) = 1 := by
-    simp [mul_sub, add_mul, hε.eq, ← two_smul F, smul_smul]
+    simp [mul_sub, add_mul, hε.eq, ← two_smul F]
   obtain ⟨h_left, h_right⟩ : ε * (m.1 - 1) = m.1 - 1 ∧ (m.1 - 1) * ε = 0 :=
     (mem_range_radicalHom hε).1 hm
   have h_sq : (m.1 - 1) * (m.1 - 1) = 0 := mul_eq_zero_of_mem_upperBlocks ⟨h_left, h_right⟩ h_left
@@ -311,7 +311,7 @@ lemma trace_aeval_eq_sum_roots [IsAlgClosed F] (y : Matrix n n F) (p : F[X]) :
   induction p using Polynomial.induction_on' with
   | add p q hp hq => simp [hp, hq, Multiset.sum_map_add]
   | monomial m c =>
-    simp [aeval_monomial, ← Algebra.smul_def, trace_pow_eq_sum_roots, Multiset.sum_map_mul_left]
+    simp [← Algebra.smul_def, trace_pow_eq_sum_roots, Multiset.sum_map_mul_left]
 
 variable {A B u v : F[X]} {y : Matrix n n F}
 
@@ -332,7 +332,7 @@ lemma trace_aeval_eq_natDegree (huv : u * A + v * B = 1) (hy : y.charpoly = A * 
   let f : F →+* AlgebraicClosure F := algebraMap F (AlgebraicClosure F)
   have hAB : A.map f * B.map f ≠ 0 := by simpa [hy] using (y.charpoly_monic.map f).ne_zero
   have hA (x : AlgebraicClosure F) (hx : x ∈ (A.map f).roots) : ((v * B).map f).eval x = 1 := by
-    simp [eq_sub_of_add_eq' huv, (isRoot_of_mem_roots hx).eq_zero, -eval_map_algebraMap]
+    simp [eq_sub_of_add_eq' huv, (isRoot_of_mem_roots hx).eq_zero]
   have hB (x : AlgebraicClosure F) (hx : x ∈ (B.map f).roots) : ((v * B).map f).eval x = 0 := by
     simp [(isRoot_of_mem_roots hx).eq_zero]
   apply f.injective
@@ -343,7 +343,7 @@ lemma trace_aeval_eq_natDegree (huv : u * A + v * B = 1) (hy : y.charpoly = A * 
     _ = ((A.map f).roots.map fun _ ↦ 1).sum + ((B.map f).roots.map fun _ ↦ 0).sum := by
         rw [roots_mul hAB, Multiset.map_add, Multiset.sum_add, Multiset.map_congr rfl hA,
           Multiset.map_congr rfl hB]
-    _ = f A.natDegree := by simp [IsAlgClosed.card_roots_eq_natDegree, natDegree_map]
+    _ = f A.natDegree := by simp [IsAlgClosed.card_roots_eq_natDegree]
 
 /-- In characteristic zero, if `u A + v B = 1` and `y` has characteristic polynomial `A B`, then the
 projection `(v B)(y)` onto the kernel of `A(y)` has rank `deg A`. -/
@@ -364,7 +364,7 @@ lemma exists_finset_card_eq_natDegree (hA : ¬IsUnit A) (hB : ¬IsUnit B) (hy : 
   have h_sum : A.natDegree + B.natDegree = (Finset.univ : Finset n).card := by
     rw [← natDegree_mul hA_ne hB_ne, ← hy, charpoly_natDegree_eq_dim, Finset.card_univ]
   obtain ⟨T, -, hT⟩ := Finset.exists_subset_card_eq (Nat.le.intro h_sum)
-  exact ⟨T, by grind, by grind, hT⟩
+  exact ⟨T, by aesop, by aesop, hT⟩
 
 end Projector
 
@@ -443,7 +443,7 @@ lemma ofSplitPlace_conj_eq_mul {y : Gf E n} {a b : GL n (LocField w)}
   set g : GL n (LocField w) := y.atPlace w with hg
   set c : Gf E n := y * (ofSplitPlace hw g)⁻¹ with hc
   have hc_trivial : c ∈ Gf.trivialOn n {w} :=
-    Gf.mem_trivialOn.2 <| by simp [hc, hg, atPlace_ofSplitPlace]
+    Gf.mem_trivialOn.2 <| by simp [hc, hg]
   have h_comm : Commute (ofSplitPlace hw a⁻¹) c :=
     Gf.commute_supportedOn_trivialOn (ofSplitPlace_mem_supportedOn hw a⁻¹) hc_trivial
   have hy : y = c * ofSplitPlace hw g := (inv_mul_cancel_right y _).symm
@@ -476,7 +476,7 @@ def blockLocus (P p : (LocField w)[X]) (ε : Matrix n n (LocField w)) : Set (Gf 
 lemma semiconjBy_aeval_atPlace_conj (g : GL n (LocField w)) (x : Gf E n) (p : (LocField w)[X]) :
     SemiconjBy g.1 (aeval (((ofSplitPlace hw g)⁻¹ * x * ofSplitPlace hw g).atPlace w).1 p)
       (aeval (x.atPlace w).1 p) :=
-  aeval_semiconj (by simp [atPlace_ofSplitPlace, ← mul_assoc]) p
+  aeval_semiconj (by simp [← mul_assoc]) p
 
 /-- The conjugate `g⁻¹ x g` has characteristic polynomial `P` and `p`-value `ε` at `w` exactly if
 `x` has characteristic polynomial `P` at `w` and `p(x_w) = g ε g⁻¹`. -/
@@ -485,7 +485,7 @@ lemma conj_mem_blockLocus_iff {P p : (LocField w)[X]} {ε : Matrix n n (LocField
     (ofSplitPlace hw g)⁻¹ * x * ofSplitPlace hw g ∈ blockLocus n P p ε ↔
       x ∈ charpolyLocus n P ∧ SemiconjBy g.1 ε (aeval (x.atPlace w).1 p) := by
   refine and_congr ?_ ?_
-  · simp [mem_charpolyLocus, atPlace_ofSplitPlace, charpoly_units_conj']
+  · simp [mem_charpolyLocus, charpoly_units_conj']
   · rw [SemiconjBy, ← (semiconjBy_aeval_atPlace_conj hw g x p).eq, Units.mul_right_inj, eq_comm]
 
 lemma continuous_aeval_atPlace (p : (LocField w)[X]) :

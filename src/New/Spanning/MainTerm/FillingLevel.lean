@@ -251,7 +251,7 @@ theorem mem_unitaryLevel_iff {u : (𝔸f E)ˣ} (hu : u⁻¹.val ∈ integralOff 
       S.toPlaces T x ∈
         unitaryLevel O (u.map (evalPlaces T)) (S.latticeMiddle (LocProd T)).splitGram := by
     simp [unitaryLevel, mem_intGL, IsIntMatrix, mem_Ô_iff T, Units.smul_def, forall_and,
-      Matrix.one_apply, Subgroup.copy, h_entry, h_inv_entry, -Sum.forall, -coe_units_inv]
+      Matrix.one_apply, Subgroup.copy, h_inv_entry, -Sum.forall, -coe_units_inv]
     -- The two sides are now the same conditions on entries, in another order.
     tauto
   -- Off `T` the congruence modulo `u` follows from integrality, as `u⁻¹` is integral there.

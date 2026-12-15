@@ -309,9 +309,9 @@ lemma IsIrreducibleChar.extend_semidirect [Finite Γ] (hY : IsIrreducibleChar Y)
     have h_convY_g : Y 1 * (finMean fun t : G ↦ conj (χ (inl t)) * Y (t * g)) =
         (finMean fun t : G ↦ conj (χ (inl t)) * Y t) * Y g := by
       simp only [mul_comm (conj (χ _))]
-      simpa [← finMean_conj, ← hY_char.apply_inv, field, classInner] using h_convY
+      simpa [← finMean_conj, ← hY_char.apply_inv, classInner] using h_convY
     have h_pair_ne : (finMean fun t : G ↦ conj (χ (inl t)) * Y t) ≠ 0 := by
-      simpa [← finMean_conj, ← hY_char.apply_inv, field, classInner] using h_ne
+      simpa [← finMean_conj, ← hY_char.apply_inv, classInner] using h_ne
     have hY_one_ne : Y 1 ≠ 0 := fun h_zero ↦ by
       -- otherwise `hY_conv` for `Y` itself gives `Y = 0`, against `⟨Y, Y⟩ = 1`
       have hY_zero (t : G) : Y t = 0 := by
@@ -411,7 +411,7 @@ lemma IsRootChoice.index_mul_finMean_eq_classInner [Finite Γ]
     sum_subtype _ mem_filter_univ, ← R.bijective_conjRoot.sum_comp, ← π.ker.index_mul_card,
     ← R.card_preimage_eq, ← Nat.card_eq_of_bijective _ R.bijective_conjRoot]
   have h_index : (π.ker.index : ℂ) ≠ 0 := mod_cast index_ne_zero_of_finite
-  simp [IsRootChoice.conjRoot, h_ker, hh_conj, hg_conj, field, Fintype.sum_prod_type, mul_sum]
+  simp [IsRootChoice.conjRoot, h_ker, hh_conj, hg_conj, field, Fintype.sum_prod_type]
   -- the values at r(γ) are those of f and f'
   grind [DescendsOnCoset]
 
@@ -522,7 +522,7 @@ lemma DescendsOnCoset.induce [Finite Γ]
     have h_sum : ∑ δ : G, conj (conjCount π s (r δ)) * F δ = Nat.card G * F γ := by
       -- `sum_boole` is left out so that the count stays a sum over `v` and the sums can be swapped;
       -- `inv_inv` is left out so that `hF_class` matches `v⁻¹ * γ * v⁻¹⁻¹`
-      simp [h_count, apply_ite conj, -sum_boole, sum_comm (γ := G), ← map_inv,
+      simp [h_count, -sum_boole, sum_comm (γ := G), ← map_inv,
         hF_class, -inv_inv, sum_mul]
     simp [classInner, finMean_eq, h_sum, ← Nat.card_eq_fintype_card, Nat.card_pos.ne']
   calc induceClassFn π ρ h s

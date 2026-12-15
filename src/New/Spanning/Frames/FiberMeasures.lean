@@ -60,8 +60,7 @@ lemma Place.IsDisintegration.continuous_integral {μ : Measure (ι → A)} {J : 
       h.continuous_and_lt_top (by fun_prop) h_supp_pos
     exact continuousOn_toReal.comp_continuous h_cont fun b ↦ (h_fin b).ne
   have real_part (φ : ℂ →L[ℝ] ℝ) : Continuous fun b : skewAdjoint A ↦ ∫ x, φ (f x) ∂l b := by
-    have neg_part : Continuous fun b ↦ (∫⁻ x, ENNReal.ofReal (-φ (f x)) ∂l b).toReal := by
-      simpa using pos_part (-φ)
+    have neg_part : Continuous fun b ↦ (∫⁻ x, ENNReal.ofReal (-φ (f x)) ∂l b).toReal := pos_part (-φ)
     have h_split (b : skewAdjoint A) : ∫ x, φ (f x) ∂l b =
         (∫⁻ x, ENNReal.ofReal (φ (f x)) ∂l b).toReal -
           (∫⁻ x, ENNReal.ofReal (-φ (f x)) ∂l b).toReal :=
@@ -185,7 +184,6 @@ lemma gram_middleBasisMatrix {N : A} (hN : π * star (π : A) = N) :
           hi, hj, eq_comm]
     · by_cases hi : i = 𝔰.k₀ <;>
         simp [middleBasisMatrix, middleInclusionMatrix, latticeMiddleGram, mul_apply, diagonal,
-          apply_ite star,
           h_cancel, hi, eq_comm]
     · simp [middleBasisMatrix, latticeMiddleGram, mul_apply]
     · simp [middleBasisMatrix, latticeMiddleGram, mul_apply, h_cancel]
@@ -211,13 +209,13 @@ lemma vectorOfLastEntry_eq_mulVec (x : 𝔰.κ → A) :
         (x ⊕ᵥ fun _ : Unit ↦ (-(star π)⁻¹ : Aˣ) * t) := by
   -- One case for each kind of index: the `e_a`, the basis of `X₀`, the vector `z`, the `e*_a`.
   ext (a | (k | ⟨⟩) | a)
-  · simp [vectorOfLastEntry, besselLatticeBasis, inclMatrix, mulVec, dotProduct, one_apply]
+  · simp [vectorOfLastEntry, besselLatticeBasis, inclMatrix, mulVec, dotProduct]
   · simp [middleBasisMatrix, vectorOfLastEntry, besselLatticeBasis, inclMatrix, mulVec, dotProduct,
     one_apply]
   · simp [middleBasisMatrix, vectorOfLastEntry, besselLatticeBasis, inclMatrix, mulVec, dotProduct,
     one_apply,
       mul_assoc, mul_left_comm]
-  · simp [vectorOfLastEntry, besselLatticeBasis, inclMatrix, mulVec, dotProduct, one_apply]
+  · simp [vectorOfLastEntry, besselLatticeBasis, inclMatrix, mulVec, dotProduct]
 
 end TailBasis
 
@@ -301,7 +299,7 @@ lemma IntegralPlace.ae_vectorOfLastEntry_mem_lastVectorQuadric (hN : π * star (
     have h_ne (a : 𝔰.MiddleIndex) : i ≠ inr (inl a) := by
       rintro rfl
       cases a <;> simp [floorOf] at hi
-    simp [vectorOfLastEntry_eq_mulVec, inclMatrix, mulVec, dotProduct, one_apply, h_ne]
+    simp [vectorOfLastEntry_eq_mulVec, inclMatrix, mulVec, one_apply, h_ne]
   have h_sphere : star x ⬝ᵥ x = ↑(π * star π)⁻¹ * t * star t - N := by
     rw [hx, ← hN]
     simp [lastEntrySphereIndex]
@@ -334,7 +332,7 @@ lemma HyperbolicBasis.measurePreserving_inclMatrix_flatChart {T : 𝔰.Form A}
   let ι₀ : Matrix 𝔰.BesselIndex 𝔰.MiddleIndex A := inclMatrix A (inr ∘ inl)
   have h_form : ι₀ᴴ * T.splitGram * ι₀ = T := gram_inclMatrix (inr ∘ inl) T.splitGram
   have h_left : ι₀ᴴ * ι₀ = 1 := by
-    simpa [ι₀, ← ext_iff, one_apply] using
+    simpa [← ext_iff, one_apply] using
       gram_inclMatrix (inr ∘ inl) (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A)
   have h_chart : P.IsDisintegration (volume.map (ι₀ *ᵥ ·)) T.splitGram
       fun b' : skewAdjoint A ↦ ((P.quadricMeasure S b').map (E *ᵥ ·)).map (ι₀ *ᵥ ·) :=
@@ -417,7 +415,7 @@ lemma HyperbolicBasis.measurePreserving_vectorOfLastEntry_flatChart
     calc
       _ = (fullBasisᴴ * latticeMiddleGram 𝔰 N * fullBasis).submatrix regroup.symm regroup.symm :=
         rfl
-      _ = planeSumGram restGram := by simp [gram_fullBasis, restGram, regroup, ← ext_iff, one_apply]
+      _ = planeSumGram restGram := by simp [gram_fullBasis, restGram, regroup, ← ext_iff]
   have restGram_herm : restGramᴴ = restGram := by simp [restGram, fromBlocks_conjTranspose]
   have restGram_sq : restGram * restGram = 1 := by simp [restGram, fromBlocks_multiply]
   have h_card : card 𝔰.MiddleIndex = card (Fin 2 ⊕ Fin (card 𝔰.κ - 2) ⊕ Unit) := by

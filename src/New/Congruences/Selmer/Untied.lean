@@ -557,14 +557,13 @@ lemma IsTiedPrimes.relLength_tieRelations_le_sum_addVal_det [ThePrime ℓ] [DVR 
     (1 + 0 : O) • (ρ (idOrConjInv b (d P₀).1.frob)).map (RingHom.id O)
   have h_ker (b : Bool) : K (Φ b) ≤ K (ρ (idOrConjInv b g₀)) := by
     intro u hu
-    have h_eq : ρ (idOrConjInv b (d P₀).1.frob) • u = ρ (idOrConjInv b g₀) • u := by
-      simpa using map_smul_eq_of_reduceModPow_eq (h_frob_first b) (RingHom.id O) u
+    have h_eq : ρ (idOrConjInv b (d P₀).1.frob) • u = ρ (idOrConjInv b g₀) • u := map_smul_eq_of_reduceModPow_eq (h_frob_first b) (RingHom.id O) u
     simpa [K, Φ, sub_smul, h_eq] using hu
   calc
     _ ≤ ∑ b : Bool, length O (K (Φ b)) := by
       -- At `y = 0`, where the point of the line is `0`, the two tie maps take their values in the
       -- kernels of `ρ(φ₀) - 1` and `ρ(φ₀^{-c}) - 1`.
-      simpa [K, Φ, selmerOnLine_zero] using
+      simpa [Φ, selmerOnLine_zero] using
         hp.relLength_tied_le_sum_ker hN i h_unr h_triv_of_V (RingHom.id O) h_geom_sum S L
           (singleton_subset_iff.2 hp.first_mem) fun _ ↦ rfl
     _ ≤ ∑ b : Bool, length O (K (ρ (idOrConjInv b g₀))) :=

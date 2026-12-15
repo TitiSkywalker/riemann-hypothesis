@@ -528,7 +528,7 @@ lemma heckeSum_mem_heckeAlgebra : heckeSum n k s.1 s.2 ∈ heckeAlgebra n k 𝔑
     refine map_mem_levelSpace_of_commute h_sph (fun κ ↦ ?_)
       ⟨a, conjAtSplit_mem_intGL_iff.mp h_a_int⟩
     -- the central element commutes with the image of `conjAtSplit`
-    simp [commute_scalar_GL, Commute.map]
+    simp [commute_scalar_GL]
 
 /-- For s = (w, j), with w a safe split place and j a natural number, the element τ_{w,j} as a
 member of the Hecke algebra of level K(𝔑) over k. The pair is one argument so that words in
@@ -648,7 +648,7 @@ lemma Model.eventually_cosetSum_mul_prod_of_legPullback_comp
     | add b b' _ _ hb hb' =>
       filter_upwards [hb, hb'] with i h_b h_b' N _ _ Ψ
       -- both sides are additive in `b`: add the two cases
-      simpa [add_mul, cosetSum, cosetFn] using congrArg₂ (· + ·) (h_b Ψ) (h_b' Ψ)
+      simpa [cosetSum, cosetFn] using congrArg₂ (· + ·) (h_b Ψ) (h_b' Ψ)
     | smul c b _ hb =>
       filter_upwards [hb] with i h_b N _ _ Ψ
       -- both sides are linear in `b`: scale the case of `b` by `c`

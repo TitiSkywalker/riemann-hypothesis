@@ -146,8 +146,7 @@ lemma zeroTerm_homSource_comp (D' : V₀.Splitting V₁ q) (f : 𝒮 (V.hom T)) 
       simp_all [comp, hom, homSource, ← ext_iff, Matrix.mul_assoc, conjTranspose_kronecker,
         conjTranspose_fromCols_eq_fromRows_conjTranspose, conjTranspose_J, ← mul_kronecker_mul,
         conjTranspose_transpose_eq_transpose_conjTranspose, ← transpose_mul]
-    · simp [comp, hom, homSource, Matrix.mul_assoc, ← mul_kronecker_mul, ← transpose_mul,
-        conjTranspose_fromCols_eq_fromRows_conjTranspose]
+    · simp [comp, hom, homSource, Matrix.mul_assoc, ← mul_kronecker_mul, ← transpose_mul]
   rw [h_zeroTerm_eq, zeroTerm_comp]
 
 section
@@ -215,7 +214,7 @@ lemma symm_homSource_zeroTerm_eq_integral (f : 𝒮 (V.hom T)) :
   -- Both splittings have the same `i`, and their frames `k` are orthogonal, as `l` is isotropic.
   have h_zeroTerm_symm : (D.symm.homSource T).zeroTerm = H.symm.zeroTerm := by
     apply H.symm.zeroTerm_congr
-    · simp [symm, homSource, H, gram_ll, conjTranspose_kronecker, conjTranspose_J, hom_J,
+    · simp [symm, homSource, H, conjTranspose_kronecker, conjTranspose_J, hom_J,
         conjTranspose_transpose_eq_transpose_conjTranspose, ← mul_kronecker_mul, ← transpose_mul]
     · simp [symm, homSource, H]
   ext y
@@ -420,13 +419,12 @@ lemma homSlice_radicalElement (c : Matrix n₀ p (𝔸 E)) (z : Matrix p p (𝔸
       stdAddChar E (toAdele (2⁻¹ : E) * (z * X).trace) := by
     rw [← stdAddChar_inv_two_mul_add_star, eq_comm, ← stdAddChar_inv_two_mul_add_star]
     congr 1
-    simp [y, radicalElement, Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul, Matrix.mul_sub,
+    simp [y, radicalElement, Matrix.mul_assoc, Matrix.add_mul, Matrix.mul_sub,
       Matrix.sub_mul, hX, ← trace_conjTranspose, trace_mul_comm cᴴ, (stdForm E _).trace_mul_comm,
       z.trace_mul_comm]
     grind
   rw [h_sourceTerm_eq, homSlice_rho, h_char]
-  simp [y, radicalElement, Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul, Matrix.mul_sub,
-    Matrix.sub_mul, ← hX]
+  simp [y, radicalElement, Matrix.mul_assoc, Matrix.mul_add, Matrix.add_mul, Matrix.sub_mul, ← hX]
 
 end Splitting
 

@@ -257,8 +257,7 @@ lemma exists_fix_roots_of_units {m : ℕ} [NeZero m] (U : OpenNormalSubgroup Gal
     (unitsModule Gal(Ω/K)).continuous.comp (continuous_id.prodMap continuous_subtype_val)
   obtain ⟨O, hO⟩ := exists_openNormalSubgroup_apply_eq h_cont
   refine ⟨O, fun g h hgh y hy ↦ LinearMap.eqOn_span (fun x hx ↦ ?_) (ht.ge hy)⟩
-  have h_fix : unitsRep (g⁻¹ * h) x = x := by
-    simpa using hO (g⁻¹ * h) (QuotientGroup.eq.mp hgh : g⁻¹ * h ∈ O) ⟨x, hx⟩
+  have h_fix : unitsRep (g⁻¹ * h) x = x := hO (g⁻¹ * h) (QuotientGroup.eq.mp hgh : g⁻¹ * h ∈ O) ⟨x, hx⟩
   -- Apply `g` to `(g⁻¹ h) x = x`.
   simpa using congrArg (unitsRep g) h_fix
 
@@ -313,7 +312,7 @@ lemma exists_splitPlaces_frob_mem_coset {m : ℕ} [NeZero m] {U : OpenNormalSubg
   -- By the choice of `u`, the prime of `c` differs from those of all families with number below
   -- `e c`, so distinct cosets get distinct primes.
   have avoid (c : ι) : ∀ n < e c, ∀ c' : ι, u n c' ≠ u (e c) c := by
-    simpa [Set.mem_seq_iff] using (hv c).2
+    simpa using (hv c).2
   have u_inj : Injective fun c : ι ↦ u (e c) c := by grind [Injective]
   have hv_off (c : ι) : ↑q ∉ (u (e c) c).asIdeal ∧ ↑p ∉ (u (e c) c).asIdeal := (hv c).1
   let I : Set Gal(Ω/K) := {g | ∃ w : FinPlace K, ↑q ∉ w.asIdeal ∧

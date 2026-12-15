@@ -475,7 +475,7 @@ private lemma aroots_charpoly_mulLeft {L : Type*} [Field L] [Finite L] [Algebra 
     charpoly_eq_pow_of_isNilpotent (irreducible (.of_finite k u)) (monic (.of_finite k u))
       (by simp [show aeval (mulLeft k u) (minpoly k u) = 0 from
         aeval_algHom k (Algebra.lmul k L) u])
-  have h_root : Polynomial.aeval (φ u) (minpoly k u) = 0 := by simp [Polynomial.aeval_algHom_apply]
+  have h_root : Polynomial.aeval (φ u) (minpoly k u) = 0 := by simp
   rw [← (mulLeft k u).charpoly_natDegree, h_pow]
   exact (aroots_pow_eq_frobenius_orbit (irreducible (.of_finite k u)) h_root).left
 
@@ -662,7 +662,7 @@ lemma _root_.sub_mul_pow_mul_prod_le_mul_prod {q : ℝ} (hq : 1 < q) (m : ℕ) :
     -- One more factor on each side; it suffices that `q - m ≤ q ^ (m + 1)`.
     have h_factor_nonneg : 0 ≤ q ^ (m + 1) - 1 := sub_nonneg.2 (one_le_pow₀ hq.le)
     have h_key : (q - (m + 1)) * q ^ (m + 1) ≤ (q - m) * (q ^ (m + 1) - 1) := by
-      nlinarith [le_self_pow₀ hq.le m.add_one_ne_zero, (Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
+      linarith [le_self_pow₀ hq.le m.add_one_ne_zero, (Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
     push_cast [Finset.prod_range_succ]
     calc (q - (m + 1)) * q ^ (m + 1) * ((∏ i ∈ Finset.range m, q ^ i) * q ^ m)
         ≤ (q - m) * (q ^ (m + 1) - 1) * ((∏ i ∈ Finset.range m, q ^ i) * q ^ m) := by gcongr

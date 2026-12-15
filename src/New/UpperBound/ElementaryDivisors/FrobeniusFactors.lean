@@ -156,7 +156,7 @@ lemma letterMatrix_mul_parityCofactor_letterConj_mul (M : Matrix (Fin k) (Fin k)
       T.parityCofactor s M := by
   let A : Matrix (Fin k) (Fin k) O := h.val.map (T.embedding s)
   let B : Matrix (Fin k) (Fin k) O := h⁻¹.val.map (T.embedding s)
-  have hAB : A * B = 1 := by simp [A, B, ← Matrix.map_mul]
+  have hAB : A * B = 1 := by simp [A, B]
   rw [show T.letterConj h s M = A * M * B from rfl, parityCofactor, parityCofactor,
     letterMatrix_apply, letterMatrix_apply, inv_inv]
   split_ifs
@@ -383,7 +383,7 @@ lemma substitutionOperator_mem (G : ℝ → AddSubgroup R) [IsRealFiltration G]
     simp [exponentOf, weight_eq_sum, sum_prod_type_right]
   have h_level : weight x (exponentOf β) - N * n * k * (ℓ + 2) * u =
       ∑ s : ZMod N, weight (fun b : Fin k ↦ x (b, s) - K) (β s).val := by
-    simp [h_letter, h_split, Finset.sum_sub_distrib, K]
+    simp [h_letter, h_split, Finset.sum_sub_distrib]
     ring
   rw [h_level, substitutionOperator, kroneckerPi, of_apply]
   exact prod_mem_graded G _ _ fun s _ ↦ symPowMatrix_mem G (h_row s) (β s) (γ s)

@@ -308,7 +308,7 @@ lemma bijective_const_of_isDomain {Λ : Type*} [IsDomain B] :
     Bijective fun a : Λ ↦ ULift.up.{1} (LocallyConstant.const (PrimeSpectrum B) a) := by
   refine ⟨fun a b hab ↦ ?_, fun ⟨x⟩ ↦ ?_⟩
   · -- evaluate both constants at the generic point `⊥`
-    simpa using congrArg (fun y : ULift (LocallyConstant (PrimeSpectrum B) Λ) ↦ y.down ⊥) hab
+    exact congrArg (fun y : ULift (LocallyConstant (PrimeSpectrum B) Λ) ↦ y.down ⊥) hab
   · -- the spectrum of a domain is connected, so `x` is constant with value `x ⊥`
     exact ⟨x ⊥, congrArg ULift.up (x.eq_const ⊥).symm⟩
 
@@ -657,7 +657,7 @@ lemma isRelAffine_ι_of_forall_map_mem_iff {U : Subfunctor Y}
   -- matching on the equation replaces `f` by the composite of `R → L` and `l`
   obtain ⟨⟨l⟩, ⟨⟩⟩ := unitPoints_le_range_reprMap L (Submonoid.closure N) B h_units
   have h_ker : span (algebraMap R L '' A) ≤ RingHom.ker l.hom :=
-    span_le.mpr (Set.forall_mem_image.mpr fun a ha ↦ by simpa using hfA a ha)
+    span_le.mpr (Set.forall_mem_image.mpr fun a ha ↦ hfA a ha)
   refine ⟨⟨ofHom (lift _ l.hom h_ker)⟩, ⟨rfl, SetCoe.ext (Y.map_comp_apply ..).symm⟩, ?_⟩
   -- uniqueness: `R → L` and `L → Q` are both epimorphisms of rings
   rintro ⟨g⟩ ⟨hg, -⟩
@@ -898,7 +898,7 @@ lemma IsCohomContinuous.of_hasCohomDenseImage {T : CommRingCat} {q : reprBy T �
         refine hc.hom_ext fun j ↦ ?_
         -- compare the projections to `D j`: both sides come down to `e` and `ε` at `j` after a map
         -- of rings `B j → E (colimit B)`, and the two ring maps agree by naturality of `θ`
-        simp only [e', Category.assoc]
+        simp only [Category.assoc]
         have h_nat : ε.app c.pt ≫ ((Over.forget Y).mapCone c).π.app j =
             ((pullbackOver q ⋙ Over.forget (reprBy T)).mapCone c).π.app j ≫ ε.app (D.obj j) :=
           (ε.naturality (c.π.app j)).symm

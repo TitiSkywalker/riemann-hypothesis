@@ -74,7 +74,7 @@ lemma Grading.exists_inclXFin_sub_one_eq {u : unitary (𝔸f E)} (hL : Y.SpansLa
     obtain ⟨⟨i, rfl⟩, ⟨j, rfl⟩⟩ := e.surjective i, e.surjective j
     rcases i with i | i <;> rcases j with j | j <;>
       simp [Y.gram_eq, ← he, gradedGram, gradedBlocks, mul_apply, (reindex_equiv e).2,
-        Matrix.one_apply, mul_sub]
+        Matrix.one_apply]
   -- The rows of `V.xFin` in that block are those of `R`, the last divided by `star π` for odd `s`.
   have h_rows : V.xFin.val.submatrix (e ∘ Sum.inl) id = D * R := by
     ext (x | x) j <;> by_cases hs : Odd s <;>
@@ -151,7 +151,7 @@ lemma Grading.inclXFin_mem_levelOf {P : Finset (FinPlace E)} {u : unitary (𝔸f
     rw [hM]
     split
     · -- An entry is multiplied by some of `π⁻¹` and `star π⁻¹`, which are units at `w i`.
-      simp only [scaleAt, diagonal_mul, mul_diagonal]
+      simp only [diagonal_mul, mul_diagonal]
       split_ifs <;>
         simpa [idele_inv_apply_and_ne_zero, hπ.v_apply, hw, hw_star] using h_small i x x'
     · exact h_small i x x'

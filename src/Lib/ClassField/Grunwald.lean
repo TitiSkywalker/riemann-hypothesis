@@ -451,8 +451,7 @@ lemma isStep_stepField [HasPrimitiveRoot5040 E] {p : ℕ} (hp : Nat.Prime p) (h�
   -- The degree is the order of the image of `symmetrise χ`, a nontrivial group inside the
   -- `p`-torsion of `ℚ/ℤ`, which is the image of `ZMod p`.
   have h_rank : Module.finrank E (stepField χ) = p := by
-    have hχ_apply (g : Gal(Ω/E)) : p • χ.val g = 0 := by
-      simpa using congrFun (congrArg Subtype.val hχ) g
+    have hχ_apply (g : Gal(Ω/E)) : p • χ.val g = 0 := congrFun (congrArg Subtype.val hχ) g
     have h_range : (toHom (symmetrise χ)).range ≤ (ofZMod p).toMultiplicative.range := by
       rintro _ ⟨g, rfl⟩
       exact exists_ofZMod (a := χ.val g + χ.val (conjGal g)) (by simp [hχ_apply])
@@ -647,7 +646,7 @@ lemma New.WeilData.log_valuation_j_of_star_eq {E : Type} [Field E] [CMType E] [W
       multiplicity w.asIdeal (differentIdeal ℤ (𝓞 E)) := by
     -- no factor vanishes, by `h_ne`
     have hα_ne : v (α.val w) ≠ 0 := by simp_all
-    simpa [j_ne_zero, log_mul, hα, hα_ne] using h_log
+    simpa [j_ne_zero, hα, hα_ne] using h_log
   linarith
 
 /-- Let `L / E` be an extension of CM fields with compatible CM types, where `E` carries Weil data
@@ -906,8 +905,7 @@ lemma New.GaloisRep.exists_isStepOfLocalChar {E : Type} [Field E] [EmbeddedNumbe
   obtain ⟨u₁, h_set_eq⟩ : ∃ u₁ : FinPlace (stepField ν),
       {u' : FinPlace (stepField ν) | u'.below E = w} = {u₁} :=
     Set.ncard_eq_one.mp h_count
-  have h_unique (u' : FinPlace (stepField ν)) : u'.below E = w ↔ u' = u₁ := by
-    simpa using Set.ext_iff.mp h_set_eq u'
+  have h_unique (u' : FinPlace (stepField ν)) : u'.below E = w ↔ u' = u₁ := Set.ext_iff.mp h_set_eq u'
   obtain rfl : u = u₁ := (h_unique u).mp hu_below
   have hu_split : u.IsSplit := fun hu_fix ↦ hw (by rw [← hu_below, ← below_star, hu_fix])
   -- the relative different is prime to the places fixed by conjugation, where `symmetrise ν` is

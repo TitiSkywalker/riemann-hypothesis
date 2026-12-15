@@ -230,7 +230,7 @@ lemma volume_positiveStepSet (v : Fin (m + 1) → Bool) (hP : 1 < P) (D : Fin (m
   have h_pre : positiveStepSet v P D σ τ Y = L ⁻¹' (Y ∩ degreeSlab k D ∩ {β | ∀ x, β x ≠ 0}) := by
     ext ν
     simp only [positiveStepSet, degreeSlab, ← hL, ← h_deg, Set.mem_preimage, Set.mem_inter_iff,
-      mem_ofPred_eq, Pi.le_def, Pi.zero_apply, Prod.forall]
+      Pi.le_def, Pi.zero_apply, Prod.forall]
     exact ⟨fun ⟨h_sum, h_pos, h_mem⟩ ↦
         ⟨⟨h_mem, fun b j ↦ (h_pos j b).le, h_sum⟩, fun b j ↦ (h_pos j b).ne'⟩,
       fun ⟨⟨h_mem, h_nonneg, h_sum⟩, h_ne⟩ ↦
@@ -345,7 +345,7 @@ lemma sum_indicator_positiveStepSet {v : Fin (m + 1) → Bool} (hP : 0 ≤ P) (D
       simp only [positiveStepSet, mem_ofPred_eq, h_deg, implies_true, true_and, Set.mem_univ,
         and_true, show ν ∘ prodCongrLeft (1 : Fin (m + 1) → Perm (Fin k)) = ν from rfl]
     simp only [indicator_apply, h_left, h_right]
-    simpa using (sum_sign_indicator_pos_eq_indicator_pieriCone P v hP h_anti).symm
+    exact (sum_sign_indicator_pos_eq_indicator_pieriCone P v hP h_anti).symm
   · simp only [indicator_apply, positiveStepSet, mem_ofPred_eq, h_deg, false_and, ite_false,
       sum_const_zero]
 
@@ -385,7 +385,7 @@ lemma volume_real_inter_degreeSlab_eq_signed_sum {v : Fin (m + 1) → Bool} (hP 
   have h_vol (σ τ : Fin (m + 1) → Perm (Fin k)) (Y : Set (Fin k × Fin (m + 1) → ℝ)) :
       volume.real (positiveStepSet v P D σ τ Y) =
         (|c| * Δ (ofFn σ).prod)⁻¹ * volume.real (Y ∩ degreeSlab k D) := by
-    simp [Measure.real, volume_positiveStepSet P v hP, hc, abs_mul, Δ, abs_nonneg]
+    simp [Measure.real, volume_positiveStepSet P v hP, hc, Δ, abs_nonneg]
   have h_meas_univ (σ : Fin (m + 1) → Perm (Fin k)) :
       MeasurableSet (positiveStepSet v P D σ 1 univ) := by
     simp only [positiveStepSet, measurableSet_setOfPred, Set.mem_Icc, Set.mem_univ]; fun_prop

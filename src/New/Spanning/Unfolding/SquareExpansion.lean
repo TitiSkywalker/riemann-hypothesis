@@ -183,7 +183,7 @@ lemma val_reduction_of_eq_smul_one {z : S.latticeStabilizer} {ζ : Ô E}
     (S.reduction z i w).val = New.reduceAt (w : FinPlace E) ζ • 1 := by
   ext a b
   change New.reduceAt (w : FinPlace E) ⟨((z : S.GFin) : GL 𝔰.BesselIndex (𝔸f E)).val a b, _⟩ = _
-  by_cases hab : a = b <;> simp [hz, hab, ← ZeroMemClass.zero_def]
+  by_cases hab : a = b <;> simp [hz, hab]
 
 /-- The classes `c`, `c'` are double cosets of the unitary group of the middle space `X₀`, with
 representatives `h_c`, `h_c'`; a rational `γ` lies over the block `(c, s, c')` (`termsOver`) if
@@ -221,7 +221,7 @@ lemma exists_scalar_mul_besselS {γ : S.G E} {c c' : S.Classes} {s : S.ResidueGL
     have hγ₀_val : (γ₀ : GL 𝔰.BesselIndex E).val = star ζ • (γ : GL 𝔰.BesselIndex E).val :=
       val_scalarIsometry_inv_mul _ hζ γ
     rw [hk₀_val, hk, coe_translateByClassReps, coe_translateByClassReps]
-    simp [hγ₀_val, Matrix.map_smul' _ _ _ (map_mul (algebraMap E (𝔸f E)))]
+    simp [hγ₀_val]
   have hk₀_mem : (k₀ : S.GFin) ∈ besselS := by
     simpa [hk₀] using translateByClassReps_mem_besselS hγ₀ c c'
   refine ⟨ζ, hζ, h_int, ⟨γ₀, hγ₀, (mul_inv_cancel_left _ γ).symm⟩, S.reduction k₀,
@@ -478,7 +478,7 @@ lemma amplitudeSum_besselS_inv [HasPrimitiveRoot5040 E] [S.IsAdmissible] (c d : 
   · have h_empty : IsEmpty ↥(((S.ratMiddle E).besselS : Set (S.G E)) ∩ S.termsOver c s d) :=
       ⟨fun γ ↦ h ⟨γ, γ.2⟩⟩
     have h_empty_inv : IsEmpty ↥(((S.ratMiddle E).besselS : Set (S.G E)) ∩ S.termsOver d s⁻¹ c) :=
-      ⟨fun ⟨γ, hγ, hγ_over⟩ ↦ h ⟨γ⁻¹, inv_mem hγ, by simpa using termsOver.inv hγ_over⟩⟩
+      ⟨fun ⟨γ, hγ, hγ_over⟩ ↦ h ⟨γ⁻¹, inv_mem hγ, termsOver.inv hγ_over⟩⟩
     simp [amplitudeSum, tsum_empty]
 
 /-- Let `E` contain a primitive `5040`-th root of unity and let the filling `S` be admissible

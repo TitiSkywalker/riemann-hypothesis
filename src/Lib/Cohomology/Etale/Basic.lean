@@ -305,7 +305,7 @@ lemma Cancels.mono {m : I → ℤ} {v : I → V} {v' : I → V'} (h : Cancels m 
   unfold Cancels at h ⊢
   calc ∑ i : I, m i • of (v' i)
       = lift g (∑ i : I, m i • of (v i)) := by
-        simp [_root_.map_sum, _root_.map_zsmul, lift_apply_of, hg]
+        simp [_root_.map_sum, lift_apply_of, hg]
     _ = 0 := by rw [h, map_zero]
 
 /-- For a family `F : ι → AbFunctor C` of abelian-group-valued functors on C (here `ι` is an index
@@ -1169,7 +1169,7 @@ lemma exact_of_app (h : ∀ A : C, Function.Exact (α A) (g A)) :
     ∃ w : α ≫ g = 0, ShortComplex.Exact ⟨α, g, w⟩ := by
   have h_zero : α ≫ g = 0 := by
     ext A x
-    simpa using (h A).apply_apply_eq_zero x
+    exact (h A).apply_apply_eq_zero x
   refine ⟨h_zero, ?_⟩
   -- The evaluation functors jointly reflect isomorphisms, so exactness is checked objectwise.
   -- (The reflection stays inside the call: its target `Ab` has a universe that cannot be named.)

@@ -652,7 +652,7 @@ lemma GradeZeroPart.inv_J_apply_eq_zero_of_pos (Z : GradeZeroPart V V'' w) {a b 
   set P : Matrix ι ι E := diagonal fun i : ι ↦ if 0 < w i then 1 else 0 with hP
   set Q : Matrix ι ι E := diagonal fun i : ι ↦ if w i < 0 then 1 else 0 with hQ
   have h_conj : V.J⁻¹ * P = Q * V.J⁻¹ := calc
-    V.J⁻¹ * P = V.J⁻¹ * (P * V.J * V.J⁻¹) := by simp [Matrix.mul_assoc]
+    V.J⁻¹ * P = V.J⁻¹ * (P * V.J * V.J⁻¹) := by simp
     _ = Q * V.J⁻¹ := by simp [show P * V.J = V.J * Q from Z.proj_pos_mul_J, Matrix.mul_assoc]
   simpa [hP, hQ, hb, ha.not_gt] using congr_fun₂ h_conj a b
 
@@ -663,7 +663,7 @@ lemma GradeZeroPart.card_pos_eq_card_neg (Z : GradeZeroPart V V'' w) :
   set P : Matrix ι ι E := diagonal fun i : ι ↦ if 0 < w i then 1 else 0 with hP
   set Q : Matrix ι ι E := diagonal fun i : ι ↦ if w i < 0 then 1 else 0 with hQ
   have h_trace : trace P = trace Q := calc
-    trace P = trace (P * V.J * V.J⁻¹) := by simp [Matrix.mul_assoc]
+    trace P = trace (P * V.J * V.J⁻¹) := by simp
     _ = trace Q := by simp [show P * V.J = V.J * Q from Z.proj_pos_mul_J, trace_mul_comm _ V.J⁻¹]
   simpa [hP, hQ, card_subtype] using h_trace
 
@@ -929,7 +929,7 @@ lemma zeroTerm_splitting_tripleWeil (D : DoubleLiftData X'' q Y Y' Y'') (a b : A
   have h_planes : ∀ f, (P.homTarget (stdSpace E X')).zeroTerm (ω _ (.onHom (g', r')) f) =
       ((WeilData.upsilonU1.1 g'.det).1 : ℂ) ^ card q •
         ω _ (.onHom (g', r)) ((P.homTarget (stdSpace E X')).zeroTerm f) := by
-    simpa [pairWeil, inv_smul_eq_iff₀, r'] using P.homTarget_zeroTerm_pairWeil (stdSpace E X')
+    simpa [pairWeil, inv_smul_eq_iff₀] using P.homTarget_zeroTerm_pairWeil (stdSpace E X')
       1 1 r' r 1 (by simp [ActsOnFrame, h_k]) (by simp [h_i]) g'
   have h_det : (G.sum ((Y.inclX g).neg, Y''.inclX k)).det = (Y.inclX g).det * (Y''.inclX k).det :=
     Subtype.ext (by simp)

@@ -632,13 +632,13 @@ lemma isFiniteLerayHirsch_offClosedFibre_sup_testUnitLocus_preimage
     Subfunctor.range (j x) ⊔ offClosedFibre (ringOf (𝟭 _) ⋙ projLinePow (Fin d))
   have h_sup : Subfunctor.range (j P.g) ⊔ W (P.g * P.f) = W P.g := by
     ext
-    simp [W, j, range_comp, testUnitLocus]
+    simp [W, j, testUnitLocus]
     grind
   have h_pre : (W (P.g * P.f)).preimage (j P.g) =
       (offClosedFibre (testSpec A R[X]) ⊔ testUnitLocus P.f).preimage
         (testUnitLocus (A := A) P.g).ι := by
     ext
-    simp [W, j, range_comp, (injective_of_mono _).eq_iff, testUnitLocus]
+    simp [W, j, (injective_of_mono _).eq_iff, testUnitLocus]
     grind
   rw [← h_pre]
   exact D.isFiniteLerayHirsch_of_shortExact (relFreeAb.shortExact_triple (j P.g) (W (P.g * P.f))).2
@@ -703,7 +703,7 @@ lemma isFiniteLerayHirsch_standard_etale
     refine exists_notMem_of_rootPairs (asAlgHom χ.1)
       ((asAlgHom w.1).comp ((mkₐ P.f).restrictScalars A)) (.inl χ.2) m.one_notMem h_diff
       (fun _d f _hw _hψ _h_unit ⟨h_assoc, h_const⟩ ↦ ?_)
-      (by simp) (fun r ↦ by simpa using (hχ_C r).trans (hw_C r).symm)
+      (by simp) (fun r ↦ (hχ_C r).trans (hw_C r).symm)
     -- `(y', y)` is locally in `rootPairs P`, so `f y = 0` divides `y - y'`: after `f` the roots
     -- `y`, `y'` agree, hence so do the two pairs and their classes.
     have h_roots_eq : f.hom.hom.comp (asAlgHom w.val) = f.hom.hom.comp (asAlgHom χ.val) := by

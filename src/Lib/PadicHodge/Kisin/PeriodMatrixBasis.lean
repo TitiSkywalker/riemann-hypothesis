@@ -408,7 +408,7 @@ lemma exists_frobenius_preimage (hU : c.IsPeriodMatrix U h v) {x : d → Ainf} {
       funext fun i ↦ by simp [x', hψ, smul_def (A := BPlus), Units.smul_def, mul_assoc]
     -- cancel `v` in `v U F φ(a) = φ(r) v E ^ h x = φ(r) v U y`
     apply hU.mulVec_injective
-    simpa [hUF, h_x', hy, smul_mulVec, ← mulVec_mulVec, mulVec_smul, Units.smul_def,
+    simpa [hUF, h_x', hy, smul_mulVec, mulVec_smul, Units.smul_def,
       smul_def (A := BPlus), mul_assoc, mul_left_comm, funext_iff] using h_map
   obtain ⟨y', hUy'⟩ : ∃ y' : d → BPlus, U *ᵥ y' = c.E.val ^ h • ainfToBPlus ∘ x' :=
     exists_mulVec_eq_smul_of_frobEnd hW hF' h_frob

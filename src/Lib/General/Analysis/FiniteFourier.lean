@@ -149,7 +149,7 @@ lemma exists_sum_smul_addChar_trace_eq (hψ : ψ.IsPrimitive) (f : Matrix N a R 
       ∑ u : Matrix a N R, c u • (fun y : Matrix N a R ↦ ψ (y * u).trace) = f := by
   -- Fourier inversion: the coefficients are the transform of `t ↦ f (-t)`, normalised.
   refine ⟨Exchange.matrixFourier ψ fun t ↦ f (-t) / card (Matrix a N R), funext fun y ↦ ?_⟩
-  simpa [Exchange.matrixFourier, card_ne_zero] using
+  simpa [Exchange.matrixFourier] using
     Exchange.matrixFourier_matrixFourier hψ (fun t ↦ f (-t) / card (Matrix a N R)) y
 
 /-- The first step towards the matrix Gauss sums. Let `R` be a finite commutative ring and `χ` a
@@ -179,7 +179,7 @@ lemma Exchange.matrixFourier_eq_inv_det_mul (hχ : IsPrimitiveMulChar χ) (S : M
       hχ (D i j) hij
     -- `g = 1 + c v eᵢᵀ`, where `v` is column `j` of `D`; `z v = 0` and `det g = 1 + c vᵢ`
     let g : Matrix a a R := 1 + D * single j () (1 : R) * single () i c
-    have hg_det : g.det = 1 + c * D i j := by simp [g, det_one_add_mul_comm, ← Matrix.mul_assoc]
+    have hg_det : g.det = 1 + c * D i j := by simp [g, det_one_add_mul_comm]
     have hg_fix : z * g = z := by simp [g, mul_add, ← Matrix.mul_assoc, hD]
     have hg_unit : IsUnit g.det := by simpa [hg_det, χ.apply_eq_zero_iff] using hc_ne_zero
     have h_mul_eq : χ (1 + c * D i j) * matrixFourier ψ S z = matrixFourier ψ S z := by

@@ -433,7 +433,7 @@ lemma partnerMinSum_le (D : Data P) {p : ℕ} [Fact p.Prime] {τ : D.Φ} {e₀ :
     · exact le_add_of_nonneg_of_le (by positivity)
         (D.partnerMinTerm_le_of_not_isNearPair (by grind) h_pair)
   have h_single : ∑ e ∈ range n, (if e = e₀ then c + 1 else 0) ≤ c + 1 := by
-    simp [sum_ite_eq', apply_ite (· ≤ c + 1), add_nonneg hc zero_le_one]
+    simp [apply_ite (· ≤ c + 1), add_nonneg hc zero_le_one]
   calc D.partnerMinSum p τ = ∑ e ∈ range n, D.partnerMinTerm p τ e + ∑' e : ℕ,
          D.partnerMinTerm p τ (e + n) :=
         ((D.summable_partnerMinTerm τ).sum_add_tsum_nat_add n).symm

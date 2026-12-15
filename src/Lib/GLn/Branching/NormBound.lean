@@ -318,7 +318,7 @@ lemma exists_smul_weylKernel_mul_eq_toPoly [DecidableEq Φ] {q : ℕ}
   -- the image of an integral vector.
   let p : Φ → ℕ := fun τ ↦ min (q - 1) (rankAt n τ - 1)
   have h_rank (τ : Φ) : p τ + rankAt (fun σ : Φ ↦ Fin (rankAt n σ - p σ)) τ = rankAt n τ := by
-    simp [rankAt, p]
+    simp [p]
   have hp (τ : Φ) (h_pos : 0 < rankAt n τ) : p τ < rankAt n τ := by grind
   have h_low (τ : Φ) (h : ℕ) (h_pos : 0 < h) (h_le : h ≤ p τ) : κ' τ h = 0 := hq τ h (by grind)
   let c : ℤ := hookNumber (flatColumns p κ₀) (rankAt fun τ : Φ ↦ Fin (rankAt n τ - p τ))
@@ -330,7 +330,7 @@ lemma exists_smul_weylKernel_mul_eq_toPoly [DecidableEq Φ] {q : ℕ}
   let P (τ : Φ) : Matrix (n τ) (n τ) ℤ := (frontRenaming n p τ).permMatrix ℤ
   have h_rename :
       toPoly n κ₀ (schur κ₀ (fun τ : Φ ↦ (P τ)ᵀ) *ᵥ η) = rowSubst P (toPoly n κ₀ η) := by
-    simp [toPoly_schur FitsRanks.refl, detPow]
+    simp [detPow]
   refine ⟨c, hookNumber_pos, fun L hL ↦ ?_, (ε : ℤ) • schur κ₀ (fun τ : Φ ↦ (P τ)ᵀ) *ᵥ η, ?_⟩
   · -- A column of height `h ≥ p τ` leaves `h - p τ` boxes below the first `p τ` rows, which is
     -- `0` if `h < q`.
@@ -339,7 +339,7 @@ lemma exists_smul_weylKernel_mul_eq_toPoly [DecidableEq Φ] {q : ℕ}
           ∑ h ∈ Ico q (rankAt n τ), h * κ₀ τ h :=
       calc
         _ = ∑ h ∈ Ico (p τ) (rankAt n τ), (h - p τ) * κ₀ τ h := by
-          simp [sum_Ico_eq_sum_range, flatColumns, rankAt]
+          simp [sum_Ico_eq_sum_range, flatColumns]
         _ ≤ ∑ h ∈ Ico q (rankAt n τ), (h - p τ) * κ₀ τ h := by
           refine sum_le_sum_of_ne_zero fun h h_mem h_ne ↦ ?_
           have h_above : h - p τ ≠ 0 := left_ne_zero_of_mul h_ne

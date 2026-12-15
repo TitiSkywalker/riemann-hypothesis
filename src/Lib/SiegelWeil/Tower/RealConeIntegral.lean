@@ -98,7 +98,7 @@ lemma exists_sq_rpow_mul_one_add_log_sq_le {z : ℝ} (hz : 0 < z) :
         linarith [h_pow, h_log]
     _ ≤ z⁻¹ ^ 2 * (1 + y) ^ (k + 2) + (1 + y) ^ k * (1 + y) ^ 2 := by
         gcongr
-        exacts [one_le_pow₀ h_one, by nlinarith]
+        exacts [one_le_pow₀ h_one, by linarith]
     _ = (1 + z⁻¹ ^ 2) * (1 + y) ^ (k + 2) := by ring
 
 omit [WeilData E] in
@@ -198,7 +198,7 @@ lemma exists_integrable_fockMoment_coneIntegrand_le (β : Bool) {z : ℝ} (hz : 
     .mul_prod (DiscreteSeries.integrable_of_compactSpace hK_cont) hL, fun ⟨k, a⟩ ↦ ?_⟩
   have h_enorm : ‖(∏ w, ‖a.val w‖ ^ 2) ^ z‖ₑ ≤ (1 + ‖a.val‖ₑ) ^ M * ‖L a‖ₑ := by
     have h_abs : |(∏ w, ‖a.val w‖ ^ 2) ^ z| ≤ (1 + ‖a.val‖) ^ M * |L a| := by
-      simpa (disch := positivity) only [abs_of_nonneg, L] using h_scalar a
+      simpa (disch := positivity) only [abs_of_nonneg] using h_scalar a
     simpa [← toReal_le_toReal, mul_eq_top, toReal_add] using h_abs
   calc fockMoment N (coneIntegrand A X μ β z v (k, a))
       = ‖(∏ w, ‖a.val w‖ ^ 2) ^ z‖ₑ * fockMoment N (lineTermReal A X β a (realWeil (u k) v)) :=

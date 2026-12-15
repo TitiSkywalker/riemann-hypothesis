@@ -232,7 +232,7 @@ lemma IsWeakChainDatum.gaugeLe_pow_collisionExponent_smul (hΨ : IsWeakChainDatu
     rw [collisionExponent]
     grw [h_sum, pow_one, ← Nat.le_ceil]
   have h_norm : ‖ιₚ ((p : ℂ) ^ D.collisionExponent p)‖ = p ^ (-D.collisionExponent p : ℝ) := by
-    simp [norm_p_eq_inv, rpow_neg]
+    simp [norm_p_eq_inv]
   have h_gauge :
       GaugeLe 1 (p ^ (-D.collisionExponent p + (D.m * D.collisionSum p ∅ + D.loss p - D.gain p)))
         ((p : ℂ) ^ D.collisionExponent p • restrictedChain ϑ Ψ v) := by

@@ -400,7 +400,7 @@ every pair of jumps `u`, `v`. -/
 lemma ruleBound_zero_le_inf_add_standardDepth {l : ℕ} (hl : 0 < l) (t η a : ℕ) (u v : ℤ) :
     ruleBound 0 t a (u + v) ≤
       (raisedOrdersAtZero (-η) ⊓ stopOrders η l) a u + standardDepth t η l a v := by
-  simp only [Pi.inf_apply, ruleBound, stopOrders, stdOrders, raisedOrdersAtZero, standardDepth]
+  simp only [Pi.inf_apply, ruleBound, stopOrders, raisedOrdersAtZero, standardDepth]
   split_ifs <;> omega
 
 /-- The moves at a cut (a marked letter) `i` whose predecessor among the cuts is `l` steps back, at

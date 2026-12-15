@@ -267,7 +267,7 @@ lemma New.Exchange.integrable_translatedCoeff_and_integral_norm_le {E : Type*} {
     have norm_eq : ‖(inl s 1 (r w)⁻¹ * (g w)⁻¹).val.val‖ = ‖(g w * inl s 1 (r w)).val.val‖ := by
       rw [map_inv, ← _root_.mul_inv_rev, U.norm_inv]
     rw [Complex.norm_conj]
-    simp only [B, D, norm_eq]
+    simp only [D, norm_eq]
     exact norm_dsCoeff_translate_le (h_gap w) (α w) (g w * inl s 1 (r w)) (ω w)
   have major_int : Integrable fun r : GInf E s ↦
       (∏ w : NumberField.InfinitePlace E, B w * D w (r w)⁻¹) * t⁻¹ ^ A :=
@@ -320,7 +320,7 @@ lemma New.Space.exists_isLastColumn {E n : Type} {s : n → ℤˣ} [Field E]
     rw [sum_vecAtPoint]
     simp [funext_iff, inlLine, Space.vecAtPoint, signedSpace]
   rw [vecAtPoint_move, ← ratEmbed_mulVec_vecAtPoint, ← column_eq, mulVec_mulVec, mulVec_mulVec]
-  simp [mul_assoc]
+  simp
 
 /-- If `γ` and `γ'` have the same last column `y` (`V.IsLastColumn`), then `γ⁻¹ * γ'` lies in the
 image of `inlLine E s`. -/
@@ -743,7 +743,7 @@ lemma New.Exchange.norm_poincare_period_sub_le {E n : Type} {s : n → ℤˣ} [F
       vol • realConv (fun r : GInf E s ↦ translatedCoeff l α ω (inl s 1 ∘ r)) F x := by
     have kernel_base (h : G E s) : kernel (transl base (x * h)) =
         translatedCoeff l α ω (inl s 1 ∘ h.1) * indicator (principalLevel n a) 1 h.2 := by
-      simpa [kernel, transl, base] using
+      simpa [transl, base] using
         poincareKernel_mul_inlLine (translatedCoeff l α ω) (g := 1) (Subgroup.one_mem _) h
     rw [← integral_mul_left_eq_self _ x, ← integral_mul_indicator_mul_eq_smul_realConv ha hF_level]
     simp only [term, kernel_base]

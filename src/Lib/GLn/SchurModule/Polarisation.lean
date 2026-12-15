@@ -271,8 +271,7 @@ lemma eq_smul_det_pow_of_unitary (c : Φ → ℕ) {f : MvPolynomial (Φ × n × 
         (variableMinor τ id id).eval (fun ((σ, i, j) : Φ × n × n) ↦ g σ j i) = (g τ).det := by
       simp [variableMinor, RingHom.map_det, ← det_transpose (g τ), transpose, Matrix.map]
     have h_value : f.eval (fun ((σ, i, j) : Φ × n × n) ↦ g σ j i) =
-        a * ∏ τ : Φ, (g τ).det ^ c τ := by
-      simpa using hf fun τ ↦ U.of (by simp) (g τ) (by simp [hg])
+        a * ∏ τ : Φ, (g τ).det ^ c τ := hf fun τ ↦ U.of (by simp) (g τ) (by simp [hg])
     simp [P, eval_rename, Function.comp_def, h_det, h_value]
   -- A polynomial that vanishes at all tuples of unitary matrices is zero.
   refine MvPolynomial.funext fun z ↦ sub_eq_zero.1 ?_

@@ -256,7 +256,7 @@ the number `i + 2 π i ⟪b, v⟫` has norm at least `1 + ‖b‖`: its imaginar
 lemma New.one_add_norm_le_norm_I_add_inner {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] (b : V) :
     1 + ‖b‖ ≤ ‖(Complex.I + 2 * π * Complex.I * inner ℝ b (‖b‖⁻¹ • b) : ℂ)‖ := by
-  have h_inner : inner ℝ b (‖b‖⁻¹ • b) = ‖b‖ := by simp [inner_smul_right, field, sq]
+  have h_inner : inner ℝ b (‖b‖⁻¹ • b) = ‖b‖ := by simp [inner_smul_right, field]
   calc 1 + ‖b‖
     _ ≤ 1 + 2 * π * ‖b‖ := by nlinarith [norm_nonneg b, two_le_pi]
     _ = (Complex.I + 2 * π * Complex.I * inner ℝ b (‖b‖⁻¹ • b) : ℂ).im := by simp [h_inner]
@@ -325,7 +325,7 @@ lemma New.exists_pow_mul_norm_fourier_le {n T : Type} [Fintype n] [NormedAddComm
           c (s, x) * ((q (s, x) / a).exp * (fderiv ℝ (fun y ↦ q (s, y)) x v / a)) :=
         fderiv_mul_exp_div_apply (by fun_prop) (by fun_prop) a v
       change _ = a * (I * (c (s, x) * (q (s, x) / a).exp) + ∂_{v} F x)
-      simp only [h_leibniz, c']
+      simp only [h_leibniz]
       field
     -- On the Fourier side the operator is multiplication by `a * (I + 2 π I ⟪b, v⟫)`.
     have h_fourier :

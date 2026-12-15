@@ -315,7 +315,7 @@ private lemma frobE_pow_smul_apply_comb (F : Frame L) (μ : L.Functional) (m : �
     simp [latticeVec, frobPowToBdR, smul_def', ↓map_apply, val_frobE, phi_pow_smul, mul_sum,
       ↓RingHom.mapMatrix_apply, FrobGal.smul_def, sum_mul, mul_comm (μ _),
       ← IsScalarTower.algebraMap_apply, Fintype.linearCombination_apply, mulVec, dotProduct,
-      basisValues, vecMul, sub_eq_zero]
+      basisValues, vecMul]
     ring_nf)) h_cmp
 
 /-- The case `t = Pi.single i 1` of `frobE_pow_smul_apply_comb`: the value of a form on
@@ -586,8 +586,7 @@ private lemma pow_smul_mem_span_of_mem_valueFieldPoints (F : Frame L) {l A δ : 
   -- The part with `r` is fixed by `g`, and the part with `E ^ A • w` lies in `hodgeFil A`.
   have h_coords_fix (ν : Fin (finrank ℤ_[p] L.Carrier)) : toGp g.val • coords ν = coords ν :=
     ((F.mem_forms_iff l).mp hμ g ν).symm
-  have hD_fix (ν i : Fin (finrank ℤ_[p] L.Carrier)) : toGp g.val • D ν i = D ν i := by
-    simpa using congrFun₂ (hD _ (fixes g).left) ν i
+  have hD_fix (ν i : Fin (finrank ℤ_[p] L.Carrier)) : toGp g.val • D ν i = D ν i := congrFun₂ (hD _ (fixes g).left) ν i
   have h_err : ∑ ν, coords ν *
       (phiInvToBdR 0 (k.frobE 0) ^ (A : ℤ) * algebraMap BPlus BdR (D ν ⬝ᵥ w)) ∈
         hodgeFil (0 + (A + 0)) :=

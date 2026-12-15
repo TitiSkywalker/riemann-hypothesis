@@ -328,7 +328,7 @@ lemma exists_baseChangeAlgebraic_apply_eq (h : μ.HasWeight e ψ) (u : unitary (
       (h.baseChangeAlgebraic.val.fst y : ℂ) = μ.val u := by
   obtain ⟨y, hy⟩ := exists_snd_div_divStar_finIdeleIncl_eq_one u
   have h_fst : ((u / divStar (finIdeleIncl y) : unitary (𝔸 E)) : 𝔸 E).fst = 1 := by
-    simp [div_eq_mul_inv, ← map_inv, hu, coe_divStar, finIdeleIncl]
+    simp [div_eq_mul_inv, ← map_inv, hu, coe_divStar]
   obtain rfl : u = divStar (finIdeleIncl y) := div_eq_one.1 (Subtype.ext (Prod.ext h_fst hy))
   refine ⟨y, rfl, ?_⟩
   simp [baseChangeAlgebraic, IsHeckeOfType.toAlgebraic, HeckeChar.finPart,

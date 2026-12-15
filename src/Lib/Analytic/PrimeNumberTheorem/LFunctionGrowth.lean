@@ -243,7 +243,7 @@ lemma norm_regularL_le_linear (hs : 1 / 2 ≤ s.re) : ‖regularL χ s‖ ≤ 1 
     congr 1
     refine setIntegral_congr_fun measurableSet_Ioi fun t (ht : 1 < t) ↦ ?_
     have ht_ne : (t : ℂ) ≠ 0 := ofReal_ne_zero.2 (one_pos.trans ht).ne'
-    simp only [r, neg_add, cpow_add _ _ ht_ne, cpow_neg_one]
+    simp only [neg_add, cpow_add _ _ ht_ne, cpow_neg_one]
     field
   have far_right (z : ℂ) (hz : 1 < z.re) : regularL χ z = κ + Φ z * (z - δ) := by
     have hz_one : z - 1 ≠ 0 := ne_zero_of_re_pos (by simpa using hz)

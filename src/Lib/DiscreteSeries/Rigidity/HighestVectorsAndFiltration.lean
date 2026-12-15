@@ -538,7 +538,7 @@ theorem New.map_mem_orthogonal_filtration {n : Type} [Fintype n] [DecidableEq n]
   have h_unit (c d : n) : ρ.E c d a ∈ (ρ.filtration ε x k)ᗮ := (mem_orthogonal' _ _).2 fun u hu ↦ by
     rw [h.inner_E_left, inner_left_of_mem_orthogonal (E_mem_filtration_succ hu) ha, mul_zero]
   rw [ρ.apply_eq_sum X]
-  simp only [LinearMap.sum_apply, LinearMap.smul_apply]
+  simp only [LinearMap.sum_apply]
   exact sum_mem fun c _ ↦ sum_mem fun d _ ↦ smul_mem _ (X c d) (h_unit c d)
 
 /-- Let `l` have a large gap, the inner product be invariant with the lower bound for the Casimir
@@ -578,7 +578,7 @@ theorem New.sum_norm_sq_le_sum_re_inner_lie {n : Type} [Fintype n] [DecidableEq 
   let R : ℝ := ∑ p : n, ∑ q : n, ∑ c : n, ∑ d : n with ε c = ε d,
     ‖P (⁅ρ.E d c, ρ.E q p⁆ y)‖ ^ 2
   suffices h_NC : N ≤ C by
-    simpa [N, C, -map_sub, -map_add, ← map_bracket, h_component, ← mul_sum, lie_def] using h_NC
+    simpa [C, -map_sub, -map_add, ← map_bracket, h_component, ← mul_sum, lie_def] using h_NC
   -- On `M 1 ⊖ M 0`, `Ω_K` gains at least `4 n + 2`: `casimirKValue_lowestKType_add_le` gives this
   -- on highest vectors, and `casimirK_bound_of_highest` extends it to all vectors.
   have hU_stable : ∀ c d : n, ε c = ε d → M 1 ⊓ (M 0)ᗮ ∈ (ρ.E c d).invtSubmodule := by
@@ -589,7 +589,7 @@ theorem New.sum_norm_sq_le_sum_re_inner_lie {n : Type} [Fintype n] [DecidableEq 
         ∑ p : n, ∑ q : n, ∑ c : n, ∑ d : n with ε c = ε d, ‖P (ρ.E q p (ρ.E d c y))‖ ^ 2 := by
       simpa [sum_prod_type, ← ofReal_pow] using
         congrArg re ((P_adj.mul_E h).sum_inner_casimirK h y y)
-    simpa [N, sum_prod_type, h_form] using hx.casimirK_bound_of_highest h 1
+    simpa [sum_prod_type, h_form] using hx.casimirK_bound_of_highest h 1
       (l.casimirKValue l.lowestKType + 4 * card n + 2) inf_le_left hU_stable (P_adj.mul_E h)
       ⟨hy, ha⟩ fun w ⟨u, hu, hu_high, h_inner⟩ hw ↦ by
         simpa using Int.cast_mono (R := ℝ)

@@ -85,7 +85,7 @@ theorem exists_one_le_pow_mul_prod_norm {Ω : Set (Gf E n)} (hΩ : IsCompact Ω)
     norm_le_pi_norm (fun v : InfinitePlace E ↦ (t.1 v : Matrix n n ℂ)) w
   have h_mem : (c : E) • γy ∈ (V.move x).baseLattice := (h_denom hγ h_norm_le y hy).1
   have h_int : IsIntegral ℤ ((c : E) * z) := by
-    simpa only [hz, move_J, mulVec_smul, dotProduct_smul, smul_eq_mul] using
+    simpa only [move_J, mulVec_smul, dotProduct_smul, smul_eq_mul] using
       (V.move x).isIntegral_form hy' h_mem
   have h_place (w : InfinitePlace E) :
       ‖Φ w (c * z)‖ ≤ c * δ * ‖(t.1 w : Matrix n n ℂ)‖ :=

@@ -413,7 +413,7 @@ lemma New.Orbital.integrable_mul_dsCoeff_conj [Nonempty n] (hg : l.HasLargeGap (
     _ ≤ ((2 * ‖g.val.val‖) ^ #(oppositePairs ε) / (‖u.val.val‖ / 2) ^ 2) ^ N *
         (2 / ‖g.val.val‖) ^ (#(oppositePairs ε) * N) := by
       grw [minor, DiscreteSeries.norm_dsCoeff_le_pow hg gap]
-    _ = _ := by simp [norm_u, div_pow, field, mul_pow, ← pow_mul, mul_comm]
+    _ = _ := by simp [norm_u, div_pow, field, mul_pow, ← pow_mul]
 
 /-- If all coefficients of a vector against an orthonormal family are integers, only finitely many
 are not zero: they tend to zero by Bessel's inequality. -/
@@ -763,7 +763,7 @@ lemma New.Orbital.inner_virtualChar_formalDegree_smul_integral (hl : l.Injective
   have inner_ψ (β : n → ℤ) (g : USign ε) : ⟪L (virtualChar ε s ν β), L (ψ g)⟫_ℂ =
       s β * ∫ k, l.dsCoeff (g⁻¹ * k * g :) *
         starRingEnd ℂ ((toHCParam ε (ν β)).kTypeChar k) ∂haarK ε := by
-    simp [L, virtualChar, hψ, inner_smul_left, inner_toLp, ← integral_const_mul]
+    simp [L, virtualChar, hψ, inner_smul_left, inner_toLp]
   -- move the inner product under the integral, then integrate Brauer's rule term by term
   have swap : ⟪L (virtualChar ε s ν γ), L (∫ g, d * ψ g)⟫_ℂ =
       ∫ g, ⟪L (virtualChar ε s ν γ), L (d * ψ g)⟫_ℂ :=

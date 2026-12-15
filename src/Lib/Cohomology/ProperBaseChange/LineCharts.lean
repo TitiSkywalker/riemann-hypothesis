@@ -396,8 +396,7 @@ private lemma exists_locallyConstant_sub_pow_mem_of_pow_eq_one {ℓ : ℕ} [NeZe
   -- The set of `p` with `e p ∈ s` is open: `y - ζ ^ i ∉ p` for all `i < ℓ` outside `s`.
   have h_eq : e ⁻¹' s = ⋂ i ∈ sᶜ ∩ Iio ℓ, (basicOpen (y - algebraMap A S ζ ^ i)).carrier := by
     ext p
-    simp only [mem_preimage, mem_iInter, mem_inter_iff, mem_compl_iff, mem_Iio,
-      TopologicalSpace.Opens.carrier_eq_coe, SetLike.mem_coe, mem_basicOpen,
+    simp only [mem_preimage, mem_iInter, mem_inter_iff, mem_compl_iff, TopologicalSpace.Opens.carrier_eq_coe, SetLike.mem_coe, mem_basicOpen,
       ← mk_eq_mk_iff_sub_mem, ← he, map_pow, Ideal.Quotient.mk_algebraMap]
     grind [(h_prim p).pow_inj (h_lt p)]
   rw [h_eq]
@@ -469,7 +468,7 @@ lemma exists_locallyConstant_eq_sub_of_pow_eq_mul [IsDomain A] [IsDomain D] {ℓ
       ← algebraMap_apply] using hey pC
   -- `hφ` at `p`, read in the residue field, which is reached through the localisation at `p`
   have hv : ρ (φ z) = η ^ (v p).val := by
-    simp only [ρ, η]
+    simp only [η]
     rw [algebraMap_apply (D ⧸ K) (Localization.AtPrime p.asIdeal) _ (φ z), hφ, ← algebraMap_apply,
       ← algebraMap_apply, ← map_pow, LocallyConstant.map_apply, Function.comp_apply]
   have h_pow : η ^ (i + ex pB + ey pC) = η ^ (v p).val := by

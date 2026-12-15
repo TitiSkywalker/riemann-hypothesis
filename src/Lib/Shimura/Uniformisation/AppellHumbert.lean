@@ -363,7 +363,7 @@ private lemma New.exists_isAppellHumbert_of_analyticAt {V : Type} [FinComplexSpa
         ((σ_an (a + b)).comp_of_eq (analyticAt_fst.add analyticAt_snd) rfl)
     refine (((C_an a b).mul h_num).div h_den (by simp [σ_ne, Φ_self])).congr ?_
     filter_upwards [(C_an a b).continuousAt.eventually_ne (y := 0) (by simp [Φ_self, C_ne])]
-    simp +contextual [W, fieldEq]
+    simp +contextual [fieldEq]
   -- By `σ_double` and the parallelogram identity for `q`, the quotient `W (2x, 2y) / W (x, y) ^ 4`
   -- depends only on `e x` and `e y`.
   obtain ⟨T, hT⟩ : ∃ T : V × V →L[ℂ] V →L[ℂ] ℂ,
@@ -467,5 +467,5 @@ lemma New.Uniformisation.appell_humbert {A : Over (AlgebraicGeometry.Spec (CommR
     refine ⟨fun z ↦ (((σ_an z).mul (h_coord j z)).congr ((Φ_ne z).mono ?_)).differentiableAt,
       fun l hl z ↦ ?_⟩
     · simp +contextual [θ, fieldEq]
-    · simp [θ, χ, σ_add l hl, hL l hl, exp_add, fieldEq]
+    · simp [θ, σ_add l hl, hL l hl, exp_add, fieldEq]
   exact ⟨B, χ, θ, hN.isLinearSystem, h_data, θ_mem, fun z ↦ h_lifts.smul (σ_ne z).isUnit⟩

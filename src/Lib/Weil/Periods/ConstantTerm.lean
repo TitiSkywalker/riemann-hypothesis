@@ -160,7 +160,7 @@ lemma actsOnFrame_submatrix_ratCoordMatrix (D : U.Splitting V₀ {i // 0 < wt i}
     D.ActsOnFrame g (submatrix (U.ratCoordMatrix g) val val) := by
   -- The columns of positive weight of `U.ratCoordMatrix g` vanish in the rows of weight `≤ 0`.
   let cols : Matrix n {i // 0 < wt i} (𝔸 E) := (U.ratCoordMatrix g).submatrix id val
-  have h_cols : HasDegreeGe wt 0 1 cols := fun i l hi ↦ h i l (by simpa using hi) l.2
+  have h_cols : HasDegreeGe wt 0 1 cols := fun i l hi ↦ h i l (hi) l.2
   change g.adeleMatrix * D.kAdelic = D.kAdelic * cols.submatrix val id
   refine Eq.trans ?_ (kAdelic_mul_submatrix D hD cols h_cols).symm
   simp [cols, ← mul_inclMatrix, ratCoordMatrix_eq, Matrix.mul_assoc, kAdelic, hD, map_inclMatrix]
@@ -806,7 +806,7 @@ lemma IsEquivariant.unipotent_mul_constTerm (hd : ∀ b : ι', d (Y'.stringRever
   have h_back : Y.constTerm d f' w =
       V.homBicharacter V' (w * V.ratCoordMatrix u) w * Y.constTerm d f' (w * V.ratCoordMatrix u) :=
     Y.constTerm_eq_homBicharacter_mul hd _ w (by simpa [Matrix.mul_sub] using hw_deg)
-  simp [h_char, h_move, h_back, homBicharacter_eq, field]
+  simp [h_char, h_move, h_back, field]
 
 /-! ### The unfolded function -/
 

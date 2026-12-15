@@ -207,13 +207,13 @@ lemma genResidue_smul_eq_inclMatrix_iff (V : DividedSplitting N m a O z) [Decida
       V.genResidue • T.map reduceToChosenModulusSq =
           V.genResidue • inclMatrix O.chosenModulusSq.ResidueRing u ↔
         ∀ a b, (O.levelModulus 1 false).reduction (X a b) = 0 := by
-    simp [inclMatrix, apply_ite reduceToChosenModulusSq, ← ext_iff, ← hX, ← map_mul,
+    simp [inclMatrix, ← ext_iff, ← hX, ← map_mul,
       reduction_levelModulus_eq_zero_iff, sq, mul_add, mul_assoc, Matrix.one_apply]
   have h_levelResidueAt_iff (i : O.ChosenIndex) :
       T.map (levelResidueAt (inl i)) =
           inclMatrix (ResField ((O.chosenPlace ⊕ᵥ O.twistPlace) (inl i))) u ↔
         ∀ a b, Valued.v ((X a b).val (O.chosenPlace i)) < 1 := by
-    simp [inclMatrix, apply_ite (levelResidueAt (inl i)), ← ext_iff, ← hX, Matrix.one_apply,
+    simp [inclMatrix, ← ext_iff, ← hX, Matrix.one_apply,
       -elim_inl]
     -- The place at the index `inl i` is `O.chosenPlace i` by definition.
     rfl
@@ -411,7 +411,7 @@ lemma DividedLattice.exists_reducedInverse_eq (C G : Matrix n n (Ô E))
       ite_mem]
   -- At a chosen place `e` is `1` and its conjugate is `0`.
   have h_star : star e w = 0 := by
-    simpa [e, idem_apply, hw] using congrArg (fun x : 𝔸f E ↦ x w) h_disj
+    simpa [e, hw] using congrArg (fun x : 𝔸f E ↦ x w) h_disj
   change (O.genIdele * γ⁻¹.1.1 a b) w = (G a b).1 w
   rw [h_entry]
   split_ifs <;> simp [h_star, e, hw, -finAdele_star_apply]
@@ -770,7 +770,7 @@ lemma exists_mul_glueMatrix_eq (V : DividedSplitting N m a O z) {B D : Matrix N 
     rw [← Matrix.mul_smul]
     congr 1
     ext i j
-    simp [inclMatrix, diagonal_apply, Matrix.one_apply, eq_comm]
+    simp [inclMatrix, diagonal_apply, Matrix.one_apply]
   rw [glueMatrix, fromBlocks_multiply, ← fromBlocks_one, fromBlocks_smul, fromBlocks_inj]
   refine ⟨by simp [hBD], ?_, by simp, ?_⟩
   · rw [Matrix.mul_assoc _ _ᵀ, inclMatrix_transpose_mul]

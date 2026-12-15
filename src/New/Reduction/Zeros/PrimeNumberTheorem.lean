@@ -80,7 +80,7 @@ lemma intervalIntegrable_countError_div_sq {y z : ℝ} (hy : 1 ≤ y) (hyz : y �
 lemma primeRemainder_eq_integral_countError_sub {y : ℝ} (hy : 1 ≤ y) :
     primeRemainder d q y = (∫ t in 1..y, countError d q t / t ^ 2) - re (logDerivMean d q 1) := by
   have h_sq_ne (t : ℝ) (ht : t ∈ Set.Icc 1 y) : t ^ 2 ≠ 0 := by positivity [ht.1]
-  have h_zero : lambdaKResidueClass d q 0 = 0 := by simp [lambdaKResidueClass, residueClass]
+  have h_zero : lambdaKResidueClass d q 0 = 0 := by simp [lambdaKResidueClass]
   have h_abel : ∑ n ∈ Icc 0 ⌊y⌋₊, lambdaKResidueClass d q n / n =
       (∑ n ∈ Icc 0 ⌊y⌋₊, lambdaKResidueClass d q n) / y +
         ∫ t in Set.Ioc 1 y, (∑ n ∈ Icc 0 ⌊t⌋₊, lambdaKResidueClass d q n) / t ^ 2 := by

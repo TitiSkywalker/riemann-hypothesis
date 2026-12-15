@@ -116,7 +116,7 @@ lemma New.Patching.compactMean_apply_inv_partialHecke_one_succ
     simpa [ρ', c₀] using partialHecke_dual hϖ hx i h_sum
   have dual₁ (i : ℕ) {j : ℕ} (h_sum : 1 + (i + j) = N) :
       partialHecke ρ' 1 j x = ρ.ρ (diagGL c₁) (partialHecke ρ.ρ 1 i x) := by
-    simpa [ρ', c₁, Nat.lt_one_iff, Fin.val_eq_zero_iff] using partialHecke_dual hϖ hx i h_sum
+    simpa [ρ', Nat.lt_one_iff, Fin.val_eq_zero_iff] using partialHecke_dual hϖ hx i h_sum
   -- the map `φ` is admissible because `diagGL c₁` conjugates `invTransposeGL k⁻¹` into
   -- `proIwahori`
   let φ : End ℂ ρ := compactMean ρ.ρ proIwahori * ρ.ρ (diagGL c₁⁻¹)

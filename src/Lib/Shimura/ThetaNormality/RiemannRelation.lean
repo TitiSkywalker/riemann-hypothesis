@@ -144,7 +144,7 @@ lemma thetaShift_thetaProduct {p : K → 𝓞 E × 𝓞 E} (hp : IsRiemannTuple 
       (fun c : 𝓞 E ↦ x.automorphyForm u (x.intAction c z)) hp_norm
   have h_orth : ∑ k, x.automorphyForm u (x.intAction (star (p k).1) (x.intAction (p k).2 w)) =
     0 := by
-    simpa [map_sum, mul_sum, adjoint] using congrArg
+    simpa [map_sum, adjoint] using congrArg
       (fun c : 𝓞 E ↦ x.automorphyForm u (x.intAction c w)) hp_orth
   have h_chi : x.automorphyForm.riemannForm
     (x.intAction (D.rescaledBeta * ∑ k, star (p k).1 * (p k).1) u) u =
@@ -167,7 +167,7 @@ lemma thetaShift_thetaProduct {p : K → 𝓞 E × 𝓞 E} (hp : IsRiemannTuple 
   have h_phase : ∏ k, x.automorphyForm.riemannPhase (x.intAction (p k).1 y) (x.torsionLift (μ k)) =
       x.automorphyForm.riemannPhase y (x.torsionLift t) := by
     simp [← ofReal_inj, sub_eq_iff_eq_add', map_sub, riemannForm_def,
-      torsionLift, periodPoint, adjoint, div_eq_inv_mul] at hm ⊢
+      torsionLift, adjoint, div_eq_inv_mul] at hm ⊢
     simp only [← mul_sum] at hm
     simp only [← exp_sum, ← mul_sum, hm, h_int]
   -- The twisted translation of the product is the product of the twisted translations: their
@@ -175,7 +175,7 @@ lemma thetaShift_thetaProduct {p : K → 𝓞 E × 𝓞 E} (hp : IsRiemannTuple 
   have h_translate : (D.paddedNorm • x.automorphyForm).thetaShift u (x.thetaProduct p μ w) z =
       ∏ k, x.automorphyForm.thetaShift (x.intAction (p k).1 u) (x.thetaCoord (μ k))
         (x.intAction (p k).1 z + x.intAction (p k).2 w) := by
-    simp [mul_left_comm, adjoint, div_eq_inv_mul, thetaShift_apply, exp_add,
+    simp [adjoint, div_eq_inv_mul, thetaShift_apply, exp_add,
       exp_neg, thetaProduct]
     simp only [prod_mul_distrib, prod_inv_distrib, ← exp_sum, ← mul_sum, h_orth, h_norm, exp_zero,
       inv_one, one_mul, mul_left_comm (2⁻¹ : ℂ), add_right_comm]
@@ -209,7 +209,7 @@ lemma thetaShift_periodPoint_thetaProduct {y : D.Index → E}
       (((p k).1 • ⟨frameTorsionClass g y, hy⟩ : D.dualTorsion) : AdelicTorsion E D.Index) :=
         map_smul ..
   rw [h_act]
-  simpa [intAction, smul_comm (cmEmbedding (p k).1.val), add_comm, periodPoint, bicharacter] using
+  simpa [intAction, smul_comm (cmEmbedding (p k).1.val), add_comm, bicharacter] using
     x.thetaShift_thetaCoord h_class (μ k)
 
 /-- Riemann's theta relation in one variable. Here x is a theta torus on V for the PEL datum `D`.
@@ -417,7 +417,7 @@ private lemma mul_sizeAt_le_inf_mul_thetaNorm_pow [Fintype D.dualTorsion] {s o u
   have h_const :
       v ((Fintype.card D.dualTorsion : ℂ) * x.thetaProduct oneZero (const κ o) 0 0) = top ^
         D.paddedNorm := by
-    simp [thetaProduct, oneZero, κ, hv, hr_eq, top]
+    simp [thetaProduct, κ, hv, hr_eq, top]
   have h_e_pos : 0 < v (exp (x.automorphyForm z z / 2)) := by simp [Valuation.pos_iff, exp_ne_zero]
   have h_top_pos : 0 < top := by simpa [top, Valuation.pos_iff] using h_top
   refine le_of_mul_le_mul_left ?_ (mul_pos (pow_pos h_top_pos (k + 2))

@@ -63,7 +63,7 @@ lemma exists_section_mem {k : Type*} {X : Scheme} [Field k] [IsAlgClosed k]
   have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace s
   obtain ⟨x, hxS, hx : IsClosed {x}⟩ := nonempty_inter_closedPoints hS_ne hS
   exact ⟨pointOfClosedPoint s x hx, pointOfClosedPoint_comp s x hx,
-    by simpa [pointOfClosedPoint] using hxS⟩
+    by simpa using hxS⟩
 
 /-- Let `X` be a scheme over `Spec k`, locally of finite type, with `k` an algebraically closed
 field. A nonempty locally closed subset `S` of `X` contains the image of a `k`-point, that is, of a
@@ -130,7 +130,7 @@ lemma AddObj.property_of_isOpenImmersion {k : Type} {X : Scheme} [Field k] [IsAl
     obtain ⟨z, hz⟩ : ∃ z : Pt, z.left c ∈ (U : Set X)ᶜ :=
       exists_point_mem (Over.mk s) U.isOpen.isClosed_compl.isLocallyClosed ⟨x, hx⟩
     refine hz (TopologicalSpace.Opens.mem_iSup.2 ⟨z - y, a, ?_⟩)
-    have h_yz : y ≫ translation (z - y) = z := by simp [Pt, comp_add]
+    have h_yz : y ≫ translation (z - y) = z := by simp [comp_add]
     show (translation (z - y)).left (i a) = z.left c
     rw [ha, ← Hom.comp_apply, ← comp_left, h_yz]
   refine IsZariskiLocalAtSource.of_openCover (.mkOfCovers _ _ t h_cover) fun z ↦ ?_

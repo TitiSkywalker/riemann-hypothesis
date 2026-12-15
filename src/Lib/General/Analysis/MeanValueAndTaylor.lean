@@ -59,7 +59,7 @@ theorem New.integral_comp_toCircle_eq_apply_zero {f : ℂ → ℂ}
   -- Mathlib's mean value property, with the period of the angle rescaled from `2π` to `1`.
   calc ∫ θ : UnitAddCircle, f θ.toCircle
       = ∫ t in (0 : ℝ)..1, f (Circle.exp (2 * π * t)) := by
-        simp [← AddCircle.intervalIntegral_preimage 1 0, toCircle, -Circle.coe_exp]
+        simp [← AddCircle.intervalIntegral_preimage 1 0, toCircle]
     _ = circleAverage f 0 1 := by
         rw [intervalIntegral.integral_comp_mul_left (fun t : ℝ ↦ f (Circle.exp t)) (by positivity)]
         simp [circleAverage, circleMap]

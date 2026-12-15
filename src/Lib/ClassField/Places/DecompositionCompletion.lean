@@ -812,8 +812,7 @@ lemma decompGroup_le (h : IsPlaceOver A v) {φ : Γ} (hφ : IsFrob A v.q φ) {U 
   have h_closed : IsClosed {g : decompGroup Γ A | (g : Γ) ∈ U} :=
     (U.isClosed_of_isOpen hU).preimage_val
   have h_mem (p : ℕ × inertiaGroup (decompGroup Γ A) A) :
-      ((φ' ^ p.fst * p.snd : decompGroup Γ A) : Γ) ∈ U := by
-    simpa using U.mul_mem (U.pow_mem hφU p.fst) (hI p.snd.property)
+      ((φ' ^ p.fst * p.snd : decompGroup Γ A) : Γ) ∈ U := U.mul_mem (U.pow_mem hφU p.fst) (hI p.snd.property)
   intro g hg
   exact isClosed_property h_dense h_closed h_mem ⟨g, hg⟩
 

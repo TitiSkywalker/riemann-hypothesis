@@ -264,7 +264,7 @@ theorem oscRowsUnit_commutator (a b c d : R) :
     module
   rw [h_central, T.sum_glOp_commutator, h_unit, h_unit]
   by_cases hbc : b = c <;> by_cases had : a = d <;>
-    simp [rowSum, hbc, had, h_sign, h_sign_self, smul_sub, eq_comm, mul_comm (sign d b)]
+    simp [rowSum, hbc, had, h_sign, h_sign_self, eq_comm, mul_comm (sign d b)]
 
 /-- The commutation rule `[x E a b, y E c d] = x y (δ_bc E a d - δ_ad E c b)` for multiples of two
 matrix units in `Matrix R R ℂ`. -/
@@ -564,7 +564,7 @@ instance {j : ℤ} : Module.Finite ℂ (polyDegreeLE (ι := ι) j) :=
 /-- Multiplication by a variable raises the bound on the degree by one. -/
 theorem X_mul_mem_polyDegreeLE {c : ι} {k m : ℤ} {Q : MvPolynomial ι ℂ} (hQ : Q ∈ polyDegreeLE k)
     (h_le : k + 1 ≤ m) : X c * Q ∈ polyDegreeLE m := by
-  simp_all [polyDegreeLE, mem_restrictSupport_iff, Set.subset_def]
+  simp_all [polyDegreeLE, mem_restrictSupport_iff]
   grind [Finsupp.degree_single]
 
 /-- A partial derivative lowers the bound on the degree by one. -/
@@ -624,7 +624,7 @@ theorem fockLaplacian_eq_zero {a : R} {G : Submodule ℂ (MvPolynomial ι ℂ)} 
   -- The sum lies in `G`, since `Q ∈ G` by its degree and `E b a Q = σ • ∑ c, A c`.
   have hA_sum : ∑ c, A c ∈ G := by
     rw [← smul_mem_iff G (s := (T.globalSign : ℂ)) (by simp)]
-    simpa [A, oscRows_E, oscRowsUnit, Ne.symm hab, ne_of_apply_ne ε hab.symm,
+    simpa [oscRows_E, oscRowsUnit, Ne.symm hab, ne_of_apply_ne ε hab.symm,
       -FockDualPair.indexSign]
       using hG (ih (j - 2) (by lia) hQ_deg)
   have h_term (c : C) :
@@ -666,7 +666,7 @@ theorem isLaplaceHarmonic_of_isKHighest {ν : R → ℤ} {l : HCParam ε} {P : M
           if b = x then T.fockLaplacian a z P else 0 := by
     simp +contextual [oscRows_E, oscRowsUnit, fockLaplacian, pairSign, h, glOp, raiseOp_comm,
       lowerOp_comm, lowerOp_raiseOp, -zsmul_eq_mul, apply_ite (raiseOp ..),
-      apply_ite (lowerOp ..), sum_comm (t := univ), ite_and, sum_add_distrib, DFunLike.ite_apply]
+      apply_ite (lowerOp ..), ite_and, sum_add_distrib, DFunLike.ite_apply]
     abel
   -- Induction on `l b - l a`.
   suffices h_all : ∀ p : R × R, ε p.1 ≠ ε p.2 → T.fockLaplacian p.1 p.2 P = 0 from
@@ -684,7 +684,7 @@ theorem isLaplaceHarmonic_of_isKHighest {ν : R → ℤ} {l : HCParam ε} {P : M
     simp only [map_smul, Pi.add_apply, Pi.sub_apply, single_apply, eq_comm (a := b)]
     split_ifs <;> simp_all [add_smul, sub_smul]
   · rw [h_comm x z a b hxz, h_raise x z hxz h_lt]
-    grind
+    aesop
 
 /-- Let `ε a = ε b`. If the compact matrix unit `E b a` of the row action maps `N` into `G`, then
 `E a b` maps `perpInDegree j G` (the orthogonal complement of `G` in degree at most `j`) into

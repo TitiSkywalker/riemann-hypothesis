@@ -108,7 +108,7 @@ omit [WeilData E] [Fintype n'] [DecidableEq n'] [Fact N.Prime] [Fintype m] [Deci
 /-- The entries of `poleRow m y` vanish at the places whose conjugate is outside `P`. -/
 lemma Seesaw.poleRow_apply_eq_zero (y : n' → P → ZMod N) (k : (m ⊕ Unit) × n') (w : FinPlace E)
     (hw_star : star w ∉ P) : poleRow m y k w = 0 := by
-  simp [poleRow, apply_ite, ite_apply, hw_star]
+  simp [apply_ite, ite_apply, hw_star]
 
 open scoped Classical in
 variable (n n' P N m) in
@@ -225,7 +225,7 @@ lemma exists_embedGL_scalar_eq_scalarFin [h : IsSplitLevel P N] {ν : unitary (�
       (Subtype.ext h_inv)
   refine ⟨x, fun v hv ↦ ?_, eq_of_supportedOn (embedGL_mem_supportedOn _) ?_ ?_⟩
   · -- `P` contains no pair of conjugate places, so `v` is neither `w` nor its conjugate.
-    have h_one : ν.1 v = 1 := h_supp v (by grind) (by grind [star_notMem])
+    have h_one : ν.1 v = 1 := h_supp v (by aesop) (by grind [star_notMem])
     have h_residue : residueAt v (x : O (F := LocProd P)) = 1 :=
       (congrArg (IsLocalRing.residue (LocInt v.1)) (Subtype.ext h_one)).trans (map_one _)
     exact (residueEquiv v).map_eq_one_iff.2 h_residue
@@ -495,7 +495,7 @@ lemma sum_translate_eq_gluedDatum [hP : IsSplitLevel P N] (hS : IsSplitLevel S N
     generalize hc : hP.reduction _ = c
     have h_prod : ∑ i, j * (T (i, .inr ()) - residueOverN (b i)) *
         (j * (R (.inr (), i) - star (residueOverN (b i)))) ∈ Ô E :=
-      sum_mem fun i _ ↦ ((hb i).2 (by grind)).elim mul_mem
+      sum_mem fun i _ ↦ ((hb i).2 (by aesop)).elim mul_mem
     have h_red : j * (∑ i, R (.inr (), i) * T (i, .inr ()) - residueOverN c) ∈ Ô E := by
       refine (reduction_eq_iff_idem_mul_mem ?_).1 hc
       simp [-map_mul, mul_sum]
@@ -553,7 +553,7 @@ lemma doubleLiftGluing_eq_sum_schrodingerOpAt [hP : IsSplitLevel P N] (hS : IsSp
     _ = applyModel (∑ y, F y ⊗ₜ G y) := by
       -- A translated indicator gives a translate of the projection on vacua, and this projection
       -- is the same for `P` and `S`.
-      simp [applyModel, F, G, doubleLiftGluing, poleColumn, poleRow, hP.idem_add_star_eq hS, h_supp,
+      simp [applyModel, F, G, doubleLiftGluing, poleColumn, hP.idem_add_star_eq hS, h_supp,
         hS.star_residueOverN_mul_self, mul_comm (residueOverN _), projOn, finHeisenbergOp, semichar,
         idem_conjClosure_eq_add_star, schrodingerOp_schrodingerAct_boxIndicator,
         isConjDisjoint (N := N), Pi.smul_def, apply_ite, dotProduct]
@@ -831,7 +831,7 @@ lemma isLiftWeight_columnCount (j : ℕ) : IsLiftWeight (D.X j) (D.X (j + 1)) D.
   have h_rank : Fintype.card (D.X j) < Fintype.card (D.X (j + 1)) := by grind [card_X, n_succ]
   refine ⟨fun τ ↦ ⟨h_rank.le, fun u hu ↦ D.columnCount_eq_zero_of_mem_Ioo j τ ?_⟩, h_rank,
     funext fun τ ↦ ?_⟩
-  · simpa only [rankAt, card_X] using hu
+  · simpa only [card_X] using hu
   · rw [lastEntry_eq, card_X, card_X, Int.natCast_ediv, Nat.cast_ofNat]
 
 /-- The hermitian space Hom(X_j, X_{j+1}) of the standard definite spaces on the index sets X_j

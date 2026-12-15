@@ -116,7 +116,7 @@ lemma isSemisimple_of_moebius_ne_zero (h_mu_ne : moebius (simClassOf g) ≠ 0) :
   · -- The sum over `U ≤ X` is that of `sum_moebius_simClassOf_endOnSub` for `endOnSub X`, which is
     -- `0` for `X ≠ ⊥`; `sum_comap` matches the stable subspaces of `X` with the stable `U ≤ X`.
     have h_subtype : ∀ v : (X : Submodule k V),
-        (X : Submodule k V).subtype (endOnSub X v) = g ((X : Submodule k V).subtype v) := by aesop
+        (X : Submodule k V).subtype (endOnSub X v) = g ((X : Submodule k V).subtype v) := by tauto
     have h_reindex (F : StableSubspace (endOnSub X) → ℂ) :
         ∑ W, F W = ∑ U : StableSubspace g, if (U : Submodule k V) ≤ X then
           F (comap (X : Submodule k V).subtype h_subtype U) else 0 := by
@@ -187,8 +187,7 @@ lemma blockAverage_mulMoebius (a b : SimClass k) :
     (.ofInjectiveEndo (.prod (fst k (Fin b.out.fst → k) (Fin a.out.fst → k))
       (snd k (Fin b.out.fst → k) (Fin a.out.fst → k) ∘ₗ projection _ _ hC)) ?_) ?_)
   · -- the map is injective
-    simp_all [injective_iff_map_eq_zero, Prod.ext_iff, mem_prod, DFunLike.ext_iff,
-      projection_apply_of_mem_left]
+    simp_all [injective_iff_map_eq_zero, Prod.ext_iff, mem_prod, projection_apply_of_mem_left]
   · -- and it conjugates the block triangular map to `b ⊕ a`; `↓`: membership in `⊥.prod ⊤` has
     -- to be split before the other lemmas act
     simp_all [Prod.ext_iff, ↓mem_prod, DFunLike.ext_iff, projection_apply_of_mem_left]

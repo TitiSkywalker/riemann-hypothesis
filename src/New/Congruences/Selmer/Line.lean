@@ -420,7 +420,7 @@ theorem exists_boundsSelmer_ellVal_eval_le {O : CoeffRing ℓ} (T : SelmerDatum 
       BoundsSelmer ℓ M (fun v : J ↦ (d v).1.character) T.ρ (unionWithConj T.places J)
         T.classRelations P ∧
       MvPolynomial.eval x₀ (P.map O.toIntQpBar) ∣ p₀.eval y * p₁.eval y := by
-    simpa only [CoeffRing.toIntQpBar_comp_inclusion, hy', ← hp₀, ← hp₁] using h_bound_dvd O'.val
+    simpa only [CoeffRing.toIntQpBar_comp_inclusion, hy', ← hp₁] using h_bound_dvd O'.val
       (inclusion hO).toRingHom O'.toIntQpBar y' O'.dvd_of_toIntQpBar_dvd (by rwa [hy'])
   refine ⟨P, x₀, fun v ↦ hy.trans (dvd_iff_ellVal_le.1 (dvd_mul_left y _)), ?_, hP⟩
   calc
@@ -449,7 +449,7 @@ lemma twistedLengthLe_pointChar {O : CoeffRing ℓ} (T : SelmerDatum ℓ S₀ g�
   filter_upwards [eventually_ge_atTop O, CoeffRing.eventually_exists_toIntQpBar_eq ζ]
     with O' hO ⟨ζ', hζ'⟩
   obtain rfl : (fun v ↦ O'.toIntQpBar (ζ' v)) = ζ := funext hζ'
-  have hζ'_pow (v : σ) : ζ' v ^ q = 1 := Subtype.ext (by simpa using hζ v)
+  have hζ'_pow (v : σ) : ζ' v ^ q = 1 := Subtype.ext (hζ v)
   let value : O'.val := P.eval₂ (inclusion hO).toRingHom fun v ↦ ζ' v - 1
   have h_val : O'.normLength (addVal O'.val value) =
       ellVal (MvPolynomial.eval (fun v ↦ O'.toIntQpBar (ζ' v) - 1) (P.map O.toIntQpBar)).val := by
@@ -610,7 +610,7 @@ lemma nonempty_twistPolynomials_of_isTiedPrimes (T : ∀ i : ι, SelmerDatum ℓ
   exact ⟨{
     auxPrimes := J
     auxiliary := h_primes.auxiliary
-    two_mul_card_le := by simpa using h_card hc
+    two_mul_card_le := h_card hc
     primeChar := lam
     isFromU1_primeChar v := (h_primes.isAuxPrimeDataAt v v.2).toIsFromU1
     exists_eq_ofAdd_one := h_inertia

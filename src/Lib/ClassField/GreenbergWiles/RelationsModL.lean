@@ -282,7 +282,7 @@ lemma card_torsionBy_cocycles_le [Finite M] {P P' : Set (FinPlace K)} (hP : P �
     exact ⟨⟨⟨h_cont.subtype_mk _, fun g h ↦ Subtype.ext (h_mul g h)⟩,
       fun g hg ↦ Subtype.ext (h_unram g hg)⟩, h_loc, fun g hg ↦ Subtype.ext (h_conj g hg)⟩
   exact Nat.card_le_card_of_injective (fun z ↦ ⟨lift z, lift_mem z⟩) fun z w h ↦ by
-    simpa only [lift, Subtype.ext_iff, funext_iff] using h
+    simpa only [Subtype.ext_iff, funext_iff] using h
 
 section Procyclic
 

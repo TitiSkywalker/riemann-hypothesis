@@ -440,7 +440,7 @@ lemma exists_torusModel
             x.baseHom D.β • Q (Pi.single k 1)) =
           ∑ k, G (w k) (ξ (Q (Pi.single k 1)) • Q Y) :=
       Finset.sum_congr rfl fun k _ ↦ congrArg (G (w k)) (by simpa using hξ (Q (Pi.single k 1)))
-    simpa [η, hGY, ← hQ, smul_comm (w _), ← map_sum, ← smul_sum, smul_smul (ξ _),
+    simpa [hGY, ← hQ, smul_comm (w _), ← map_sum, ← smul_sum, smul_smul (ξ _),
       ← dotProduct.eq_1, ← pi_eq_sum_univ', ← sum_smul] using h_sum
   have h_smul (c : 𝓞 E) (w : RealVectors E D.Index) :
       u.expMap (Q (cmEmbedding c.val • w)) = c • u.expMap (Q w) := by simp [hQ, hG]

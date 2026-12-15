@@ -242,7 +242,7 @@ lemma isUniformiser_iff_irreducible [IsDiscreteValuationRing (valRingBelow k A)]
   -- `A ∩ k` is `(π)` when `v a < 1 ↔ v a ≤ v π` for all `a` with `v a ≤ 1`.
   -- `↓`: the plain `mem_maximalIdeal_iff` is too late, simp first turns membership into `¬IsUnit`
   simp [irreducible_iff_uniformizer, Ideal.ext_iff, ↓mem_maximalIdeal_iff, mem_span_singleton,
-    dvd_iff_valuationVia_le, ← comap_apply, IsUniformiser]
+    dvd_iff_valuationVia_le, ← comap_apply]
   set v : Valuation k A.ValueGroup := A.valuation.comap (algebraMap k Ω)
   show (∀ x : k, v x < 1 ↔ v x ≤ v π) ↔ v π ≤ 1 ∧ ∀ a : k, v a ≤ 1 → (v a < 1 ↔ v a ≤ v π)
   refine ⟨fun h_unif ↦ ⟨((h_unif π).mpr le_rfl).le, fun a _ ↦ h_unif a⟩,
@@ -483,7 +483,7 @@ private lemma index_le_of_isFrob_pow_mem {V : OpenSubgroup Γ} {σ : Γ}
     have h_coset : ((σ ^ (m % f) : Γ) : Γ ⧸ (V : Subgroup Γ)) =
         ((σ ^ m * (g : Γ) : Γ) : Γ ⧸ (V : Subgroup Γ)) := by
       simp [mod_def, h_ine g.property, h_pow, pow_sub, mul_div_le, pow_mul, pow_mem]
-    simpa using h_coset
+    exact h_coset
   simpa [Subgroup.index] using card_le_card_of_surjective
     (fun i : Fin f ↦ ((σ ^ i.val : Γ) : Γ ⧸ (V : Subgroup Γ))) (Quotient.ind h_cover)
 

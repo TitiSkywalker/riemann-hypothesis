@@ -255,7 +255,7 @@ lemma realVec_realMatrix_mulVec (y : InfinitePlace E × p → ℂ) :
     realVec (realMatrix A *ᵥ y) = A *ᵥ realVec y := by
   ext i
   · simp [realVec, realMatrix, mulVec_eq_sum, mul_assoc, fst_sum, blockDiagonal, sum_prod_type]
-  · simp [realVec, realMatrix, mulVec_eq_sum, snd_sum, blockDiagonal, sum_prod_type]
+  · simp [realVec, realMatrix, mulVec_eq_sum, snd_sum, blockDiagonal]
 
 omit [WeilData E] [DecidableEq n] [Fintype p] in
 /-- If `A` has orthonormal columns at the infinite places (and integral finite entries), then
@@ -321,7 +321,7 @@ lemma integral_beta_mul_realVac {ι : Type*} [Fintype ι] [DecidableEq ι] (x c 
       (realHeisenberg 1).β y b * (realVac c * realVac b) = realVac c * realVac y *
         exp (-(2⁻¹ * (star b ⬝ᵥ b + star y ⬝ᵥ b - (star b ⬝ᵥ y + star y ⬝ᵥ y)))) := by
     have h_β : (realHeisenberg 1).β y b = exp ((star b ⬝ᵥ y - star y ⬝ᵥ b) / 2) := by
-      simp [realHeisenberg, signMatrix]
+      simp [realHeisenberg]
     simp only [h_β, realVac, ← exp_add]
     congr 1
     ring
@@ -377,7 +377,7 @@ lemma IsAdapted.omega_projReal_of_isMixedLaw (hT : D.IsMixedLaw T) {g : G E s}
   -- The character of the law at real vectors is the real bicharacter.
   have h_char (y b : InfinitePlace E × p → ℂ) :
       (adelicHeisenberg E 1).β (realVec y) (realVec b) = (realHeisenberg 1).β y b := by
-    simpa [realHeisenberg, signMatrix, adelicHeisenberg] using
+    simpa [realHeisenberg, signMatrix] using
       (adelicSum E (n := p) 1).beta_equiv (y, 0) (b, 0)
   let N (x : InfinitePlace E × p → ℂ) : 𝒮 V →L[ℂ] 𝒮 V₀ := T (t.val⁻¹ᴴ *ᵥ realVec x) ∘L V.ω g
   -- The law of T in the coordinates (c, b, w).

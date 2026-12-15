@@ -126,7 +126,7 @@ lemma pderiv_copySubst (a : K → R) (F : MvPowerSeries X R) (x : X) (k : K) :
   classical
   have h_form (y : X) : pderiv (x, k) (∑ k' : K, a k' • MvPowerSeries.X (y, k')) =
       if y = x then a k • (1 : MvPowerSeries (X × K) R) else 0 := by
-    simp [pderiv_X, Pi.single_apply, Prod.ext_iff, ite_and]
+    simp [pderiv_X, Pi.single_apply, ite_and]
   -- `-map_sum`: the derivative of each linear form is rewritten as a whole by `h_form`
   simp [copySubst_apply, pderiv_subst (hasSubst_sum_smul_X a), h_form, -map_sum]
 
@@ -143,7 +143,7 @@ lemma killCompl_copySubst (a : K → R) (F : MvPowerSeries X R) (k : K) :
       (∑ k' : K, a k' • MvPowerSeries.X (x, k')) = a k • MvPowerSeries.X (R := R) x := by
     rw [map_sum, sum_eq_single_of_mem k (mem_univ k), map_smul]
     · exact congrArg (a k • ·) (killCompl_X x)
-    exact fun k' _ hk' ↦ by simp [killCompl_X_eq_zero, Prod.ext_iff, hk'.symm]
+    exact fun k' _ hk' ↦ by simp [killCompl_X_eq_zero, hk'.symm]
   ext d
   -- Both coefficients are sums over the monomials of `F`; compare them term by term.
   rw [coeff_killCompl, copySubst_apply, coeff_subst (hasSubst_sum_smul_X a), rescale_eq_subst,
@@ -194,16 +194,16 @@ lemma prod_factorial_mul_coeff_copySubst (a : K → R) (F : MvPowerSeries X R) (
   set δ : X →₀ ℕ := γ.mapDomain Prod.fst with hδ
   let M : Matrix X (X × K) R := fun x y ↦ if y.1 = x then a y.2 else 0
   have h_subst : copySubst a F = F.subst fun x : X ↦ linearSeries (M x) := by
-    simp [copySubst, linearSeries, M, Fintype.sum_prod_type, ite_smul]
+    simp [copySubst, linearSeries, M, Fintype.sum_prod_type]
   have h_monomial : linSubst M (.monomial γ 1) = .monomial δ (∏ y : X × K, a y.2 ^ γ y) := by
-    simp [linSubst, M, MvPolynomial.monomial_eq, Finsupp.prod_fintype, ite_smul, hδ,
+    simp [linSubst, M, MvPolynomial.monomial_eq, ite_smul, hδ,
       mapDomain_fst_apply, MvPolynomial.smul_eq_C_mul, mul_pow, prod_mul_distrib,
       Fintype.prod_prod_type, prod_pow_eq_pow_sum]
   calc _ = jet R (.monomial γ 1) (copySubst a F) := by simp [jet_monomial, Finsupp.prod_fintype]
     _ = jet R (.monomial δ (∏ y : X × K, a y.2 ^ γ y)) F := by
       rw [h_subst, jet_subst_linearSeries, h_monomial]
     _ = (∏ y : X × K, a y.2 ^ γ y) * (∏ x : X, ((δ x)! : R)) * coeff δ F := by
-      simp [jet_monomial, Finsupp.prod_fintype, mul_assoc]
+      simp [jet_monomial, Finsupp.prod_fintype]
 
 /-- Over a domain of characteristic zero, the coefficient of `z ^ γ` in `F (∑ a_k z_k)` is `a ^ γ`
 times a product of multinomial coefficients times the coefficient of `F` whose exponent adds up the
@@ -273,7 +273,7 @@ lemma isLowestTerm_thetaProd (C : CMLattice d) (μ : J → X → ℂ_[p]) (m : J
   intro β hβ
   obtain rfl : β = 0 := by
     simpa [← Finsupp.degree_eq_weight_one, Finsupp.degree_eq_zero_iff] using hβ
-  simpa using constantCoeff_thetaProd
+  exact constantCoeff_thetaProd
 
 /-- If `val_n(ν) ≤ r` and `r ≤ r'`, then `val_n(ν) ≤ r'`, where `val_n(ν)` is the least valuation
 of a coefficient of degree `ν` in a product `∏ (H_c Θ)(z_c)` over `n` copies of the variables. -/
@@ -412,7 +412,7 @@ lemma prod_rescale_theta_mem [PrimeSevenModEight d] (C : CMLattice d) {n : ℕ} 
         ← rescale_subst (show PowerSeries.constantCoeff (-g) = 0 by simp [hg])]
     _ = expSubst (∑ c, -g.rescale (η (δ c))) := (expSubst_sum fun c ↦ by simpa using hg).symm
     _ = expSubst (∑ c, (η (δ c) ^ 2 • g - g.rescale (η (δ c)))) := by
-      simp [sum_sub_distrib, ← sum_smul, h_sum]
+      simp [← sum_smul, h_sum]
     _ = ∏ c, expSubst (η (δ c) ^ 2 • g - g.rescale (η (δ c))) := expSubst_sum fun c ↦ by simp [hg]
   simp only [← hη, h_prod]
   exact prod_mem fun c _ ↦ C.expSubst_sub_rescale_mem (h_pair (δ c))
@@ -495,7 +495,7 @@ lemma exists_scaledThetaProd_mem_mul_eq_one (C : CMLattice d) (μ : J → X → 
   let δ : Fin 6 → ℤ_[p] := ![1, a 0, a 1, a 2, a 3, 0]
   have hδ : ∑ c : Fin 6, δ c ^ 2 = 0 := by
     rw [Fin.sum_univ_four] at ha
-    simp only [δ, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ]
+    simp only [δ, Fin.sum_univ_succ, Matrix.cons_val_zero, Matrix.cons_val_succ]
     linear_combination ha
   exact ⟨δ, rfl, C.scaledThetaProd_mem μ m hδ, C.exists_scaledThetaProd_mul_eq_one μ m hδ,
     C.constantCoeff_scaledThetaProd μ m δ⟩
@@ -568,7 +568,7 @@ lemma leastValLE_zero_of_span [DecidableEq X] (C : CMLattice d) {μ : J → X �
       simp [G, hy_const, coeff_monomial, eq_comm]
     · obtain ⟨x', rfl⟩ : ∃ x', β = .single x' 1 := (Finsupp.sum_eq_one_iff β).1 h_one
       -- by `ha`, the linear term of `G x` is `s z_x`
-      simp [G, coeff_subst_linearSeries, hy_linear, coeff_monomial, Finsupp.single_apply, ha,
+      simp [G, hy_linear, coeff_monomial, Finsupp.single_apply, ha,
         Finsupp.single_left_inj, eq_comm, apply_ite factorial]
   have h_low : IsLowestTerm (fun _ ↦ 1) ((∏ x, G x ^ ν x) * C.thetaProd μ m) ν (∏ x, s ^ ν x) := by
     simpa using (IsLowestTerm.prod (s := univ) fun x _ ↦ (hG_low x).pow (ν x)).mul

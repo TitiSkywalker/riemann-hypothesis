@@ -512,8 +512,7 @@ lemma IsWeakChainDatum.exists_heckePolyOp_lift (H : IsWeakChainDatum ϑ Ψ)
   -- The ranks are even, so both characters are the base change of the character of the lift.
   have h_frob (i : ℕ) : (rankTwist (D.chainChar ϑ (e + 1)) (D.X i)).frobValue (D.X i) l =
       z ^ D.n i * χ := by
-    simp [hq, AutChar.frobValue, ↓spaceChar_rankTwist, ↓card_X, χ, HeckeChar.atUniformizer,
-      mul_comm]
+    simp [hq, AutChar.frobValue, ↓spaceChar_rankTwist, ↓card_X, χ, mul_comm]
   have hχ : (χ : ℂ) ≠ 0 := by simp [χ, HeckeChar.atUniformizer]
   have h_scale : (l.q : ℂ) ^ (D.t + 1) * (z ^ D.n e * χ) / (z ^ D.n (e + 1) * χ) =
       z ^ (D.t + 1) := by
@@ -918,7 +917,7 @@ lemma IsWeakChainDatum.exists_lift_eq_chain_scaledHeckeOperator (H : IsWeakChain
     obtain ⟨hp_M, hp_N, -⟩ := hΛ.not_dvd_M_mul_N
     have h_standard : (D.translateDatum x j).val ∈ standardData (D.homX j) 1 :=
       H.translateDatum_mem_standardData hQ hp_N hx j (.inr hp_M)
-    simpa using hΛ.ω_ofSplitPlaces_mem_raises ϑ h_standard (by simpa using hg)
+    simpa using hΛ.ω_ofSplitPlaces_mem_raises ϑ h_standard (hg)
   | cons l L ih =>
     obtain ⟨hl, hL⟩ : l ∉ L ∧ L.Nodup := List.nodup_cons.1 hL
     choose t t_comm t_lift t_raises using ih hL

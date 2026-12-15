@@ -1,10 +1,10 @@
-# Stage 2 — dead_theorems
+# Stage 3 — speedup_trials
 
-This branch is stage 2 of Treant's performance run on this project: deletes theorems and definitions nothing kept reaches. It is built on `01-dead_commands`; the whole run is [the default branch's README](https://github.com/TitiSkywalker/riemann-hypothesis/blob/main/README.md).
+This branch is stage 3 of Treant's performance run on this project: drops `simp` arguments that do not change the goal, `simpa` → term, `nlinarith` → `linarith`, kept only if the file gets measurably cheaper. It is built on `02-dead_theorems`; the whole run is [the default branch's README](https://github.com/TitiSkywalker/riemann-hypothesis/blob/main/README.md).
 
 ## What changed
 
-356 declarations in 155 files.
+1,403 edits in 542 files.
 
 ## Effect
 
@@ -12,10 +12,10 @@ Whole tree, one thread per module, `perf stat -e instructions:u`.
 
 | tree | instructions | vs previous stage | cumulative |
 |---|---|---|---|
-| `01-dead_commands` | 84.56T | — | — |
-| stage 2 (`treant/02-dead_theorems`) | 84.01T | **−0.65%** | **−0.66%** |
+| `02-dead_theorems` | 84.01T | — | — |
+| stage 3 (`treant/03-speedup_trials`) | 82.69T | **−1.57%** | **−2.22%** |
 
-Peak RSS mean / p99 / max: 6.86 / 7.71 / 9.62 GiB. Build disk: 7.09 GB.
+Peak RSS mean / p99 / max: 6.85 / 7.63 / 9.62 GiB. Build disk: 7.08 GB.
 
 ## Verification
 
@@ -23,7 +23,7 @@ The build gate is green. The statement guard of the five theorems in `Main` and 
 
 ## Where this sits
 
-Previous stage: `01-dead_commands`. Next stage: `03-speedup_trials`. Whole run: [the default branch's README](https://github.com/TitiSkywalker/riemann-hypothesis/blob/main/README.md).
+Previous stage: `02-dead_theorems`. Next stage: `04-modularize`. Whole run: [the default branch's README](https://github.com/TitiSkywalker/riemann-hypothesis/blob/main/README.md).
 
 ## The project's README
 

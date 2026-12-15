@@ -55,7 +55,7 @@ instance isLevel_cutLevel_lineStabilizer (K : Subgroup (Gf E n)) [IsLevel K] (w 
 lemma commute_offPlace_ofSplitPlace (hw : w.IsSplit) (g : Gf E n) (x : GL n (LocField w)) :
     Commute (offPlace hw g) (ofSplitPlace hw x) := by
   refine (Gf.commute_supportedOn_trivialOn (ofSplitPlace_mem_supportedOn hw x) ?_).symm
-  simp [Gf.mem_trivialOn, atPlace_offPlace]
+  simp [atPlace_offPlace]
 
 /-- If `K` contains the maximal compact subgroup at the split place `w`, it contains the image of
 `GL_n(𝒪_w)` under `ofSplitPlace`. -/

@@ -271,7 +271,7 @@ theorem realFrameGram_mul_of_mem_besselFixer {s : 𝔰.G₁} (hs : s ∈ besselF
   constructor <;> ext a b
   · have h_frame : frameVector s = frameVector (1 : 𝔰.G₁) := by
       simpa using frameVector_mul_of_mem_besselFixer (y := 1) hs
-    simp [realFrameGram_eq_inner (s * γ) s, realFrameGram_eq_inner γ 1, h_frame, mul_assoc]
+    simp [realFrameGram_eq_inner (s * γ) s, realFrameGram_eq_inner γ 1, h_frame]
   · rw [realFrameGram_eq_inner (γ * s) 1, realFrameGram_eq_inner γ 1, _root_.mul_inv_rev, mul_assoc,
       frameVector_mul_of_mem_besselFixer (inv_mem hs)]
 
@@ -625,7 +625,7 @@ lemma fromBlocks_scaleAt_mul_eq_one {a a' c c' : R} (ha : a * a' = 1) (hc : c * 
       fromBlocks (scaleAt a' 𝔰.k₀) 0 (of fun (_ : Unit) (j : 𝔰.κ) ↦ if j = 𝔰.k₀ then c' else 0)
         (1 : Matrix Unit Unit R) = 1 := by
   rw [fromBlocks_multiply, ← fromBlocks_one]
-  congr 1 <;> ext i j <;> simp [Matrix.mul_apply, diagonal, Matrix.one_apply] <;> grind
+  congr 1 <;> ext i j <;> simp [Matrix.mul_apply, diagonal, Matrix.one_apply] <;> aesop
 
 omit [StarRing R] in
 /-- Two matrices that are the identity outside the middle block, where they are inverse to each
@@ -737,7 +737,7 @@ lemma det_fromBlocks_single {n : Type*} [Fintype n] [DecidableEq n] (Z W : Matri
         (fromBlocks (Z.updateRow i 0) C C (W.updateRow i 0)).det := by
     refine det_eq_add_of_row_eq_add (.inr i) (by ext (b | b) <;> simp [C, updateRow_apply]) ?_ ?_
     all_goals rintro (a | a) ha <;> ext (b | b) <;>
-      simp_all [C, updateRow_apply, single_apply, eq_comm]
+      simp_all [C, single_apply, eq_comm]
   -- in the last term exchange the two rows
   have h_swap : fromBlocks (Z.updateRow i 0) C C (W.updateRow i 0) =
       (fromBlocks (Z.updateRow i (Pi.single i c)) 0 0 (W.updateRow i (Pi.single i c))).submatrix

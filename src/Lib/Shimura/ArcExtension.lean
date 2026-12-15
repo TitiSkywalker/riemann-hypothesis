@@ -256,7 +256,7 @@ lemma lift_commutator_iff_weil_pairing {m : ℕ} {a b : V} {c : O}
   obtain ⟨β, hβ⟩ : ∃ β : ℂ, ∀ s : (L.pow m).H0 O, T (Ψ s) = β • (m • B).thetaShift b (T s) :=
     exists_thetaEval_eq_smul_thetaShift u (h.pow m) b Ψ hΨ
   have h_comm_T (s : (L.pow m).H0 O) : T (Φ (Ψ s)) = (m • B).riemannPhase a b • T (Ψ (Φ s)) := by
-    simp [T, hα, hβ, (h.pow m).isAppellHumbert.thetaShift_comm a, funext_iff, field]
+    simp [hα, hβ, (h.pow m).isAppellHumbert.thetaShift_comm a, funext_iff, field]
   constructor
   · intro h_comm
     -- compare the two factors on a coordinate `i` whose theta function does not vanish at `0`
@@ -264,7 +264,7 @@ lemma lift_commutator_iff_weil_pairing {m : ℕ} {a b : V} {c : O}
     set x : (L.pow m).H0 O := coordSection (h.pow m).isLinearSystem i
     have hx : T x ≠ 0 := (thetaEval_coordSection (h.pow m) i).trans_ne (ne_iff.mpr ⟨0, hi⟩)
     have h_ne : T (Ψ (Φ x)) ≠ 0 := by
-      simpa [map_eq_zero_iff, hT_inj, hΨ.injective, hΦ.injective] using ne_zero_of_map hx
+      simpa [hT_inj, hΨ.injective, hΦ.injective] using ne_zero_of_map hx
     have h_eq : algebraMap O ℂ c • T (Ψ (Φ x)) = T (Φ (Ψ x)) := by simp [x, h_comm]
     exact smul_left_injective ℂ h_ne (h_eq.trans (h_comm_T _))
   · -- if `c` is the Riemann phase, both sides agree after the injective `T`
@@ -477,8 +477,7 @@ lemma exists_section_of_hasThetaCoords (π : A' ⟶ A) [IsAdditive π] {f : V �
   -- Both sides of `h_cls` have theta coordinates along `s'`, so `w` at `s' z` is a constant `c`
   -- times their quotient `f (n • z) θ(z) ^ m / (θ (n • z) f(z) ^ m)` (`hw_val`).
   have hθ := h.pull 1 hπ fun _ ↦ id
-  have hn_mem (l) (hl : l ∈ u.lattice) : (n : V →L[ℂ] V) l ∈ u.lattice := by
-    simpa using nsmul_mem hl n
+  have hn_mem (l) (hl : l ∈ u.lattice) : (n : V →L[ℂ] V) l ∈ u.lattice := nsmul_mem hl n
   obtain ⟨-, -, c, hw_val⟩ :=
     ((hθ.pull _ hν hn_mem).mul (hf.pow _)).riemannForm_eq_of_isFrame
       ((hf.pull _ hν hn_mem).mul (hθ.pow _)) hw (hf.holomorphicAt hM)

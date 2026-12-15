@@ -345,7 +345,7 @@ lemma New.GaloisRep.isCompatibleAt_of_isApproximatingMonoid {ℓ : ℕ} {E : Typ
     -- Divide the pair `d` of coefficients by `c` and multiply it by the pair of traces.
     obtain ⟨c, hc, c_mem⟩ := coeff_mem u_split X hX j
     let d : N := ⟨_, c_mem⟩
-    simpa [tr, d, mul_assoc, hc] using
+    simpa [d, mul_assoc, hc] using
       apx.tendstoUniformly_eval (c⁻¹ • .X 0 * .X 1) fun g ↦ ![d, tr g]
 
 /-- Let `x` be a split place and `H` an open subgroup. There is a finite set `S` of places such that

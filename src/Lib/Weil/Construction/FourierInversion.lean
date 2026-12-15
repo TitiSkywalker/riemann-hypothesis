@@ -416,7 +416,7 @@ theorem Space.exists_entireTheta_eq_of_isThetaFunction {ε : n → ℤˣ} (V : S
   · exact Submodule.smul_mem _ _ <| sum_mem fun i _ ↦
       Submodule.smul_mem _ _ (rho_finVec_mem_finitePart _ vacElem_mem_finitePart)
   · rw [← entireThetaHom_apply, map_smul, map_sum]
-    simp [entireThetaHom_apply, entireTheta_rho, h_inversion, smul_smul, hN_ne]
+    simp [entireThetaHom_apply, entireTheta_rho, h_inversion, hN_ne]
 
 /-- Let `V` be a standard space (all signs are `+1` and the point is the identity), let `δ` be
 integral with `δ δ̄ = N ≠ 0`, and let the theta function `entireTheta φ` of `φ` be one for `δ̄ 𝔞₀ⁿ`

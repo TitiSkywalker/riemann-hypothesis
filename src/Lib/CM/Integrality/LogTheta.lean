@@ -320,7 +320,7 @@ lemma expSubst_sub_rescale_mem {δ s : ℂ_[p]} (h_pair : (δ, s) ∈ normPairCl
   refine C.mem_integralSeriesRing_of_mem_normPairClosure
     (F := fun δ s ↦ expSubst (s • C.negLogTheta - rescale δ C.negLogTheta)) ?_
     (fun a ha ↦ C.expSubst_sub_rescale_mem_of_mem_quadInt ha) h_pair
-  simp only [Function.uncurry_def, C.expSubst_sub_rescale_eq]
+  simp only [C.expSubst_sub_rescale_eq]
   exact ((continuous_expSubst_smul C.constantCoeff_negLogTheta).comp continuous_snd).mul
     ((continuous_rescale _).comp continuous_fst)
 

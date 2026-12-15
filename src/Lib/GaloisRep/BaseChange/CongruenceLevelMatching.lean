@@ -103,7 +103,7 @@ lemma New.star_smul_sub_one_mul_one_add_smul_eq_neg {R n : Type} [CommRing R] [S
     star (v • (γ.val.val - 1)) * (1 + a • v • (γ.val.val - 1)) = -(v • (γ.val.val - 1)) := by
   -- Expand with `γᴴ = γ⁻¹`; `match_scalars` leaves one scalar identity for each of the
   -- coefficients, which follow from `a * v * v = v` and `star v = v`.
-  simp [← inv_val_eq_conjTranspose, smul_smul, mul_add, mul_sub, sub_mul, star]
+  simp [← inv_val_eq_conjTranspose, mul_add, mul_sub, sub_mul, star]
   match_scalars <;> grind
 
 /-- The two support conditions of `New.IsMatchingPair` for the indicator functions of a subgroup

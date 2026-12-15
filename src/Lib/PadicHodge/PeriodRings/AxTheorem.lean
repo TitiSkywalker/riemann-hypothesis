@@ -118,7 +118,7 @@ lemma fontaineTheta_map_tiltMap (x : WittVector p (PreTilt R p)) :
   -- both sides are ring maps that agree on Teichmüller lifts, where `θ [y] = y^♯`
   have h_maps_eq :
       (fontaineTheta R' p).comp (WittVector.map (tiltMap f)) = f.comp (fontaineTheta R p) :=
-    wittVector_ringHom_ext_of_teichmuller fun y ↦ by simp [untilt_tiltMap]
+    wittVector_ringHom_ext_of_teichmuller fun y ↦ by simp
   exact RingHom.congr_fun h_maps_eq x
 
 /-- Let R be a p-adically complete, integrally closed domain in which p is not a unit. For x, y
@@ -368,7 +368,7 @@ lemma pow_le_norm_aeval {K L : Type*} [Field K] [IsAlgClosed K] [NormedField L] 
   have h_norm_aeval : ‖aeval x f‖ = ‖algebraMap K L f.leadingCoeff‖ *
       (f.roots.map fun w : K ↦ ‖x - algebraMap K L w‖).prod := by
     nth_rw 1 [(splits f).eq_prod_roots]
-    simp [← normHom_apply, map_multiset_prod]
+    simp [map_multiset_prod]
   have h_prod : r ^ f.roots.card ≤ (f.roots.map fun w : K ↦ ‖x - algebraMap K L w‖).prod := by
     simpa using prod_map_le_prod_map₀ (fun _ ↦ r) _ (fun _ _ ↦ hr_nonneg) h_roots_far
   grw [h_norm_aeval, ← card_roots_eq_natDegree, h_prod]

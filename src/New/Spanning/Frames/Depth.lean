@@ -505,7 +505,7 @@ lemma form_sub_form_heisenbergElem_inv_mulVec {ζ ζ' o : 𝔰.BesselIndex → A
   have h_lift : star ζ' ⬝ᵥ T.splitGram *ᵥ o = star ζ ⬝ᵥ T.splitGram *ᵥ o :=
     h_congr.form_eq_left (fun b hb ↦ ho b (hb.trans a.val.lt_succ_self)) a.isLt.le
   have h_frame : star ζ' ⬝ᵥ T.splitGram *ᵥ Pi.single (Sum.inl a) 1 = star (ζ (eStar a)) := by
-    simp [splitGram_col, h_congr.apply_eStar a.isLt.le]
+    simp [h_congr.apply_eStar a.isLt.le]
   rw [h_unitary, h_move, mulVec_sub, mulVec_smul, dotProduct_sub, dotProduct_smul, h_lift, h_frame]
   simp [mul_comm]
 
@@ -585,7 +585,7 @@ lemma star_smul_orthonormalPart_dotProduct (c : A) (ω : 𝔰.BesselIndex → A)
       F.levelUnit⁻¹.val * (star c * star ω ⬝ᵥ T.splitGram *ᵥ F.orthonormalPart *ᵥ u) := by
   -- `mulVec_mulVec` and `fromRows_mulVec` would merge or unfold the products on the right.
   simp [star_mulVec_dotProduct, mulVec_smul, ← inverse_star_unit, star_levelUnit,
-    IsHermitianUnit.conjTranspose_eq, -mulVec_mulVec, -fromRows_mulVec, mul_left_comm]
+    IsHermitianUnit.conjTranspose_eq, -mulVec_mulVec, mul_left_comm]
 
 /-- Let g lie in the box `F.boxSet` and let g⁻¹ y lie in the position ball (`Γ.positionsOfSize`).
 Consider the integral of depth^(-s) of e_a at the points g and n y, over the n in the Heisenberg
@@ -809,7 +809,7 @@ lemma gaugesDifferLe_last_quotient_of_close {u v : T.G} (hu : u ∈ T.besselU) (
   have h_eq : F.levelUnit⁻¹.val • (x⁻¹.val.val *ᵥ ω - y⁻¹.val.val *ᵥ (v⁻¹ * u).val.val *ᵥ ω) =
       ((v * y)⁻¹.val.val * (F.levelUnit⁻¹.val • ((v * y).val.val - (u * x).val.val))) *ᵥ
         x⁻¹.val.val *ᵥ ω := by
-    simp [smul_mulVec, sub_mulVec, mul_sub, sub_mul, mul_assoc, smul_sub]
+    simp [smul_mulVec, sub_mulVec, mul_sub, sub_mul, mul_assoc]
   rw [h_eq]
   have h_size : Γ.HasMatrixSize 1 (v * y).val.val := Γ.hasMatrixSize_boxSet hy
   exact mem_vecsOfSize_mono ((h_size.inv.mul h_close).mulVec hω_len)
@@ -864,7 +864,7 @@ lemma exists_unit_mem_stableProducts_of_isHead {q : ℕ → Aˣ} (hj : j ≤ �
     have h_eq : z⁻¹.val.val *ᵥ Pi.single (eStar a) 1 =
         (s * z)⁻¹.val.val *ᵥ s.val.val *ᵥ Pi.single (eStar a) 1 := by
       rw [mulVec_mulVec]
-      simp [mul_assoc]
+      simp
     rw [LengthLeAt, h_eq]
     exact mem_vecsOfSize_mono ((Γ.hasMatrixSize_boxSet h_box).inv.mulVec h_col)
   obtain ⟨c, hc_size, hc⟩ : ∃ c : Aˣ, ↑c⁻¹ ∈ Γ.ofSize (8 * 𝔰.ϱ + 7 + 2) ∧

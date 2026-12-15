@@ -333,7 +333,7 @@ lemma polyAction_polyOfCoeffs (T : FrobeniusCycle N W R) {n : ℕ} {g : GL (Fin 
         simp [expand, mono, prod_univ_sum, prod_smul, letterRep, kroneckerPi, -univ_eq_attach]
     _ = polyOfCoeffs (T.letterRep n g *ᵥ F) := by
         simp [mono, monomial_eq, polyOfCoeffs, exponentOf, prod_prod_type_right, mulVec_eq_sum,
-          smul_eq_C_mul, Finset.mul_sum]
+          smul_eq_C_mul]
 
 -- Keeps definitional checks from unfolding the finite sums.
 seal Finset.sum in

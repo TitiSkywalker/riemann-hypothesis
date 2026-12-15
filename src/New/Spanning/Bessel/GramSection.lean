@@ -442,7 +442,7 @@ lemma IsBoundedInCell.gramDiscReal_div_two_le {Z : 𝔰.FrameMatrix} {T : ℝ} {
   calc gramDiscReal Z / 2 ≤ (9 / 8 * ‖Y.det‖) ^ 2 * oneSubNormSqInvCorner Z / 2 := by
         grw [gramDiscReal_eq_norm_det_sq_mul (RealPlace.mem_openCell.1 hZ.mem_openCell).1, h_det]
     _ ≤ ‖Y.det‖ ^ 2 * (7 / 8 * oneSubNormSqInvCorner Z) := by
-        nlinarith [mul_nonneg (sq_nonneg ‖Y.det‖) hνZ_pos.le]
+        linarith [mul_nonneg (sq_nonneg ‖Y.det‖) hνZ_pos.le]
     _ ≤ gramDiscReal Y := by grw [hν_ratio, gramDiscReal_eq_norm_det_sq_mul hY_unit.ne_zero]
 
 end Perturbation
@@ -476,8 +476,7 @@ open IsHermitianInvolution
 theorem sectionMatrix_mul_frameCols {Z : 𝔰.FrameMatrix} :
     sectionMatrix Z Zᴴ * 𝔰.frameCols = sectionFrame Z Zᴴ := by
   simp [sectionMatrix, inclMatrix, Matrix.sub_mul, diagLast, Matrix.mul_assoc, Matrix.add_mul,
-    ← ext_iff, Matrix.one_apply, Matrix.mul_apply, sum_univ_castSucc, diagonal_apply, Fin.ne_of_gt,
-    forall_fin_succ']
+    ← ext_iff, Matrix.one_apply, Matrix.mul_apply, sum_univ_castSucc, diagonal_apply, forall_fin_succ']
 
 /-- For index maps `u`, `v`, multiplying `M` by the matrices of basis vectors `(inclMatrix ℂ u)ᴴ`
 on the left and `inclMatrix ℂ v` on the right selects the rows `u` and the columns `v` of `M`. -/
@@ -500,7 +499,7 @@ lemma frameCols_gram_frameCols : 𝔰.frameColsᴴ * 𝔰.J₁ * 𝔰.frameCols 
 lemma frameCols_gram_dualFrameCols : 𝔰.frameColsᴴ * 𝔰.J₁ * 𝔰.dualFrameCols = diagLast 0 := by
   rw [conjTranspose_inclMatrix_mul_mul_inclMatrix]
   simp [splitGram, middleGram, diagLast, ← ext_iff, Matrix.one_apply, diagonal_apply,
-    forall_fin_succ', Fin.ne_of_gt]
+    forall_fin_succ']
 
 /-- Let `Z` be any complex `(ϱ+1) × (ϱ+1)` matrix, not necessarily in the set Ω, and let
 `M = sectionMatrix Z Zᴴ`. Then `Fᴴ J₁ M F = Z`. -/
@@ -555,8 +554,7 @@ theorem sectionMatrix_isometry {Z : 𝔰.FrameMatrix} (hZ : Z ∈ 𝔰.openCell)
       Matrix.mul_apply, sum_univ_castSucc]
   have h_sec : sectionMatrix Z Zᴴ = actOnCols C (y * x⁻¹) := by
     simp [ι, x, y, C, Δ, inv_fromBlocks_zero₂₁_of_isUnit_iff, hZ, hdet, sectionMatrix, sectionFrame,
-      conjTranspose_fromCols_eq_fromRows_conjTranspose, fromCols_mul_fromBlocks, inclMatrix,
-      diagLast, Matrix.add_mul, Matrix.mul_assoc, Matrix.sub_mul, actOnCols,
+      conjTranspose_fromCols_eq_fromRows_conjTranspose, fromCols_mul_fromBlocks, diagLast, Matrix.add_mul, Matrix.mul_assoc, Matrix.sub_mul, actOnCols,
       fromCols_mul_fromRows, isUnit_iff_isUnit_det, fromBlocks_multiply, Matrix.mul_add]
     abel
   have hν_sq : (oneSubNormSqInvCorner Z : ℂ) =
@@ -566,7 +564,7 @@ theorem sectionMatrix_isometry {Z : 𝔰.FrameMatrix} (hZ : Z ∈ 𝔰.openCell)
     -- Entry by entry these are polynomial identities in the entries of `Z⁻¹`, given `hν_sq`.
     simp [ι, x, y, J, C, Δ, ← ext_iff, sectionCoeff, map_ofNat, ← ofReal_pow, hν_pos.le,
       hν_pos.ne', ← conjTranspose_nonsing_inv, field, diagLast,
-      Matrix.mul_sub, Matrix.mul_assoc, Matrix.sub_mul, fromBlocks_conjTranspose, inclMatrix,
+      Matrix.mul_assoc, Matrix.sub_mul, fromBlocks_conjTranspose, inclMatrix,
       splitGram, middleGram, Matrix.mul_apply, Matrix.one_apply, sum_univ_castSucc,
       diagonal_apply, forall_fin_succ', Fin.ne_of_gt]
     grind

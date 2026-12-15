@@ -212,7 +212,7 @@ lemma exists_isInertiaSpectrum_chosenPlace (m : Type) [Fintype m] [DecidableEq m
   have h_kill {R : GalRep ℓ D.E m} {k : ℕ} {J : (D.E →+* ℂ) → Multiset ℤ} {S : Set (FinPlace D.E)}
       (hR : IsRepOfType (m := m) O k J (fun i ↦ scaledTypePoly O c i * (X - 1) ^ t) S R) :
       PolyKillsAt R A s (μ.map (X - C ·)).prod := by
-    simpa [μ, Multiset.map_map, Function.comp_def] using hR.labelled h_tame
+    simpa [μ, Function.comp_def] using hR.labelled h_tame
   refine ⟨μ,
     { card_eq := ?_
       pow_factorial_eq_one := forall_mem_map_iff.2 fun x hx ↦ h_image x _ (h_order x hx).1

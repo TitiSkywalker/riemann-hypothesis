@@ -217,7 +217,7 @@ theorem abs_det_skewAddHerm_symm_comp (hσ : IsGramSection J V σ) {t y : Matrix
     skewOfReal ∘ₗ skewCoords ∘ₗ logDerivU (cayleyChart J) y
   have h_second (v : Matrix ι ι ℝ) : (skewAddHerm.symm (T (0, v))).2 = B v := by
     have h_half : (2⁻¹ : ℂ) • (T (0, v) - (T (0, v))ᴴ) = W v := by
-      simp [hT, h_skew, ← two_smul ℂ, smul_smul, W]
+      simp [hT, h_skew, ← two_smul ℂ, W]
     simp [B, W, skewAddHerm_symm_apply, h_half,
       skewOfReal_skewCoords (conjTranspose_logDerivU h_diff v)]
   rw [Haar.det_eq_mul_of_fst_eq_of_snd_eq LinearMap.id B h_herm h_second, LinearMap.det_id,
@@ -379,7 +379,7 @@ theorem lintegral_eq_cayleyChart_mul (hσ : IsGramSection J V σ) {K : Matrix ι
       rw [← lintegral_indicator h_meas, lintegral_eq_comp_skewAddHerm (hK.indicator h_meas),
         Set.image_comp, e.image_eq_preimage_symm,
         ← lintegral_indicator (e.symm.continuous.measurable h_meas)]
-      simp only [← Function.comp_def K, Set.indicator_comp_right]
+      simp only [← Function.comp_def K]
       rfl
     _ = (2 ^ card ι)⁻¹ * ∫⁻ p in A, ENNReal.ofReal (cayleyDensity J p.2) * K (Φ p) := by
       rw [lintegral_image_eq_lintegral_abs_det_fderiv_mul volume hA (fun p hp ↦

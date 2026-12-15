@@ -189,7 +189,7 @@ theorem polya_vinogradov (hχ : χ ≠ 1) (X : ℕ) :
   have hM_pos : (0 : ℝ) < M := Nat.cast_pos.mpr (NeZero.pos M)
   have hM_le : (M : ℝ) ≤ q := mod_cast le_of_dvd (NeZero.pos q) hMq
   have h_term (d : ℕ) : ‖μ d * ψ d * ∑ v ∈ Ioc 0 (X / d), ψ v‖ ≤ √M * (1 + Real.log q) := by
-    have hμ : ‖(μ d : ℂ)‖ ≤ 1 := by simpa using mod_cast abs_moebius_le_one (n := d)
+    have hμ : ‖(μ d : ℂ)‖ ≤ 1 := mod_cast abs_moebius_le_one (n := d)
     grw [norm_mul, norm_mul, hμ, ψ.norm_le_one, norm_sum_le_of_isPrimitive hψ hM, one_mul,
       one_mul, Real.log_le_log hM_pos hM_le]
   calc ‖∑ v ∈ Ioc 0 X, χ v‖

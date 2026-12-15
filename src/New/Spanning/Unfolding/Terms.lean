@@ -350,7 +350,7 @@ lemma frameImage_ratToInf_mulVec (γ : S.G E) (v : InfinitePlace E) (a i : 𝔰.
     (frameImage (S.ratToInf γ v).val.val *ᵥ fun l : Fin (𝔰.ϱ + 1) ↦
         S.basisScale v a / S.basisScale v (𝔰.besselFrame l) * Φ v (y l)) i =
       S.basisScale v a / S.basisScale v i * Φ v ((frameImage γ.val.val *ᵥ y) i) := by
-  simp only [mulVec, dotProduct, map_sum, map_mul, mul_sum]
+  simp only [mulVec, dotProduct, map_sum, mul_sum]
   refine Finset.sum_congr rfl fun l _ ↦ ?_
   suffices Φ v (γ.val.val i (𝔰.besselFrame l)) *
       (S.basisScale v (𝔰.besselFrame l) / S.basisScale v i) *
@@ -370,13 +370,13 @@ lemma _root_.New.NormOnePairOccursFrom.ratToInf {γ : S.G E} (v : InfinitePlace 
   -- `S.ratToInf γ v` is `Φ v γ` conjugated by the diagonal `S.basisScale v`, so rescale the
   -- coordinates of the common vector by `d`, which is `1` at the leading index.
   let d : 𝔰.BesselIndex → ℂ := fun i ↦ S.basisScale v (𝔰.besselFrame a) / S.basisScale v i
-  have hd : d (𝔰.besselFrame a) = 1 := by simp [d, basisScale_ne_zero]
+  have hd : d (𝔰.besselFrame a) = 1 := by simp [d]
   refine ⟨d ∘ 𝔰.besselFrame * Φ v ∘ x, d ∘ 𝔰.besselFrame * Φ v ∘ y, ?_, ?_⟩
   · ext i
     calc (frameImage (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ) *ᵥ
           (d ∘ 𝔰.besselFrame * Φ v ∘ x)) i
         = d i * Φ v ((frameImage (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) *ᵥ x) i) := by
-          simpa [d, Function.comp_def, Pi.mul_def] using
+          simpa [Function.comp_def, Pi.mul_def] using
             frameImage_ratToInf_mulVec (S := S) 1 v (𝔰.besselFrame a) i x
       _ = d i * Φ v ((frameImage γ.val.val *ᵥ y) i) := by rw [hxy]
       _ = (frameImage (S.ratToInf γ v).val.val *ᵥ (d ∘ 𝔰.besselFrame * Φ v ∘ y)) i :=

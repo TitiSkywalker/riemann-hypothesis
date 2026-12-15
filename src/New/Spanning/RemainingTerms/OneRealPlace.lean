@@ -211,8 +211,7 @@ lemma RealPlace.conjTranspose_realFrameGram_mulVec {γ : 𝔰.G₁} {x x' : Fin 
     exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 h_form.symm
 
 /-- An element `y` preserves the form `J₁`, so `J₁ y = (y⁻¹)ᴴ J₁`. -/
-lemma RealPlace.J₁_mul_coe (y : 𝔰.G₁) : 𝔰.J₁ * y.val.val = y⁻¹.val.valᴴ * 𝔰.J₁ := by
-  simpa using U.form_mul_inv_eq y⁻¹
+lemma RealPlace.J₁_mul_coe (y : 𝔰.G₁) : 𝔰.J₁ * y.val.val = y⁻¹.val.valᴴ * 𝔰.J₁ := U.form_mul_inv_eq y⁻¹
 
 /-- The columns of `(1 - J₁) * frameCols` lie in the `-1` eigenspace of `J₁`, that is `J₁ * ((1 -
 J₁) * frameCols) = -((1 - J₁) * frameCols)`. -/
@@ -246,7 +245,7 @@ lemma RealPlace.exists_eq_one_sub_J₁_mul {m : Type} {W : Matrix 𝔰.BesselInd
   obtain ⟨h_eStar, h_X₀, -⟩ : (∀ (b : Fin 𝔰.ϱ) (l : m), W (eStar b) l = -W (.inl b) l) ∧
       (∀ (x : 𝔰.κ) (l : m), W (𝔰.indexX₀ x) l = -W (𝔰.indexX₀ x) l) ∧
       ∀ (b : Fin 𝔰.ϱ) (l : m), W (.inl b) l = -W (eStar b) l := by
-    simpa [← ext_iff, J₁_eq, inclMatrix, mul_apply, Matrix.one_apply, sum_univ_castSucc] using hW
+    simpa [← ext_iff, J₁_eq, inclMatrix, mul_apply, Matrix.one_apply] using hW
   have h_X₀_zero (x : 𝔰.κ) (l : m) : W (.inr (.inl (.inl x))) l = 0 := self_eq_neg.1 (h_X₀ x l)
   refine ⟨of fun a l ↦ lastCases (W 𝔰.z l / 2) (fun b ↦ W (.inl b) l) a, ?_⟩
   ext b l
@@ -312,7 +311,7 @@ lemma RealPlace.norm_det_eq_norm_det_mul_inclMatrix {n m : ℕ} {e : Fin m → F
   have hx' : (of x').det = 1 := by
     simp [det_of_isLowerTriangular (of x') fun a b hab ↦ (h_above a b hab).2, h_lead]
   have h_dets : ‖N.det‖ = ‖M.det‖ := by
-    simpa [det_mul, det_transpose, hx, hx'] using congrArg (‖det ·‖) h_mat
+    simpa [det_transpose, hx, hx'] using congrArg (‖det ·‖) h_mat
   rw [h_dets, det_one_add_mul_comm, Matrix.mul_sub, hp, add_sub_cancel]
 
 end Frame
@@ -422,7 +421,7 @@ theorem RealPlace.IsNegativeBasis.volumeRatio_eq (hi_le : i ≤ 𝔰.ϱ)
       (volumeRatio_eq_norm_det γ y).trans h_reduce
     _ = ‖((N * incl)ᴴ * P).det‖ / ‖(inclᴴ * P).det‖ := by
       rw [← norm_star, ← det_conjTranspose]
-      simp [← Matrix.mul_assoc, det_mul _ (inclᴴ * P)⁻¹, div_eq_mul_inv]
+      simp [← Matrix.mul_assoc, div_eq_mul_inv]
     _ = _ := by rw [h_image, h_subframe_products]
 
 /-- The products of the frame with the basis of the span of `γ e₁, …, γ e_i, γ z` that is dual to
@@ -483,7 +482,7 @@ lemma RealPlace.exists_isTriangularBasis {i : ℕ} {Z : 𝔰.FrameMatrix} (hi_le
     𝔰.J₁ * (frameLeftInverse y)ᴴ * dualProducts hi_le Z
   let W : Matrix 𝔰.BesselIndex (Fin (i + 1)) ℂ := y⁻¹.val.val * ω₀
   have hW : 𝔰.J₁ * W = -W := by
-    simp only [W, ω₀, J₁_mul_frameLeftInverse_conjTranspose, Matrix.neg_mul, Matrix.mul_neg,
+    simp only [W, ω₀, J₁_mul_frameLeftInverse_conjTranspose, Matrix.mul_neg,
       ← Matrix.mul_assoc, Subgroup.coe_inv, Units.inv_mul, Matrix.one_mul]
     rw [Matrix.mul_assoc 𝔰.J₁ (1 - 𝔰.J₁), J₁_mul_one_sub_J₁_mul, Matrix.neg_mul, Matrix.neg_mul]
   have h_products : 𝔰.frameColsᴴ * 𝔰.J₁ * ω₀ = dualProducts hi_le Z := by
@@ -738,7 +737,7 @@ lemma RealPlace.exists_common_vector_of_normOnePairOccursFrom (hi_le : i ≤ �
       simp [c, inclMatrix, mulVec, dotProduct, Matrix.one_apply,
         (subframeIndex_injective hi_le).eq_iff]
     · obtain ⟨h_le, h_ne⟩ : i ≤ b ∧ b ≠ 𝔰.top := le_and_ne_top_of_notMem_range hi_le hb
-      simp_all [inclMatrix, mulVec, dotProduct, eq_comm]
+      simp_all [inclMatrix, mulVec, eq_comm]
   have h_block_mulVec : subframeBlock hi_le Z *ᵥ c = Pi.single (last i) (-x 𝔰.top) := by
     have hZx' : Z *ᵥ x' = Pi.single 𝔰.top (-x 𝔰.top) := by
       rw [← hZ, realFrameGram_eq, ← mulVec_mulVec, ← mulVec_mulVec x', h_frames, mulVec_mulVec,
@@ -968,13 +967,13 @@ theorem RealPlace.exists_majorant_volumeRatio_inv_pow (hi_le : i ≤ 𝔰.ϱ) {�
         ENNReal.ofReal (C * (‖L₁.det‖⁻¹ ^ (2 * 𝔰.k) * ‖G.det‖⁻¹ ^ 𝔰.k)) := by
       have hC : 0 ≤ C := by positivity
       have hL₁_star : L₁ᴴ.det ≠ 0 := by simpa using hL₁
-      simpa [φ] using lintegral_norm_det_add_inv_pow_le hL₁_star c hG hC (by simpa using hk)
+      simpa [φ] using lintegral_norm_det_add_inv_pow_le hL₁_star c hG hC (hk)
     refine h_hua.trans (ENNReal.ofReal_le_ofReal ?_)
     calc
       _ = (2 ^ (i + 1) * ‖L.det‖ ^ 2) ^ i *
           (2 ^ (i + 1) * (‖L (last i) (last i)‖ ^ 2 / ‖G.det‖)) ^ 𝔰.k /
           ‖(subframeBlock hi_le Z).det‖ ^ (𝔰.k + i) := by
-        simp only [C, h_det, div_pow, inv_pow, mul_pow]
+        simp only [C, h_det, div_pow, inv_pow]
         field_simp
         ring
       _ ≤ (2 ^ (i + 1) * (ρ ^ (i + 1)) ^ 2) ^ i * (2 ^ (i + 1) * θ ^ (2 * (j - i))) ^ 𝔰.k /
@@ -1022,7 +1021,7 @@ lemma RealPlace.frameX₀Part_unipotentOf_inv_mul (γ : 𝔰.G₁) (q : 𝔰.Uni
   rw [frameX₀Part, h_coe]
   simp [← ext_iff, inclMatrix, splitGram, middleGram, val_unipotentOf_coe, frameX₀Part,
     Matrix.mul_assoc, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_add, Matrix.add_mul,
-    fromBlocks_multiply, fromCols_mul_fromRows, fromCols_mul_fromBlocks, fromBlocks_mul_fromRows,
+    fromBlocks_multiply, fromCols_mul_fromBlocks, fromBlocks_mul_fromRows,
     frameGram, Matrix.mul_apply, Matrix.one_apply]
 
 end New

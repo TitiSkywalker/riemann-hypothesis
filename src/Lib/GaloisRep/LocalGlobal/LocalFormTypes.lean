@@ -329,7 +329,7 @@ lemma HasParahoricType.hasProductLabel {f : Gf E n → M → ℂ} {hw : w.IsSpli
   let A (g : GL n (ResField w)) : (Gf E n → M → ℂ) →ₗ[ℂ] Gf E n → M → ℂ :=
     rightRegular ℂ (Gf E n) (M → ℂ) (ofSplitPlace hw (τ g).val)
   have h_mul (g x : GL n (ResField w)) : A g (A x f) = A (g * x) f := by
-    simpa [A, Representation.inv_apply_eq_iff] using
+    simpa [Representation.inv_apply_eq_iff] using
       h_ker ((τ (g * x))⁻¹ * τ g * τ x) (by simp [τ, surjInv_eq])
   -- `Ξ i` is the class function on block `i`.
   let Ξ : Fin (s + 1) → Hall (ResField w) := cons (labelChar T a) fun l ↦ detChar (χ l)
@@ -372,7 +372,7 @@ lemma HasParahoricType.hasProductLabel {f : Gf E n → M → ℂ} {hw : w.IsSpli
   -- vanishes.
   suffices h_or : (labelChar T c).evalGL 1 = 0 ∨
       ∑ x : GL ρ (ResField w), starRingEnd ℂ ((labelChar T c).evalGL x) * L (σ x y) g m = 0 by
-    simpa [T, labelIdem, hc, asAlgebraHom_eq_sum, mul_assoc, ← mul_sum] using h_or
+    simpa [labelIdem, hc, asAlgebraHom_eq_sum, mul_assoc, ← mul_sum] using h_or
   exact .inr h_sum_Φ
 
 end ParahoricTypeLabel

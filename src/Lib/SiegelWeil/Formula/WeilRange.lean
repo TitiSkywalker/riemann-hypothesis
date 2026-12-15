@@ -202,7 +202,7 @@ lemma exists_siegel_set :
     -- It suffices that `2 ^ x i * y i j` is an entry of a product that defines `entries i`.
     refine hc i (-x i) hi
       (mem_biUnion mem_F (mem_iUnion₂.2 ⟨I, j, (_, _), ⟨hκ, mem_C⟩, ?_⟩))
-    simp [R, move, adeleMatrix.eq_1 g, radicalElement_inv, mul_assoc, Matrix.mul_assoc, dyadicDiag,
+    simp [R, move, adeleMatrix.eq_1 g, radicalElement_inv, Matrix.mul_assoc, dyadicDiag,
       ↓ ← Matrix.map_mul, -coe_units_inv] at h_act ⊢
     rw [h_act]
     simp [← Matrix.mul_assoc, actsOnFrame_radicalElement, actsOnFrame_levi]
@@ -230,7 +230,7 @@ lemma tsum_div_two_pow_lt_top {ι : Type*} {exps : ι → p → ℕ} {d k N : �
           (A / ((2 ^ d) ^ ∑ i : p, x i) ^ k) =
         C * N * A * ∏ i : p, ratio ^ x i := by
     simp [ratio, toNat_add, division_def, prod_pow_eq_pow_sum, ← mul_sum, ENNReal.inv_pow,
-      sum_add_distrib, mul_assoc]
+      sum_add_distrib]
     ring
   calc ∑' L : ι, (A / ((2 ^ d) ^ ∑ i : p, exps L i) ^ k : ℝ≥0∞)
     _ = ∑' x : p → ℕ, ((exps ⁻¹' {x}).encard : ℝ≥0∞) * (A / ((2 ^ d) ^ ∑ i : p, x i) ^ k) := by
@@ -332,8 +332,7 @@ lemma exists_summable_zeroTerm_bound (hm : 2 * Fintype.card p < Fintype.card m) 
   -- Restate `hy` with matrices over `E`.
   replace hy (L : Lagrangian S) :
       (γ L).val.val * P.k = (δ L).val.val * (P.k * (y L).val) := by
-    simpa [kAdelic, -map_inv, adeleMatrix_ratEmbed, coe_units_inv,
-      inv_mul_eq_iff_eq_mul_of_invertible,
+    simpa [kAdelic, -map_inv, adeleMatrix_ratEmbed, inv_mul_eq_iff_eq_mul_of_invertible,
       (map_injective (toAdele (E := E)).injective).eq_iff, Matrix.mul_assoc,
       ↓ ← Matrix.map_mul] using hy L
   -- The unipotent of a rational `b L` moves `P.levi (dyadicDiag (t L), 1) * (δ L)⁻¹` into `K`;
@@ -575,7 +574,7 @@ lemma New.SiegelWeil.tendsto_zeroTerm_of_notMem (hm : card m ≠ 0) {L : Lagrang
       simp [Z, u, indicator, kAdelic, dyadicDiag, ← ext_iff, ← Matrix.mul_assoc, ← Matrix.map_mul,
         apply_ite, hYkι]
     have h_exp : ∑ i : p, (u i : ℤ) - ∑ i : p, (x i : ℤ) = -(x ι : ℤ) := by
-      simp [u, indicator, ← Finset.sum_sub_distrib, apply_ite, ite_sub]
+      simp [u, indicator, ← Finset.sum_sub_distrib, ite_sub]
     simpa [h_exp, div_eq_mul_inv, Prod.mk_one_one] using hc 1 rfl x u h_same f
   refine squeeze_zero_norm (fun z ↦ (bound z.1 z.2).trans (by grw [h_norm_le _ z.2.prop])) ?_
   have h_grow : Tendsto (fun z : (p → ℕ) × C ↦ (((2 : ℝ) ^ Core.numInfPlaces E) ^ z.1 ι) ^ card m)

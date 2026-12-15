@@ -92,7 +92,7 @@ lemma levelSpace_le_sphericalAt {S : Finset (FinPlace E)} (hw : w ∉ S) (hw' : 
   have h_supp : supportedOn n {w} ≤ trivialOn n S := by
     intro g hg
     have h_one : ∀ u : FinPlace E, u ≠ w → star u ≠ w → g.atPlace u = 1 := by simpa using hg
-    suffices h_S : ∀ u ∈ S, g.atPlace u = 1 by simpa [trivialOn] using h_S
+    suffices h_S : ∀ u ∈ S, g.atPlace u = 1 by simpa using h_S
     exact fun u hu ↦ h_one u (ne_of_mem_of_not_mem hu hw)
       (by simpa using star_injective.ne (ne_of_mem_of_not_mem hu hw'))
   exact levelSpace_anti (inf_le_inf_left (stdLevel E n) h_supp)
@@ -188,7 +188,7 @@ lemma heckeSplit_comm_of_atPlace_mem (hw : w.IsSplit) (j : ℕ) (hv : v ∈ sphe
   set k : Gf E n := ofSplitPlace hw (g.atPlace w) with hk
   have h_sph : v ∈ levelSpace (π.comp (ofSplitPlace hw)) (localIntGL n w) :=
     (mem_sphericalAt_iff hw).mp hv
-  have h_off : g / k ∈ trivialOn n {w} := by simp [trivialOn, hk]
+  have h_off : g / k ∈ trivialOn n {w} := by simp [hk]
   have h_fix : π k v = v := by simpa using mem_levelSpace.mp h_sph ⟨_, hg⟩
   have h_T_sph : heckeSplit π hw j v ∈ levelSpace (π.comp (ofSplitPlace hw)) (localIntGL n w) := by
     rw [heckeSplit_eq_heckeFun]
@@ -268,7 +268,7 @@ lemma heckeSplit_comm (hw : w.IsSplit) (hu : u.IsSplit) (i j : ℕ) (hv : v ∈ 
   · -- different pairs of places: elements supported at `u, ū` are trivial at `w`, so commute with
     -- `T_{w,i}` (`heckeSplit_comm_of_trivialOn`)
     refine map_heckeSplit hu j (heckeSplit π hw i) fun g hg ↦ ?_
-    have h_triv : g ∈ trivialOn n {w} := by simp_all [trivialOn, supportedOn]
+    have h_triv : g ∈ trivialOn n {w} := by simp_all [trivialOn]
     exact (heckeSplit_comm_of_trivialOn hw i h_triv).symm
 
 /-! ### Joint eigenvectors in a unitary representation -/
@@ -447,7 +447,7 @@ lemma sum_coeff_invOfUnit_smul_eq {R V : Type*} [CommRing R] [Algebra R ℂ] [Ad
     simpa [Polynomial.eval_finsetSum, mul_comm] using congrArg f (h_rel U)
   -- Multiply by the inverse of `Q` as a power series and read the coefficient of `X ^ r`.
   have h_inv : map (algebraMap R ℂ) (invOfUnit Q 1) * map (algebraMap R ℂ) (Q : R⟦X⟧) = 1 := by
-    rw [← map_mul, invOfUnit_mul (Q : R⟦X⟧) 1 (by simpa using hQ), map_one]
+    rw [← map_mul, invOfUnit_mul (Q : R⟦X⟧) 1 (hQ), map_one]
   -- The coefficient of `X ^ r` in `Q⁻¹ * X ^ i`, summed against `f (b i)`, is `f (a r)`.
   have h_eq : ∑ i ∈ t,
       algebraMap R ℂ (PowerSeries.coeff r (invOfUnit Q 1 * PowerSeries.X ^ i)) * f (b i) =

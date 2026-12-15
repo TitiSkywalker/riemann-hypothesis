@@ -199,7 +199,7 @@ lemma New.SiegelWeil.siegel_weil_one_vector {E κ : Type} [Field E] [CMType E] [
       Set.range (lagrangian ∘ shearSplitting) :=
     support_subset_iff'.2 fun L hL ↦ ite_eq_left (eq_lagrangian_of_notMem_range_shear hL)
   have h_zero : (lagrangian D).zeroTerm (stdSpace E κ) f = mixedValue (stdSpace E κ) D 0 f := by
-    simp [zeroTerm_lagrangian_eq_theta, homSlice, mixedValue]
+    simp [zeroTerm_lagrangian_eq_theta, mixedValue]
   -- Split off the line of `k`.
   rw [(hSW f).2, h_terms.tsum_eq_add_tsum_ite (lagrangian D), h_zero, ← h_inj.tsum_eq h_support]
   simp only [Function.comp_apply, h_ne, ite_false]
@@ -247,7 +247,6 @@ lemma New.exists_fundamentalDomain_real {E : Type} [Field E] [CMType E] [WeilDat
     obtain ⟨a, ha⟩ := exists_sub_mem_Ô (stdLattice.traceOneAdele * z.val)
     refine ⟨Algebra.trace R E a, fun x hx ↦ ψf_eq_one_of_mem (mul_mem ?_ hx)⟩
     simpa [← add_mul, ← map_add, sub_add_sub_comm, ← trace_maximalRealSubfield_eq_add_star, ι_snd,
-      R,
       z.2.star_eq] using add_mem ha (star_mem_Ô ha)
   obtain ⟨e, he, h_re⟩ := exists_mixedEquiv_maximalRealSubfield (E := E)
   obtain ⟨Ω, hΩ, h_bdd, h_vol, h_unique⟩ :=
@@ -416,8 +415,7 @@ lemma New.SiegelWeil.siegel_weil_fourierCoeff {E κ : Type} [Field E] [CMType E]
         Ψ x * stdAddChar E ((2⁻¹ : E) * (realAdele z * (star x ⬝ᵥ x - α))) := by
     rw [← hf]
     simp [twist, homSlice_radicalElement, mul_sub, mixedValue, Circle.smul_def, trace,
-      map_sub_eq_div,
-      div_eq_inv_mul]
+      map_sub_eq_div]
     ring
   -- The zero term of `twist z` along the line of `β` is `P (β + z)`, as `stdAddChar(βα/2) = 1`.
   have h_term (β : R) (z : (InfinitePlace E → ℝ) × selfAdjoint (𝔸f E)) :
@@ -425,7 +423,7 @@ lemma New.SiegelWeil.siegel_weil_fourierCoeff {E κ : Type} [Field E] [CMType E]
     have h_shift : realAdele (s β +ᵥ z) = toAdele (β : E) + realAdele z := realAdele_add β z
     rw [hP, zeroTerm_shearSplitting (h_twist z), h_shift]
     congr with x
-    simp [mul_sub, ← map_mul, ← mul_assoc, div_eq_inv_mul, add_mul, mul_add, map_sub_eq_div,
+    simp [mul_sub, ← map_mul, div_eq_inv_mul, add_mul, mul_add, map_sub_eq_div,
       map_add_eq_mul]
     ring
   have h_twist_int : IntegrableOn twist (Ω ×ˢ selfAdjointCodifferent E 1) μ := by
@@ -559,7 +557,7 @@ lemma New.integral_fourierChar_mul_inv_pow {k : ℕ} (hk : 1 ≤ k) {x : ℝ} (h
           rw [fourier_eq', ← integral_div, ← integral_indicator measurableSet_Ioi]
           congr with t
           rcases lt_or_ge 0 t with ht | ht
-          · simp [p, ht, ht.le, Complex.exp_add, add_mul, Complex.exp_neg]
+          · simp [p, ht, ht.le, Complex.exp_add, add_mul]
             ring_nf
           · simp [p, ht, Nat.one_le_iff_ne_zero.mp hk]
   -- The density is integrable because its integral `g 0 = 1` is not zero.
@@ -876,7 +874,7 @@ lemma New.abs_log_mass_ratio_sub_le (E : Type) [Field E] [CMType E] [WeilData E]
         (π ^ (j + 1) / j.factorial) ^ Core.numInfPlaces E *
         (x * volÔ E ^ Fintype.card (Fin j ⊕ Unit))‖ := by
       rw [← siegel]
-    simp (disch := positivity) [volÔ_eq, abs_of_pos, log_mul, log_div, log_sqrt] at h_log ⊢
+    simp (disch := positivity) [volÔ_eq, log_mul, log_div, log_sqrt] at h_log ⊢
     linarith
   -- Finally `|log ‖x‖| ≤ 3 / 2 * ‖x - 1‖`, as `‖x - 1‖ ≤ 1 / 2`.
   have half : ‖x - 1‖ ≤ 1 / 2 := near.trans (by simp [field, pow_succ, one_le_pow₀])

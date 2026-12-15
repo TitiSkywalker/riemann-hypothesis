@@ -558,7 +558,7 @@ private lemma isPeriodMap_formReflection_of_apply_eq_ballPeriod
     IsPeriodMap (formReflection H (star (e.symm (1, b)))) Q := by
   simp_all [IsPeriodMap, funext_iff, -smul_eq_mul, -Prod.smul_mk, -Pi.star_apply, ← Pi.sub_def,
     sub_mulVec, mulVec_smul, smul_mulVec, ← Pi.smul_def, Prod.ext_iff, vecMulVec_mulVec,
-    ← dotProduct_mulVec, smul_smul, mulVec_sub]
+    ← dotProduct_mulVec, mulVec_sub]
   grind [smul_eq_mul]
 
 open ThetaTori in
@@ -842,7 +842,7 @@ private lemma det_one_sub_smul_ballEnd {ν : ℕ} (μ : ℂ)
           (piMap fun v : {v // v ≠ v₀} ↦
             1 - t • (Φ v.val (α i : E) • z.val.map (Φ v.val)).toLin')) := rfl
   simp [h_block, det_prodMap, det_pi, piMap, ← det_toMatrix', map_smul,
-    det_one_sub_smul_eq_prod_roots, charpoly_map, prod_mul_distrib, smul_smul]
+    det_one_sub_smul_eq_prod_roots, charpoly_map, smul_smul]
 
 /-- Let μ be the j-th root (`New.Variety.numberedRoots`) under Φ_{v₀} of the separable
 characteristic polynomial P of z, let every root r of P under Φ_{v₀} have r·r̄ = μ·μ̄, and let the
@@ -978,7 +978,7 @@ theorem exists_isBallFamily {ν : ℕ} (o : ModuliPoint E D.Index ν) :
     have hconj (y : D.Index → ℂ) :
         y ᵥ* (z.val.map (Φ v₀))ᴴ = e.symm (star μ * (e y).fst, N *ᵥ (e y).snd) := by
       simpa [← e.eq_symm_apply, mulVec_transpose] using hN (e y)
-    simp [hf _ hp, hf _ hKp, mulVec_smul, -smul_eq_mul, ← Pi.smul_def, smul_smul, Prod.ext_iff,
+    simp [hf _ hp, hf _ hKp, mulVec_smul, -smul_eq_mul, ← Pi.smul_def, Prod.ext_iff,
       -mulVec_mulVec]
     simpa [fibreEnd, ballEnd, star_mulVec, hconj, funext_iff, hμ_ne, ← hμ_norm, field,
       mulVec_smul, mulVec_sub] using Or.inl (hform (star μ⁻¹ • e.symm (1, p.fst)) _)

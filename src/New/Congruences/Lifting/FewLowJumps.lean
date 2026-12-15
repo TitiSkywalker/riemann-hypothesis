@@ -258,7 +258,7 @@ lemma exists_sum_smul_sub_mem_deepElements (hk : k.IsUnramified) {a : ℕ} {u : 
     refine ⟨sub_mem (smul_mem _ _ h_sum_deep.1) (locKisinPart_kerWithOrders_le_deepElements hw').1,
       ?_⟩
     -- The option makes the definitional steps explicit, which keeps the kernel check short.
-    simpa -implicitDefEqProofs [w', eq_sub_of_add_eq' h_wz, smul_sum, smul_comm _ (β _),
+    simpa -implicitDefEqProofs [eq_sub_of_add_eq' h_wz, smul_sum, smul_comm _ (β _),
       ← h_split, hy_incl, add_sub, sum_add_distrib] using h_sum
   exact ⟨β, ⟨j, hβ_one⟩, exists_sub_mem_deepElements_of_smul_sub_mem hk h_free h_sum_deep hw'
     h_deep⟩

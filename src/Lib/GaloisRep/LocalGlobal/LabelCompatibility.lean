@@ -306,7 +306,7 @@ lemma New.GaloisRep.Attached.isLabelledAt_one {ℓ : ℕ} [ThePrime ℓ] [PadicI
   -- the class of `σ` is the Artin symbol of a local unit `x`
   have hσ : σ ∈ inertiaGroup Gal(Ω/E) A := h_tame.mem_inertiaGroup T
   obtain ⟨x, hx, hxσ⟩ := hA.exists_localArtin_eq (inv_mem hσ) 0
-  have hx_unit : Valued.v x.val = 1 := by simpa using hx
+  have hx_unit : Valued.v x.val = 1 := hx
   have h_fixed (y : K) (hy : aeval y c = 0) : y ^ Nat.card (ResField w) = y := by
     rw [card_ResField]
     exact ((pow_pred_eq_one_iff w.one_lt_q).1 (by simpa using h_roots y hy)).2

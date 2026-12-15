@@ -74,7 +74,7 @@ theorem twoRho_lt_twoRho {l : n → ℤ} {a b : n} (hab : l a < l b) : twoRho l 
   -- both sides are sums of signs of differences of entries of `l`; compare them term by term
   have h_sum (i : n) : twoRho l ⊤ i =
       ∑ j : n, ((if l j < l i then 1 else 0) - (if l i < l j then 1 else 0)) := by
-    simp [twoRho, ← sum_boole, sum_sub_distrib]
+    simp [twoRho, sum_sub_distrib]
   rw [h_sum, h_sum]
   exact sum_lt_sum (fun j _ ↦ by split_ifs <;> lia) ⟨a, mem_univ a, by split_ifs <;> lia⟩
 
@@ -453,7 +453,7 @@ theorem flenstedJensen_eq_integral_of_eq_mul_mul_conjTranspose {h : ℕ} (hl : l
       flenstedJensen_eq_splittingIntegral h_acc, h_invariance]
   -- It remains to compare the denominators of the two integrands.
   have h_middle : qᴴ * g⁻¹ * p = z⁻¹ := by
-    simp [h_split, Matrix.mul_inv_rev, mul_assoc, hp_det, hq_det]
+    simp [h_split, Matrix.mul_inv_rev, hp_det, hq_det]
   have h_denom (k : maxCompactU ε) :
       weightMinors (-paramAddRho l) ((k : Matrix n n ℂ)ᴴ * z * k) =
         weightMinors (paramAddRho l) ((k : Matrix n n ℂ)ᴴ * z⁻¹ * k) := by
@@ -811,7 +811,7 @@ theorem casimir_dsCoeffSmooth [DecidableEq n] {l : HCParam (n := n) ε} [hl : l.
       l.dsCoeffSmooth.val =ᶠ[nhds g] L ∘ f.val := by
     refine ⟨l.lowestKType.kTypeNormSq⁻¹ • strongIntegral (haarK ε) (evalCLM ℂ), ?_⟩
     filter_upwards [near] with y ⟨hy, _, y_acc⟩
-    simp [f, Φ, strongIntegral_eval, hy.self_of_nhds,
+    simp [f, strongIntegral_eval, hy.self_of_nhds,
       dsCoeff_eq_flenstedJensen hl (blockDiagPart_mem g), y_acc, flenstedJensen, field]
   -- Right derivatives are local and commute with `L`.
   have h_casimir : ((rightDeriv ε ℂ).casimirK 1 l.dsCoeffSmooth).val g =

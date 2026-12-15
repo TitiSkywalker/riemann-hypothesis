@@ -52,7 +52,7 @@ lemma addVal_ell_le_finrank (O : CoeffRing ℓ) (K : IntermediateField ℚ_[ℓ]
   have h_dvd : (ℓ : ↑O) ∣ ϖ ^ d := by
     simpa [O.dvd_iff_norm_le] using norm_pow_natDegree_minpoly_le h_norm
   have h_deg : d ≤ finrank ℚ_[ℓ] K := by
-    simpa only [d, K.minpoly_eq] using minpoly.natDegree_le (A := ℚ_[ℓ]) (⟨ϖ.1, hK _ ϖ.2⟩ : K)
+    simpa only [K.minpoly_eq] using minpoly.natDegree_le (A := ℚ_[ℓ]) (⟨ϖ.1, hK _ ϖ.2⟩ : K)
   calc addVal O (ℓ : ↑O) ≤ addVal O (ϖ ^ d) := addVal_le_iff_dvd.2 h_dvd
     _ = d := hϖ.addVal_pow _
     _ ≤ finrank ℚ_[ℓ] K := Nat.cast_le.2 h_deg

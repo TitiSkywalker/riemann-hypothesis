@@ -576,7 +576,7 @@ lemma besselAverage_mul (h_cont : Continuous rep) (hv_norm : ‖v‖ = 1)
   have h_point (t : 𝔰.besselGraph) : besselIntegrand l rep x v (s.val.fst * y) (t * s⁻¹) =
       wave (simpleRootSum s.val.fst) •
         (besselValueRep rep s.val.snd).val (besselIntegrand l rep x v y t) := by
-    simp [besselIntegrand, h_wave, mul_assoc, smul_smul, mul_left_comm]
+    simp [besselIntegrand, h_wave, smul_smul, mul_left_comm]
   rw [besselAverage, besselAverage, ← integral_mul_right_eq_self _ s⁻¹, funext h_point,
     integral_smul, integral_comp_comm _ (integrable_besselIntegrand x h_cont hv_norm h_gap y)]
 

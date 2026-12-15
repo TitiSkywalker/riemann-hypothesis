@@ -139,7 +139,7 @@ lemma isHodgeTateFrame_of_hodgeMatrix {W : Matrix ι ι BdRPlus} {k : ι → ℤ
   -- Apply `θ` and move the power of `χ(g)` to the other side.
   have h_theta : cyclotomicGp g ^ k l • ∑ m, ((N i m : PadicAlgCl p) : ℂ_[p]) *
       g • thetaBdR (W m l) = thetaBdR (W i l) := by
-    simp [← h_entry, Units.smul_def, mul_comm, mul_left_comm, PadicComplex.coe_eq, Algebra.cast,
+    simp [← h_entry, Units.smul_def, mul_comm, PadicComplex.coe_eq, Algebra.cast,
       smul_sum, Algebra.smul_def, sum_mul]
   rw [_root_.zpow_neg]
   exact eq_inv_smul_iff.2 h_theta
@@ -262,7 +262,7 @@ lemma exists_isHodgeFrame (Γ : Type*) [Group Γ] [OverGp Γ p] {F : Filter Γ} 
   -- rule gives `det W = t * det W'`, where `W'` is `W` with the column `i` replaced by `V`.
   have h_t_dvd (m : ι) : ∃ x : BdRPlus, (W *ᵥ (↑) ∘ a) m = tPeriod * x :=
     associated_xi_tPeriod.dvd'.trans <| thetaBdR_eq_zero_iff.1 <| by
-      simpa [mulVec, dotProduct, toLin'_apply] using congrFun (LinearMap.mem_ker.1 a_ker) m
+      simpa [mulVec, dotProduct] using congrFun (LinearMap.mem_ker.1 a_ker) m
   choose V hV using h_t_dvd
   have h_mulVec : W *ᵥ ((↑) ∘ a) = tPeriod • V := funext hV
   have h_det : W.det = tPeriod * (W.updateCol i V).det :=
@@ -274,7 +274,7 @@ lemma exists_isHodgeFrame (Γ : Type*) [Group Γ] [OverGp Γ p] {F : Filter Γ} 
       mul_mem Y_int fun x ↦ ?_, ?_, ?_⟩
     · simp [updateCol_apply, one_apply, ite_mem, a_int]
     · filter_upwards [Y_fix, eventually_all.2 a_fix] with g hY (ha : ∀ l : ι, toGp g (a l) = a l)
-      simp [Matrix.map_mul, map_updateCol, hY, ha, comp_def]
+      simp [map_updateCol, hY, ha, comp_def]
     · rw [Matrix.map_mul, ← mul_assoc, hUY]
       exact hodgeMatrix_mul_map_updateCol h_supp hV
   -- This contradicts the minimality of `det W`.
@@ -537,11 +537,11 @@ lemma jump_twist_of_period (a : Γ → R) {v : ℤ} {y : ℂ_[p]} (hy : y ≠ 0)
     set c : ℂ_[p] := (χ g ^ (-v)).val • toGp g • y with hc
     have hc_ne : c ≠ 0 := by simp [hc, hy, smul_eq_zero_iff_eq]
     have h_lhs : (y • F) (ρ' g x) = c * F (ρ g x) := by
-      simp [← hg, h_twist, mul_comm, mul_left_comm, mul_assoc]
+      simp [← hg, h_twist, mul_left_comm, mul_assoc]
     have h_rhs : (χ g ^ (-(u + v))).val • toGp g • (y • F) x =
         c * ((χ g ^ (-u)).val • toGp g • F x) :=
       calc _ = ((χ g ^ (-v)).val * (χ g ^ (-u)).val) • (toGp g • y * toGp g • F x) := by
-            simp [_root_.zpow_add, smul_mul', mul_comm]
+            simp [_root_.zpow_add, smul_mul']
         _ = _ := (smul_mul_smul_comm _ _ _ _).symm
     rw [h_lhs, h_rhs, mul_right_inj' hc_ne]
   have h_comap : (hodgeTateMaps ρ' γ (u + v)).comap mul_y.toLinearMap = hodgeTateMaps ρ γ u :=
@@ -616,7 +616,7 @@ lemma jump_eq_of_pairing [Module R T'] {σ : Representation R Γ T'} (hρ : IsPo
       _ = (χ g ^ k i).val • (χ g ^ c).val • toGp g • P.val l i :=
           congrArg ((χ g ^ k i).val • ·) h_paired
       _ = (χ g ^ (-(-c - k i))).val • toGp g • P.valᵀ i l := by
-          simp [smul_smul, sub_eq_add_neg, _root_.zpow_add, mul_comm]
+          simp [smul_smul, sub_eq_add_neg, _root_.zpow_add]
   have h_dual : HasJumps σ γ (univ.val.map fun i ↦ -c - k i) :=
     (hasJumps_of_rows w (unitOfInvertible P.valᵀ) _ h_rows).left
   -- Count the `i` with `u = -c - k i`, that is `-u - c = k i`.

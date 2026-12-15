@@ -467,7 +467,7 @@ lemma IntegralPlace.psi_skew_eq_one_iff {u : Aˣ} (hu : star u.1 = u) {y : A} (h
       u⁻¹.1 * (P.skewUnit * y) ∈ O := by
   have hu' : star u⁻¹.1 = u⁻¹.1 := by simp [← Units.coe_star_inv, (Units.ext hu : star u = u)]
   set v : A := u⁻¹.1 * (P.skewUnit * y) with hv
-  have v_skew : star v = -v := by simp [hv, hu', hy, P.star_skewUnit, mul_comm, mul_left_comm]
+  have v_skew : star v = -v := by simp [hv, hu', hy, P.star_skewUnit, mul_comm]
   refine ⟨fun h ↦ (P.self_dual v).1 fun r hr ↦ ?_, fun hv_int b hb ↦ ?_⟩
   · -- Take `b = u⁻¹ δ (r + r̄)`; then `r v` is `e b y` plus a trace.
     let b : skewAdjoint A := skewPart (u⁻¹.1 * (r * P.skewUnit))
@@ -646,7 +646,7 @@ theorem IntegralPlace.integral_skewMeasure_eq_toReal_lintegral (h : P.IsDisinteg
       (mass_fin : ∀ b : skewAdjoint A, ∫⁻ x, f x ∂l b < ∞)⟩ := h.continuous_and_lt_top hf h_supp
   -- Units are dense, so they can tend to zero.
   have units_neBot : (comap Units.val (𝓝 (0 : A))).NeBot := comap_neBot fun s hs ↦ by
-    simpa [Set.Nonempty, IsUnit, and_comm] using
+    simpa [Set.Nonempty, IsUnit] using
       (dense_of_ae P.ae_isUnit).inter_nhds_nonempty hs
   let cut (y : Aˣ) : Set (skewAdjoint A) := {b | (y * star y).1 * b.1 ∈ O}
   have cover : AECover P.skewMeasure (comap Units.val (𝓝 0)) cut := by

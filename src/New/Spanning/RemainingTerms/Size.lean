@@ -90,7 +90,7 @@ lemma amplitudeSum_eq_inter_compl_add_inter [HasPrimitiveRoot5040 E] [S.IsAdmiss
   funext c s c'
   have h_union : T ∩ S.termsOver c s c' =
       (T ∩ Uᶜ ∩ S.termsOver c s c') ∪ (T ∩ U ∩ S.termsOver c s c') := by grind
-  simp only [Pi.add_apply, amplitudeSum, tsum_congr_set_coe _ h_union]
+  simp only [amplitudeSum, tsum_congr_set_coe _ h_union]
   exact (summable_amplitude ..).tsum_union_disjoint (by grind) (summable_amplitude ..)
 
 lemma secondMoment_nonneg {A : S.Classes → S.ResidueGL → S.Classes → V} {Ω : Set S.ResidueGL} :
@@ -211,7 +211,7 @@ lemma secondMoment_sub_cut_le [HasPrimitiveRoot5040 E] [S.IsAdmissible]
     _ ≤ S.identitySecondMoment * ((S.b ^ (𝔰.k ^ 3 * f) * 2) ^ 2 / S.b ^ 40 * η ^ 2) /
         S.unipotentCovolume ^ 2 := by
       grw [← h_classes, (le_div_iff₀ (by positivity)).2 card_residueGL_mul_b_pow_le]
-    _ = (S.b ^ 40)⁻¹ * S.identitySecondMoment := by simp [hη, field]
+    _ = (S.b ^ 40)⁻¹ * S.identitySecondMoment := by simp [field]
 
 end New.Filling
 
@@ -261,7 +261,7 @@ lemma eq_one_of_mul_eq_mul_of_termDisc_ne_zero {c c' : S.Classes} {γ w p : S.G 
   apply eq_one_of_mem_besselU_of_fix
     (B := frameImage (toMatrix δ) * (S.frameProducts δ)⁻¹.submatrix id .castSucc) hw_unip
   · rw [← Matrix.mul_assoc, h_fix]
-  · simpa [toMatrix, frameGram, splitGram, ← Matrix.ext_iff, Matrix.mul_apply, Matrix.one_apply]
+  · simpa [toMatrix, frameGram, ← Matrix.ext_iff, Matrix.mul_apply, Matrix.one_apply]
       using h_inv
 
 open scoped Classical in
@@ -344,7 +344,7 @@ theorem enorm_integral_besselKernel_le [HasPrimitiveRoot5040 E] {γ : S.G E} (h_
       0 < RealPlace.gramDiscReal (realFrameGram (S.ratToInf γ v)) := by
     simp [gramDiscReal_realFrameGram_ratToInf, prod_pos, h_disc]
   have h_radius (_ : NumberField.InfinitePlace E) : S.b ^ (6 * 𝔰.n + 2) ≤ S.frameBoxRadius :=
-    pow_right_mono₀ S.one_le_b (by nlinarith [S.ten_pow_five_le_varrho])
+    pow_right_mono₀ S.one_le_b (by linarith [S.ten_pow_five_le_varrho])
   -- Apply the bound for one pairing to the weight `φ`, which is `ω` with complex values.
   let φ (z : NumberField.InfinitePlace E → 𝔰.G₁) : ℂ := (ω z).toReal
   have φ_meas : Measurable φ := by fun_prop
@@ -371,7 +371,7 @@ theorem enorm_integral_besselKernel_le [HasPrimitiveRoot5040 E] {γ : S.G E} (h_
       pairingBoundSq (S.ratToInf γ v) (S.besselSystem v).deg
         S.frameBoxRadius (Fintype.card (S.besselSystem v).Index)) ≤ ε :=
     Real.sqrt_le_iff.2 ⟨hε, h_pairingBound⟩
-  simp only [h_kernel, ← Complex.coe_smul]
+  simp only [h_kernel]
   refine h_integral_le.trans ?_
   gcongr with z
   exact φ_enorm_le z
@@ -461,7 +461,7 @@ lemma tsum_representative_weight_eq_one {c c' : S.Classes}
   have h_coset (x : S.classUnipotent c) :
       ∑' b : (S.classUnipotent₀ c).subgroupOf (S.classUnipotent c), repCount (b.1 * x) = 1 := by
     have h_mem : x * γ ∈ T := by simpa using (hT _ (inv_mem x.prop).1 1 (one_mem _) γ).2 hγ
-    simpa [repCount, repIndicator, mul_assoc] using
+    simpa [repCount, mul_assoc] using
       tsum_ite_representative_eq_one hρ (h_disc _ h_mem)
   have h_sum : ∑' x : S.classUnipotent c, repCount x * ω (S.ratToInf x * y) = 1 :=
     hω.tsum_mul_eq_one _ repCount h_coset

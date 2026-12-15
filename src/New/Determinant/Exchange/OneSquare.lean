@@ -80,7 +80,7 @@ lemma pairWeil_modDatum_single_mul_right (S : Space E n s) (T : Space E n' s') {
     pairWeil S T α β ((1, (liftMod g).val), 1, 1) (modDatum S T 𝔪 (Pi.single (y * g.val) 1) v) =
       (β⁻¹.val (detFin s (liftMod g).val) : ℂ) • modDatum S T 𝔪 (Pi.single y 1) v := by
   have h_coe (z : Circle) : Circle.coeHom z = (z : ℂ) := rfl
-  simpa [pairChar, h_coe, Prod.mk_one_one] using pairWeil_modDatum_single
+  simpa [h_coe, Prod.mk_one_one] using pairWeil_modDatum_single
     (a := α) (b := β) (v := v) (x := y * g.val) (y := y) (liftMod g) 1 (by simp)
 
 omit [WeilData E] [Fintype n] [DecidableEq n] [Fintype n'] in
@@ -559,7 +559,7 @@ lemma pairTransposedLift_comp_pairLift_mul (h₁ : IsPairEdge a₁ b₁ e₁ e P
   let k : Gf E n' := liftMod g
   let lifted : A.Form e := pairLift U₁ A (a₁ i) (b₁ i) P₁ (Pi.single (g.val * x.toCols₁) 1) e₁ e f
   have h_char : χ g.val.det = (a₂ i)⁻¹.val (detFin s' k) * (a₁ i)⁻¹.val (detFin s' k) := by
-    simpa [mul_comm] using (h_tame.apply_det (s := s') (liftMod g)).symm
+    simpa using (h_tame.apply_det (s := s') (liftMod g)).symm
   have h_first : A.formRep e k⁻¹ lifted = ((a₁ i)⁻¹.val (detFin s' k) : ℂ) •
       pairLift U₁ A (a₁ i) (b₁ i) P₁ (Pi.single x.toCols₁ 1) e₁ e f := by
     simpa only [map_one, Module.End.one_apply] using (h₁.isArrow i).left.formRep_formLift_of_eq_smul
@@ -599,7 +599,7 @@ lemma pairLift_comp_pairTransposedLift_mul (h₁ : IsPairEdge b₁' a₁' (star 
   let lifted : A'.Form e' :=
     pairTransposedLift A' U₁ (b₁' i) (a₁' i) P₁' (Pi.single (y.toRows₁ * g.val) 1) e₁ e' f
   have h_char : χ g.val.det = (a₂' i)⁻¹.val (detFin s k) * (a₁' i)⁻¹.val (detFin s k) := by
-    simpa [mul_comm] using (h_tame.apply_det (s := s) (liftMod g)).symm
+    simpa using (h_tame.apply_det (s := s) (liftMod g)).symm
   have h_first : A'.formRep e' k lifted = ((a₁' i)⁻¹.val (detFin s k) : ℂ) •
       pairTransposedLift A' U₁ (b₁' i) (a₁' i) P₁' (Pi.single y.toRows₁ 1) e₁ e' f := by
     simpa only [map_one, Module.End.one_apply] using (h₁.isArrow_swap i).formRep_formLift_of_eq_smul

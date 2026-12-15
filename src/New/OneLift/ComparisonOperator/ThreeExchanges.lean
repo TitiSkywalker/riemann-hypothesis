@@ -462,7 +462,7 @@ lemma fockInner_realPairWeil_variableMinor_pow_eq_self {m : ℕ} [NeZero m]
   have h_unit : μ * starRingEnd ℂ μ = 1 := by
     simp [μ, holMinorsPi, holMinors, ← prod_mul_distrib, ← mul_zpow, Complex.mul_conj',
       GeneralLinearGroup.det_ne_zero]
-  simpa [v, negMinorPoly, polyMatrixCoeff, mul_assoc, h_unit, Prod.mk_one_one] using h_coeff
+  simpa [v, polyMatrixCoeff, mul_assoc, h_unit, Prod.mk_one_one] using h_coeff
 
 /-- Let `E` be a CM field. For every positive `m`, even or odd, the carrier `φ° = carrierForm E m`
 is not zero. It is the theta lift of the constant 1 from the definite group U(0, m) to U(S), S of
@@ -692,7 +692,7 @@ lemma matchedPoly_constantRows (i : D.RowChoice) :
             ((D.shortRows i).map (Φ τ)).submatrix (i.rows τ k) id)) := by
   simp [signOrder, matchedPoly, pairedDetProd, variableMinor, ← mul_assoc, paddedMinorProd,
     prod_sigma,
-    AlgHom.map_det, Matrix.map, ← Finset.prod_mul_distrib, negIndex, constantRows, regroupEquiv]
+    AlgHom.map_det, Matrix.map, ← Finset.prod_mul_distrib, constantRows, regroupEquiv]
   -- What is left: the exponent of the negative minor, the positive minors of `paddedMinorProd`, and
   -- the determinants on `W♭`. The last two agree entry by entry.
   congr! 4
@@ -856,7 +856,7 @@ lemma stdClassSum_thirdExchangeKernel_productDatum {a : Type} [Fintype a]
   · -- the finite data
     unfold productDatum
     congr! 2
-    simp [addedDatum, invariantTraceChar, ← ite_and, regroupEquiv]
+    simp [addedDatum, ← ite_and, regroupEquiv]
     congr
     simp [← ext_iff, Matrix.mul_apply, inclMatrix, forall_and, -sum_sum_type, Matrix.one_apply]
     tauto

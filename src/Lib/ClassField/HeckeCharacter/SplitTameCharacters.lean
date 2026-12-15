@@ -93,7 +93,7 @@ lemma AutChar.HasWeight.exists_baseChange_finPart_locIdele (hμ : μ.HasWeight e
       by_cases hu_eq : u = w <;> simp [hu_eq, h_star_iff, h_star_w]
   -- In the product that gives `μ (x / x̄)`, only the factor at `w` is left.
   have h_inf : ∏ u : InfinitePlace E, (divStar (locFullIdele w x) : 𝔸 E).fst u ^ e u = 1 := by
-    simp [locFullIdele, ← map_inv, coe_divStar]
+    simp [locFullIdele, coe_divStar]
   have h_fin (u : FinPlace E) (hu : u ≠ w) :
       ψ u (reduceAt u ⟨(divStar (locFullIdele w x) : 𝔸 E).snd, h_int⟩) = 1 := by
     obtain rfl | hu_ne_star := eq_or_ne u (star w)

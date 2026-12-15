@@ -328,7 +328,7 @@ private lemma toLin'_decompRep_comp_of_mem
     (g : decompGroup Gal(Ω/E') B) (hg : (g : Gal(Ω/E')) ∈ S) (x : m → PadicAlgCl ℓ) :
     P.toLin'.restrictScalars ℤ_[ℓ] (decompRep (r.comp φ) B g x) =
       decompRep r' B g (P.toLin'.restrictScalars ℤ_[ℓ] x) := by
-  simp [mulVec_mulVec, h_comm g hg]
+  simp [h_comm g hg]
 
 /-- With `P` and `S` as in `New.GaloisRep.toLin'_decompRep_comp_of_mem` and `S` a neighbourhood of
 `1`: the same holds at the elements near `1` along the local datum `L.comap c hφ`. -/

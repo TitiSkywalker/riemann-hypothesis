@@ -288,7 +288,7 @@ lemma exists_rho_finVec_vacElem_eq_sum_modDatum {g : 𝓞 E} (h_ideal : 𝔪.ide
           W.vacElem := calc
     _ = semichar y • W.ϱ (finVec x) (W.ϱ (finVec y) W.vacElem) := by
       conv_lhs => rw [← finHeisenbergOp_vacElem hy]
-      simp [W, finHeisenbergOp]
+      simp [finHeisenbergOp]
     _ = semichar y • selfDualAddChar E (half * star y ⬝ᵥ x) • W.ϱ (finVec (x + y)) W.vacElem := by
       rw [rho_finVec_rho_finVec]
     _ = _ := by rw [schrodingerOp_char_eq_translate_projOn, projOn_vacElem, h_part]

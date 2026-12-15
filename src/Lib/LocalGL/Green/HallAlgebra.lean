@@ -881,12 +881,12 @@ lemma rankInner_mul_eq_sum_skew :
       (projectionOnto_surjective hZ.symm) (by simp [pairs, ↓Equiv.coe_fn_mk])
   have h_whole (a : (End k U)ˣ) (b : (End k Z)ˣ) (x : Z →ₗ[k] U) :
       simClassOf (pairs ⟨U, blocks (a, b, x)⟩).1.1 = simClassOf (blockTriangularEnd a.1 b.1 x) :=
-    simClassOf_eq_of_equiv e.symm (by simp [pairs, blocks, ↓Equiv.coe_fn_mk, e, add_comm])
+    simClassOf_eq_of_equiv e.symm (by simp [pairs, blocks, ↓Equiv.coe_fn_mk, add_comm])
   -- Both sides become means over `a`, `b`, `x`: `dim Z = n - dim U`, and `blockAverage_simClassOf`
   -- computes the block average on the representatives `a`, `b`.
   have dim_eq : n = finrank k Z + finrank k U := by simpa using e.finrank_eq.symm
   simp [h_sub, h_quot, h_whole, d, finMean_prod, rankInner_eq_classInner_simClassOf,
-    blockAverage_simClassOf, skew, classInner, mul_assoc, ← finMean_const_mul, dim_eq]
+    blockAverage_simClassOf, skew, classInner, mul_assoc, dim_eq]
 
 end InductionMean
 
@@ -956,7 +956,7 @@ lemma rankInner_mul_of_isCuspidal :
   -- Conjugate; in these two terms `blockAverage` of `c` is `c` at the block of size `d`
   -- (`blockAverage_of_dim_eq_zero`).
   replace h_sum := congrArg star h_sum
-  simp_all [← finMean_conj, mul_comm, IsCuspidal, rankInner, skew, blockAverage_of_dim_eq_zero]
+  simp_all [← finMean_conj, mul_comm, rankInner, skew, blockAverage_of_dim_eq_zero]
   -- what is left is to pull the constant `rankInner 0 constOne H` out of an average
   simp [finMean_eq, sum_mul, field, mul_assoc]
 

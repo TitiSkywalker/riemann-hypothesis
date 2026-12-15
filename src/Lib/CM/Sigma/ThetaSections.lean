@@ -137,7 +137,7 @@ lemma multiplier_eq_neg_sigmaSign (hz : z ∈ C.Λ) :
   have h_sign : sigmaSign C.periodPair (C.t + C.t) = -1 := by simp [sigmaSign, t_notMem]
   have h_phase : C.hermitianForm.riemannPhase z C.t =
       cexp (Real.pi * I * C.hermitianForm.riemannForm z (C.t + C.t)) := by
-    simp [riemannForm_def]
+    simp
     ring_nf
   rw [multiplier, h_add, h_sign, h_phase, neg_one_mul, neg_mul, neg_neg]
 
@@ -178,7 +178,7 @@ lemma theta_neg (z : ℂ) : C.θ (-z) = C.θ z := by
     rw [← sub_add_add_cancel z C.t C.t, C.sigma_add_two_t, map_sub, mul_sub, sub_add_cancel]
   suffices h : cexp (C.hermitianForm C.t z) * C.σ (-z + C.t) =
       cexp (-C.hermitianForm C.t z) * C.σ (z + C.t) by
-    simpa [-hermitianForm_apply, θ, thetaShift_apply, exp_add, exp_neg, t_notMem, fieldEq] using h
+    simpa [-hermitianForm_apply, θ, thetaShift_apply, exp_add, t_notMem, fieldEq] using h
   rw [neg_add_eq_sub, ← neg_sub z, sigma_neg, h_period, two_mul, exp_add, exp_neg]
   field
 
@@ -432,7 +432,7 @@ lemma twistedTranslate_comp_isogeny {C' : CMLattice d} {a : ℂ} {N : ℕ}
   -- The form nN·H of Λ is the pull-back along z ↦ az of the form n·H′ of Λ′.
   have h_form (v w : ℂ) :
       ((n * N) • C.hermitianForm) v w = (n • C'.hermitianForm) (a * v) (a * w) := by
-    simp [C.hermitianForm_mul_of_isIsogeny h_isog, mul_assoc]
+    simp [C.hermitianForm_mul_of_isIsogeny h_isog]
   funext z
   rw [twistedTranslate, twistedTranslate, thetaShift_apply, thetaShift_apply, h_form, h_form,
     mul_add]
@@ -499,7 +499,7 @@ lemma multiplier_eq_canonicalMultiplier (hz : z ∈ C.Λ) :
   have h_alt : C.hermitianForm.riemannForm (conj (quadGen d) * z) (quadGen d * z) =
       C.hermitianForm.riemannForm (conj (quadGen d) * z) z := by
     rw [eq_sub_of_add_eq h_sum]
-    simp [↓riemannForm_def, -hermitianForm_apply]
+    simp [-hermitianForm_apply]
   rw [h_sum, h_alt, C.multiplier_quadGen_mul (.inl rfl) hz, C.multiplier_quadGen_mul (.inr rfl) hz,
     one_mul, one_mul] at h_add
   simpa [ThetaTori.canonicalMultiplier] using h_add
@@ -875,7 +875,7 @@ variable {d : ℕ} (C : CMLattice d) {K : Type*} [Field K] (ι : ℂ →+* K)
 
 @[simp ↓]
 lemma constantCoeff_taylorVia (f : ℂ → ℂ) : constantCoeff (taylorVia ι f) = ι (f 0) := by
-  simp [taylorVia, ← coeff_zero_eq_constantCoeff_apply, taylorAtZero]
+  simp [taylorVia, ← coeff_zero_eq_constantCoeff_apply]
 
 /-- The formal derivative of the Taylor series of `f` at `0`, moved to `K` along `ι`, is the Taylor
 series of the derivative of `f`. -/
@@ -888,7 +888,7 @@ lemma taylorAtZero_congr {f g : ℂ → ℂ} (hfg : ∀ z : ℂ, z + C.t ∉ C.�
     taylorAtZero f = taylorAtZero g := by
   -- The complement of `t + Λ` is open and contains 0, so the derivatives at 0 agree.
   ext n
-  simp [taylorAtZero, Set.EqOn.iteratedDeriv_of_isOpen (s := {z : ℂ | z + C.t ∉ C.Λ}) hfg
+  simp [Set.EqOn.iteratedDeriv_of_isOpen (s := {z : ℂ | z + C.t ∉ C.Λ}) hfg
     C.isOpen_setOf_add_t_notMem n (show (0 : ℂ) + C.t ∉ C.Λ by simpa using C.t_notMem)]
 
 /-- The Taylor series at `0` of the monomial of `e = (a, b, c)` is

@@ -688,7 +688,7 @@ lemma M_pow_denominatorExponent_sq_mul_le_exp :
   have h_size : 2 * (e * log D.M) + (D.b + 2 * (a + (D.b +
       card D.Φ * (D.halfGap * ((2 * D.m : ℕ) * (card D.FlatIndex : ℝ)))) + D.b +
       (D.b + log D.chosenGroupOrder))) ≤ D.f * D.m * D.b * D.logB ^ 2 := by
-    simpa [ha, he, hL, D.t_eq_five_mul_r, card_firstFactorIndex j, add_assoc] using
+    simpa [ha, he, D.t_eq_five_mul_r, card_firstFactorIndex j, add_assoc] using
       D.le_of_hasLogBound
   have h_flat_pos : 0 < card D.FlatIndex := Fintype.card_pos
   grw [h_exponent, h_card, h_ring]
@@ -922,7 +922,7 @@ lemma thetaKernelPairing_adjoint_glue_eq_zero {w : FinPlace D.E} {hw : star w �
   calc star (thetaKernelPairing j (fun c ↦ (glue j ϑ).adjoint Ξ (i, c)) g)
       = ∑ c, inner ℂ (θ c) ((glue j ϑ).adjoint Ξ (i, c)) := by
         -- The kernel is linear in its polynomial; expand both sides in the basis of weight `μ⁻`.
-        simp [θ, thetaKernelPairing, kernelVector, inner, letterPoly, toPoly,
+        simp [θ, thetaKernelPairing, inner, letterPoly, toPoly,
           linearCombination_apply, ← modKernelBilin_apply, Matrix.mulVec, dotProduct]
         rfl
     _ = ∑ i', ∑ c, inner ℂ (η (i', c)) ((glue j ϑ).adjoint Ξ (i', c)) := by

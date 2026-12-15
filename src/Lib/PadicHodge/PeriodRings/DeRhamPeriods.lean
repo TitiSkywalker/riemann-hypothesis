@@ -91,7 +91,7 @@ lemma mu_sq_dvd_smul_mu_sub (g : Gp p) : mu ^ 2 ∣ g • mu - (cyclotomicGp g :
   have h_act : g • (theta u : ℂ_[p]) = (theta u : ℂ_[p]) ^ a :=
     smul_eq_pow_cyclotomicCharMod g (mod_cast h_root)
   have h_xi : xi ∣ g • u - u ^ a := by
-    simpa [← theta_eq_zero_iff_xi_dvd, u, Subtype.ext_iff, sub_eq_zero] using h_act
+    simpa [← theta_eq_zero_iff_xi_dvd, Subtype.ext_iff, sub_eq_zero] using h_act
   have h_pow : 1 + g • mu - (1 + mu) ^ a ∈ span {↑p, xi} ^ m := by
     simpa [← smul_pow', pow_right_comm u a, hu] using pow_p_pow_sub_mem_of_xi_dvd h_xi m
   -- The cyclotomic characters of the algebraic closure and of its completion agree.
@@ -161,7 +161,7 @@ lemma exists_tPeriod : ∃ t : Amax,
   obtain ⟨u, hu⟩ : ∃ u : Amaxˣ, p * (u : Amax) = frobEnd xi := associated_p_frobEnd_xi
   -- apply `φ` to `τ ∣ ξ - p`, with `φ τ = μ`
   obtain ⟨w, hw⟩ : μ ∣ p * u - p := by
-    simpa [hu, hμ, -isUnit_map_iff] using
+    simpa [hu, -isUnit_map_iff] using
       map_dvd (algebraMap Ainf Amax) (map_dvd frobEnd tau_dvd_xi_sub_p)
   obtain ⟨c, hc⟩ : ∃ c : Amax, c - p * u ^ 2 * frobEnd c = w :=
     exists_sub_mul_frobEnd_eq (dvd_mul_right _ _) w
@@ -193,7 +193,7 @@ lemma exists_tPeriod : ∃ t : Amax,
       obtain ⟨d, hd⟩ : mu ^ 2 ∣ g • mu - χ • mu := Lift.mu_sq_dvd_smul_mu_sub g
       have h_gμ : g • μ = μ ^ 2 * d + algebraMap ℤ_[p] Amax χ * μ := by
         simp [μ, χ, eq_add_of_sub_eq hd, Algebra.smul_def, ← IsScalarTower.algebraMap_apply]
-      have h_gt : g • t = g • μ * (p + g • μ * g • c) := by simp [t, smul_mul', smul_add]
+      have h_gt : g • t = g • μ * (p + g • μ * g • c) := by simp [t, smul_mul']
       refine ⟨p * d + (algebraMap ℤ_[p] Amax χ + μ * d) ^ 2 * g • c - χ • c, ?_⟩
       rw [hδ, h_gt, h_gμ, Algebra.smul_def χ c, Algebra.smul_def χ t]
       ring
@@ -419,7 +419,7 @@ lemma Bmax.exists_frobEnd_sub_eq_and_coe_eq (a : Bmax (p := p)) :
     linear_combination (norm := skip)
       h_frob_s - h_xi_s - hb_p - congrArg (algebraMap BPlus Bmax) h_dense
     -- In `B` the unit `s` is `p ^ n τ ^ m` and `ξ τ = μ`; what remains is ring arithmetic.
-    simp [smul_def, hs, ← xi_mul_tau, ← IsScalarTower.algebraMap_apply, sub_eq_zero]
+    simp [smul_def, hs, ← xi_mul_tau, ← IsScalarTower.algebraMap_apply]
     ring
   · simp [smul_def, hs, hv, mul_comm, ← IsScalarTower.algebraMap_apply]
 

@@ -367,7 +367,7 @@ lemma chiK_two {d : ℕ} [PrimeSevenModEight d] : chiK d 2 = 1 := by
   have h_mod : d % 8 = 7 := PrimeSevenModEight.mod_eight
   -- The second supplement to quadratic reciprocity: `(2 / d) = χ₈ d` for odd `d`.
   calc
-    chiK d 2 = legendreSym d 2 := by simpa using chiK_eq_legendreSym d 2
+    chiK d 2 = legendreSym d 2 := chiK_eq_legendreSym d 2
     _ = χ₈ d := at_two (by omega)
     _ = 1 := by rw [χ₈_nat_eq_if_mod_eight, ite_eq_right (by omega), ite_eq_left (.inr h_mod)]
 
@@ -455,10 +455,10 @@ lemma two_pow_dvd_or_of_pow_eq_one {q : ℤ} {o s : ℕ} (ho : 0 < o)
       rw [emultiplicity_mul Int.prime_two, add_assoc, ← h_two, ← h_lte, he]
       exact pow_dvd_iff_le_emultiplicity.1 h_dvd
     rw [pow_dvd_iff_le_emultiplicity]
-    exact (ENat.add_le_add_iff_right ENat.one_ne_top).1 (by simpa using h_le)
+    exact (ENat.add_le_add_iff_right ENat.one_ne_top).1 (h_le)
   obtain h_four | h_four : 4 ∣ q - 1 ∨ 4 ∣ q - -1 := by grind
   · exact .inl (lte (one_pow _) h_four)
-  · exact .inr (by simpa using lte (by simp) h_four)
+  · exact .inr (lte (by simp) h_four)
 
 /-- If q is an integer with |q| > 1, o is a nonzero natural number and q^o ≡ 1 mod 2^(s+1), then
 2^s ≤ (|q| + 1)·o.

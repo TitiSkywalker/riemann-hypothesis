@@ -375,7 +375,7 @@ omit [Fintype n] [DecidableEq n] in
 lemma eq_of_eq_smul_of_apply_eq_one {z z' : n → ResField w} {c : ResField w} (hz : z i = 1)
     (hz' : z' i = 1) (h_eq : z' = c • z) : z = z' := by
   subst h_eq
-  simp_all [show c = 1 by simpa [hz] using hz']
+  simp_all
 
 /-- For `ξ i = 1` and `k` in `GL_n(𝒪)`, the coset `k⁻¹ diag (ϖ, 1, …, 1) J_line` is that of the
 representative `raiseCosetRep i ξ` exactly when `ξ` is a multiple of the `i`-th row of `k` modulo
@@ -396,7 +396,7 @@ lemma lowerCosetRep_inv_mul_mem_lineStabilizer_iff (hz : z i = 1) :
     (lowerCosetRep i z)⁻¹ * ((lineElement w i)⁻¹ * k.1) ∈ lineStabilizer w i ↔
       ∃ c : ResField w, (reduceGL k).1.col i = c • z := by
   have h_cancel : (lowerCosetRep i z)⁻¹ * ((lineElement w i)⁻¹ * k.1) =
-      (liftMatrix (updateCol 1 i z)).1⁻¹ * k.1 := by simp [lowerCosetRep, mul_assoc]
+      (liftMatrix (updateCol 1 i z)).1⁻¹ * k.1 := by simp [lowerCosetRep]
   rw [h_cancel, inv_mul_mem_lineStabilizer, col_reduceGL_liftMatrix_updateCol hz]
 
 end LineStabilizer
@@ -809,7 +809,7 @@ lemma keepsLineMod_of_mem_doubleCoset
   have h_left : KeepsLineMod i (j * lineElement w i) :=
     (keepsLineMod_of_mem hj).mul keepsLineMod_lineElement
   have h_corner : residueOrZero (lineElement w i i i) = 0 := by
-    simp [coe_lineElement, residueOrZero_eq_zero]
+    simp [coe_lineElement]
   refine ⟨h_left.mul (keepsLineMod_of_mem hj'), ?_⟩
   rw [h_left.residue_mul_apply_self (keepsLineMod_of_mem hj'),
     (keepsLineMod_of_mem hj).residue_mul_apply_self keepsLineMod_lineElement, h_corner, mul_zero,

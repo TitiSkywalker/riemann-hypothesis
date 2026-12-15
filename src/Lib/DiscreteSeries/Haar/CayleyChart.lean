@@ -167,7 +167,7 @@ theorem conjTranspose_logDerivU (h_diff : DifferentiableAtU Φ p) (v : V) :
     rw [((h_diff.hasFDerivAt.star.mul_const' J).fun_mul' h_diff.hasFDerivAt).fderiv]
     simp [g, D, star]
   have h_deriv : (g p)ᴴ * J * D + Dᴴ * J * g p = 0 := by simp [← h_product, h_const]
-  simpa [logDerivU, g, D, isHermitian.eq, mul_assoc, eq_neg_iff_add_eq_zero, add_comm] using h_deriv
+  simpa [logDerivU, D, isHermitian.eq, mul_assoc, eq_neg_iff_add_eq_zero, add_comm] using h_deriv
 
 /-! ### Determinants -/
 
@@ -183,7 +183,7 @@ theorem abs_det_skew_congruence (e : Matrix n n ℝ ≃ₗ[ℝ] V) (C : Matrix n
   set T : End ℝ (Matrix n n ℝ) := skewCoords ∘ₗ mulLeftRight ℝ (Cᴴ, C) ∘ₗ skewOfReal
   have h_inj : Function.Injective ((skewOfReal (n := n)).coprod (I • skewOfReal)) := by
     refine (injective_iff_map_eq_zero _).2 fun ⟨s, s'⟩ hs ↦ ?_
-    replace hs : skewOfReal s + I • skewOfReal s' = 0 := by simpa using hs
+    replace hs : skewOfReal s + I • skewOfReal s' = 0 := hs
     have hs_star : -skewOfReal s + I • skewOfReal s' = 0 := by
       simpa using congrArg conjTranspose hs
     have hs_zero : skewOfReal s = 0 := by
@@ -466,7 +466,7 @@ theorem cayleyChart_cayleyChartInv (g : U J) (h_unit : IsUnit ((g : Matrix n n �
   set N : Matrix n n ℂ := ((g : Matrix n n ℂ) + 1)⁻¹
   have h_det : ((g : Matrix n n ℂ) + 1).det ≠ 0 := by simpa [isUnit_iff_isUnit_det] using h_unit
   have hgN : (g : Matrix n n ℂ) * N = 1 - N :=
-    eq_sub_of_add_eq (by simpa [N, Matrix.add_mul] using mul_nonsing_inv _ h_det.isUnit)
+    eq_sub_of_add_eq (by simpa [Matrix.add_mul] using mul_nonsing_inv _ h_det.isUnit)
   have h_sum : J * N + Nᴴ * J = J := by
     have h_gram : (1 - N)ᴴ * J * (1 - N) = Nᴴ * J * N := by
       simpa [hgN] using U.gram_invariant g N N
@@ -568,7 +568,7 @@ theorem cayleyChart_jacobian (a b : GL n ℂ) (ε : ℝˣ)
   have h_base :
       ‖C.det‖ ^ 2 * |(ε : ℝ)| ^ card n = (‖J.det‖ * ‖(cayleyDenom J (y p)).det‖ ^ 2)⁻¹ := by
     rw [mul_inv, ← eq_inv_of_mul_eq_one_left h_gram]
-    simp [C, mul_pow]
+    simp [C]
     ring
   have h_density :
       ‖C.det‖ ^ (2 * card n) * |(ε : ℝ)| ^ (card n * card n) = cayleyDensity J (y p) := by

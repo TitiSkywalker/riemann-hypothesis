@@ -255,7 +255,7 @@ lemma cartan_decomposition {c : ℂ} {σ : (𝔰.middleGram (1 : ℂ)).G} (hσ :
   -- `‖v‖² = ‖c‖² - 1`.
   let v (i : 𝔰.κ) : ℂ := σ.1.1 (inr (inl (inl i))) 𝔰.z
   have h_entry : σ.1.1 𝔰.z 𝔰.z = -c := by
-    simp [apply_eq_one_apply_of_mem_floorGroup hσ, ← hZ, middleGram, frameGram, splitGram,
+    simp [← hZ, middleGram, frameGram, splitGram,
       Matrix.mul_apply]
   have h_gram : (σ.1.1ᴴ * (𝔰.middleGram (1 : ℂ)).splitGram * σ.1.1) 𝔰.z 𝔰.z =
       (𝔰.middleGram (1 : ℂ)).splitGram 𝔰.z 𝔰.z := congr_fun₂ σ.2 𝔰.z 𝔰.z

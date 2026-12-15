@@ -131,7 +131,7 @@ lemma New.eval_weylKernel_single_eq_det {N : Type} [Fintype N] [DecidableEq N] (
       (of fun a b : Fin h ↦ ∑ u : N, y (⟨τ, u⟩, a) * x (⟨τ, u⟩, b)).det := by
   -- Of the leading minors in `highestPoly`, only the one of size `h` at `τ` has nonzero exponent.
   simp [weylKernel, highestPoly, tableauPoly, minor, det_apply, rowSubst,
-    Fin.val_eq_val _ ⟨h, h_lt⟩, Pi.single_apply, ite_apply, apply_ite]
+    Fin.val_eq_val _ ⟨h, h_lt⟩, Pi.single_apply, ite_apply]
 
 open Matrix in
 /-- Let a function `F` of `h` columns be the sum, over the `h`-subsets `S` of `N`, of the minor on
@@ -165,7 +165,7 @@ lemma New.exists_toPoly_single_eq {N : Type} [Fintype N] [LinearOrder N] [Decida
   have h_eval (x : (Σ _ : Φ, N) × ℕ → ℂ) :
       (toPoly (fun _ ↦ N) κ ξ).eval x = F (.of fun u a ↦ x (⟨τ, u⟩, a)) := by
     rw [h_expand]
-    simp [ξ, c, toPoly_weylEval, MvPolynomial.smul_eval, h_minor, mul_comm]
+    simp [ξ, c, MvPolynomial.smul_eval, h_minor, mul_comm]
   refine ⟨ξ, h_eval, ?_⟩
   -- The pairing of `ξ` with evaluation at `unit S` is the value `c S` of its polynomial there.
   have h_pair (S : Set.powersetCard N h) :
@@ -173,7 +173,7 @@ lemma New.exists_toPoly_single_eq {N : Type} [Fintype N] [LinearOrder N] [Decida
     simp [← GL.eval_toPoly, h_eval, c, unit, Matrix.submatrix, Matrix.one_apply]
   have h_unit (S : Set.powersetCard N h) : star (unit S) = unit S := by
     ext ⟨⟨τ', u⟩, a⟩
-    simp [unit, one_apply, apply_dite (starRingEnd ℂ), apply_ite (starRingEnd ℂ)]
+    simp [unit, one_apply, apply_dite (starRingEnd ℂ)]
   have h_star : star ξ = ∑ S, star (c S) • weylEval (fun _ ↦ N) κ (unit S) := by
     simp_rw [ξ, star_sum, star_smul, GL.star_weylEval, h_unit]
   have h_sum : star ξ ⬝ᵥ (weylGram (fun _ ↦ N) κ).map (↑) *ᵥ ξ = ∑ S, star (c S) * c S := by
@@ -474,7 +474,7 @@ lemma hasWeightNormSqLeIf_stackedDet (j : D.LiftIndex) (i : D.RowChoice)
         (inFirstCols (stackedDet τ (constantRows j i Y τ l) (posEquiv j)))) =
       (((fromRows 0 (of fun u (c : Fin h) ↦ x (⟨τ, u⟩, c))).fromCols Z).submatrix id
         ((posEquiv j).trans colSplit)).det := by
-    simp [stackedDet, AlgHom.map_det, RingHom.map_det, ↓ constantRows, ↓ inclMatrix]
+    simp [stackedDet, AlgHom.map_det, RingHom.map_det, ↓ constantRows]
     -- The two matrices differ by the unipotent factor (1 0; T 1), where T holds the cleared
     -- variables: it adds multiples of the upper rows.
     let T : Matrix (FirstFactorIndex j) (Fin (2 * D.m)) ℂ :=
@@ -484,8 +484,7 @@ lemma hasWeightNormSqLeIf_stackedDet (j : D.LiftIndex) (i : D.RowChoice)
     -- Compare entries, by the kind of the factor and of the row.
     cases l <;> cases a
     all_goals
-      simp [T, Z, Matrix.one_apply, ↓ Matrix.mul_apply, ↓ constantRows, ↓ inclMatrix,
-        fromCols_map] at h_height ⊢
+      simp [T, Z, Matrix.one_apply, ↓ Matrix.mul_apply, ↓ constantRows, ↓ inclMatrix] at h_height ⊢
       simp +contextual [colSplit, firstCols, inFirstCols, h_height, Fin.cast]
     · -- an upper row vanishes in the first `h` columns
       lia
@@ -505,7 +504,7 @@ lemma hasWeightNormSqLeIf_stackedDet (j : D.LiftIndex) (i : D.RowChoice)
   rintro ⟨hY_small, hz_small⟩
   have hZ : ∀ a b, ‖Z a b‖ ≤ D.M ^ 4 := by
     -- Each entry is `0`, `1`, an entry of `Y` or a value of `z`.
-    cases l <;> simp [Z, colSplit, firstCols, apply_ite, hY_small, hz_small, NeZero.one_le,
+    cases l <;> simp [Z, colSplit, apply_ite, hY_small, hz_small, NeZero.one_le,
       one_le_pow₀, ↓ constantRows, ↓ inclMatrix, Matrix.one_apply, ↓ ite_apply]
   exact h_norm.trans (prod_sum_norm_sq_le_M_pow j h_rest hZ)
 
@@ -542,7 +541,7 @@ lemma hasWeightNormSqLeIf_stackedDetProd (j : D.LiftIndex) (i : D.RowChoice)
       sum_add_distrib, Pi.single_apply]
     grind [descentPair, reducedHalfGap, targetParameter_eq]
   rw [h_weight] at h_factors
-  simpa [stackedDetProd, map_prod, mul_sum, ← prod_pow_eq_pow_sum, pow_mul] using h_factors
+  simpa [stackedDetProd, map_prod, ← prod_pow_eq_pow_sum, pow_mul] using h_factors
 
 /-- Take the product of the determinants of the constant rows `constantRows j i Y`, some of them
 rows of the matrix `Y` chosen by `i`, stacked over rows of variables. Its coordinates in the first
@@ -632,7 +631,7 @@ lemma aeval_smul_X_stackedDetProdCoords (j : D.LiftIndex) (i : D.RowChoice)
       aeval (fun x ↦ c • MvPolynomial.X x) (stackedDetProdCoords j i Y l) =
       c ^ (∑ τ, ∑ h ∈ range N, N * κ τ h) • stackedDetProdCoords j i Y l := by
     simpa [h_schur, ↓ card_detIndex_eq_sum, -card_sum, prod_pow_eq_pow_sum, mul_sum, ← pow_mul,
-      Matrix.one_apply, N, κ] using
+      Matrix.one_apply, κ] using
       twoSidedSubst_firstColsCoord (c • 1) 1
         (twoSidedSubst_stackedDetProd (posEquiv j) (constantRows j i Y) ..) κ l
   have h_exp : ∑ τ, ∑ h ∈ range N, N * κ τ h =
@@ -658,9 +657,9 @@ lemma inFirstCols_stackedDetProd_mem_range (j : D.LiftIndex) (i : D.RowChoice)
   · -- a row of constants
     have h_entry : ∀ u : Fin (D.posRank j) ⊕ AddedIndex j, constantRows j i Y τ k a u ∈ A := by
       cases k <;> simp [apply_ite, hA, ↓ constantRows, ↓ inclMatrix, Matrix.one_apply]
-    exact ⟨C (C ⟨_, h_entry (posEquiv j b)⟩), by simp [inFirstCols]⟩
+    exact ⟨C (C ⟨_, h_entry (posEquiv j b)⟩), by simp⟩
   · -- a row of variables
-    simp only [AlgHom.toRingHom_eq_coe, Subring.mem_comap, submatrix_apply]
+    simp only [AlgHom.toRingHom_eq_coe, submatrix_apply]
     rcases posEquiv j b with b | b
     · exact ⟨MvPolynomial.X (⟨τ, a⟩, b.val), by simp [inFirstCols]⟩
     · exact ⟨C (MvPolynomial.X (τ, a, b)), by simp [inFirstCols]⟩
@@ -723,7 +722,7 @@ lemma exists_isHomogeneousOverEntries_smul_stackedDetProdCoords (j : D.LiftIndex
       refine coord_mem_of_coeff_mem (map A.subtype).range.toAddSubgroup 0
         (f := map (map A.subtype) F) ?_ (by simp [coeff_map]) k
       rw [hF, ← toPoly_stackedDetProdCoords j i Y, ← nablaCombination_weylGramOver_mulVec]
-      simp [detPow, Fintype.linearCombination_apply, κ]
+      simp [Fintype.linearCombination_apply, κ]
     choose c hc using h_coord
     -- Over the polynomials with coefficients in `A`, the combination with coordinates `c`, times
     -- `H`, is the polynomial of a vector `ζ`.

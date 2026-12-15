@@ -169,7 +169,7 @@ lemma IsExpansion.mul (hQ : IsStarProjection Q) (h : IsExpansion Q (Y - 1) L S �
   · calc ‖Y * Y' - 1 - (L + L')‖ ≤ ρ ^ 2 + ρ' ^ 2 + 4 / 3 * ρ * (4 / 3 * ρ') := by
           grw [h_second, norm_add₃_le, h.norm_sub_linear_le, h'.norm_sub_linear_le,
             norm_mul_le_of_le (h.norm_le hρ) (h'.norm_le hρ')]
-      _ ≤ (ρ + ρ') ^ 2 := by nlinarith [mul_nonneg h.nonneg h'.nonneg]
+      _ ≤ (ρ + ρ') ^ 2 := by linarith [mul_nonneg h.nonneg h'.nonneg]
   · calc ‖(Q * (Y * Y' - 1 - (L + L') - (S + S' + L * L'))).trace‖
         ≤ ρ ^ 3 + ρ' ^ 3 + ρ ^ 2 * (4 / 3 * ρ') + ρ * ρ' ^ 2 := by
           grw [h_third, trace_add, trace_add, trace_add, norm_add_le, norm_add₃_le,
@@ -177,7 +177,7 @@ lemma IsExpansion.mul (hQ : IsStarProjection Q) (h : IsExpansion Q (Y - 1) L S �
             norm_trace_mul_le (norm_proj_mul_le hQ h.norm_sub_linear_le) (h'.norm_le hρ'),
             norm_trace_mul_le (norm_proj_mul_le hQ h.norm_linear_le) h'.norm_sub_linear_le]
       _ ≤ (ρ + ρ') ^ 3 := by
-          nlinarith [mul_nonneg (sq_nonneg ρ) h'.nonneg, mul_nonneg h.nonneg (sq_nonneg ρ')]
+          linarith [mul_nonneg (sq_nonneg ρ) h'.nonneg, mul_nonneg h.nonneg (sq_nonneg ρ')]
 
 /-- Let `Q` be an orthogonal projection and `Y = L + S + ⋯` an expansion in `ρ ≤ 1 / 3`. Then
 `det (1 + Q Y)` is the exponential of `tr Q L + tr Q S - tr (Q L)² / 2 + r` with `‖r‖ ≤ 8 ρ³`. -/
@@ -209,7 +209,7 @@ lemma IsExpansion.exists_det_one_add_mul_eq_exp (hQ : IsStarProjection Q)
         ≤ 2 * (4 / 3 * ρ) ^ 3 + ρ ^ 3 + (ρ ^ 2 * (4 / 3 * ρ) + ρ * ρ ^ 2) / 2 := by
           grw [norm_sub_le, norm_add_le, norm_div, Complex.norm_ofNat, h_log,
             h.norm_trace_rest_le, h_rSquare]
-      _ ≤ 8 * ρ ^ 3 := by nlinarith [pow_nonneg h.nonneg 3]
+      _ ≤ 8 * ρ ^ 3 := by linarith [pow_nonneg h.nonneg 3]
 
 /-- The trace of `Q A (1 - Q) B`. For a projection `Q` it involves only the blocks of `A` and `B`
 that cross `Q`, that is, that map the range of `Q` to its kernel or the kernel to the range. -/
@@ -264,7 +264,7 @@ lemma exists_expMinor_eq_cexp (hQ : IsStarProjection Q) (hρ : ρ ≤ 1 / 10)
   have h_main : (Q * L).trace + ((Q * S).trace - (Q * L * (Q * L)).trace / 2) =
       logMinorQuadratic Q A₁ A₂ A₃ := by
     simp only [L, S, logMinorQuadratic, crossTraceSum, crossTrace_eq_trace_sub_trace, mul_add,
-      add_mul, trace_add, mul_smul_comm, trace_smul, smul_eq_mul, trace_mul_comm (Q * A₂) (Q * A₁),
+      add_mul, trace_add, mul_smul_comm, trace_smul, trace_mul_comm (Q * A₂) (Q * A₁),
       trace_mul_comm (Q * A₃) (Q * A₁), trace_mul_comm (Q * A₃) (Q * A₂)]
     ring
   obtain ⟨r, h_det, hr⟩ := h_product.exists_det_one_add_mul_eq_exp hQ (by linarith)
@@ -578,7 +578,7 @@ theorem exists_det_one_add_proj_mul_eq_exp (hQ : IsStarProjection Q) (hδ : δ �
       _ = 1728 * δ * ζ ^ 2 := by
           field_simp [(hζ.trans hζδ).ne']
           norm_num
-      _ ≤ 10 ^ 4 * δ * ζ ^ 2 := by nlinarith [mul_nonneg hδ_nonneg (sq_nonneg ζ)]
+      _ ≤ 10 ^ 4 * δ * ζ ^ 2 := by linarith [mul_nonneg hδ_nonneg (sq_nonneg ζ)]
 
 end New.DiscreteSeries
 

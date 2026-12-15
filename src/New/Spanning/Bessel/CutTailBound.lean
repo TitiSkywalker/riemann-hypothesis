@@ -178,7 +178,7 @@ lemma scaledBesselLength_pow_mul_enorm_besselAverage_le (h_gap : l.HasLargeGap A
   obtain h_small | h_large := le_total (besselLength y / b ^ (6 * 𝔰.n)) 1
   · simpa [scaledBesselLength, h_small] using h_decay 0 (Nat.zero_le A)
   · grw [scaledBesselLength, max_eq_right h_large, h_size, h_decay i hi, ← mul_assoc, ← mul_pow]
-    simp [(one_pos.trans_le (U.one_le_norm g)).ne']
+    simp
 
 /-- A Bessel function `Y` for `rep` is a bounded measurable function with `Y (n y) = ψ(n) Y y` for
 `n` in `besselU` and `Y (h y) = rep h (Y y)` for `h` in `U(κ)`. If such `Y` is continuous, and `a`

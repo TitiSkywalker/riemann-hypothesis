@@ -828,7 +828,7 @@ lemma SidePairing.isScaledCupCoboundary_sparse_thick {T : k.Letter → Prop} [De
     · exact h_ram
   have h_sizes :
       k.CutSizes (fun _ ↦ 0) β (5 * η) X δ κ (b + 5 * η) (2 * (5 * η)) J s₀ (2 * (5 * η)) := by
-    simpa [s₀, κ, ← mul_assoc] using cutSizes_zero_shift hβ_le h_ram h_depth (by linarith)
+    simpa [κ, ← mul_assoc] using cutSizes_zero_shift hβ_le h_ram h_depth (by linarith)
   have hW : V + 4 * η ≤ 5 * η := by omega
   have h_width : 0 + 5 * η ≤ p * (2 * (5 * η)) := by nlinarith [(Fact.out : p.Prime).two_le]
   have h_killing (i : k.Letter) (hi : i.HasThinSuccessors T J) :

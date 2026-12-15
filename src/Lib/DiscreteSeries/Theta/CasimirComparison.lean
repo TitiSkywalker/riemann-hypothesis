@@ -219,7 +219,7 @@ theorem sum_add_scalar_mul_add_scalar (F : R → R → A) (t : ℂ) :
       module
     · simp [hab, hab.symm]
   simp only [h_term, sum_add_distrib, sum_ite_eq, mem_univ, ite_true, ← smul_sum, sum_const,
-    card_univ, ← Nat.cast_smul_eq_nsmul ℂ]
+    card_univ]
   module
 
 /-- Normal ordering. Let `x`, `d` be arrays in a complex algebra with

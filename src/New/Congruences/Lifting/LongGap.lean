@@ -129,7 +129,7 @@ lemma JumpLattice.mem_withOrders_of_add_E_smul_mem (hl : 0 < l) {ξ y : L.Ambien
   obtain ⟨-, hξ_inv⟩ := hξ
   have hEy : k.E • y ∈ L.withOrders i (shiftedStdOrders l fun u : ℤ ↦ min 1 (o u)) := by
     rw [← frobEUnit_zero_smul, ← zpow_one (k.frobEUnit 0)]
-    exact frobEUnit_zpow_smul_mem_withOrders 0 1 hy (by grind)
+    exact frobEUnit_zpow_smul_mem_withOrders 0 1 hy (by aesop)
   have h_min : ξ ∈ L.withOrders i (shiftedStdOrders l fun u : ℤ ↦ min 1 (o u)) := by
     rw [← add_mem_cancel_right hEy]
     exact mem_withOrders_shiftedStdOrders_of_le h_exp fun u ↦ min_le_right 1 (o u)
@@ -171,7 +171,7 @@ lemma JumpLattice.mem_withOrders_of_expansion_mem (hl : 0 < l) {ξ : ℕ → L.A
       simpa only [zpow_neg_one, inv_smul_smul] using
         frobEUnit_zpow_smul_mem_withOrders_shiftedStdOrders (-1) h_exp
     have h_index : ∀ u : ℤ, (if o u ≤ (N + 1 : ℕ) then 0 else A : ℤ) ≤
-        (if o u + -1 ≤ N then 0 else A : ℤ) := by grind
+        (if o u + -1 ≤ N then 0 else A : ℤ) := by aesop
     exact mem_withOrders_shiftedStdOrders_of_le (ih (fun n ↦ hξ (n + 1)) (by grind) hy'_exp) h_index
 
 /-- The forms of `L` are the `A_inf`-linear maps `μ : W(C^♭) ⊗ L → B_dR` that are equivariant on
@@ -254,7 +254,7 @@ lemma JumpLattice.exists_taylor_expansion_of_mem_stdOrdersPart (hl : 0 < l)
     obtain ⟨hv_points, hv_forms⟩ := (v a).property
     exact letterProj_mem_constantsModE hl i hv_points hv_forms
   have h_comb : p ^ (4 * δ) • x = ∑ a : Fin m, r a • b a := by
-    simpa [b, mem_letterPart_iff_letterProj.1 h_letter] using congrArg (L.letterProj i) h_sum.symm
+    simpa [mem_letterPart_iff_letterProj.1 h_letter] using congrArg (L.letterProj i) h_sum.symm
   have h_expand : ∀ a : Fin m, ∃ w : ℕ → WittFq k.f, ∀ N : ℕ, ∃ t : k.S,
       r a = ∑ n ∈ range N, k.E ^ n * (w n : k.S) + k.E ^ N * t :=
     fun a ↦ exists_expansion_pow_E hk (r a)
@@ -289,7 +289,7 @@ lemma JumpLattice.exists_isMonicOfDegree_aeval_smul_mem (hk : k.IsUnramified) {s
   obtain ⟨hE, -⟩ := hk
   induction l with
   | zero =>
-    refine ⟨X ^ s, by simpa using isMonicOfDegree_X_pow ℤ s, ?_⟩
+    refine ⟨X ^ s, isMonicOfDegree_X_pow ℤ s, ?_⟩
     rw [map_pow, aeval_X, show k.E = k.frobE 0 by rfl, ← frobEUnit_zpow_natCast_smul]
     exact frobEUnit_zpow_smul_mem_withOrders 0 s hy (by grind)
   | succ l ih =>

@@ -115,7 +115,7 @@ lemma PlaceData.exists_out_inv_mul_mem {y : T.G}
     ∃ w : F.UnipotentCosets, (w.out : T.G)⁻¹ * y ∈ F.congruenceSubgroup := by
   obtain ⟨u, hu, huy⟩ := hy
   exact ⟨(⟨u, hu⟩ : T.besselU),
-    by simpa [mul_assoc] using mul_mem (inv_mem (inv_mul_out_mem ⟨u, hu⟩)) huy⟩
+    by simpa using mul_mem (inv_mem (inv_mul_out_mem ⟨u, hu⟩)) huy⟩
 
 /-- An integral point `s` of the unitary group normalises `K(M) = F.congruenceSubgroup`, so the
 cosets `s K(M)` and `K(M) s` agree. -/
@@ -131,7 +131,7 @@ lemma PlaceData.mem_unitaryLevel_one_of_inv_mul_mul_inv_mem {s a b : T.G}
     (ha : a ∈ unitaryLevel P.integers 1 T.splitGram)
     (hb : b ∈ unitaryLevel P.integers 1 T.splitGram)
     (hab : s⁻¹ * a * b⁻¹ ∈ F.congruenceSubgroup) : s ∈ unitaryLevel P.integers 1 T.splitGram := by
-  simpa [mul_assoc] using
+  simpa using
     mul_mem (mul_mem ha (inv_mem hb)) (inv_mem (unitaryLevel_le_unitaryLevel_one hab))
 
 omit [IsHermitianUnit T.splitGram] in

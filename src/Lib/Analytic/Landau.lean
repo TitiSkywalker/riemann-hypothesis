@@ -61,7 +61,7 @@ lemma mem_integrableExpSet_of_summable_taylor {μ : Measure ℝ} {X : ℝ → �
   have lintegral_term (k : ℕ) : ∫⁻ y : ℝ, ‖term k y‖ₑ ∂μ = ENNReal.ofReal (taylor k) := by
     have term_eq : term k =
         fun y : ℝ ↦ (k ! : ℝ)⁻¹ * ((σ - z) ^ k * (X y ^ k * Real.exp (z * X y))) :=
-      funext fun y ↦ by simp [term, mul_pow, field]
+      funext fun y ↦ by simp [mul_pow, field]
     have integrable : Integrable (term k) μ := by
       simpa only [term_eq] using
         ((integrable_pow_mul_exp_of_mem_interior_integrableExpSet hz k).const_mul _).const_mul _

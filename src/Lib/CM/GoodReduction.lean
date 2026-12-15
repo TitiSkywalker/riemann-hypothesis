@@ -134,7 +134,7 @@ lemma weierstrassP_mul_eq_of_mul_mem_iff {L L' : PeriodPair} {c : ℂ} (hc : c �
   let e : L.lattice ≃ L'.lattice := (Equiv.mulLeft₀ c hc).subtypeEquiv fun x ↦ (hL' x).symm
   have he (l : L.lattice) : (e l : ℂ) = c * l := rfl
   rw [weierstrassP, weierstrassP, ← e.tsum_eq, ← tsum_mul_right]
-  exact tsum_congr fun l ↦ by simp [he, ← mul_sub, mul_pow, field]
+  exact tsum_congr fun l ↦ by simp [he, mul_pow, field]
 
 /-- If `L' = c L` for lattices `L`, `L'` and `c ≠ 0`, then `g₂(L') = c⁻⁴ g₂(L)`. -/
 lemma g₂_eq_of_mul_mem_iff {L L' : PeriodPair} {c : ℂ} (hc : c ≠ 0)
@@ -142,7 +142,7 @@ lemma g₂_eq_of_mul_mem_iff {L L' : PeriodPair} {c : ℂ} (hc : c ≠ 0)
   let e : L.lattice ≃ L'.lattice := (Equiv.mulLeft₀ c hc).subtypeEquiv fun x ↦ (hL' x).symm
   have he (l : L.lattice) : (e l : ℂ) = c * l := rfl
   rw [g₂, g₂, PeriodPair.G, PeriodPair.G, ← e.tsum_eq, mul_assoc, ← tsum_mul_right]
-  simp [he, mul_pow, mul_comm]
+  simp [he, mul_pow]
 
 /-- Every lattice `L` has a point `l` such that neither `ω l / 2` nor `ω̄ l / 2` lies in `L`, where
 `ω = (1 + √-d) / 2` is `quadGen d`. -/
@@ -290,7 +290,7 @@ lemma QuadField.area_eq_of_eq_scaledIdeal {C : CMLattice d}
   rw [area, ← latticeBasis_zero, ← latticeBasis_one, ← h_norm, ← sq_eq_sq₀ (by simp) (by bound)]
   -- Compare squares. In coordinates `zⱼ = u (aⱼ + bⱼ ω)` one has
   -- `im (conj z₀ * z₁) = |u|² (a₀ b₁ - a₁ b₀) im ω`, and `im ω = √d / 2`.
-  simp [h_coord, BK, det, Matrix.det_succ_row_zero, toMatrix, div_eq_mul_inv, field, quadGen,
+  simp [h_coord, det, Matrix.det_succ_row_zero, toMatrix, div_eq_mul_inv, field, quadGen,
     normSq, Complex.sq_norm, -Real.sq_sqrt]
   ring
 
@@ -419,7 +419,7 @@ lemma sumInvPow_four_of_two_cosets {c : ℂ} (hc : c ≠ 0) (hu : u ∉ L.lattic
   have h_term : ((c * x - c * y) ^ 4)⁻¹ = ((x - y) ^ 4)⁻¹ / c ^ 4 := by
     rw [← mul_sub, mul_pow, mul_inv, div_eq_inv_mul]
   simp only [f, Function.comp_apply, Equiv.mulLeft₀_apply, Equiv.coe_addRight, Set.indicator,
-    SetLike.mem_coe, hL', add_comm u y, add_sub_add_right_eq_sub, h_term]
+    SetLike.mem_coe, hL', add_comm u y, add_sub_add_right_eq_sub]
   -- The point `x` lies in at most one of the two cosets.
   grind
 

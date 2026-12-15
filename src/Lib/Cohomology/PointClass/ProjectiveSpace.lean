@@ -442,7 +442,7 @@ lemma New.Variety.CutsOutLocus.exists_cover_point_near_prime {k ι F G : Type} [
     intro h_zero
     have h_forms : v ∘ f ∘ X = 0 := by
       rw [← hb_forms σ, ← evalForms_map, h_zero]
-      simpa [← Pi.zero_def] using evalForms_smul Λ (u := (0 : m.ResidueField)) (v := 0)
+      simpa using evalForms_smul Λ (u := (0 : m.ResidueField)) (v := 0)
     rw [hv] at h_forms
     have h_le : span (Set.range w) ≤ m := by
       rw [span_le, Set.range_subset_iff]

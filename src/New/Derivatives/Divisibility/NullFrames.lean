@@ -331,8 +331,7 @@ lemma New.norm_rpow_sum_cost_eq_prod_congruenceModulus {p : ℕ} [Fact p.Prime] 
   have norm_moduli (τ : Φ) (h : ℕ) :
       ‖∏ i, congruenceModulus pr S root c τ h i‖ = ‖π‖ ^ exponent τ h := by
     simp only [norm_prod, Fintype.prod_prod_type, norm_side]
-    simp (disch := exact fun _ _ ↦ by positivity) only [exponent, weight,
-      Real.rpow_sum_of_nonneg (norm_nonneg π)]
+    simp (disch := exact fun _ _ ↦ by positivity) only [exponent, Real.rpow_sum_of_nonneg (norm_nonneg π)]
   have total_cost : ∑ e ∈ S, ∑ σ : Φ, (c e σ).cost p e N (κ σ) (κ (pr e σ)) =
       ∑ τ : Φ, ∑ h : Fin N, exponent τ h * κ τ h := by
     rw [← Fintype.sum_prod_type']

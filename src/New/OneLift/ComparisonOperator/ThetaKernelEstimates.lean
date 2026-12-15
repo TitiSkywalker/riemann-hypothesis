@@ -223,7 +223,7 @@ theorem firstMinimum_mul_le_hom [Nonempty n] [Nonempty n']
   obtain ⟨j, hj⟩ : ∃ j : n, vecToMatrix z *ᵥ Y.1.col j ≠ 0 := by
     by_contra! h_all
     have hzY : vecToMatrix z * Y.1 = 0 := Matrix.ext fun i j ↦ congrFun (h_all j) i
-    exact z_ne (by simpa [Matrix.mul_assoc] using congrArg (fun M ↦ matrixToVec (M * Y⁻¹.1)) hzY :)
+    exact z_ne (by simpa using congrArg (fun M ↦ matrixToVec (M * Y⁻¹.1)) hzY :)
   -- That image lies in the lattice of `T`, and its length is bounded by means of `norm_k`.
   obtain ⟨image_mem, norm_image⟩ :=
     T.mem_and_norm_le_of_vecAtPoint _ S (Y.1.col j) k 1 norm_k (by rw [one_smul, vec_eq])
@@ -275,7 +275,7 @@ lemma dataInner_traceChar {𝔪 : Modulus E} (t : Matrix n n' 𝔪.ResidueRing)
   · rw [modDatum, modDatum, rho_integrated_realCoord, dataInner_integrated, h_char,
       𝔪.schrodingerOp_char_eq_translate_projOn, rho_swap, map_smul]
     -- ↓ rewrites operators on integrated vectors before their arguments are simplified.
-    simp [y, zf, finVec, ↓← rho_integrated, vacuumFn]
+    simp [y, zf, finVec, ↓← rho_integrated]
   by_cases hz : ∀ i, finCoord z i ∈ Ô E
   · -- The phase of `ϱ zf` past `ϱ y` is the lift of `traceChar t` at `α⁻¹ z_f`.
     have h_beta : ((adelicHeisenberg E (homSigns s s')).β zf y : ℂ) ^ 2 =
@@ -289,7 +289,7 @@ lemma dataInner_traceChar {𝔪 : Modulus E} (t : Matrix n n' 𝔪.ResidueRing)
       mul_assoc,
       mul_left_comm, mul_comm (tLift _).1]
   · -- Otherwise `z_f` lies outside the support of the vacuum.
-    have h_vac : vacuumFn zf = 0 := by simpa [zf, vacuumFn, finCoord] using hz
+    have h_vac : vacuumFn zf = 0 := by simpa [zf, vacuumFn] using hz
     simp [h_vac]
 
 omit [WeilData E] in
@@ -385,7 +385,7 @@ lemma tsum_inv_norm_realCoord_pow_le {ι : Type} [Fintype ι] [DecidableEq ι] {
   have h_sep : Pairwise fun y z : L ↦ m ≤ ‖f y - f z‖ := fun ⟨_, hy, _⟩ ⟨_, hz, _⟩ hyz ↦
     le_norm_realCoord_sub V hc_ne hm_pos hm hy hz (Subtype.coe_ne_coe.2 hyz)
   have h_dim : Module.finrank ℝ (EuclideanSpace ℂ (InfinitePlace E × ι)) + 2 ≤ 2 * q := by
-    simpa [finrank_real_of_complex, ← mul_add_one, le_of_lt] using hq
+    simpa [finrank_real_of_complex, ← mul_add_one] using hq
   exact ⟨h_far, tsum_inv_pow_le_of_separated hm_pos h_sep h_far h_dim⟩
 
 open scoped Classical in
@@ -433,10 +433,10 @@ lemma sum_dataInner_traceChar_div_card {𝔪 : Modulus E} (p : G E (homSigns s s
   simp only [h_term, ← sum_mul]
   by_cases hx : ∀ (i : n') (k : n), α⁻¹.val * (x (i, k)).2 ∈ Ô E
   · -- The sum of the characters `traceChar t` at a matrix vanishes unless the matrix is `0`.
-    simp [finCoord, sum_addChar_trace_mul, isPrimitive_primAddChar, ← ext_iff, div_eq_inv_mul,
+    simp [sum_addChar_trace_mul, isPrimitive_primAddChar, ← ext_iff, div_eq_inv_mul,
       liftFn_apply, traceChar, vecToMatrix, vacuumFn, finVec, hx, h_red, mul_mem, idem_mem_Ô]
   · -- Off the integral vectors the vacuum vanishes.
-    simp [finCoord, vacuumFn, finVec, hx]
+    simp [vacuumFn, finVec, hx]
 
 /-- Let the characters `a`, `b` of the unitary adeles of `E` (`AutChar`) have weights `γ`, `γ'` at
 the infinite places and tame parts `ψ`, `ψ'` at the finite ones, and let `Ψ` be the average of the
@@ -555,7 +555,7 @@ theorem exists_norm_modKernel_sub_fockInner_le [Nonempty n] [Nonempty n']
     intro y hy
     obtain ⟨y_ne, term_ne⟩ := ite_ne_left_iff.1 hy
     obtain ⟨⟨hz, hz_zero⟩, -⟩ := ite_ne_right_iff.1 ((term_eq y).symm.trans_ne term_ne.symm)
-    exact ⟨fun i ↦ by simpa [x, finCoord] using hc _ (hz_zero i), y_ne⟩
+    exact ⟨fun i ↦ by simpa [finCoord] using hc _ (hz_zero i), y_ne⟩
   -- Removing the term `y = 0` leaves the difference to be bounded, as a sum over `L`.
   have h_rest : HasSum (fun y : L ↦ if y.1 = 0 then 0 else term y) (mean - term 0) :=
     (hasSum_subtype_iff_of_support_subset h_supp).2 (hasSum_ite_sub_hasSum h_sum 0)
@@ -569,7 +569,7 @@ theorem exists_norm_modKernel_sub_fockInner_le [Nonempty n] [Nonempty n']
           (len y)⁻¹ ^ (2 * q) := by
     calc _ ≤ ‖fockInner v (realHeisenbergOp (realCoord (x y)) (realWeil σ v))‖ := by
           rw [term_eq]
-          split_ifs <;> simp [w, σ, χ, realPairWeil, prod_mul_distrib, norm_coe]
+          split_ifs <;> simp [w, σ, realPairWeil, prod_mul_distrib, norm_coe]
       _ ≤ _ := norm_fockInner_realHeisenbergOp_le σ hv hQ le_rfl (hm_pos.trans_le (h_far y))
   have h_zero : term 0 = fockInner v w := by
     simp [term_eq, x, χ, finCoord, ← ZeroMemClass.zero_def, realCoord.eq_unfold, ← Pi.zero_def]

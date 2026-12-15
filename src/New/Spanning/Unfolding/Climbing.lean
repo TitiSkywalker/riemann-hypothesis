@@ -213,8 +213,7 @@ lemma prod_le_meetNorm {s : S.ResidueGL} {A : Finset ((Σ i : Fin 2, S.chosenPla
     fun p _ _ ↦ (S.levelPrime_prime_and_ne p.1.fst).1.one_le
 
 /-- The norm of the product of the places above `M` at which `s` meets is at least `1`. -/
-lemma one_le_meetNorm (s : S.ResidueGL) : 1 ≤ S.meetNorm s := by
-  simpa using prod_le_meetNorm (s := s) (A := ∅) (by simp)
+lemma one_le_meetNorm (s : S.ResidueGL) : 1 ≤ S.meetNorm s := prod_le_meetNorm (s := s) (A := ∅) (by simp)
 
 /-- The subgroup of the elements that fix the given vector modulo `w` or its conjugate, for every
 `w` in a set of chosen places above the first level prime. The vectors at other places are
@@ -1159,7 +1158,7 @@ lemma CharsAgree.leadingMinor_ne_zero (h_agree : S.CharsAgree γ) {j : Fin (𝔰
   obtain ⟨y, hy_ne, hy⟩ : ∃ y ≠ 0, paddedLeading j (S.frameProducts γ) *ᵥ y = 0 :=
     exists_mulVec_eq_zero_iff.2 (det_paddedLeading.trans h_det)
   have h_rows (a : Fin (𝔰.ϱ + 1)) (ha : a.val < j.val) : (S.frameProducts γ *ᵥ y) a = 0 := by
-    simpa [paddedLeading, ha, mulVec, dotProduct] using congrFun hy a
+    simpa [paddedLeading, ha, mulVec] using congrFun hy a
   have h_above (a : Fin (𝔰.ϱ + 1)) (ha : j.val ≤ a.val) : y a = 0 := by
     simpa [paddedLeading, ha.not_gt, mulVec, dotProduct] using congrFun hy a
   -- The remaining rows kill `y` too. For any `w`, some vector shared by `f` and `γ⁻¹ f` has the
