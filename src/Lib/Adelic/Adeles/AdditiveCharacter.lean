@@ -1,6 +1,6 @@
 module
 public import Lib.Adelic.Adeles.Basic
-public import Lib.Adelic.QuotientMeasure.Basic
+public import Lib.General.Measure.IdempotentKernel
 public import Lib.General.Groups.CongruenceSubgroups
 set_option Elab.async true
 set_option backward.privateInPublic true

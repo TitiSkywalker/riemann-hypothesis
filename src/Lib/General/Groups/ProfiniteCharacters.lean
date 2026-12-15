@@ -1,5 +1,5 @@
 module
-public import Lib.ClassField.GaloisCohomology.ContinuousCocycles
+public import Lib.ClassField.Places.GaloisDefs
 public import Lib.General.Topology
 set_option Elab.async true
 set_option backward.privateInPublic true

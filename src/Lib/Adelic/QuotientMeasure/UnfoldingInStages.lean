@@ -1,5 +1,5 @@
 module
-public import Lib.Adelic.QuotientMeasure.Basic
+public import Lib.General.Measure.IdempotentKernel
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
