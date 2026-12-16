@@ -1,0 +1,30 @@
+{
+ "name": "library_dups",
+ "ok": true,
+ "summary": "18640 candidates: hit 132, miss 1257, trivial 537, timeout 16624, skipped 90; hits: specialized 54, iff_direction 7, permuted 8, side_goal 51, instance 12; quality 2, more general 111, glue 28, hom wrappers 5, needing an import 0; 16624/18550 timeouts: raise --probe-heartbeats (now 5000) or use --probe-escalate; /data/liguchan/Lean/Treant/local/rh_rewrite_work/.lake/treant/library_dups/hits.jsonl; 132 hits: deleted 0, re-proved 13, rejected 51, restored 0, skipped 68; /data/liguchan/Lean/Treant/local/rh_rewrite_work/.lake/treant/library_dups/replaced.jsonl",
+ "changed": [
+  "src/Lib/Adelic/Witt/WittTheorem.lean",
+  "src/Lib/ClassField/Global/ArtinReciprocity.lean",
+  "src/Lib/Cohomology/ProperBaseChange/SubringSplitting.lean",
+  "src/Lib/DiscreteSeries/Bruhat/FourierKernels.lean",
+  "src/Lib/General/Algebra/PerfectAlgebras.lean",
+  "src/Lib/Shimura/AbelianScheme/Basic.lean",
+  "src/Lib/Shimura/TraceFormula/MarkedDefiniteSums.lean",
+  "src/Lib/Weil/Periods/RealAndFinitePoints.lean",
+  "src/New/Congruences/FirstOrder/TraceRelations.lean",
+  "src/New/Congruences/Selmer/OneSystem.lean",
+  "src/New/Congruences/Selmer/RootsOfUnity.lean",
+  "src/New/Spanning/RemainingTerms/FrameParts.lean",
+  "src/New/UpperBound/Objects/Weights.lean"
+ ],
+ "result": {
+  "rejected": 51,
+  "reprove": 13,
+  "skipped": 68
+ },
+ "error": null,
+ "seconds": 859.135929025,
+ "builds": 4,
+ "lines_removed": 18,
+ "lines_added": 16
+}
