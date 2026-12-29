@@ -1,5 +1,5 @@
 module
-public import Lib.Analytic.DirichletTheta
+public import Lib.Analytic.PolyaVinogradov
 public import Lib.Analytic.EntireLFunction
 set_option backward.proofsInPublic true
 set_option Elab.async true
