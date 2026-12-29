@@ -1,5 +1,6 @@
 module
 public import Lib.Adelic.Unitary.RationalPoints
+public import Lib.General.LinearAlgebra.HermiteForm
 public import Lib.General.NumberTheory.SUnitsAndClassNumber
 set_option backward.proofsInPublic true
 set_option Elab.async true

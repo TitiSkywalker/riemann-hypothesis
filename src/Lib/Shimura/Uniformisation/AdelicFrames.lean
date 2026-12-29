@@ -1,8 +1,14 @@
 module
 public import Lib.Adelic.Adeles.StrongApproximation
-public import Lib.Cohomology.Etale.Basic
-public import Lib.General.Measure.HaarModulus
+import Lib.Cohomology.Etale.Basic
+import Lib.General.Measure.HaarModulus
 public import Lib.Shimura.ComplexTheta.AppellHumbertData
+import Aesop.Tree.Data
+import ImportGraph.Shake.Basic
+import Lake.Config.Glob
+import Lake.Util.Version
+import Lean.Elab.PreDefinition.WF.GuessLex
+import Lean.Meta.Tactic.NormCast
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

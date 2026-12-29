@@ -1,6 +1,7 @@
 module
-public import Lib.General.Geometry.GeometricPoints
+import Lib.General.Geometry.GeometricPoints
 public import Lib.General.Geometry.PointsOfProperSchemes
+import Lake.Util.Version
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

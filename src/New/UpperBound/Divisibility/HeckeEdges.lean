@@ -1,5 +1,24 @@
 module
 public import New.UpperBound.Divisibility.MarkedPrimes
+public import Lib.Adelic.Landherr
+public import Lib.Adelic.QuotientMeasure.IwasawaUnfolding
+public import Lib.CM.FiniteLattices
+public import Lib.ClassField.Avatar.HeckeBaseChange
+public import Lib.ClassField.Global.ExistenceTheorem
+public import Lib.ClassField.HeckeCharacter.SplittingCharacters
+public import Lib.DiscreteSeries.CuspKernel
+public import Lib.DiscreteSeries.Rigidity.HighestVectorsAndFiltration
+public import Lib.GLn.Dual
+public import Lib.General.Algebra.LevelModulus
+public import Lib.PadicHodge.Characters
+public import Lib.Shimura.HeckeTower.HeckeData
+public import Lib.Weil.DualPair.ThetaLiftConvergence
+public import New.Derivatives.FormalGroup.Exponent
+public import New.Derivatives.FormalGroup.FrobeniusCongruence
+public import New.Derivatives.Sharpness.NearPairs
+public import New.Derivatives.Vacuum.ShortVectors
+public import New.Reduction.Data.Sizes
+public import New.UpperBound.Kernels.JetConjugatesAndBounds
 public import New.UpperBound.ElementaryDivisors.ElementaryDivisorTheorem
 set_option backward.proofsInPublic true
 set_option Elab.async true

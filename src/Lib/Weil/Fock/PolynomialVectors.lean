@@ -1,7 +1,15 @@
 module
 public import Lib.DiscreteSeries.Theta.FockDualPair
-public import Lib.General.LinearAlgebra.MatricesNearIdentity
-public import Lib.Weil.Fock.WeightedNorms
+import Lib.General.LinearAlgebra.MatricesNearIdentity
+import Lib.Adelic.Adeles.Basic
+import Lib.Shimura.ComplexTheta.AppellHumbertData
+import Lib.Weil.Fock.WeightedNorms
+import Aesop.Tree.Data
+import ImportGraph.Shake.Basic
+import Lake.Config.Glob
+import Lake.Util.Version
+import Lean.Elab.PreDefinition.WF.GuessLex
+import Lean.Meta.Tactic.NormCast
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

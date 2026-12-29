@@ -2,6 +2,8 @@ module
 public import Lib.General.NumberTheory.SUnitsAndClassNumber
 public import Lib.Shimura.GoodReduction.GaussSums
 public import Lib.Shimura.ThetaModuli.PELThetaTori
+public import Lib.General.Algebra.MultivariatePolynomials
+public import Lib.General.LinearAlgebra.MatrixPolynomials
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

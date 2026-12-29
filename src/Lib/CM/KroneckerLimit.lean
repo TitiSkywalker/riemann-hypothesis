@@ -1,5 +1,6 @@
 module
 public import Lib.CM.Sigma.Basic
+import Lib.General.Analysis.HolomorphicIntegrals
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

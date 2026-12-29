@@ -4,6 +4,8 @@ public import Lib.General.Geometry.ProjectiveSpace
 public import Lib.PadicComparison.Descent.TestCategory
 public import Lib.Shimura.AbelianScheme.TangentCoordinates
 public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.Adelic.Adeles.AdditiveCharacter
+public import Lib.General.Topology
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

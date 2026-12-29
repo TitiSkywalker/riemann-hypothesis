@@ -1,6 +1,7 @@
 module
 public import Lib.General.Geometry.GeometricPoints
 public import Lib.LocalGL.Green.TauFunctions
+public import Lib.General.LinearAlgebra.MatrixPolynomials
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,7 +1,9 @@
 module
-public import Lib.General.LinearAlgebra.MatrixPolynomials
-public import Lib.General.NumberTheory.FrobeniusOrbits
+import Lib.General.LinearAlgebra.MatrixPolynomials
+import Lib.General.NumberTheory.FrobeniusOrbits
 public import Lib.LocalGL.Green.HallAlgebra
+import Aesop.Tree.Data
+import Lake.Util.Version
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

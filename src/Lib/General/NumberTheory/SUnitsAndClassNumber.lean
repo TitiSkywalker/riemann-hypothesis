@@ -1,5 +1,7 @@
 module
 public import Lib.CM.Sigma.Basic
+public import Lib.General.Analysis.HolomorphicIntegrals
+public import Lib.General.Measure.HaarNormalisation
 public import Lib.ClassField.Places.Ideles
 set_option backward.proofsInPublic true
 set_option Elab.async true

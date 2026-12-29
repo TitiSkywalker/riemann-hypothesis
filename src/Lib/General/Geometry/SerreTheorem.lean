@@ -1,6 +1,7 @@
 module
-public import Lib.General.Algebra.MultivariatePolynomials
+import Lib.General.Algebra.MultivariatePolynomials
 public import Lib.Shimura.ThetaGroup
+import Lib.Adelic.Adeles.Basic
 public import Lib.Shimura.ThetaNormality.NormalGeneration
 set_option backward.proofsInPublic true
 set_option Elab.async true

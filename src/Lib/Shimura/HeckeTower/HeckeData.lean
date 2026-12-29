@@ -1,6 +1,7 @@
 module
 public import Lib.General.NumberTheory.ImaginaryQuadraticField
 public import Lib.Shimura.Uniformisation.AdelicFrames
+public import Lib.Cohomology.Etale.Basic
 public import Lib.Weil.Unramified.HeckeGL
 set_option backward.proofsInPublic true
 set_option Elab.async true

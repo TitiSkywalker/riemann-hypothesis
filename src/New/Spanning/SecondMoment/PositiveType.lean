@@ -1,7 +1,15 @@
 module
-public import Lib.Adelic.Unitary.Defs
-public import Lib.General.Analysis.FiniteFourier
+import Lib.Adelic.Adeles.Basic
+import Lib.Adelic.Hecke.Basic
+import Lib.General.Groups.CongruenceSubgroups
+import Lib.General.Analysis.FiniteFourier
 public import Lib.General.LinearAlgebra.IntegralLattices
+import Aesop.Tree.Data
+import ImportGraph.Shake.Basic
+import Lake.Config.Glob
+import Lake.Util.Version
+import Lean.Elab.PreDefinition.WF.GuessLex
+import Lean.Meta.Tactic.NormCast
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

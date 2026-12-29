@@ -1,6 +1,8 @@
 module
 public import Lib.Adelic.Reduction.MinkowskiTheorems
+public import Lib.General.NumberTheory.FrobeniusOrbits
 public import Lib.Shimura.Uniformisation.AdelicFrames
+public import Lib.Cohomology.Etale.Basic
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

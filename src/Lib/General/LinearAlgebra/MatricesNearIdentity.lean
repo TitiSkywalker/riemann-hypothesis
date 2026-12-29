@@ -1,6 +1,13 @@
 module
 public import Lib.DiscreteSeries.FlenstedJensen.Defs
-public import Lib.Shimura.ComplexTheta.AppellHumbertData
+import Lib.Shimura.ComplexTheta.AppellHumbertData
+import Aesop.Tree.Data
+import ImportGraph.Shake.Basic
+import Lake.Config.Glob
+import Lake.Util.Version
+import Lean.Elab.PreDefinition.WF.GuessLex
+import Lean.Meta.Tactic.NormCast
+import Lib.Adelic.Adeles.AdditiveCharacter
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

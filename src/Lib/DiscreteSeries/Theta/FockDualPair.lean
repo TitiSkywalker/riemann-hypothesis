@@ -3,6 +3,13 @@ public import Lib.DiscreteSeries.Rigidity.RepresentationsAndCasimirs
 public import Lib.GLn.SchurModule.Basic
 public import Lib.General.Algebra.MultivariatePolynomials
 public import Lib.Weil.Fock.Basic
+import Aesop.Tree.Data
+import ImportGraph.Shake.Basic
+import Lake.Config.Glob
+import Lake.Util.Version
+import Lean.Elab.PreDefinition.WF.GuessLex
+import Lean.Meta.Tactic.NormCast
+import Lib.General.Measure.IdempotentKernel
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

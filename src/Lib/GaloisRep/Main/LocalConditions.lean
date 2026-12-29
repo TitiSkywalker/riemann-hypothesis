@@ -1,5 +1,9 @@
 module
 public import Lib.GaloisRep.Main.Defs
+public import Lib.ClassField.Global.ArtinReciprocity
+public import Lib.ClassField.Global.Chebotarev
+public import Lib.ClassField.Global.NormTheorems
+public import Lib.General.LinearAlgebra.Eigenvalues
 public import Lib.PadicHodge.Crystalline.HodgeTateJumps
 public import Lib.PadicHodge.Crystalline.Regularity
 set_option backward.proofsInPublic true

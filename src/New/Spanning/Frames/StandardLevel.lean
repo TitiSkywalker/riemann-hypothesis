@@ -1,7 +1,10 @@
 module
 public import Lib.SiegelWeil.OneVector.StandardQuadrics
+public import Lib.ClassField.HeckeL.EulerProduct
+public import Lib.General.NumberTheory.FrobeniusOrbits
 public import New.Spanning.Frames.QuadricPlancherel
 public import New.Spanning.Unfolding.BesselLevelStructure
+public import Lib.Shimura.HeckeTower.HeckeData
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

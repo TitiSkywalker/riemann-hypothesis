@@ -1,8 +1,14 @@
 module
-public import Lib.General.Measure.IntegralOperators
-public import Lib.LocalGL.Green.CuspidalFunctions
+import Lib.General.Measure.IntegralOperators
+import Lib.LocalGL.Green.CuspidalFunctions
 public import New.UpperBound.ElementaryDivisors.PieriCone
 public import New.UpperBound.ElementaryDivisors.RootLemma
+import Aesop.Tree.Data
+import ImportGraph.Shake.Basic
+import Lake.Config.Glob
+import Lake.Util.Version
+import Lean.Elab.PreDefinition.WF.GuessLex
+import Lean.Meta.Tactic.NormCast
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,9 @@
 module
 public import Lib.DiscreteSeries.FlenstedJensen.RightDerivatives
 public import Lib.Weil.Fock.PolynomialVectors
+public import Lib.General.LinearAlgebra.MatricesNearIdentity
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.Weil.Fock.WeightedNorms
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -2,6 +2,35 @@ module
 public import Lib.Cohomology.Etale.Basic
 public import Lib.General.Geometry.DenseComplexPoints
 public import Lib.Shimura.AbelianScheme.Basic
+import Aesop.Frontend.Extension.Init
+import Aesop.RuleTac.Forward
+import Aesop.Saturate
+import Aesop.Search.Expansion.Norm
+import Batteries.Lean.AttributeExtra
+import Batteries.Lean.NameMapAttribute
+import ImportGraph.Imports.Pretty
+import ImportGraph.Shake.DeclNeeds
+import ImportGraph.WorkspaceModel.Model
+import ImportGraph.WorkspaceModel.Summary.Core
+import Lean.Compiler.CSimpAttr
+import Lean.Compiler.IR.Basic
+import Lean.Data.FuzzyMatching
+import Lean.Elab.Calc
+import Lean.Elab.Do.Legacy
+import Lean.Elab.MutualDef
+import Lean.Elab.MutualInductive
+import Lean.Elab.ParseImportsFast
+import Lean.Elab.Tactic.Induction
+import Lean.Elab.Tactic.Omega.Frontend
+import Lean.Meta.Tactic.NormCast
+import Lean.PrettyPrinter.Delaborator.Builtins
+import Lean.Server.CodeActions.Attr
+import Lean.Server.FileWorker.InlayHints
+import Lean.Server.FileWorker.SemanticHighlighting
+import Lean.Server.References
+import LeanSearchClient.LoogleSyntax
+import LeanSearchClient.Syntax
+import Lib.General.Groups.CongruenceSubgroups
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,9 @@
 module
 public import Lib.Weil.Construction.AdelicRepresentation
 public import Lib.Weil.Fock.PolynomialVectors
+public import Lib.General.LinearAlgebra.MatricesNearIdentity
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
+public import Lib.Weil.Fock.WeightedNorms
 public import Lib.Weil.MixedModel.SchwartzBruhat
 set_option backward.proofsInPublic true
 set_option Elab.async true

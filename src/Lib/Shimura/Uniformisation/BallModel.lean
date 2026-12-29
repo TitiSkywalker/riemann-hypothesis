@@ -1,6 +1,12 @@
 module
 public import Lib.Shimura.ThetaModuli.PELThetaTori
+public import Lib.General.Algebra.MultivariatePolynomials
 public import Lib.Shimura.Transfer.MarkedPairs
+public import Lib.ClassField.Global.ArtinReciprocity
+public import Lib.ClassField.Global.CMSplittingCharacters
+public import Lib.ClassField.Global.NormTheorems
+public import Lib.General.LinearAlgebra.Eigenvalues
+public import Lib.General.NumberTheory.CMFields
 import all Mathlib.Basic.Complex.Basic
 
 set_option backward.proofsInPublic true

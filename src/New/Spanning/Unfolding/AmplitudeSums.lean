@@ -1,6 +1,10 @@
 module
 public import New.Spanning.Bessel.Orthonormality
 public import New.Spanning.Unfolding.CutoffIntegral
+public import Lib.Adelic.Adeles.SemilocalProducts
+public import Lib.ClassField.HeckeL.EulerProduct
+public import Lib.DiscreteSeries.Bruhat.BigCell
+public import Lib.Shimura.HeckeTower.HeckeData
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,5 +1,7 @@
 module
 public import Lib.Cohomology.Etale.Basic
+import ImportGraph.Shake.Core
+import Lean.Meta.Tactic.NormCast
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

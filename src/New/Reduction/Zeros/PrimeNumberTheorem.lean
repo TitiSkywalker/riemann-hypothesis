@@ -1,6 +1,6 @@
 module
-public import Lib.Analytic.PrimeNumberTheorem.Tauberian
-public import Lib.Analytic.PrimeNumberTheorem.ZeroFreeRegion
+import Lib.Analytic.PrimeNumberTheorem.Tauberian
+import Lib.Analytic.PrimeNumberTheorem.ZeroFreeRegion
 public import New.Reduction.Zeros.PrimeError
 set_option backward.proofsInPublic true
 set_option Elab.async true

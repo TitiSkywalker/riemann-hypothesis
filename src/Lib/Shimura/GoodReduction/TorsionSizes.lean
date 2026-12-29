@@ -1,5 +1,10 @@
 module
 public import Lib.Shimura.ComplexTheta.DimensionFormula
+import Aesop.Tree.Data
+import Lake.Util.Version
+import Lean.Meta.Tactic.NormCast
+import Lib.Adelic.Adeles.Basic
+import Lib.General.Topology
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

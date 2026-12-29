@@ -1,5 +1,14 @@
 module
-public import Lib.Base
+public import Lib.Speed
+import Mathlib
+import Aesop.Frontend.Extension.Init
+import Aesop.Tree.Data
+import ImportGraph.Shake.DeclNeeds
+import Lake.Config.Glob
+import Lake.Util.Version
+import Lean.Elab.PreDefinition.WF.GuessLex
+import Lean.Meta.Tactic.NormCast
+import Lean.Server.References
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

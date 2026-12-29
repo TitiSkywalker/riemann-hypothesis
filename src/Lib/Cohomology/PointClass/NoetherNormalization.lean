@@ -1,6 +1,7 @@
 module
 public import Lib.General.Algebra.MultivariatePolynomials
 public import Lib.General.Geometry.PointsOfProperSchemes
+public import Lib.General.Groups.CongruenceSubgroups
 public import Lib.General.Geometry.ProjectiveSpace
 public import Lib.PadicComparison.Descent.TestCategory
 set_option backward.proofsInPublic true

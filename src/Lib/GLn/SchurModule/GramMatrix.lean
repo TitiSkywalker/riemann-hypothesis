@@ -1,6 +1,8 @@
 module
 public import Lib.Adelic.Witt.WittTheorem
 public import Lib.GLn.SchurModule.WeylKernel
+public import Lib.General.Analysis.HolomorphicIntegrals
+public import Lib.Shimura.ComplexTheta.AppellHumbertData
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

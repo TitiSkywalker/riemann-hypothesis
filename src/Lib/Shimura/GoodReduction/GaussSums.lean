@@ -1,5 +1,7 @@
 module
 public import Lib.Shimura.GoodReduction.TorsionSizes
+public import Lib.General.Analysis.HolomorphicIntegrals
+public import Lib.General.Measure.HaarNormalisation
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
 set_option backward.proofsInPublic true
 set_option Elab.async true

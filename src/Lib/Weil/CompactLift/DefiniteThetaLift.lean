@@ -1,8 +1,21 @@
 module
 public import Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
+public import Lib.Adelic.QuotientMeasure.IwasawaUnfolding
+public import Lib.ClassField.Global.ArtinReciprocity
+public import Lib.ClassField.Global.Chebotarev
+public import Lib.ClassField.Global.NormTheorems
+public import Lib.GLn.SchurModule.SchurNorm
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
 public import Lib.Weil.CompactLift.ThetaKernelDefs
+public import Lib.Adelic.Landherr
+public import Lib.Adelic.Witt.IwasawaDecomposition
+public import Lib.ClassField.Global.CMSplittingCharacters
+public import Lib.Weil.MixedModel.ThetaInvariance
 public import Lib.Weil.Lift
+public import Lib.Adelic.Adeles.SemilocalProducts
+public import Lib.Adelic.AutomorphicForms.Cuspidality
+public import Lib.DiscreteSeries.CuspKernel
+public import Lib.DiscreteSeries.Theta.LocalCorrespondence
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

@@ -1,6 +1,8 @@
 module
 public import Lib.Adelic.Hecke.Basic
 public import Lib.General.Measure.IdempotentKernel
+import ImportGraph.Shake.Core
+import Lake.Util.Version
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

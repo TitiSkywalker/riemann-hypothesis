@@ -1,5 +1,7 @@
 module
 public import Lib.Shimura.GoodReduction.TorsionSizes
+import Lake.Util.Version
+import Lib.Adelic.Adeles.Basic
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

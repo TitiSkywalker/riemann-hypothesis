@@ -1,5 +1,9 @@
 module
 public import New.Appendix.DiscreteSeries.Periods
+public import Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability
+public import Lib.DiscreteSeries.Rigidity.HighestVectorsAndFiltration
+public import Lib.General.LinearAlgebra.Eigenvalues
+public import New.Appendix.DiscreteSeries.GaussianShape
 public import New.Appendix.DiscreteSeries.StationaryPosition
 set_option backward.proofsInPublic true
 set_option Elab.async true

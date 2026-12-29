@@ -1,6 +1,9 @@
 module
 
-public import Lib.Base
+public import Lib.Speed
+import Mathlib
+import Aesop.Search.SearchM
+import Lean.Elab.DefView
 
 set_option backward.proofsInPublic true
 set_option Elab.async true

@@ -1,6 +1,12 @@
 module
 public import Lib.GLn.SchurModule.MinorBasis
-public import Lib.General.Groups.CongruenceSubgroups
+import Lib.General.Groups.CongruenceSubgroups
+import Aesop.Search.SearchM
+import ImportGraph.Shake.Basic
+import Lake.Config.Glob
+import Lake.Util.Version
+import Lean.Elab.PreDefinition.WF.GuessLex
+import Lean.Meta.Tactic.NormCast
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

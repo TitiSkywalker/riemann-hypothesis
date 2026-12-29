@@ -1,5 +1,6 @@
 module
 public import Lib.Adelic.Adeles.StrongApproximation
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
 public import Lib.General.Groups.ProfiniteCharacters
 public import Lib.General.Measure.HaarModulus
 set_option backward.proofsInPublic true

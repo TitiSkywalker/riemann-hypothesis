@@ -1,7 +1,9 @@
 module
 public import Lib.Adelic.Unitary.GramMatrix
+public import Lib.General.LinearAlgebra.HermiteForm
 public import Lib.ClassField.HeckeCharacter.Basic
 public import Lib.Weil.Construction.HeisenbergModel
+public import Lib.General.Measure.HaarNormalisation
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

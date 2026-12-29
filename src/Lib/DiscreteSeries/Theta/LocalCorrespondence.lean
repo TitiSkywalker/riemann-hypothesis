@@ -1,5 +1,8 @@
 module
 public import Lib.DiscreteSeries.Rigidity.KernelFixes
+public import Lib.DiscreteSeries.Rigidity.HighestVectorsAndFiltration
+public import Lib.General.LinearAlgebra.Eigenvalues
+public import Lib.General.NumberTheory.FrobeniusOrbits
 public import Lib.DiscreteSeries.Theta.CasimirComparison
 public import Lib.DiscreteSeries.Theta.FockJointHarmonics
 public import Lib.Weil.Fock.OscillatorPair

@@ -1,6 +1,8 @@
 module
 public import Lib.Adelic.Witt.WittTheorem
 public import Lib.General.Analysis.MeanValueAndTaylor
+public import Lib.General.Analysis.HolomorphicIntegrals
+public import Lib.General.Measure.HaarNormalisation
 public import Lib.General.LinearAlgebra.HermitianMatrices
 set_option backward.proofsInPublic true
 set_option Elab.async true

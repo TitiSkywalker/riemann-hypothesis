@@ -1,8 +1,15 @@
 module
 public import Lib.General.LinearAlgebra.HermitianMatrices
 public import Lib.General.Measure.HaarModulus
-public import Lib.General.Measure.IntegralOperators
+import Lib.General.Measure.IntegralOperators
 public import Lib.Weil.Construction.WeilOperators
+import Aesop.Tree.Data
+import ImportGraph.Shake.Basic
+import Lake.Config.Glob
+import Lake.Util.Version
+import Lean.Elab.PreDefinition.WF.GuessLex
+import Lean.Meta.Tactic.NormCast
+import Lib.General.Topology
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

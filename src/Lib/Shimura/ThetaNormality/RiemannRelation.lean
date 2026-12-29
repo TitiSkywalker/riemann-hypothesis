@@ -1,5 +1,6 @@
 module
 public import Lib.Shimura.ThetaModuli.PELThetaTori
+import Lib.General.Groups.BesselGroups
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

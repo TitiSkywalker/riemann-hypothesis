@@ -2,8 +2,10 @@ module
 public import Lib.Shimura.AbelianScheme.IsogenyFlatness
 public import Lib.Shimura.HeckeTower.HeckeData
 public import Lib.Shimura.ThetaModuli.ThetaFamilyRigidity
+public import Lib.General.Algebra.MultivariatePolynomials
 public import Lib.Shimura.Uniformisation.LieExponential
 public import Lib.Weil.Unramified.SplitHecke
+public import Lib.General.LinearAlgebra.Eigenvalues
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

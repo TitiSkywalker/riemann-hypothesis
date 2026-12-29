@@ -1,7 +1,9 @@
 module
-public import Lib.Adelic.Adeles.AdditiveCharacter
+import Lib.Adelic.Adeles.AdditiveCharacter
 public import Lib.General.Analysis.FourierTransforms
-public import Lib.General.Topology
+import Lib.General.Topology
+import Aesop.Tree.Data
+import Lake.Util.Version
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

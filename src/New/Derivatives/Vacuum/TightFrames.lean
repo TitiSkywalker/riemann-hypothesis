@@ -1,9 +1,17 @@
 module
 public import Lib.Adelic.AutomorphicForms.PAdicGauge
+public import Lib.ClassField.Global.ArtinReciprocity
+public import Lib.ClassField.Global.Chebotarev
+public import Lib.ClassField.Global.NormTheorems
+public import Lib.GLn.SchurModule.SchurNorm
+public import Lib.General.LinearAlgebra.Eigenvalues
+public import Lib.General.LinearAlgebra.MatrixNormBounds
 public import Lib.CM.ChowlaSelberg
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
 public import Lib.Weil.Construction.FourierInversion
+public import Lib.Shimura.Uniformisation.AdelicFrames
 public import New.Derivatives.Field.WeilData
+public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

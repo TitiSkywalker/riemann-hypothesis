@@ -1,11 +1,26 @@
 module
 public import Lib.DiscreteSeries.Character.FormalDegree
+public import Lib.DiscreteSeries.Character.OpenOrbitIntegral
 public import New.Determinant.AuxiliaryForms.DeepLevelPoincarePeriod
+public import Lib.Adelic.AutomorphicForms.Cuspidality
+public import Lib.Adelic.Landherr
+public import Lib.Adelic.QuotientMeasure.IwasawaUnfolding
+public import Lib.CM.FiniteLattices
+public import Lib.ClassField.Avatar.HeckeBaseChange
+public import Lib.ClassField.Global.ExistenceTheorem
+public import Lib.ClassField.HeckeCharacter.SplittingCharacters
+public import Lib.DiscreteSeries.CuspKernel
+public import Lib.DiscreteSeries.Theta.LocalCorrespondence
+public import Lib.PadicHodge.Characters
+public import New.Reduction.Data.Sizes
 public import New.Spanning.Bessel.CutTailBound
 public import New.Spanning.Bessel.SchurBound
 public import New.Spanning.Frames.RealBandLimits
 public import New.Spanning.Unfolding.Climbing
+public import Lib.Adelic.QuotientMeasure.UnfoldingInStages
 public import New.UpperBound.Objects.Rows
+public import Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
+public import Lib.Weil.Seesaw
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true

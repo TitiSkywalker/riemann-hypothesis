@@ -1,6 +1,7 @@
 module
-public import Lib.General.Analysis.HolomorphicIntegrals
+import Lib.General.Analysis.HolomorphicIntegrals
 public import Lib.Shimura.ComplexTheta.AppellHumbertData
+import Lib.Adelic.Adeles.AdditiveCharacter
 set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
