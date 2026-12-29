@@ -9,6 +9,33 @@ set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
+
+local instance _root_.New.Filling.instShortcutMulHomClassResidueGL_New_Spanning_Unfolding_AmplitudeSums (E : Type) [Field E] [New.CMType E] {𝔰 : New.Shape} (S : New.Filling E 𝔰) : MulHomClass (↥S.latticeStabilizer →* S.ResidueGL) (↥S.latticeStabilizer) S.ResidueGL := inferInstance
+
+
+local instance _root_.New.Filling.instShortcutOneMemClassGFin_New_Spanning_Unfolding_AmplitudeSums (E : Type) [Field E] [New.CMType E] {𝔰 : New.Shape} (S : New.Filling E 𝔰) : OneMemClass (Subgroup ↥(New.Shape.Form.G (S.latticeMiddle (New.𝔸f E)))) ↥S.GFin := inferInstance
+
+
+noncomputable local instance _root_.New.Filling.instShortcutInvOneClassGFin_New_Spanning_Unfolding_AmplitudeSums (E : Type) [Field E] [New.CMType E] {𝔰 : New.Shape} (S : New.Filling E 𝔰) : InvOneClass ↥S.GFin := inferInstance
+
+
+noncomputable local instance _root_.New.Filling.instShortcutMulOneClassClassUnipotent_New_Spanning_Unfolding_AmplitudeSums (E : Type) [Field E] [New.CMType E] {𝔰 : New.Shape} (S : New.Filling E 𝔰) (c : S.Classes) : MulOneClass ↥(S.classUnipotent c) := inferInstance
+
+
+local instance _root_.New.Shape.instShortcutMeasurableMulG₁_New_Spanning_Unfolding_AmplitudeSums (𝔰 : New.Shape) : MeasurableMul ↥𝔰.G₁ := inferInstance
+
+
+noncomputable local instance _root_.New.Filling.instShortcutInvOneClassClassUnipotent_New_Spanning_Unfolding_AmplitudeSums (E : Type) [Field E] [New.CMType E] {𝔰 : New.Shape} (S : New.Filling E 𝔰) (c : S.Classes) : InvOneClass ↥(S.classUnipotent c) := inferInstance
+
+
+noncomputable local instance _root_.New.Filling.instShortcutDivisionMonoidClassUnipotent_New_Spanning_Unfolding_AmplitudeSums (E : Type) [Field E] [New.CMType E] {𝔰 : New.Shape} (S : New.Filling E 𝔰) (c : S.Classes) : DivisionMonoid ↥(S.classUnipotent c) := inferInstance
+
+
+local instance _root_.New.Shape.instShortcutMeasurableMul₂G₁_New_Spanning_Unfolding_AmplitudeSums (𝔰 : New.Shape) : MeasurableMul₂ ↥𝔰.G₁ := inferInstance
+
+
+local instance _root_.New.Shape.instShortcutNonemptyBesselIndex_New_Spanning_Unfolding_AmplitudeSums (𝔰 : New.Shape) : Nonempty 𝔰.BesselIndex := inferInstance
+
 @[expose] public section
 
 /-!

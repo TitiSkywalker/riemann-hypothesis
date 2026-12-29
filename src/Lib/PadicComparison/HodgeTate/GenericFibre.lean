@@ -6,6 +6,18 @@ set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
+
+noncomputable local instance _root_.instShortcutModulePadicComplexClosede01782_Lib_PadicComparison_HodgeTate_GenericFibre {p : ℕ} [New.ThePrime p] : Module New.OC ℂ_[p] := inferInstance
+
+
+noncomputable local instance _root_.instShortcutAlgebraPadicComplexClosed6c8fe8_Lib_PadicComparison_HodgeTate_GenericFibre {p : ℕ} [New.ThePrime p] : Algebra New.OC ℂ_[p] := inferInstance
+
+
+local instance _root_.New.Variety.PadicTest.instShortcutIsTorsionFreeTiltRing_Lib_PadicComparison_HodgeTate_GenericFibre {p : ℕ} [New.ThePrime p] (c : New.Variety.PadicTest) : Module.IsTorsionFree c.TiltRing c.TiltRing := inferInstance
+
+
+local instance _root_.instShortcutAddMonoidHomClassAwayClosed2f0ae3_Lib_PadicComparison_HodgeTate_GenericFibre {p : ℕ} [New.ThePrime p] : AddMonoidHomClass (New.Period.Ainf →+* Localization.Away p) New.Period.Ainf (Localization.Away p) := inferInstance
+
 @[expose] public section
 
 /-!
@@ -441,6 +453,15 @@ lemma isLeftRegular_xi {p : ℕ} [ThePrime p] (c : PadicTest) :
   have h_xi_coeff : (algebraMap Ainf (WittVector p c.TiltRing) xi).coeff 0 =
       tiltMap c.structureMap pFlat := rfl
   rwa [h_xi_coeff] at h_coeff
+
+
+local instance _root_.instShortcutZeroHomClassQuotientClosed95d916_Lib_PadicComparison_HodgeTate_GenericFibre {p : ℕ} (k : Type) [Field k] [New.Variety.EmbeddedInQpBar p k] (c : New.Variety.PadicTest) : ZeroHomClass
+  (Localization.Away p →+*
+    Localization.Away (M := WittVector p c.TiltRing) ↑p ⧸
+      HPow.hPow (α := Ideal (Localization.Away (M := WittVector p c.TiltRing) ↑p)) (RingHom.ker c.thetaGeneric) 2)
+  (Localization.Away p)
+  (Localization.Away (M := WittVector p c.TiltRing) ↑p ⧸
+    HPow.hPow (α := Ideal (Localization.Away (M := WittVector p c.TiltRing) ↑p)) (RingHom.ker c.thetaGeneric) 2) := inferInstance
 
 /-- For a `p`-adic test `c` with ring `R`, `proj c : W(R♭)[1/p] / (ker θ)² → R[1/p]` is the map
 induced by `θ`, and `mulMu c : R[1/p] → W(R♭)[1/p] / (ker θ)²` sends `θ(x)` to the class of `μx`,

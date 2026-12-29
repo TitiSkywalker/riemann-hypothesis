@@ -4,6 +4,38 @@ set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
+
+local instance _root_.instShortcutAddMonoidHomClassMatrixClosede7fac_New_Congruences_FirstOrder_RibetMatrices (O : Type) (G : Type) (J : Type) (σ : Type) [CommRing.{0} O] [Fintype.{0} σ] [DecidableEq.{1} σ] [Group.{0} G] : AddMonoidHomClass.{0, 0, 0}
+  (AlgHom.{0, 0, 0} (MvPolynomial.{0, 0} J O) (MonoidAlgebra.{0, 0} (MvPolynomial.{0, 0} J O) G)
+    (Matrix.{0, 0, 0} σ σ (MvPolynomial.{0, 0} J O)))
+  (MonoidAlgebra.{0, 0} (MvPolynomial.{0, 0} J O) G) (Matrix.{0, 0, 0} σ σ (MvPolynomial.{0, 0} J O)) := inferInstance
+
+
+local instance _root_.instShortcutAddMonoidHomClassMvPolynomialClosed9e461e_New_Congruences_FirstOrder_RibetMatrices (G : Type) [Group.{0} G] (σ : Type) (R : Type) [CommSemiring.{0} R] : AddMonoidHomClass.{0, 0, 0}
+  (AlgHom.{0, 0, 0} (MvPolynomial.{0, 0} σ R) (MonoidAlgebra.{0, 0} (MvPolynomial.{0, 0} σ R) G)
+    (MvPolynomial.{0, 0} σ R))
+  (MonoidAlgebra.{0, 0} (MvPolynomial.{0, 0} σ R) G) (MvPolynomial.{0, 0} σ R) := inferInstance
+
+
+local instance _root_.instShortcutCompatibleSMulMvPolynomialClosed412a5_New_Congruences_FirstOrder_RibetMatrices (G : Type) (W : Type) [Group.{0} G] [Fintype.{0} W] (ι' : Type) [Fintype.{0} ι'] (r' : Type) (σ : Type) (R : Type) [CommSemiring.{0} R] : LinearMap.CompatibleSMul.{0, 0, 0, 0} (Sum.{0, 0} W ι' → MonoidAlgebra.{0, 0} (MvPolynomial.{0, 0} σ R) G)
+  (r' → MvPolynomial.{0, 0} σ R) R (MvPolynomial.{0, 0} σ R) := inferInstance
+
+
+local instance _root_.instShortcutAddHomClassMatrixClosed5ce3fe_New_Congruences_FirstOrder_RibetMatrices (O : Type) (G : Type) (J : Type) [CommRing.{0} O] [Group.{0} G] (r : Type) [Fintype.{0} r] [DecidableEq.{1} r] : AddHomClass.{0, 0, 0} (AlgHom.{0, 0, 0} O (MonoidAlgebra.{0, 0} (MvPolynomial.{0, 0} J O) G) (Matrix.{0, 0, 0} r r O))
+  (MonoidAlgebra.{0, 0} (MvPolynomial.{0, 0} J O) G) (Matrix.{0, 0, 0} r r O) := inferInstance
+
+
+local instance _root_.instShortcutZeroHomClassMvPolynomialClosed9e6651_New_Congruences_FirstOrder_RibetMatrices (L : Type*) [CommRing L] (σ : Type*) (R : Type*) [CommSemiring R] : ZeroHomClass (MvPolynomial σ R →+* MvPolynomial σ L) (MvPolynomial σ R) (MvPolynomial σ L) := inferInstance
+
+
+local instance _root_.instShortcutAddHomClassMvPolynomialClosed704edf_New_Congruences_FirstOrder_RibetMatrices (G : Type) [Group.{0} G] (σ : Type) (R : Type) [CommSemiring.{0} R] : AddHomClass.{0, 0, 0}
+  (AlgHom.{0, 0, 0} (MvPolynomial.{0, 0} σ R) (MonoidAlgebra.{0, 0} (MvPolynomial.{0, 0} σ R) G)
+    (MvPolynomial.{0, 0} σ R))
+  (MonoidAlgebra.{0, 0} (MvPolynomial.{0, 0} σ R) G) (MvPolynomial.{0, 0} σ R) := inferInstance
+
+
+local instance _root_.instShortcutZeroHomClassMatrixClosedb8c525_New_Congruences_FirstOrder_RibetMatrices (O : Type*) (J : Type*) (σ : Type*) [CommRing O] [Fintype σ] [DecidableEq σ] : ZeroHomClass (Matrix σ σ O →ₐ[O] Matrix σ σ (MvPolynomial J O)) (Matrix σ σ O) (Matrix σ σ (MvPolynomial J O)) := inferInstance
+
 @[expose] public section
 
 /-!

@@ -7,6 +7,15 @@ set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
+
+local instance _root_.instShortcutAddMonoidHomClassComplexClosed296673_New_Congruences_FirstOrder_TiedTraces (E : Type) [Field E] [New.CMType E] [Algebra E New.Ω] (n : Type) [Fintype n] [DecidableEq n] [Nonempty n] {V : New.Space E n 1} {κ : New.Weight E} [V.IsStd] [New.WeilData E] : AddMonoidHomClass (↥(V.forms κ) →ₗ[ℂ] ℂ) ↥(V.forms κ) ℂ := inferInstance
+
+
+local instance _root_.instShortcutZeroHomClassLinearMapClosedbc60f2_New_Congruences_FirstOrder_TiedTraces (E : Type) [Field E] [New.CMType E] [Algebra E New.Ω] (n : Type) [Fintype n] [DecidableEq n] [Nonempty n] {V : New.Space E n 1} {κ : New.Weight E} [V.IsStd] [New.WeilData E] : ZeroHomClass (↥(V.forms κ) →ₗ⋆[ℂ] ↥(V.forms κ) →ₗ[ℂ] ℂ) (↥(V.forms κ)) (↥(V.forms κ) →ₗ[ℂ] ℂ) := inferInstance
+
+
+local instance _root_.New.Space.instShortcutAddHomClassForms_New_Congruences_FirstOrder_TiedTraces (E : Type) (n : Type) [Field E] [New.CMType E] [Fintype n] [DecidableEq n] (V : New.Space E n 1) (κ : New.Weight E) : AddHomClass (Module.End ℂ ↥(V.forms κ)) ↥(V.forms κ) ↥(V.forms κ) := inferInstance
+
 @[expose] public section
 
 /-!

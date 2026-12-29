@@ -5,6 +5,48 @@ set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
+
+local instance _root_.New.Period.instShortcutFaithfulSMulBmax_Lib_PadicHodge_BlochKato {p : ℕ} [New.ThePrime p] : FaithfulSMul ℤ_[p] New.Period.Bmax := inferInstance
+
+
+local instance _root_.instShortcutAddMonoidHomClassPadicComplexClosed165a8d_Lib_PadicHodge_BlochKato {p : ℕ} [New.ThePrime p] : AddMonoidHomClass (New.Period.BdRPlus →ₐ[ℚ_[p]] ℂ_[p]) New.Period.BdRPlus ℂ_[p] := inferInstance
+
+
+local instance _root_.New.Period.instShortcutSMulCommClassBmax_Lib_PadicHodge_BlochKato {p : ℕ} [New.ThePrime p] : SMulCommClass (New.Gp p) ℤ_[p] New.Period.Bmax := inferInstance
+
+
+local instance _root_.New.Period.instShortcutAddMonoidHomClassBdR_Lib_PadicHodge_BlochKato {p : ℕ} [New.ThePrime p] : AddMonoidHomClass (New.Period.Bmax →+* New.Period.BdR) New.Period.Bmax New.Period.BdR := inferInstance
+
+
+local instance _root_.New.Period.instShortcutSMulCommClassBdR_Lib_PadicHodge_BlochKato {p : ℕ} [New.ThePrime p] : SMulCommClass (New.Gp p) ℤ_[p] New.Period.BdR := inferInstance
+
+
+local instance _root_.New.Period.instShortcutSMulCommClassBdRPlus_Lib_PadicHodge_BlochKato {p : ℕ} [New.ThePrime p] : SMulCommClass (New.Gp p) ℤ_[p] New.Period.BdRPlus := inferInstance
+
+
+local instance _root_.New.Period.instShortcutAddMonoidHomClassBmax_Lib_PadicHodge_BlochKato {p : ℕ} [New.ThePrime p] : AddMonoidHomClass (TensorProduct ℤ_[p] New.Period.Bmax ℤ_[p] ≃ₗ[ℤ_[p]] New.Period.Bmax)
+  (TensorProduct ℤ_[p] New.Period.Bmax ℤ_[p]) New.Period.Bmax := inferInstance
+
+
+local instance _root_.instShortcutAddMonoidHomClassFinsuppClosedae4cc5_Lib_PadicHodge_BlochKato {p : ℕ} [New.ThePrime p] (T : Type*) [AddCommGroup T] [Module ℤ_[p] T] (ι : Type*) [Fintype ι] [DecidableEq ι] : AddMonoidHomClass (TensorProduct ℤ_[p] New.Period.Bmax T ≃ₗ[New.Period.Bmax] ι →₀ New.Period.Bmax)
+  (TensorProduct ℤ_[p] New.Period.Bmax T) (ι →₀ New.Period.Bmax) := inferInstance
+
+
+local instance _root_.New.Period.instShortcutAddHomClassBdR_Lib_PadicHodge_BlochKato {p : ℕ} [New.ThePrime p] : AddHomClass (New.Period.Bmax →+* New.Period.BdR) New.Period.Bmax New.Period.BdR := inferInstance
+
+
+local instance _root_.New.Period.instShortcutAddHomClassBmax_Lib_PadicHodge_BlochKato {p : ℕ} [New.ThePrime p] : AddHomClass (New.Period.Bmax →+* New.Period.Bmax) New.Period.Bmax New.Period.Bmax := inferInstance
+
+
+local instance _root_.New.Period.instShortcutAddHomClassBPlus_Lib_PadicHodge_BlochKato {p : ℕ} [New.ThePrime p] : AddHomClass (New.Period.Ainf →+* New.Period.BPlus) New.Period.Ainf New.Period.BPlus := inferInstance
+
+
+local instance _root_.instShortcutIsCharPRingCharClosed8a07a4_Lib_PadicHodge_BlochKato (R : Type*) (T : Type*) [CommRing R] [AddCommGroup T] [Module R T] : Lean.Grind.IsCharP (T →ₗ[R] T) (ringChar (T →ₗ[R] T)) := inferInstance
+
+
+local instance _root_.instShortcutAddHomClassWittVectorClosedd60320_Lib_PadicHodge_BlochKato {p : ℕ} [New.ThePrime p] : AddHomClass (New.Period.Ainf →ₐ[ℤ_[p]] WittVector p (IsLocalRing.ResidueField New.Period.OFlat)) New.Period.Ainf
+  (WittVector p (IsLocalRing.ResidueField New.Period.OFlat)) := inferInstance
+
 @[expose] public section
 
 /-!

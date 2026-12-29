@@ -9,6 +9,9 @@ set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
+
+local instance _root_.instShortcutAddMonoidHomClassMvPolynomialClosedf2759e_New_Congruences_FirstOrder_TraceRelations {ℓ : ℕ} [New.ThePrime ℓ] (K : Type*) : AddMonoidHomClass (PadicAlgCl ℓ →+* MvPolynomial K (PadicAlgCl ℓ)) (PadicAlgCl ℓ) (MvPolynomial K (PadicAlgCl ℓ)) := inferInstance
+
 @[expose] public section
 
 /-!

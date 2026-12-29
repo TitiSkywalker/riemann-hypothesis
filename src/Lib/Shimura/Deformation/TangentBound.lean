@@ -5,6 +5,41 @@ set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
+
+local instance _root_.instShortcutZeroHomClassTrivSqZeroExtCloseda411bc_Lib_Shimura_Deformation_TangentBound (k : Type*) [Field k] : ZeroHomClass (k →+* TrivSqZeroExt k k) k (TrivSqZeroExt k k) := inferInstance
+
+
+local instance _root_.instShortcutZeroHomClassCarrierClosed9770f7_Lib_Shimura_Deformation_TangentBound (k : Type) [Field.{0} k] (self : CommRingCat.{0}) : ZeroHomClass.{0, 0, 0} (RingHom.{0, 0} (TrivSqZeroExt.{0, 0} k k) ↑self) (TrivSqZeroExt.{0, 0} k k) ↑self := inferInstance
+
+
+local instance _root_.instShortcutZeroHomClassHomClosedaed57d_Lib_Shimura_Deformation_TangentBound (E : Type) (k : Type) (M : Type) [Field E] [New.CMBase E] {D : New.PEL E} [Field k] {Z : AlgebraicGeometry.Scheme} {σ : Z ⟶ AlgebraicGeometry.Spec ↧(NumberField.RingOfIntegers E)} [AddCommGroup M] [Module k M] {X : New.ThetaFamily D Z σ} {x₀ : New.ThetaObject X (AlgebraicGeometry.Spec ↧k)} {x : New.ThetaObject X (AlgebraicGeometry.Spec ↧(TrivSqZeroExt k (M →ₗ[k] k)))} [IsAlgClosed k] : ZeroHomClass
+  ((New.specOver k (TrivSqZeroExt k k) ⟶ x₀.groupScheme) ≃ₗ[NumberField.RingOfIntegers E]
+    CategoryTheory.Functor.obj (CategoryTheory.Over.map (New.Variety.sqZeroReduction k (M →ₗ[k] k)))
+        (New.specOver k (TrivSqZeroExt k k)) ⟶
+      x.groupScheme)
+  (New.specOver k (TrivSqZeroExt k k) ⟶ x₀.groupScheme)
+  (CategoryTheory.Functor.obj (CategoryTheory.Over.map (New.Variety.sqZeroReduction k (M →ₗ[k] k)))
+      (New.specOver k (TrivSqZeroExt k k)) ⟶
+    x.groupScheme) := inferInstance
+
+
+local instance _root_.instShortcutMonoidTrivSqZeroExtClosed196303_Lib_Shimura_Deformation_TangentBound (k : Type*) (M : Type*) [Field k] [AddCommGroup M] [Module k M] [IsAlgClosed k] : Monoid (TrivSqZeroExt (TrivSqZeroExt k k) (M →ₗ[k] TrivSqZeroExt k k)) := inferInstance
+
+
+local instance _root_.instShortcutIsNoetherianRingDualNumberClosedc529b5_Lib_Shimura_Deformation_TangentBound (k : Type) [Field.{0} k] [IsAlgClosed.{0} k] [Fact (Nat.Prime (ringChar.{0} k))] : IsNoetherianRing.{0} (DualNumber.{0} k) := inferInstance
+
+
+local instance _root_.instShortcutMulZeroClassTrivSqZeroExtClosed538130_Lib_Shimura_Deformation_TangentBound (k : Type*) (M : Type*) [Field k] [AddCommGroup M] [Module k M] [IsAlgClosed k] : MulZeroClass (TrivSqZeroExt (TrivSqZeroExt k k) (M →ₗ[k] TrivSqZeroExt k k)) := inferInstance
+
+
+local instance _root_.instShortcutCoeTLinearMapClosed880d06_Lib_Shimura_Deformation_TangentBound (k : Type*) [Field k] ⦃C : Type*⦄ (C' : Type*) [CommRing C] [Algebra k C] [CommRing C'] [Algebra k C'] (φ : C →ₐ[k] C') : CoeT (C →ₐ[k] C') φ (C →ₗ[k] C') := inferInstance
+
+
+local instance _root_.instShortcutNontrivialTrivSqZeroExtClosede11d87_Lib_Shimura_Deformation_TangentBound (k : Type*) (M : Type*) [Field k] [AddCommGroup M] [Module k M] : Nontrivial (TrivSqZeroExt k (M →ₗ[k] k)) := inferInstance
+
+
+local instance _root_.instShortcutMulZeroOneClassTrivSqZeroExtClosed6e4580_Lib_Shimura_Deformation_TangentBound (k : Type*) (M : Type*) [Field k] [AddCommGroup M] [Module k M] [IsAlgClosed k] : MulZeroOneClass (TrivSqZeroExt (TrivSqZeroExt k k) (M →ₗ[k] TrivSqZeroExt k k)) := inferInstance
+
 @[expose] public section
 
 /-!

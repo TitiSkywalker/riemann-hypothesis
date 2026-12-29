@@ -5,6 +5,53 @@ set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
+
+local instance _root_.New.instShortcutZeroHomClass𝔸_Lib_Weil_MixedModel_IsotropicSplitting (E : Type*) [Field E] [NumberField E] : ZeroHomClass (E →+* New.𝔸 E) E (New.𝔸 E) := inferInstance
+
+
+local instance _root_.New.instShortcutAddMonoidHomClass𝔸_Lib_Weil_MixedModel_IsotropicSplitting (E : Type*) [Field E] [NumberField E] : AddMonoidHomClass (E →+* New.𝔸 E) E (New.𝔸 E) := inferInstance
+
+
+local instance _root_.instShortcutAddMonoidHomClassComplexClosed7ad890_Lib_Weil_MixedModel_IsotropicSplitting (E : Type*) [Field E] [New.CMType E] : AddMonoidHomClass (E →+* ℂ) E ℂ := inferInstance
+
+
+local instance _root_.New.instShortcutZeroHomClass𝔸f_Lib_Weil_MixedModel_IsotropicSplitting (E : Type*) [Field E] [NumberField E] : ZeroHomClass (↥(New.Ô E) →+* New.𝔸f E) (↥(New.Ô E)) (New.𝔸f E) := inferInstance
+
+
+local instance _root_.instShortcutZeroHomClassComplexClosed7154ce_Lib_Weil_MixedModel_IsotropicSplitting (E : Type*) [Field E] [New.CMType E] [New.WeilData E] : ZeroHomClass (E →+* ℂ) E ℂ := inferInstance
+
+
+universe u_1 u_2 in
+local instance _root_.instShortcutIsCharPRingCharClosedfcdcd5_Lib_Weil_MixedModel_IsotropicSplitting (E : Type u_1) [Field.{u_1} E] [New.CMType.{u_1} E] (n : Type u_2) [Fintype.{u_2} n] [DecidableEq.{u_2 + 1} n] [New.WeilData.{u_1} E] : Lean.Grind.IsCharP.{max u_1 u_2}
+  (Matrix.{u_2, u_2, u_1} n n
+    (Prod.{u_1, u_1} (NumberField.InfinitePlace.{u_1} E → ℂ)
+      (IsDedekindDomain.FiniteAdeleRing.{u_1, u_1} (NumberField.RingOfIntegers.{u_1} E) E)))
+  (ringChar.{max u_1 u_2}
+    (Matrix.{u_2, u_2, u_1} n n
+      (Prod.{u_1, u_1} (NumberField.InfinitePlace.{u_1} E → ℂ)
+        (IsDedekindDomain.FiniteAdeleRing.{u_1, u_1} (NumberField.RingOfIntegers.{u_1} E) E)))) := inferInstance
+
+
+universe u_1 in
+local instance _root_.instShortcutIsCharPLcmClosed31a916_Lib_Weil_MixedModel_IsotropicSplitting (E : Type u_1) [Field.{u_1} E] [New.CMType.{u_1} E] [New.WeilData.{u_1} E] : Lean.Grind.IsCharP.{u_1}
+  (Prod.{u_1, u_1} (NumberField.InfinitePlace.{u_1} E → ℂ)
+    (IsDedekindDomain.FiniteAdeleRing.{u_1, u_1} (NumberField.RingOfIntegers.{u_1} E) E))
+  (Nat.lcm 0 (ringChar.{u_1} (IsDedekindDomain.FiniteAdeleRing.{u_1, u_1} (NumberField.RingOfIntegers.{u_1} E) E))) := inferInstance
+
+
+local instance _root_.New.instShortcutAddHomClass𝔸_Lib_Weil_MixedModel_IsotropicSplitting (E : Type*) [Field E] [NumberField E] : AddHomClass (E →+* New.𝔸 E) E (New.𝔸 E) := inferInstance
+
+
+local instance _root_.instShortcutMulHomClassUClosedbcb64_Lib_Weil_MixedModel_IsotropicSplitting (E : Type*) [Field E] [New.CMType E] (n : Type*) [Fintype n] [DecidableEq n] {s : n → ℤˣ} [New.WeilData E] : MulHomClass (New.G E s ≃* ↥(New.U (New.stdForm E s))) (New.G E s) ↥(New.U (New.stdForm E s)) := inferInstance
+
+
+universe u_1 u_2 in
+local instance _root_.instShortcutContinuousSubMatrixClosed86aec6_Lib_Weil_MixedModel_IsotropicSplitting (E : Type u_1) [Field E] [New.CMType E] (n : Type u_2) [Fintype n] [DecidableEq n] [New.WeilData E] : ContinuousSub (Matrix.{u_2, u_2, u_1} n n (New.𝔸 E)) := inferInstance
+
+
+universe u_1 in
+local instance _root_.New.instShortcutCharZero𝔸_Lib_Weil_MixedModel_IsotropicSplitting (E : Type u_1) [Field E] [NumberField E] : CharZero.{u_1} (New.𝔸 E) := inferInstance
+
 @[expose] public section
 
 /-!

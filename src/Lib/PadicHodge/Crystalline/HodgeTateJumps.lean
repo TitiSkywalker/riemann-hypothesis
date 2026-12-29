@@ -4,6 +4,24 @@ set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
+
+noncomputable local instance _root_.instShortcutCoeTMatrixCloseda8fcf7_Lib_PadicHodge_Crystalline_HodgeTateJumps {p : ℕ} [New.ThePrime p] (ι : Type*) [Fintype ι] [DecidableEq ι] {P : GL ι ℂ_[p]} : CoeT (GL ι ℂ_[p]) P (Matrix ι ι ℂ_[p]) := inferInstance
+
+
+local instance _root_.instShortcutAddMonoidHomClassPadicComplexClosed165a8d_Lib_PadicHodge_Crystalline_HodgeTateJumps {p : ℕ} [New.ThePrime p] : AddMonoidHomClass (New.Period.BdRPlus →ₐ[ℚ_[p]] ℂ_[p]) New.Period.BdRPlus ℂ_[p] := inferInstance
+
+
+local instance _root_.New.Period.instShortcutSMulCommClassBmax_Lib_PadicHodge_Crystalline_HodgeTateJumps {p : ℕ} [New.ThePrime p] : SMulCommClass (New.Gp p) ℤ_[p] New.Period.Bmax := inferInstance
+
+
+local instance _root_.New.Period.instShortcutAddMonoidHomClassBdR_Lib_PadicHodge_Crystalline_HodgeTateJumps {p : ℕ} [New.ThePrime p] : AddMonoidHomClass (New.Period.Bmax →+* New.Period.BdR) New.Period.Bmax New.Period.BdR := inferInstance
+
+
+local instance _root_.New.Period.instShortcutZeroHomClassBdR_Lib_PadicHodge_Crystalline_HodgeTateJumps {p : ℕ} [New.ThePrime p] : ZeroHomClass (PadicAlgCl p →+* New.Period.BdR) (PadicAlgCl p) New.Period.BdR := inferInstance
+
+
+local instance _root_.instShortcutZeroHomClassPadicComplexClosed112661_Lib_PadicHodge_Crystalline_HodgeTateJumps {p : ℕ} [New.ThePrime p] (R : Type*) [CommRing R] [Algebra ℤ_[p] R] [Algebra.IsAlgebraic ℤ_[p] R] : ZeroHomClass (R →ₐ[ℤ_[p]] ℂ_[p]) R ℂ_[p] := inferInstance
+
 @[expose] public section
 
 /-!

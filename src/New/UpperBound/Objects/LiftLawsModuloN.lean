@@ -5,6 +5,9 @@ set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
+
+local instance _root_.instShortcutNonUnitalNonAssocSemiringLinearMapClosedb5f4d4_New_UpperBound_Objects_LiftLawsModuloN (E : Type) (n : Type) [Field E] [New.CMType E] {P : Finset (New.FinPlace E)} [Fintype n] [DecidableEq n] [New.WeilData E] {π : Rep ℂ (GL (n ⊕ Unit) (New.LocProd P))} : NonUnitalNonAssocSemiring (↑π →ₗ[ℂ] ↑π) := inferInstance
+
 @[expose] public section
 
 /-!

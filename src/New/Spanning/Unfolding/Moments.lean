@@ -5,6 +5,52 @@ set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
+
+noncomputable local instance _root_.New.Filling.instShortcutDivisionMonoidGFin_New_Spanning_Unfolding_Moments (E : Type) [Field E] [New.CMType E] {𝔰 : New.Shape} (S : New.Filling E 𝔰) : DivisionMonoid ↥S.GFin := inferInstance
+
+
+local instance _root_.New.Filling.instShortcutMulHomClassGFin_New_Spanning_Unfolding_Moments (E : Type) [Field E] [New.CMType E] {𝔰 : New.Shape} (S : New.Filling E 𝔰) : MulHomClass (↥(S.G E) →* ↥S.GFin) ↥(S.G E) ↥S.GFin := inferInstance
+
+
+local instance _root_.New.Filling.instShortcutMulHomClassResidueGL_New_Spanning_Unfolding_Moments (E : Type) [Field E] [New.CMType E] {𝔰 : New.Shape} (S : New.Filling E 𝔰) : MulHomClass (↥S.latticeStabilizer →* S.ResidueGL) (↥S.latticeStabilizer) S.ResidueGL := inferInstance
+
+
+noncomputable local instance _root_.New.Filling.instShortcutInvolutiveInvGFin_New_Spanning_Unfolding_Moments (E : Type) [Field E] [New.CMType E] {𝔰 : New.Shape} (S : New.Filling E 𝔰) : InvolutiveInv ↥S.GFin := inferInstance
+
+
+local instance _root_.New.Filling.instShortcutOneMemClassGFin_New_Spanning_Unfolding_Moments (E : Type) [Field E] [New.CMType E] {𝔰 : New.Shape} (S : New.Filling E 𝔰) : OneMemClass (Subgroup ↥(New.Shape.Form.G (S.latticeMiddle (New.𝔸f E)))) ↥S.GFin := inferInstance
+
+
+noncomputable local instance _root_.New.Filling.instShortcutDivisionMonoidLatticeStabilizer_New_Spanning_Unfolding_Moments (E : Type) [Field E] [New.CMType E] {𝔰 : New.Shape} (S : New.Filling E 𝔰) : DivisionMonoid ↥S.latticeStabilizer := inferInstance
+
+
+noncomputable local instance _root_.New.Filling.instShortcutInvOneClassGFin_New_Spanning_Unfolding_Moments (E : Type) [Field E] [New.CMType E] {𝔰 : New.Shape} (S : New.Filling E 𝔰) : InvOneClass ↥S.GFin := inferInstance
+
+
+local instance _root_.New.Filling.instShortcutNonemptyReducedImage_New_Spanning_Unfolding_Moments (E : Type) [Field E] [New.CMType E] {𝔰 : New.Shape} (S : New.Filling E 𝔰) (A : Subgroup ↥S.GFin) : Nonempty ↥(S.reducedImage A) := inferInstance
+
+
+local instance _root_.instShortcutMeasurableMulGClosed7dc2a_New_Spanning_Unfolding_Moments (E : Type) {𝔰 : New.Shape} [Field E] [New.CMType E] {S : New.Filling E 𝔰} {T : Finset (New.FinPlace E)} [T.StarStable] [Fact (Membership.mem (γ := Subring (New.𝔸f E)) (New.integralOff T) ↑S.ideleM⁻¹)] [New.Floors.IntegralPlace (New.LocProd T)] : MeasurableMul ↥(New.Shape.Form.G (S.latticeMiddle (New.LocProd T))) := inferInstance
+
+
+local instance _root_.instShortcutMulHomClassUClosed49a1f6_New_Spanning_Unfolding_Moments (E : Type) {𝔰 : New.Shape} [Field E] [New.CMType E] {S : New.Filling E 𝔰} {T : Finset (New.FinPlace E)} [T.StarStable] [S.IsAdmissible] [Fact (Membership.mem (γ := Subring (New.𝔸f E)) (New.integralOff T) ↑S.ideleM⁻¹)] [New.Floors.IntegralPlace (New.LocProd T)] : MulHomClass
+  (↥(New.U (New.Shape.Form.splitGram (S.latticeMiddle (New.𝔸f E)))) →*
+    ↥(New.U (New.Shape.Form.splitGram (S.latticeMiddle (New.LocProd T)))))
+  ↥(New.U (New.Shape.Form.splitGram (S.latticeMiddle (New.𝔸f E))))
+  ↥(New.U (New.Shape.Form.splitGram (S.latticeMiddle (New.LocProd T)))) := inferInstance
+
+
+local instance _root_.instShortcutMulHomClassLinearMapClosed77f732_New_Spanning_Unfolding_Moments (E : Type) [Field E] [New.CMType E] {𝔰 : New.Shape} {S : New.Filling E 𝔰} [S.IsAdmissible] (V : Type) [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V] [New.HasPrimitiveRoot5040 E] : MulHomClass (Representation ℂ S.ResidueGL V) S.ResidueGL (V →ₗ[ℂ] V) := inferInstance
+
+
+noncomputable local instance _root_.New.Filling.instShortcutSemigroupLatticeStabilizer_New_Spanning_Unfolding_Moments (E : Type) [Field E] [New.CMType E] {𝔰 : New.Shape} (S : New.Filling E 𝔰) : Semigroup ↥S.latticeStabilizer := inferInstance
+
+
+local instance _root_.instShortcutWeaklyLocallyCompactSpaceUClosedd15dd6_New_Spanning_Unfolding_Moments (E : Type) [Field E] [New.CMType E] [New.WeilData E] {𝔰 : New.Shape} (S : New.Filling E 𝔰) [S.IsAdmissible] {T : Finset (New.FinPlace E)} [T.StarStable] [Fact (Membership.mem (γ := Subring (New.𝔸f E)) (New.integralOff T) ↑S.ideleM⁻¹)] [New.Floors.IntegralPlace (New.LocProd T)] : WeaklyLocallyCompactSpace ↥(New.U (New.Shape.Form.splitGram (S.latticeMiddle (New.LocProd T)))) := inferInstance
+
+
+local instance _root_.instShortcutMeasurableMulUClosed8d2f0d_New_Spanning_Unfolding_Moments (E : Type) [Field E] [New.CMType E] [New.WeilData E] {𝔰 : New.Shape} (S : New.Filling E 𝔰) [S.IsAdmissible] {T : Finset (New.FinPlace E)} [T.StarStable] [Fact (Membership.mem (γ := Subring (New.𝔸f E)) (New.integralOff T) ↑S.ideleM⁻¹)] [New.Floors.IntegralPlace (New.LocProd T)] : MeasurableMul ↥(New.U (New.Shape.Form.splitGram (S.latticeMiddle (New.LocProd T)))) := inferInstance
+
 @[expose] public section
 
 /-!

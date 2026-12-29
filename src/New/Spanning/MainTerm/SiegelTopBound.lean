@@ -7,6 +7,73 @@ set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
+
+noncomputable local instance _root_.New.Filling.instShortcutDivisionMonoidGFin_New_Spanning_MainTerm_SiegelTopBound (E : Type) [Field E] [New.CMType E] {𝔰 : New.Shape} (S : New.Filling E 𝔰) : DivisionMonoid ↥S.GFin := inferInstance
+
+
+noncomputable local instance _root_.instShortcutStarAddMonoidLocProdClosed6c5104_New_Spanning_MainTerm_SiegelTopBound (E : Type) [Field E] [New.CMType E] (T : Finset (New.FinPlace E)) [T.StarStable] : StarAddMonoid (New.LocProd T) := inferInstance
+
+
+noncomputable local instance _root_.instShortcutStarLocProdClosedb05653_New_Spanning_MainTerm_SiegelTopBound (E : Type) [Field E] [New.CMType E] {T : Finset (New.FinPlace E)} [T.StarStable] [New.Floors.IntegralPlace (New.LocProd T)] : Star (New.LocProd T) := inferInstance
+
+
+noncomputable local instance _root_.instShortcutStarUnitsClosedb3ed05_New_Spanning_MainTerm_SiegelTopBound (E : Type) [Field E] [New.CMType E] {T : Finset (New.FinPlace E)} [T.StarStable] [New.Floors.IntegralPlace (New.LocProd T)] : Star (New.LocProd T)ˣ := inferInstance
+
+
+local instance _root_.New.Filling.instShortcutMulHomClassGFin_New_Spanning_MainTerm_SiegelTopBound (E : Type) [Field E] [New.CMType E] {𝔰 : New.Shape} (S : New.Filling E 𝔰) : MulHomClass (↥(S.G E) →* ↥S.GFin) ↥(S.G E) ↥S.GFin := inferInstance
+
+
+local instance _root_.instShortcutAddMonoidHomClassComplexClosed7ad890_New_Spanning_MainTerm_SiegelTopBound (E : Type*) [Field E] [New.CMType E] : AddMonoidHomClass (E →+* ℂ) E ℂ := inferInstance
+
+
+noncomputable local instance _root_.instShortcutStarMulLocProdClosedb134af_New_Spanning_MainTerm_SiegelTopBound (E : Type) [Field E] [New.CMType E] (T : Finset (New.FinPlace E)) [T.StarStable] : StarMul (New.LocProd T) := inferInstance
+
+
+noncomputable local instance _root_.instShortcutStarMulUnitsClosed492440_New_Spanning_MainTerm_SiegelTopBound (E : Type) [Field E] [New.CMType E] {T : Finset (New.FinPlace E)} [T.StarStable] : StarMul (New.LocProd T)ˣ := inferInstance
+
+
+local instance _root_.New.instShortcutAddMonoidHomClassLocProd_New_Spanning_MainTerm_SiegelTopBound (E : Type) [Field E] [NumberField E] (P : Finset (New.FinPlace E)) : AddMonoidHomClass (New.𝔸f E →+* New.LocProd P) (New.𝔸f E) (New.LocProd P) := inferInstance
+
+
+local instance _root_.instShortcutAddMonoidHomClass𝔸fClosed508e4a_New_Spanning_MainTerm_SiegelTopBound (E : Type) [Field E] [New.CMType E] (T : Finset (New.FinPlace E)) [T.StarStable] : AddMonoidHomClass (New.LocProd T →ₙ+* New.𝔸f E) (New.LocProd T) (New.𝔸f E) := inferInstance
+
+
+local instance _root_.New.instShortcutAddHomClassLocProd_New_Spanning_MainTerm_SiegelTopBound (E : Type) [Field E] [NumberField E] (P : Finset (New.FinPlace E)) : AddHomClass (New.𝔸f E →+* New.LocProd P) (New.𝔸f E) (New.LocProd P) := inferInstance
+
+
+local instance _root_.instShortcutAddHomClass𝔸fClosedc27ddd_New_Spanning_MainTerm_SiegelTopBound (E : Type) [Field E] [New.CMType E] {T : Finset (New.FinPlace E)} [T.StarStable] : AddHomClass (New.LocProd T →ₙ+* New.𝔸f E) (New.LocProd T) (New.𝔸f E) := inferInstance
+
+
+local instance _root_.instShortcutMeasurableNegSkewAdjointClosed84bb03_New_Spanning_MainTerm_SiegelTopBound (E : Type) [Field E] [New.CMType E] {T : Finset (New.FinPlace E)} [T.StarStable] [New.Floors.IntegralPlace (New.LocProd T)] [New.WeilData E] : MeasurableNeg ↥(skewAdjoint (New.LocProd T)) := inferInstance
+
+
+noncomputable local instance _root_.New.Filling.instShortcutInvolutiveInvGFin_New_Spanning_MainTerm_SiegelTopBound (E : Type) [Field E] [New.CMType E] {𝔰 : New.Shape} (S : New.Filling E 𝔰) : InvolutiveInv ↥S.GFin := inferInstance
+
+
+local instance _root_.New.Filling.instShortcutNonemptyReducedImage_New_Spanning_MainTerm_SiegelTopBound (E : Type) [Field E] [New.CMType E] {𝔰 : New.Shape} (S : New.Filling E 𝔰) (A : Subgroup ↥S.GFin) : Nonempty ↥(S.reducedImage A) := inferInstance
+
+
+local instance _root_.instShortcutMeasurableMulGClosed7dc2a_New_Spanning_MainTerm_SiegelTopBound (E : Type) {𝔰 : New.Shape} [Field E] [New.CMType E] {S : New.Filling E 𝔰} {T : Finset (New.FinPlace E)} [T.StarStable] [Fact (Membership.mem (γ := Subring (New.𝔸f E)) (New.integralOff T) ↑S.ideleM⁻¹)] [New.Floors.IntegralPlace (New.LocProd T)] : MeasurableMul ↥(New.Shape.Form.G (S.latticeMiddle (New.LocProd T))) := inferInstance
+
+
+local instance _root_.instShortcutMulHomClassUClosed49a1f6_New_Spanning_MainTerm_SiegelTopBound (E : Type) {𝔰 : New.Shape} [Field E] [New.CMType E] {S : New.Filling E 𝔰} {T : Finset (New.FinPlace E)} [T.StarStable] [S.IsAdmissible] [Fact (Membership.mem (γ := Subring (New.𝔸f E)) (New.integralOff T) ↑S.ideleM⁻¹)] [New.Floors.IntegralPlace (New.LocProd T)] : MulHomClass
+  (↥(New.U (New.Shape.Form.splitGram (S.latticeMiddle (New.𝔸f E)))) →*
+    ↥(New.U (New.Shape.Form.splitGram (S.latticeMiddle (New.LocProd T)))))
+  ↥(New.U (New.Shape.Form.splitGram (S.latticeMiddle (New.𝔸f E))))
+  ↥(New.U (New.Shape.Form.splitGram (S.latticeMiddle (New.LocProd T)))) := inferInstance
+
+
+local instance _root_.instShortcutMeasurableAdd₂SkewAdjointClosed7b1a64_New_Spanning_MainTerm_SiegelTopBound (E : Type) [Field E] [New.CMType E] {T : Finset (New.FinPlace E)} [T.StarStable] [New.Floors.IntegralPlace (New.LocProd T)] [New.WeilData E] : MeasurableAdd₂ ↥(skewAdjoint (New.LocProd T)) := inferInstance
+
+
+local instance _root_.instShortcutZeroHomClass𝔸fClosedf6ca8_New_Spanning_MainTerm_SiegelTopBound (E : Type) [Field E] [New.CMType E] {T : Finset (New.FinPlace E)} [T.StarStable] : ZeroHomClass (New.LocProd T →ₙ+* New.𝔸f E) (New.LocProd T) (New.𝔸f E) := inferInstance
+
+
+local instance _root_.instShortcutIsCharPRingCharClosedd7abdb_New_Spanning_MainTerm_SiegelTopBound (E : Type) {𝔰 : New.Shape} [Field.{0} E] [New.CMType.{0} E] : Lean.Grind.IsCharP.{0}
+  (Matrix.{0, 0, 0} 𝔰.κ 𝔰.κ (IsDedekindDomain.FiniteAdeleRing.{0, 0} (NumberField.RingOfIntegers.{0} E) E))
+  (ringChar.{0}
+    (Matrix.{0, 0, 0} 𝔰.κ 𝔰.κ (IsDedekindDomain.FiniteAdeleRing.{0, 0} (NumberField.RingOfIntegers.{0} E) E))) := inferInstance
+
 @[expose] public section
 
 /-!

@@ -7,6 +7,33 @@ set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
+
+local instance _root_.New.instShortcutZeroHomClass𝔸_Lib_SiegelWeil_Tower_ConstantTerm (E : Type*) [Field E] [NumberField E] : ZeroHomClass (E →+* New.𝔸 E) E (New.𝔸 E) := inferInstance
+
+
+local instance _root_.New.instShortcutAddMonoidHomClass𝔸_Lib_SiegelWeil_Tower_ConstantTerm (E : Type*) [Field E] [NumberField E] : AddMonoidHomClass (E →+* New.𝔸 E) E (New.𝔸 E) := inferInstance
+
+
+local instance _root_.instShortcutLocallyCompactSpaceMaxCompactClosed96caed_Lib_SiegelWeil_Tower_ConstantTerm (E : Type) [Field E] [New.CMType E] [New.WeilData E] (r' : Type) [Fintype r'] [DecidableEq r'] {t' : r' → ℤˣ} : LocallyCompactSpace ↥(New.maxCompact E t') := inferInstance
+
+
+local instance _root_.instShortcutPseudoMetrizableSpaceProdClosed733e4c_Lib_SiegelWeil_Tower_ConstantTerm (E : Type*) [Field E] [New.CMType E] [New.WeilData E] (n : Type*) [Fintype n] [DecidableEq n] : TopologicalSpace.PseudoMetrizableSpace (Matrix n Unit (New.𝔸 E) × Matrix Unit Unit (New.𝔸 E)) := inferInstance
+
+
+local instance _root_.instShortcutIsCharPLcmClosed9364fe_Lib_SiegelWeil_Tower_ConstantTerm (E : Type*) [Field E] [New.CMType E] [New.WeilData E] : Lean.Grind.IsCharP
+  ((NumberField.InfinitePlace E → ℂ) × IsDedekindDomain.FiniteAdeleRing (NumberField.RingOfIntegers E) E)
+  (Nat.lcm 0 (ringChar (IsDedekindDomain.FiniteAdeleRing (NumberField.RingOfIntegers E) E))) := inferInstance
+
+
+local instance _root_.instShortcutIsCharPRingCharClosedc6024a_Lib_SiegelWeil_Tower_ConstantTerm (E : Type*) [Field E] [New.CMType E] (r' : Type*) [Fintype r'] [DecidableEq r'] : Lean.Grind.IsCharP
+  (Matrix r' r' ((NumberField.InfinitePlace E → ℂ) × IsDedekindDomain.FiniteAdeleRing (NumberField.RingOfIntegers E) E))
+  (ringChar
+    (Matrix r' r'
+      ((NumberField.InfinitePlace E → ℂ) × IsDedekindDomain.FiniteAdeleRing (NumberField.RingOfIntegers E) E))) := inferInstance
+
+
+local instance _root_.New.Space.instShortcutMeasurableSingletonClassΓ_Lib_SiegelWeil_Tower_ConstantTerm (E : Type*) [Field E] [New.CMType E] (n : Type*) [Fintype n] [DecidableEq n] {s : n → ℤˣ} (V : New.Space E n s) : MeasurableSingletonClass ↥V.Γ := inferInstance
+
 @[expose] public section
 
 /-!
