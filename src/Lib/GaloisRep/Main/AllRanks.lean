@@ -1,5 +1,11 @@
-import Lib.ClassField.Avatar.LocalGlobalCompatibility
-import Lib.GaloisRep.Main.ThetaLift
+module
+public import Lib.ClassField.Avatar.LocalGlobalCompatibility
+public import Lib.GaloisRep.Main.ThetaLift
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Isotypic spaces of eigenforms and attached Galois representations in every positive rank

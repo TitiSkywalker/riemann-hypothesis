@@ -1,4 +1,10 @@
-import New.Spanning.RemainingTerms.Sum
+module
+public import New.Spanning.RemainingTerms.Sum
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The expansion of the squares and the second moment near the Bessel subgroup

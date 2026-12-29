@@ -1,4 +1,10 @@
-import Lib.General.Algebra.FittingIdealsAndLengths
+module
+public import Lib.General.Algebra.FittingIdealsAndLengths
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Maximal minors and lengths

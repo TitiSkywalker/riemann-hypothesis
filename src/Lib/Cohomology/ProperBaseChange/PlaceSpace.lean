@@ -1,4 +1,10 @@
-import Lib.Cohomology.Etale.FilteredLimits
+module
+public import Lib.Cohomology.Etale.FilteredLimits
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The space of places of residue fields and its properness over the base

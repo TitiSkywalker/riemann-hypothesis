@@ -1,9 +1,15 @@
-import Lib.Adelic.AutomorphicForms.Basic
-import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
-import Lib.Adelic.Witt.IwasawaDecomposition
-import Lib.Weil.Fock.OscillatorPair
-import Lib.Weil.MixedModel.ThetaInvariance
-import Lib.Weil.Periods.Grading
+module
+public import Lib.Adelic.AutomorphicForms.Basic
+public import Lib.Adelic.AutomorphicForms.SmoothAlgebraicForms
+public import Lib.Adelic.Witt.IwasawaDecomposition
+public import Lib.Weil.Fock.OscillatorPair
+public import Lib.Weil.MixedModel.ThetaInvariance
+public import Lib.Weil.Periods.Grading
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Laws of the Weil action of a pair: translations, real points, levels, rational maps

@@ -1,4 +1,10 @@
-import Lib.GaloisRep.Main.OddRank
+module
+public import Lib.GaloisRep.Main.OddRank
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Local-global compatibility for the ℓ-adic avatar of an algebraic Hecke character

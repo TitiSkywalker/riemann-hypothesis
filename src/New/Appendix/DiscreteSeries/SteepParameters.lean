@@ -1,4 +1,10 @@
-import Lib.General.LinearAlgebra.MatricesNearIdentity
+module
+public import Lib.General.LinearAlgebra.MatricesNearIdentity
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Steep parameters and the setting of Laplace's method

@@ -1,6 +1,12 @@
-import New.Congruences.GaloisRepresentations.AttachedRepresentations
-import New.Congruences.LocalLoss.LocalLattices
-import New.Congruences.Selmer.SelmerData
+module
+public import New.Congruences.GaloisRepresentations.AttachedRepresentations
+public import New.Congruences.LocalLoss.LocalLattices
+public import New.Congruences.Selmer.SelmerData
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Main summands are Selmer data

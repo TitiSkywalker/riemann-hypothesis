@@ -1,4 +1,10 @@
-import Lib.CM.Integrality.TorsionValues
+module
+public import Lib.CM.Integrality.TorsionValues
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Integral series rings 𝔬[[T]], congruence parts of power series, a functional equation

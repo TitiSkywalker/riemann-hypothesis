@@ -1,4 +1,10 @@
-import Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability
+module
+public import Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The holomorphic model function and discrete series coefficients in the holomorphic chamber

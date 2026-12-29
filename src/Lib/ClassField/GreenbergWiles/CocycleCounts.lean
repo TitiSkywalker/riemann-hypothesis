@@ -1,4 +1,10 @@
-import Lib.ClassField.GreenbergWiles.SplitPrimeReciprocity
+module
+public import Lib.ClassField.GreenbergWiles.SplitPrimeReciprocity
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Counts of trivialised Galois cocycles for projective modules and central scalars

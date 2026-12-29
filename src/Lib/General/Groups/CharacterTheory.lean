@@ -1,4 +1,10 @@
-import Lib.Adelic.Unitary.Defs
+module
+public import Lib.Adelic.Unitary.Defs
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Characters of finite groups: averages, virtual characters and central projections

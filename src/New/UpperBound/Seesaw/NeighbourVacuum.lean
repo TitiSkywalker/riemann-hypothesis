@@ -1,4 +1,10 @@
-import New.UpperBound.Seesaw.NeighbourLattice
+module
+public import New.UpperBound.Seesaw.NeighbourLattice
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The vacuum of the neighbour lattice

@@ -1,5 +1,11 @@
-import Lib.General.Algebra.MultivariatePolynomials
-import Lib.PadicComparison.Descent.TestCategory
+module
+public import Lib.General.Algebra.MultivariatePolynomials
+public import Lib.PadicComparison.Descent.TestCategory
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Mayer–Vietoris for two charts of a line modulo an ideal

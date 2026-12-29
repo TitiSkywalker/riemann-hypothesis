@@ -1,4 +1,10 @@
-import Lib.DiscreteSeries.Bruhat.FloorGroups
+module
+public import Lib.DiscreteSeries.Bruhat.FloorGroups
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Sizes, lengths and balanced frames

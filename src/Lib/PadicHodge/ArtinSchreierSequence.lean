@@ -1,4 +1,10 @@
-import Lib.PadicHodge.Kisin.KummerChartExistence
+module
+public import Lib.PadicHodge.Kisin.KummerChartExistence
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # W(𝔪^♭), the diagonal tensor module W(C^♭) ⊗ T and the Artin–Schreier sequence

@@ -1,5 +1,11 @@
-import Lib.ClassField.GreenbergWiles.CocycleCounts
-import Lib.ClassField.GreenbergWiles.SelmerRelations
+module
+public import Lib.ClassField.GreenbergWiles.CocycleCounts
+public import Lib.ClassField.GreenbergWiles.SelmerRelations
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Relations at split primes

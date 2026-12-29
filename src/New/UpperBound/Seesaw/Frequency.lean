@@ -1,5 +1,11 @@
-import Lib.Weil.Periods.PointLattice
-import New.UpperBound.Seesaw.EdgePairEvaluation
+module
+public import Lib.Weil.Periods.PointLattice
+public import New.UpperBound.Seesaw.EdgePairEvaluation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The shift at a nonzero constant term maps lattices into lattices

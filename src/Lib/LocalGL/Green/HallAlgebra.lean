@@ -1,5 +1,11 @@
-import Lib.General.Groups.BesselGroups
-import Lib.General.Groups.CharacterTheory
+module
+public import Lib.General.Groups.BesselGroups
+public import Lib.General.Groups.CharacterTheory
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Hall algebra of class functions: induction product, Mackey formula, Frobenius reciprocity

@@ -1,5 +1,11 @@
-import Lib.Weil.DualPair.ShortIsotropicVectors
-import Lib.Weil.DualPair.ThetaLiftConvergence
+module
+public import Lib.Weil.DualPair.ShortIsotropicVectors
+public import Lib.Weil.DualPair.ThetaLiftConvergence
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Rapid decay of theta kernels of unitary dual pairs under support conditions

@@ -1,4 +1,10 @@
-import Lib.General.NumberTheory.PadicLimitsValuation
+module
+public import Lib.General.NumberTheory.PadicLimitsValuation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Coefficient rings with a large residue field

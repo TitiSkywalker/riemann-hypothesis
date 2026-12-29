@@ -1,4 +1,10 @@
-import Lib.GaloisRep.BaseChange.CommutingHeckeFamilies
+module
+public import Lib.GaloisRep.BaseChange.CommutingHeckeFamilies
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Hecke-stable matching pairs for a step E'/E at split matched places

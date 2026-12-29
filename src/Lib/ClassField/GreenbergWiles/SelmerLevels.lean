@@ -1,4 +1,10 @@
-import Lib.ClassField.Global.ExistenceTheorem
+module
+public import Lib.ClassField.Global.ExistenceTheorem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Selmer cocycles, N-units, split places and the equivariant S-unit theorem

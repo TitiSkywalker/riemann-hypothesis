@@ -1,5 +1,11 @@
-import New.Spanning.RemainingTerms.Data
-import New.Spanning.RemainingTerms.FrameCount
+module
+public import New.Spanning.RemainingTerms.Data
+public import New.Spanning.RemainingTerms.FrameCount
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The part in `X₀` of a frame, moves, and lifts of a lattice

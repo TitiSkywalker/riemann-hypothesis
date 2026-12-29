@@ -1,4 +1,10 @@
-import Lib.General.NumberTheory.EmbeddingsAndDifferent
+module
+public import Lib.General.NumberTheory.EmbeddingsAndDifferent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The imaginary quadratic field ℚ(√−d): characters, Frobenius and splitting of primes

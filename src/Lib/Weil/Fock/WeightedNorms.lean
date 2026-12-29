@@ -1,4 +1,10 @@
-import Lib.Weil.Fock.Basic
+module
+public import Lib.Weil.Fock.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Moments on Fock space, approximation by polynomial vectors, bounds for functionals

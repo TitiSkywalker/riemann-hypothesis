@@ -1,4 +1,10 @@
-import Lib.General.Geometry.ProjectiveSpace
+module
+public import Lib.General.Geometry.ProjectiveSpace
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Dense families of complex points: reduced closures, separation of maps, and arcs

@@ -1,5 +1,11 @@
-import Lib.Adelic.TraceFormula.TestFunction
-import Lib.DiscreteSeries.Haar.CayleyChart
+module
+public import Lib.Adelic.TraceFormula.TestFunction
+public import Lib.DiscreteSeries.Haar.CayleyChart
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Integration over the fibres of a conjugation map

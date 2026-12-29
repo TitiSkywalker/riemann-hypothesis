@@ -1,4 +1,10 @@
-import Lib.ClassField.LocalDuality.KummerFiniteness
+module
+public import Lib.ClassField.LocalDuality.KummerFiniteness
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The local invariant Br(k) ≅ Q/Z and its behaviour under restriction and maps of local fields

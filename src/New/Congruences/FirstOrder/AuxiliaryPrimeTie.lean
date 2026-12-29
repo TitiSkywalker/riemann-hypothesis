@@ -1,5 +1,11 @@
-import New.Congruences.FirstOrder.FittingBlock
-import New.Congruences.FirstOrder.TiedTraces
+module
+public import New.Congruences.FirstOrder.FittingBlock
+public import New.Congruences.FirstOrder.TiedTraces
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The family of operators at the auxiliary places

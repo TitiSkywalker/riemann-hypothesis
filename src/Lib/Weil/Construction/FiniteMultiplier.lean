@@ -1,4 +1,10 @@
-import Lib.Adelic.Adeles.LocalFactors
+module
+public import Lib.Adelic.Adeles.LocalFactors
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Finite Heisenberg datum, its lattice vacuum and the finite multiplier

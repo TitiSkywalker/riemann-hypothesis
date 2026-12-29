@@ -1,5 +1,11 @@
-import Lib.DiscreteSeries.Bruhat.FourierKernels
-import New.Spanning.Frames.Correlations
+module
+public import Lib.DiscreteSeries.Bruhat.FourierKernels
+public import New.Spanning.Frames.Correlations
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Volumes on quadrics and on sections

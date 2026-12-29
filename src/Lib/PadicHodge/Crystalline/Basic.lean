@@ -1,5 +1,11 @@
-import Lib.ClassField.Places.DecompositionCompletion
-import Lib.PadicHodge.PeriodRings.DeRhamPeriods
+module
+public import Lib.ClassField.Places.DecompositionCompletion
+public import Lib.PadicHodge.PeriodRings.DeRhamPeriods
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Crystalline and potentially crystalline representations and admissibility

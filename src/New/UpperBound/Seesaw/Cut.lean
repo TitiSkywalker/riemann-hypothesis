@@ -1,6 +1,12 @@
-import Lib.Weil.Periods.LatticeBounds
-import New.UpperBound.Seesaw.IntegralAsCosetSum
-import New.UpperBound.Seesaw.UnfoldingStages
+module
+public import Lib.Weil.Periods.LatticeBounds
+public import New.UpperBound.Seesaw.IntegralAsCosetSum
+public import New.UpperBound.Seesaw.UnfoldingStages
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The outer variables: finitely many classes, with weights

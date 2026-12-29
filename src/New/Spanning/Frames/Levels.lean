@@ -1,5 +1,11 @@
-import Lib.DiscreteSeries.Bruhat.FloorMeasures
-import New.Spanning.Frames.Lengths
+module
+public import Lib.DiscreteSeries.Bruhat.FloorMeasures
+public import New.Spanning.Frames.Lengths
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Place data, floor measures and depth

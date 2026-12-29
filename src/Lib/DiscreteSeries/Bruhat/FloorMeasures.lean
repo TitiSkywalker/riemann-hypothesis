@@ -1,6 +1,12 @@
-import Lib.DiscreteSeries.Bruhat.FloorGroups
-import Lib.General.Measure.IntegralOperators
-import Lib.General.Measure.QuadricDisintegration
+module
+public import Lib.DiscreteSeries.Bruhat.FloorGroups
+public import Lib.General.Measure.IntegralOperators
+public import Lib.General.Measure.QuadricDisintegration
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Heisenberg elements, measures of the floors, hyperbolic bases and Plancherel at a place

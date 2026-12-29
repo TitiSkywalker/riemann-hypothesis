@@ -1,4 +1,10 @@
-import Lib.PadicHodge.PeriodRings.AxTheorem
+module
+public import Lib.PadicHodge.PeriodRings.AxTheorem
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The ring A_inf, the elements ε, μ, τ, ξ, the kernel of θ and adic completeness

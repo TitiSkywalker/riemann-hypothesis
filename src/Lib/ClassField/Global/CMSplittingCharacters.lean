@@ -1,5 +1,11 @@
-import Lib.ClassField.Global.NormTheorems
-import Lib.GaloisRep.Main.SelmerModules
+module
+public import Lib.ClassField.Global.NormTheorems
+public import Lib.GaloisRep.Main.SelmerModules
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # CM fields: complex conjugation, invariant ideles and splitting characters

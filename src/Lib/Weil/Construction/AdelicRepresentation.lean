@@ -1,6 +1,12 @@
-import Lib.Adelic.Unitary.RationalPoints
-import Lib.Weil.Construction.FiniteCocycle
-import Lib.Weil.Fock.Basic
+module
+public import Lib.Adelic.Unitary.RationalPoints
+public import Lib.Weil.Construction.FiniteCocycle
+public import Lib.Weil.Fock.Basic
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The adelic Weil representation on 𝒮(V) and its theta functional

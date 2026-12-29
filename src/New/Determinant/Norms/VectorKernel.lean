@@ -1,4 +1,10 @@
-import New.UpperBound.Objects.AuxiliaryPair
+module
+public import New.UpperBound.Objects.AuxiliaryPair
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The theta kernel of a descent pair with values in the weight representation

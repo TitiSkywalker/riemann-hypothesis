@@ -1,4 +1,10 @@
-import Lib.Adelic.Unitary.GramMatrix
+module
+public import Lib.Adelic.Unitary.GramMatrix
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Closed matrix embedding of adelic unitary groups, discrete rational points, weak approximation

@@ -1,4 +1,10 @@
-import New.Spanning.Unfolding.TermStructure
+module
+public import New.Spanning.Unfolding.TermStructure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Denominators: bases of `A⁺ / I_γ` and `γ A⁺ / I_γ`

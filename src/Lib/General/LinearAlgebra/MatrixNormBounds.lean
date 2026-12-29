@@ -1,4 +1,10 @@
-import Lib.GLn.SchurModule.GramMatrix
+module
+public import Lib.GLn.SchurModule.GramMatrix
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Auerbach's lemma, ultrametric matrix bounds and Gram norms

@@ -1,4 +1,10 @@
-import Lib.General.Algebra.AbsIntegrallyClosed
+module
+public import Lib.General.Algebra.AbsIntegrallyClosed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Cohomology of functors as Ext: test rings, points, functoriality, coefficients

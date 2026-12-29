@@ -1,4 +1,10 @@
-import New.Derivatives.Sharpness.LeastValuation
+module
+public import New.Derivatives.Sharpness.LeastValuation
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Least valuations along couplings

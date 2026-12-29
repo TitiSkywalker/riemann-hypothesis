@@ -1,4 +1,10 @@
-import New.UpperBound.ElementaryDivisors.TwistingData
+module
+public import New.UpperBound.ElementaryDivisors.TwistingData
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Gauss filtrations, Stepanov's count and the root lemma

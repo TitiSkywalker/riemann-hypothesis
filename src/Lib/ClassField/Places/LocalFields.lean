@@ -1,6 +1,12 @@
-import Lib.ClassField.Places.DecompositionCyclotomic
-import Lib.ClassField.Places.ValuationSubrings
-import Lib.General.Groups.ProfiniteCharacters
+module
+public import Lib.ClassField.Places.DecompositionCyclotomic
+public import Lib.ClassField.Places.ValuationSubrings
+public import Lib.General.Groups.ProfiniteCharacters
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Local fields: Frobenius, uniformisers, normalised valuation, extensions, unramified characters

@@ -1,5 +1,11 @@
-import Lib.Cohomology.Hodge.Site
-import Lib.PadicComparison.Descent.AlmostDescent
+module
+public import Lib.Cohomology.Hodge.Site
+public import Lib.PadicComparison.Descent.AlmostDescent
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Vanishing of Hodge cohomology with supports below the depth, and Zariski descent

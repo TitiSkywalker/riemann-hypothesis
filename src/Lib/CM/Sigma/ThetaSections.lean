@@ -1,5 +1,11 @@
-import Lib.General.Analysis.MeanValueAndTaylor
-import Lib.General.NumberTheory.SUnitsAndClassNumber
+module
+public import Lib.General.Analysis.MeanValueAndTaylor
+public import Lib.General.NumberTheory.SUnitsAndClassNumber
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Theta functions of a CM elliptic curve: Weierstrass equation and spanning monomials

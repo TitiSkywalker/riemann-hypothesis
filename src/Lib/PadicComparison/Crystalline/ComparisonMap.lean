@@ -1,5 +1,11 @@
-import Lib.PadicComparison.Crystalline.DividedPowerEnvelope
-import Lib.PadicComparison.Primitive.PeriodCoefficients
+module
+public import Lib.PadicComparison.Crystalline.DividedPowerEnvelope
+public import Lib.PadicComparison.Primitive.PeriodCoefficients
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Crystalline comparison: bijectivity on étale charts and spanning of period cohomology

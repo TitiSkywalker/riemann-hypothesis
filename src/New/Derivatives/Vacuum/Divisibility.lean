@@ -1,6 +1,12 @@
-import New.Derivatives.Divisibility.Count
-import New.Derivatives.Vacuum.Scale
-import New.Derivatives.Vacuum.StandardDataProducts
+module
+public import New.Derivatives.Divisibility.Count
+public import New.Derivatives.Vacuum.Scale
+public import New.Derivatives.Vacuum.StandardDataProducts
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Integrality and divisibility of the derivatives of standard data

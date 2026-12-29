@@ -1,5 +1,11 @@
-import Lib.ClassField.Global.Chebotarev
-import Lib.Weil.Unramified.SplitHecke
+module
+public import Lib.ClassField.Global.Chebotarev
+public import Lib.Weil.Unramified.SplitHecke
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Weights, Hecke polynomials, eigenforms and the filter of most Frobenii

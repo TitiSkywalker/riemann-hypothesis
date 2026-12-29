@@ -1,10 +1,16 @@
-import Lib.ClassField.Avatar.HeckeBaseChange
-import Lib.ClassField.HeckeCharacter.TameModulus
-import Lib.GLn.Branching.IntegralMap
-import Lib.General.Algebra.LevelModulus
-import New.UpperBound.Objects.LiftChains
-import New.UpperBound.Objects.Weights
-import New.UpperBound.Seesaw.AdmissibleCombinations
+module
+public import Lib.ClassField.Avatar.HeckeBaseChange
+public import Lib.ClassField.HeckeCharacter.TameModulus
+public import Lib.GLn.Branching.IntegralMap
+public import Lib.General.Algebra.LevelModulus
+public import New.UpperBound.Objects.LiftChains
+public import New.UpperBound.Objects.Weights
+public import New.UpperBound.Seesaw.AdmissibleCombinations
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Levels of the chain, chain data, and the composite lift

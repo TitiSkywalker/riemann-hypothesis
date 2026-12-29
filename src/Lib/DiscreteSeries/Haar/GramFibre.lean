@@ -1,5 +1,11 @@
-import Lib.DiscreteSeries.Haar.TotalMass
-import Lib.General.Measure.FibreMeasure
+module
+public import Lib.DiscreteSeries.Haar.TotalMass
+public import Lib.General.Measure.FibreMeasure
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The fibre measure of the Gram map

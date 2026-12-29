@@ -1,4 +1,10 @@
-import Lib.General.Algebra.CohomologyBaseChange
+module
+public import Lib.General.Algebra.CohomologyBaseChange
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Derived completeness, adic approximation of comparisons and completed base change

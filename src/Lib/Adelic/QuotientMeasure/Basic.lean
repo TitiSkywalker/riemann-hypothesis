@@ -1,4 +1,10 @@
-import Lib.General.Measure.IdempotentKernel
+module
+public import Lib.General.Measure.IdempotentKernel
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Quotient measures via cutoffs: unfolding, covolume, unimodularity, periodic means

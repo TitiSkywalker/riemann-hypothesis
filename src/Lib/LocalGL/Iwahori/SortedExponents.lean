@@ -1,5 +1,11 @@
-import Lib.LocalGL.Iwahori.QuadraticRelation
-import Lib.LocalGL.Shintani.LiftingGreenCharacters
+module
+public import Lib.LocalGL.Iwahori.QuadraticRelation
+public import Lib.LocalGL.Shintani.LiftingGreenCharacters
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Sorted exponents at pro-p Iwahori level

@@ -1,5 +1,11 @@
-import Lib.Weil.Periods.DescentVanishing
-import New.UpperBound.Objects.AuxiliaryPair
+module
+public import Lib.Weil.Periods.DescentVanishing
+public import New.UpperBound.Objects.AuxiliaryPair
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The bottom of the tower: from the block datum to all data

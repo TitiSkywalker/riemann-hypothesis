@@ -1,4 +1,10 @@
-import New.Spanning.RemainingTerms.BorderedDeterminant
+module
+public import New.Spanning.RemainingTerms.BorderedDeterminant
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The weight of Schur's test at one real place

@@ -1,5 +1,11 @@
-import New.Spanning.RemainingTerms.FramesOverLattice
-import New.Spanning.Unfolding.Climbing
+module
+public import New.Spanning.RemainingTerms.FramesOverLattice
+public import New.Spanning.Unfolding.Climbing
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Sums over lattices of given corank and small discriminant

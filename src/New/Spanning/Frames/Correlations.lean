@@ -1,5 +1,11 @@
-import New.Spanning.Frames.Levels
-import New.Spanning.Frames.TwoGauges
+module
+public import New.Spanning.Frames.Levels
+public import New.Spanning.Frames.TwoGauges
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The scale, near points and partial correlations

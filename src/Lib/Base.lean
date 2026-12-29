@@ -1,4 +1,10 @@
-import Lib.Speed
+module
+public import Lib.Speed
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The adjoint of a matrix for the Hermitian dot product

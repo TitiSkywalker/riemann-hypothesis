@@ -1,4 +1,10 @@
-import Lib.Cohomology.Etale.BijectiveComparisons
+module
+public import Lib.Cohomology.Etale.BijectiveComparisons
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Dense subfunctors, Mayer–Vietoris and partitions along idempotents

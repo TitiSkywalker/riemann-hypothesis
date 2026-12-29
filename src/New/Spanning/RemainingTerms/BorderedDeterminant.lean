@@ -1,4 +1,10 @@
-import New.Spanning.Unfolding.Link
+module
+public import New.Spanning.Unfolding.Link
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Links, lifts and gauges of a term

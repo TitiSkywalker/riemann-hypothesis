@@ -1,4 +1,10 @@
-import Lib.DiscreteSeries.Theta.FockDualPair
+module
+public import Lib.DiscreteSeries.Theta.FockDualPair
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The block rule for corresponding parameters

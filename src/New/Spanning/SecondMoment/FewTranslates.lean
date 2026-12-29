@@ -1,5 +1,11 @@
-import Lib.Shimura.Uniformisation.HolomorphicFamilies
-import New.Spanning.SecondMoment.PositiveType
+module
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import New.Spanning.SecondMoment.PositiveType
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Few translates fill

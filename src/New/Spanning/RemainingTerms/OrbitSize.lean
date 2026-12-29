@@ -1,4 +1,12 @@
-import New.Spanning.Unfolding.Terms
+module
+public import New.Spanning.Unfolding.Terms
+import all Mathlib.NumberTheory.NumberField.Discriminant.Basic
+
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Near terms in the filling theorem: the bound for an orbit, the tail and the open-cell term

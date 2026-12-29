@@ -1,4 +1,11 @@
-import Lib.PadicHodge.Crystalline.FixedRatios
+module
+public import Lib.PadicHodge.Crystalline.FixedRatios
+import all Mathlib.LinearAlgebra.TensorProduct.Pi
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Regularity of B_max, closure of admissibility, and crystalline descent from inertia

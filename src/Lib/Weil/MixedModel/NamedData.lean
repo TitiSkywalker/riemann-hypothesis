@@ -1,4 +1,10 @@
-import Lib.Weil.Construction.ProductsAndTransport
+module
+public import Lib.Weil.Construction.ProductsAndTransport
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Data named by Schwartz–Bruhat functions: Heisenberg laws, transport, Weil action

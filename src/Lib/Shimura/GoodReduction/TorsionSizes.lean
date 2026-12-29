@@ -1,4 +1,10 @@
-import Lib.Shimura.ComplexTheta.DimensionFormula
+module
+public import Lib.Shimura.ComplexTheta.DimensionFormula
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Sizes of theta functions at torsion points: products, bounds and shift bounds

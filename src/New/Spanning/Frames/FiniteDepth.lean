@@ -1,5 +1,11 @@
-import New.Spanning.Frames.BesselVector
-import New.Spanning.Frames.OneFrame
+module
+public import New.Spanning.Frames.BesselVector
+public import New.Spanning.Frames.OneFrame
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Depth, heads and far positions at the finite places

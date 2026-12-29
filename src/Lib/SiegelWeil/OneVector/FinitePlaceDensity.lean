@@ -1,5 +1,11 @@
-import Lib.DiscreteSeries.Bruhat.FloorMeasures
-import Lib.SiegelWeil.Mass
+module
+public import Lib.DiscreteSeries.Bruhat.FloorMeasures
+public import Lib.SiegelWeil.Mass
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Local measure bounds and local densities at a finite place

@@ -1,5 +1,11 @@
-import Lib.GaloisRep.Main.SelmerModules
-import Lib.General.NumberTheory.FrobeniusOrbits
+module
+public import Lib.GaloisRep.Main.SelmerModules
+public import Lib.General.NumberTheory.FrobeniusOrbits
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # A weak form of Stickelberger's theorem for Gauss sums, and a family of Jacobi-type quotients

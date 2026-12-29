@@ -1,6 +1,12 @@
-import Lib.General.Algebra.ResidueSums
-import Lib.Shimura.Uniformisation.HolomorphicFamilies
-import New.Appendix.DiscreteSeries.Positions
+module
+public import Lib.General.Algebra.ResidueSums
+public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+public import New.Appendix.DiscreteSeries.Positions
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # The stationary position

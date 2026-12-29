@@ -1,4 +1,10 @@
-import New.Derivatives.FormalGroup.ThetaProducts
+module
+public import New.Derivatives.FormalGroup.ThetaProducts
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Derivatives of integral expansions

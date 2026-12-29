@@ -1,5 +1,11 @@
-import Lib.DiscreteSeries.FlenstedJensen.CasimirEigenfunction
-import New.Appendix.DiscreteSeries.MinorSecondOrder
+module
+public import Lib.DiscreteSeries.FlenstedJensen.CasimirEigenfunction
+public import New.Appendix.DiscreteSeries.MinorSecondOrder
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # One minor near the identity

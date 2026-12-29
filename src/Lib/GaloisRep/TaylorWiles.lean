@@ -1,5 +1,11 @@
-import Lib.GaloisRep.LocalGlobal.LocalFormTypes
-import Lib.GaloisRep.Main.AllRanks
+module
+public import Lib.GaloisRep.LocalGlobal.LocalFormTypes
+public import Lib.GaloisRep.Main.AllRanks
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Auxiliary places, base level, integral Hecke algebra and operators at the auxiliary places

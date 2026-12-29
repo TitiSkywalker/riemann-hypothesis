@@ -1,5 +1,11 @@
-import Lib.Adelic.Reduction.FirstMinimumShortBases
-import Lib.General.LinearAlgebra.HermitianMatrices
+module
+public import Lib.Adelic.Reduction.FirstMinimumShortBases
+public import Lib.General.LinearAlgebra.HermitianMatrices
+set_option backward.proofsInPublic true
+set_option Elab.async true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+@[expose] public section
 
 /-!
 # Kernels kill bounded radical-invariant functions; dilations along isotropic subspaces
