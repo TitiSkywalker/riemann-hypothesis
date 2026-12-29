@@ -2,6 +2,7 @@ module
 public import Lib.DiscreteSeries.Holomorphic.MaximalCompactMinors
 public import Lib.Weil.MixedModel.NamedData
 public import Lib.Weil.MixedModel.RealTheta
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

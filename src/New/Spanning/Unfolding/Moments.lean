@@ -1,6 +1,7 @@
 module
 public import New.Spanning.SecondMoment.FewTranslates
 public import New.Spanning.Unfolding.MomentBounds
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

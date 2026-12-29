@@ -4,6 +4,7 @@ public import Lib.Shimura.Deformation.TangentBound
 public import Lib.Shimura.GoodReduction.MultiplicativeNorm
 public import Lib.Shimura.IntegralModel.BallImmersion
 public import Lib.Shimura.ThetaModuli.FamilyFromPoints
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

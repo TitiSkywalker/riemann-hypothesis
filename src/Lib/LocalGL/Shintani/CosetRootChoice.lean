@@ -1,6 +1,7 @@
 module
 public import Lib.GaloisRep.Hilbert90.TameActions
 public import Lib.LocalGL.Green.HallAlgebra
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

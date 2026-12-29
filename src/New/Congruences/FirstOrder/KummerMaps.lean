@@ -2,6 +2,7 @@ module
 public import Lib.ClassField.GreenbergWiles.RelationsModL
 public import Lib.GaloisRep.Main.Defs
 public import New.Congruences.FirstOrder.EvenClasses
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

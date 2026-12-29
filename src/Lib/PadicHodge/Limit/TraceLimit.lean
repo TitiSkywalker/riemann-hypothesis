@@ -2,6 +2,7 @@ module
 public import Lib.GaloisRep.Main.LocalConditions
 public import Lib.General.LinearAlgebra.TensorChains
 public import Lib.PadicHodge.Limit.CrystallineLimit
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

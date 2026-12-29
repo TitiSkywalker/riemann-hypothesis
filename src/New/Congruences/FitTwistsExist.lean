@@ -4,6 +4,7 @@ public import New.Congruences.GaloisRepresentations.RowsFromEigensystems
 public import New.Congruences.Selmer.TwistingTheorem
 public import New.Determinant.Chain.NormOfChain
 public import New.OneLift.HeckeValues.CentralAction
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

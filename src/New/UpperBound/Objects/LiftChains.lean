@@ -5,6 +5,7 @@ public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import New.Reduction.Data.Sizes
 public import New.UpperBound.Objects.LabelsAndIndexTypes
 public import New.UpperBound.Objects.LiftLawsModuloN
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

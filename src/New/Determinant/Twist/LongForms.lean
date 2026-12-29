@@ -4,6 +4,7 @@ public import New.Determinant.AuxiliaryForms.SpanningForms
 public import New.OneLift.LiftVolumeHeight
 public import New.Reduction.IntegralTargetForms
 public import New.UpperBound.Size.ArchimedeanSize
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

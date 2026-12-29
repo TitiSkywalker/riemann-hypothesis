@@ -3,6 +3,7 @@ public import Lib.ClassField.HeckeCharacter.SplittingCharacters
 public import Lib.SiegelWeil.SingularForms.CentreCoefficients
 public import Lib.Weil.DualPair.KernelDecay
 public import Lib.Weil.DualPair.KernelLaws
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

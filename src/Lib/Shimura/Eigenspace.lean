@@ -4,6 +4,7 @@ public import Lib.PadicComparison.CrystallineFrobenius
 public import Lib.PadicHodge.Limit.CrystallineLimit
 public import Lib.Shimura.CongruenceRelation.EichlerShimura
 public import Lib.Shimura.Transfer.Lefschetz
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

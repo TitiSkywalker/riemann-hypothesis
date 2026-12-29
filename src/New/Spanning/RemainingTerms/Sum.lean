@@ -2,6 +2,7 @@ module
 public import New.Spanning.RemainingTerms.Count
 public import New.Spanning.RemainingTerms.Denominators
 public import New.Spanning.RemainingTerms.Size
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

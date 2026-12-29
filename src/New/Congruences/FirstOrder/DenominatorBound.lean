@@ -4,6 +4,7 @@ public import New.Congruences.FirstOrder.HeckeStrings
 public import New.Congruences.FirstOrder.RibetElement
 public import New.Congruences.FirstOrder.TrianglePrimes
 public import New.Congruences.GaloisRepresentations.BaseLevelOfLabel
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

@@ -1,6 +1,7 @@
 module
 public import Lib.Cohomology.PointClass.ProjectiveNonvanishing
 import all Mathlib.FieldTheory.IsAlgClosed.Basic
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

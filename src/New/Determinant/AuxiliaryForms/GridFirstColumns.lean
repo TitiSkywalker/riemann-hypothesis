@@ -3,6 +3,7 @@ public import New.Determinant.AuxiliaryForms.PathData
 public import New.Determinant.Chain.Moduli
 public import New.OneLift.ComparisonOperator.GluedLattices
 public import New.UpperBound.Seesaw.LevelIdeles
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

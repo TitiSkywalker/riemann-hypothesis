@@ -3,6 +3,7 @@ public import Lib.General.Combinatorics
 public import Lib.General.LinearAlgebra.IdempotentRadical
 public import Lib.Shimura.HeckeTower.Model
 public import Lib.Shimura.Transfer.MarkedPairs
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

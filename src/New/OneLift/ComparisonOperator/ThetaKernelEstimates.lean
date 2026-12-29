@@ -2,6 +2,7 @@ module
 public import Lib.DiscreteSeries.Holomorphic.ModelFunction
 public import Lib.DiscreteSeries.Holomorphic.PeaksAwayFromCusp
 public import New.OneLift.ComparisonOperator.ExchangeData
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

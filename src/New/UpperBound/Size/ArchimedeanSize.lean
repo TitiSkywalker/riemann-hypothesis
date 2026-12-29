@@ -4,6 +4,7 @@ public import New.Spanning.Unfolding.FillingAdmissible
 public import New.UpperBound.Divisibility.ChainDatumExpansion
 public import New.UpperBound.Objects.RowChain
 public import New.UpperBound.Size.Estimates
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

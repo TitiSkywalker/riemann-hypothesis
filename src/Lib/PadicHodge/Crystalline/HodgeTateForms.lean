@@ -1,6 +1,7 @@
 module
 public import Lib.General.NumberTheory.CoefficientRings
 public import Lib.PadicHodge.TateSen
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

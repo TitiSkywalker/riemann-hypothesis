@@ -2,6 +2,7 @@ module
 public import Lib.DiscreteSeries.Theta.FockDualPair
 public import Lib.General.LinearAlgebra.MatricesNearIdentity
 public import Lib.Weil.Fock.WeightedNorms
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

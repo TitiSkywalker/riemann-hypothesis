@@ -1,6 +1,7 @@
 module
 public import New.UpperBound.Divisibility.ChainValuation
 public import New.UpperBound.Objects.CharactersAtLevel
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

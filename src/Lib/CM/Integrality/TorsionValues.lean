@@ -1,6 +1,7 @@
 module
 public import Lib.CM.GoodReduction
 public import Lib.CM.Integrality.Doubling
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

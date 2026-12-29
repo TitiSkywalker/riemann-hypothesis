@@ -1,6 +1,7 @@
 module
 public import Lib.SiegelWeil.Mass
 public import New.Spanning.RemainingTerms.SiegelLemma
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

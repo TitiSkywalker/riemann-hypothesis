@@ -2,6 +2,7 @@ module
 public import Lib.Adelic.TraceFormula.LineCount
 public import Lib.Adelic.TraceFormula.TestFunction
 public import Lib.Shimura.HeckeTower.HeckeData
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

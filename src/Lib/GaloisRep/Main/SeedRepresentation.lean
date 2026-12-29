@@ -7,6 +7,7 @@ public import Lib.Shimura.IntegralModel.PELDataExistence
 public import Lib.Shimura.IntegralModel.TowerExistence
 public import Lib.Shimura.ThetaModuli.UniversalFamily
 public import Lib.Shimura.Transfer.WeightOccurs
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

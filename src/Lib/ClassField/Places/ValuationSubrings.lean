@@ -3,6 +3,7 @@ public import Lib.Adelic.Adeles.Basic
 public import Lib.ClassField.Places.ProfiniteGalois
 public import Lib.General.Algebra.AdicCompletion
 public import Lib.General.Topology
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

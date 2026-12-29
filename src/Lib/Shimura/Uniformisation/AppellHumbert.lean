@@ -2,6 +2,7 @@ module
 public import Lib.General.Analysis.HolomorphicIntegrals
 public import Lib.Shimura.AbelianScheme.Pairings
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

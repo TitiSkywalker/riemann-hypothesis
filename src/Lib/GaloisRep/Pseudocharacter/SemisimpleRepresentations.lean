@@ -4,6 +4,7 @@ public import Lib.General.LinearAlgebra.Eigenvalues
 public import Lib.General.LinearAlgebra.MatrixNormBounds
 public import Lib.General.NumberTheory.CoefficientRings
 public import Lib.PadicComparison.Descent.TestCategory
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

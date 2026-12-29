@@ -3,6 +3,7 @@ public import Lib.General.LinearAlgebra.PolarDecomposition
 public import Lib.Shimura.ComplexTheta.DimensionFormula
 public import Lib.Weil.DualPair.Defs
 public import Lib.Weil.MixedModel.RealTheta
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

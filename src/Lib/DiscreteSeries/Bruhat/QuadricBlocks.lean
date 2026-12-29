@@ -2,6 +2,7 @@ module
 public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
 public import Lib.DiscreteSeries.Bruhat.FloorGroups
 public import Lib.General.Measure.QuadricDisintegration
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

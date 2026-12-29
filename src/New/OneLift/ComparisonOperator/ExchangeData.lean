@@ -2,6 +2,7 @@ module
 public import Lib.Weil.DualPair.HolomorphicData
 public import New.OneLift.HeckeValues.CharacterLift
 public import New.UpperBound.Objects.Rows
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

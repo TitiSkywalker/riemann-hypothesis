@@ -2,6 +2,7 @@ module
 public import Lib.Adelic.Adeles.AdditiveCharacter
 public import Lib.General.Analysis.FourierTransforms
 public import Lib.General.Topology
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

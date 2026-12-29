@@ -2,6 +2,7 @@ module
 public import Lib.PadicHodge.Kisin.Modules
 public import Lib.PadicHodge.Kisin.PeriodMatrixFrame
 public import Lib.PadicHodge.RadiusLemma
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

@@ -3,6 +3,7 @@ public import Lib.SiegelWeil.SingularForms.CentreCoefficients
 public import Lib.Weil.DualPair.FiniteAction
 public import Lib.Weil.DualPair.KernelDecay
 public import Lib.Weil.DualPair.MixedModel
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

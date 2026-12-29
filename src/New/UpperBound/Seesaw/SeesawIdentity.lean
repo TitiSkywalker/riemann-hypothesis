@@ -4,6 +4,7 @@ public import New.UpperBound.Divisibility.ChainValuation
 public import New.UpperBound.Objects.PoincareMap
 public import New.UpperBound.Seesaw.Cut
 public import New.UpperBound.Seesaw.GoodDatum
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

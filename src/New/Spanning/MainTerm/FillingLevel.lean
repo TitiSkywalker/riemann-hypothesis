@@ -1,6 +1,7 @@
 module
 public import New.Spanning.Frames.StandardLevel
 public import New.Spanning.MainTerm.GlobalSieve
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

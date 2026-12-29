@@ -2,6 +2,7 @@ module
 public import New.Congruences.GaloisRepresentations.AttachedRepresentations
 public import New.Congruences.LocalLoss.LocalLattices
 public import New.Congruences.Selmer.SelmerData
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

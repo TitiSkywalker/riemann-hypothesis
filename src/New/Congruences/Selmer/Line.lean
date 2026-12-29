@@ -3,6 +3,7 @@ public import Lib.General.NumberTheory.CoefficientInclusion
 public import New.Congruences.Selmer.Descent
 public import New.Congruences.Selmer.StickelbergerLine
 public import New.Congruences.Selmer.Untied
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

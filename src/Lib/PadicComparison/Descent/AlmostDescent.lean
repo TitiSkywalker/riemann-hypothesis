@@ -1,6 +1,7 @@
 module
 public import Lib.Cohomology.Etale.RelativeChains
 public import Lib.General.Algebra.PerfectAlgebras
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

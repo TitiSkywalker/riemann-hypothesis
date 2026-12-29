@@ -4,6 +4,7 @@ public import Lib.General.Groups.CongruenceSubgroups
 public import Lib.General.Measure.HaarNormalisation
 public import Lib.General.Topology
 import all Mathlib.NumberTheory.Padics.Measure.Basic
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

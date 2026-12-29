@@ -2,6 +2,7 @@ module
 public import Lib.Adelic.Adeles.StrongApproximation
 public import Lib.General.Groups.ProfiniteCharacters
 public import Lib.General.Measure.HaarModulus
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

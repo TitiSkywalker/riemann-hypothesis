@@ -2,6 +2,7 @@ module
 public import Lib.Cyclotomic.OddSha
 public import Lib.GaloisRep.TaylorWiles
 public import New.Congruences.FirstOrder.KummerMaps
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

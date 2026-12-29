@@ -2,6 +2,7 @@ module
 public import Lib.Adelic.Reduction.FiniteVolume
 public import Lib.Shimura.AbelianScheme.Basic
 public import Lib.Shimura.Transfer.MarkedPairs
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

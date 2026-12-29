@@ -2,6 +2,7 @@ module
 public import Mathlib.LinearAlgebra.Projectivization.Basic
 public import Lib.Weil.Construction.FiniteMultiplier
 public import Lib.Weil.Unramified.HeckeGL
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

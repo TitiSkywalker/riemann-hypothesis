@@ -3,6 +3,7 @@ public import Lib.ClassField.Global.CMSplittingCharacters
 public import Lib.ClassField.Global.ExistenceTheorem
 public import Lib.GaloisRep.BaseChange.CommutingHeckeFamilies
 public import Lib.General.NumberTheory.CMFields
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

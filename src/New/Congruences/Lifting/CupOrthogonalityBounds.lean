@@ -3,6 +3,7 @@ public import Lib.General.Algebra.IntegralPowerSeries
 public import New.Congruences.Lifting.CutExponentBounds
 public import New.Congruences.Lifting.FewLowJumps
 public import New.Congruences.Lifting.TameCharts
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

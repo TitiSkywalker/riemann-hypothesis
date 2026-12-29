@@ -4,6 +4,7 @@ public import New.Spanning.MainTerm.BadTypes
 public import New.Spanning.Multiplicities.EqualMultiplicities
 public import New.Spanning.Unfolding.Moments
 public import New.Spanning.Unfolding.SeriesPeriod
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

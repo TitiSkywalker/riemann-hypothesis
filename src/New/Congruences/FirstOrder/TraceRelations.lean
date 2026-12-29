@@ -5,6 +5,7 @@ public import New.Congruences.GaloisRepresentations.RowsAndColumnsFromLabels
 public import New.Congruences.LocalLoss.CrystallineDefect
 public import New.Congruences.LocalLoss.LocalLattices
 public import New.Congruences.LocalLoss.TateDualBound
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

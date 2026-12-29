@@ -2,6 +2,7 @@ module
 public import Lib.CM.FiniteLattices
 public import Lib.Weil.Construction.CanonicalTheta
 public import New.Derivatives.Vacuum.TightFrames
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

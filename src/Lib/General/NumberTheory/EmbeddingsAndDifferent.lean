@@ -2,6 +2,7 @@ module
 public import Lib.Adelic.Adeles.AdditiveCharacter
 import all Mathlib.NumberTheory.NumberField.Discriminant.Basic
 
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

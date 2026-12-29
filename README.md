@@ -1,30 +1,13 @@
-# Stage 4 — modularize
+# Stage 04 modularization
 
-This branch is stage 4 of Treant's performance run on this project: turns `Lib` and `New` into `module` files, repairing the proofs the module system breaks. It is built on `03-speedup_trials`; the whole run is [the default branch's README](https://github.com/TitiSkywalker/riemann-hypothesis/blob/main/README.md).
+This tree was rebuilt from `d547ab97e9` (stage 03) using Treant with `proofs_in_public = "all"`.
+Statements was converted to a public module. Two explicit implementation imports in OrbitSize resolve a remaining conversion error.
 
-## What changed
+The Lake build passed. All 804 measured modules completed successfully with asynchronous elaboration and one Lean thread per module.
 
-801 files, 1 repair edit; 801 proofsInPublic stripped, 66 added back.
-
-## Effect
-
-Whole tree, one thread per module, `perf stat -e instructions:u`.
-
-| tree | instructions | vs previous stage | cumulative |
-|---|---|---|---|
-| `03-speedup_trials` | 82.69T | — | — |
-| stage 4 (`treant/04-modularize`) | 81.38T | **−1.59%** | **−3.78%** |
-
-Peak RSS mean / p99 / max: 3.83 / 4.36 / 7.74 GiB. Build disk: 7.02 GB.
-
-## Verification
-
-The build gate is green. The statement guard of the five theorems in `Main` and `Challenge` is byte-identical to base and the axioms are unchanged.
-
-## Where this sits
-
-Previous stage: `03-speedup_trials`. Next stage: `05-privatize`. Whole run: [the default branch's README](https://github.com/TitiSkywalker/riemann-hypothesis/blob/main/README.md).
-
-## The project's README
-
-[The project's own README](https://github.com/leanprover-community/riemann-hypothesis/blob/main/README.md).
+| Metric | Result |
+|---|---:|
+| User instructions | 81,734,938,831,300 |
+| Peak RSS per module, mean | 3.84 GiB |
+| Peak RSS per module, p99 | 4.37 GiB |
+| Build disk (Lean library and IR) | 6.59 GiB |

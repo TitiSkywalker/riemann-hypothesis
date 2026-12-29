@@ -2,6 +2,7 @@ module
 public import Lib.Adelic.AutomorphicForms.Cuspidality
 public import Lib.Adelic.TraceFormula.IsotropicStabiliser
 public import Lib.Adelic.TraceFormula.KernelBound
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

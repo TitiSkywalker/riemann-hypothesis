@@ -3,6 +3,7 @@ public import Lib.Adelic.Adeles.LocalFactors
 public import Lib.ClassField.Global.AlbertBrauerHasseNoether
 public import Lib.Cyclotomic.Voronoi
 public import Lib.General.Algebra.FittingIdealsAndLengths
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

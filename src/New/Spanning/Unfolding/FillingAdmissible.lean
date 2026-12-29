@@ -5,6 +5,7 @@ public import New.Spanning.Unfolding.PoincareSeries
 public import New.Spanning.Unfolding.ReducedGroups
 public import New.UpperBound.Seesaw.EdgePairEvaluation
 public import New.UpperBound.Size.ShortColumns
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

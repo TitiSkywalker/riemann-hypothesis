@@ -2,6 +2,7 @@ module
 public import New.UpperBound.Seesaw.AdmissibleEvaluation
 public import New.UpperBound.Seesaw.LevelIdeles
 public import New.UpperBound.Size.ShortColumns
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

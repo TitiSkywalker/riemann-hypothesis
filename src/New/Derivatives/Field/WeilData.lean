@@ -2,6 +2,7 @@ module
 public import Lib.ClassField.Global.CMSplittingCharacters
 public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 public import New.Derivatives.Field.PrimeDecomposition
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

@@ -3,6 +3,7 @@ public import Lib.Adelic.Reduction.DefiniteClassSums
 public import Lib.GLn.SchurModule.SchurOrthogonality
 public import Lib.GaloisRep.Main.Defs
 public import Lib.Weil.Construction.ThetaJets
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

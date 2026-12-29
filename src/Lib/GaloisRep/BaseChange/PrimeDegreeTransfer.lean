@@ -2,6 +2,7 @@ module
 public import Lib.GaloisRep.BaseChange.CongruenceLevelMatching
 public import Lib.GaloisRep.BaseChange.StepMatchingPairs
 public import Lib.GaloisRep.BaseChange.TwistedTraceIdentity
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

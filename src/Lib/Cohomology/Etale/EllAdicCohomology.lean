@@ -1,6 +1,7 @@
 module
 public import Lib.Cohomology.Etale.FilteredLimits
 public import Lib.PadicComparison.Completion
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

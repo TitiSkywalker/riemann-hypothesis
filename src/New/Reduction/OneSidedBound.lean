@@ -4,6 +4,7 @@ public import New.Reduction.MainInequality
 public import New.Reduction.Zeros.Criterion
 public import New.Reduction.Zeros.PrimeNumberTheorem
 public import Statements
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

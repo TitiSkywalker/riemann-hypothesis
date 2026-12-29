@@ -3,6 +3,7 @@ public import Lib.ClassField.GaloisCohomology.TameSelmerCocycles
 public import Lib.ClassField.GreenbergWiles.SelmerLevels
 public import Lib.General.NumberTheory.CoefficientRings
 public import New.Congruences.Selmer.AuxiliaryPrimes
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

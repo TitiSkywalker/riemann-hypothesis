@@ -1,16 +1,8 @@
 module
 public import New.Spanning.Unfolding.Terms
 import all Mathlib.Basic.Real.Basic
-import all Mathlib.Combinatorics.Colex
-import all Mathlib.Computability.Reduce
-import all Mathlib.MeasureTheory.Function.SimpleFunc
-import all Mathlib.Order.Booleanisation
-import all Mathlib.Order.Filter.Germ.Basic
-import all Mathlib.Order.Hom.Bounded
-import all Mathlib.Order.OmegaCompletePartialOrder
-import all Mathlib.Order.Preorder.Finsupp
-import all Mathlib.Order.Prod.Lex.Basic
 import all Mathlib.NumberTheory.NumberField.Discriminant.Basic
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

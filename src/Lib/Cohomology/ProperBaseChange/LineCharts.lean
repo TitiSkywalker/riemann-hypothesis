@@ -1,6 +1,7 @@
 module
 public import Lib.General.Algebra.MultivariatePolynomials
 public import Lib.PadicComparison.Descent.TestCategory
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

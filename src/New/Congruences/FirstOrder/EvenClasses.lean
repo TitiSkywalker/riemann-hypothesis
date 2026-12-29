@@ -2,6 +2,7 @@ module
 public import Lib.ClassField.GaloisCohomology.TameSelmerCocycles
 public import Lib.General.NumberTheory.PadicLimitsValuation
 public import New.Congruences.Selmer.AuxiliaryPrimes
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

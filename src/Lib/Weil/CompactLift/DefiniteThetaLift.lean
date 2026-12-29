@@ -3,6 +3,7 @@ public import Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
 public import Lib.Shimura.Uniformisation.HolomorphicFamilies
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import Lib.Weil.Lift
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

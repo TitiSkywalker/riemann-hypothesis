@@ -1,6 +1,7 @@
 module
 public import Mathlib.LinearAlgebra.Projectivization.Cardinality
 public import Lib.SiegelWeil.UnramifiedSeries.VacuumCoefficients
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

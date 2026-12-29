@@ -1,6 +1,7 @@
 module
 public import Lib.Adelic.TraceFormula.Convergence
 public import Lib.Adelic.TraceFormula.CoprimeFactors
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

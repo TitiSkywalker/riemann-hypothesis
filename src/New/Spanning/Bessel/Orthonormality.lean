@@ -2,6 +2,7 @@ module
 public import Lib.DiscreteSeries.Bessel.SchurBound
 public import Lib.DiscreteSeries.Bessel.UnipotentHaarMeasure
 public import New.Spanning.Bessel.Basic
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

@@ -3,6 +3,7 @@ public import Lib.SiegelWeil.OneVector.SiegelClassSum
 public import New.Spanning.Frames.TopFloor
 public import New.Spanning.MainTerm.GlobalToLocal
 public import New.Spanning.Unfolding.ReducedGroups
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

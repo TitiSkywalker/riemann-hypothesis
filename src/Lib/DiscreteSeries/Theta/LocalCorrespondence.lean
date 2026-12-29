@@ -3,6 +3,7 @@ public import Lib.DiscreteSeries.Rigidity.KernelFixes
 public import Lib.DiscreteSeries.Theta.CasimirComparison
 public import Lib.DiscreteSeries.Theta.FockJointHarmonics
 public import Lib.Weil.Fock.OscillatorPair
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

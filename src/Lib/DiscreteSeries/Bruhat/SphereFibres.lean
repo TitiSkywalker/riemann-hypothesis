@@ -1,6 +1,7 @@
 module
 public import Lib.DiscreteSeries.Bruhat.ComplexPlace
 public import Lib.DiscreteSeries.Bruhat.QuadricBlocks
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

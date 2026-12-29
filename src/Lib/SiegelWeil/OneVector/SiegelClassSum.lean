@@ -2,6 +2,7 @@ module
 public import Lib.Analytic.EntireLFunction
 public import Lib.SiegelWeil.Formula.WeilRange
 public import Lib.Weil.MixedModel.AdaptedSplitting
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

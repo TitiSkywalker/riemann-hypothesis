@@ -3,6 +3,7 @@ public import Lib.Adelic.AutomorphicForms.Cuspidality
 public import Lib.DiscreteSeries.Theta.BlockRule
 public import Lib.DiscreteSeries.Theta.LocalCorrespondence
 public import Lib.Weil.DualPair.ThetaLiftConvergence
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

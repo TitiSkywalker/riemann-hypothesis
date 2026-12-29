@@ -3,6 +3,7 @@ public import New.Spanning.RemainingTerms.ColumnLattice
 public import New.Spanning.RemainingTerms.FrameParts
 public import New.Spanning.RemainingTerms.LinkLattice
 public import New.Spanning.RemainingTerms.SchurTest
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

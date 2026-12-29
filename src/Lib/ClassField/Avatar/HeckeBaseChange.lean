@@ -3,6 +3,7 @@ public import Lib.ClassField.HeckeCharacter.AlgebraicValues
 public import Lib.ClassField.HeckeCharacter.SplitTameCharacters
 public import Lib.PadicHodge.Characters
 public import Lib.PadicHodge.Limit.CrystallineLimit
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

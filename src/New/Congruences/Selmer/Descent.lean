@@ -2,6 +2,7 @@ module
 public import Lib.GaloisRep.Main.DivisibleSelmerModules
 public import New.Congruences.Selmer.Mirror
 public import New.Congruences.Selmer.OneSystem
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

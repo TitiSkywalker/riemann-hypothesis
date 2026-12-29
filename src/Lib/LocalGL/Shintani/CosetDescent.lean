@@ -2,6 +2,7 @@ module
 public import Lib.Adelic.Unitary.ComponentsAndBlockSums
 public import Lib.LocalGL.Green.CuspidalFunctions
 public import Lib.LocalGL.Shintani.CosetRootChoice
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

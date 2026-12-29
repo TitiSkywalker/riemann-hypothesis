@@ -2,6 +2,7 @@ module
 public import Lib.ClassField.LocalDuality.CrystallineDuality
 public import Lib.PadicHodge.ArtinSchreierSequence
 public import Lib.PadicHodge.Kisin.KummerChartDeRham
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

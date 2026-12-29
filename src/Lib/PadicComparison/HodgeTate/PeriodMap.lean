@@ -3,6 +3,7 @@ public import Lib.GaloisRep.Main.LocalConditions
 public import Lib.PadicComparison.HodgeTate.GaloisWeight
 public import Lib.PadicComparison.Primitive.ComparisonTheorem
 public import Lib.PadicComparison.Primitive.Periods
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

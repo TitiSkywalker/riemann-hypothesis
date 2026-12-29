@@ -5,6 +5,7 @@ public import Lib.CM.Integrality.IsogenyIntegrality
 public import Lib.CM.KroneckerLimit
 public import Lib.ClassField.HeckeL.EulerProduct
 public import Lib.ClassField.Places.ValuationSubrings
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

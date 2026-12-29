@@ -3,6 +3,7 @@ public import New.Determinant.AuxiliaryForms.DiagonalTurns
 public import New.Determinant.AuxiliaryForms.FirstPath
 public import New.Determinant.AuxiliaryForms.LastPath
 public import New.OneLift.ComparisonOperator.FirstFactors
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

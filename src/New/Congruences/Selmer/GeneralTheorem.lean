@@ -1,6 +1,7 @@
 module
 public import New.Congruences.Selmer.Line
 public import New.Congruences.Selmer.RootsOfUnity
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

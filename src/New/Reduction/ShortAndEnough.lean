@@ -4,6 +4,7 @@ public import New.Spanning.SecondMoment.SpanningTheorem
 public import New.UpperBound.Divisibility.LocalDivisibility
 public import New.UpperBound.Seesaw.SeesawIdentity
 public import New.UpperBound.Size.ArchimedeanSize
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

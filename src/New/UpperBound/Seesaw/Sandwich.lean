@@ -2,6 +2,7 @@ module
 public import Lib.Weil.DualPair.FiniteAction
 public import Lib.Weil.Periods.GradedLattice
 public import New.UpperBound.Seesaw.StandardLines
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

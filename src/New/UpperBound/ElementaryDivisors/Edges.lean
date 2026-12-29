@@ -3,6 +3,7 @@ public import Lib.General.LinearAlgebra.HermiteForm
 public import Lib.LocalGL.Green.HallAlgebra
 public import New.UpperBound.ElementaryDivisors.InvariantAverage
 public import New.UpperBound.ElementaryDivisors.RootLemma
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

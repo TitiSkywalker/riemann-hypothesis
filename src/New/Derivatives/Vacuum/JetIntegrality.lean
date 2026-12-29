@@ -2,6 +2,7 @@ module
 public import New.Derivatives.FormalGroup.Resolution
 public import New.Derivatives.Vacuum.IntegralVacuum
 public import New.UpperBound.Seesaw.AdmissibleCombinations
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

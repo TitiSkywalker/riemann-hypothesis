@@ -2,6 +2,7 @@ module
 public import Lib.Adelic.Landherr
 public import Lib.Adelic.TraceFormula.OrbitalUnfolding
 public import Lib.DiscreteSeries.Character.FormalDegree
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

@@ -2,6 +2,7 @@ module
 public import New.Appendix.DiscreteSeries.SteepParameters
 public import New.UpperBound.Objects.Columns
 public import New.UpperBound.Objects.Parameters
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

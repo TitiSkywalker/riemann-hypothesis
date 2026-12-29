@@ -2,6 +2,7 @@ module
 public import Lib.General.Combinatorics
 public import Lib.Shimura.CongruenceRelation.HeckeNeighbours
 public import Lib.Shimura.IntegralModel.BallImmersion
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

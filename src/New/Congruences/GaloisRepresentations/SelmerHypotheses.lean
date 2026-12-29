@@ -4,6 +4,7 @@ public import Lib.GaloisRep.Main.DivisibleSelmerModules
 public import New.Congruences.LocalLoss.Basic
 public import New.OneLift.TestedForms
 public import New.UpperBound.Objects.Rows
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

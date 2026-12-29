@@ -4,6 +4,7 @@ public import New.OneLift.ComparisonOperator.GluedForms
 public import New.OneLift.ComparisonOperator.ProductsSpan
 public import New.OneLift.FalseLifts.PeriodsOfFalseLifts
 public import New.Spanning.SecondMoment.SpanningTheorem
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

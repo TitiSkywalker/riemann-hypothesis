@@ -2,6 +2,7 @@ module
 public import Lib.Adelic.AutomorphicForms.HeckeEigenforms
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import Lib.LocalGL.Shintani.LiftingGreenCharacters
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

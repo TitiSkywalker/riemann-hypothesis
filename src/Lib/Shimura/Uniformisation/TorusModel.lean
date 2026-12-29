@@ -5,6 +5,7 @@ public import Lib.Shimura.ThetaModuli.ThetaFamilyRigidity
 public import Lib.Shimura.Uniformisation.AppellHumbert
 public import Lib.Shimura.Uniformisation.BallModel
 public import Lib.Shimura.Uniformisation.LieExponential
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

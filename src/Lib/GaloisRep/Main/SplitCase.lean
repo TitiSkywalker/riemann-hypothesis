@@ -2,6 +2,7 @@ module
 public import Lib.GaloisRep.Main.AttachedRepresentations
 public import Lib.GaloisRep.Main.SeedRepresentation
 public import Lib.GaloisRep.WeightCongruence
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

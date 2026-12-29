@@ -3,6 +3,7 @@ public import Lib.GaloisRep.BaseChange.IwahoriEigenforms
 public import Lib.GaloisRep.Main.AllRanks
 public import Lib.LocalGL.Iwahori.SortedExponents
 public import Lib.LocalGL.Iwahori.SphericalExponents
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

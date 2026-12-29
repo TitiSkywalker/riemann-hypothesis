@@ -4,6 +4,7 @@ public import New.UpperBound.Divisibility.MarkOperator
 public import New.UpperBound.Divisibility.ValuationAtLevel
 public import New.UpperBound.Divisibility.ValuationAtNonSplitPrimes
 public import New.UpperBound.Size.Estimates
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

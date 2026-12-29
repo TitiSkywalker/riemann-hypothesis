@@ -3,6 +3,7 @@ public import Lib.GaloisRep.Pseudocharacter.Pseudorepresentations
 public import Lib.PadicHodge.Characters
 public import Lib.PadicHodge.Limit.TraceLimit
 public import Lib.Shimura.HeckeTower.HeckeData
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

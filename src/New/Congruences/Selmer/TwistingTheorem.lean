@@ -4,6 +4,7 @@ public import New.Congruences.FirstOrder.EvenClasses
 public import New.Congruences.Selmer.GeneralTheorem
 public import New.Congruences.Selmer.LValueSystems
 public import New.Congruences.Selmer.MainSummands
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

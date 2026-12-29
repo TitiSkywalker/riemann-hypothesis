@@ -1,6 +1,7 @@
 module
 public import Lib.DiscreteSeries.Bruhat.BigCell
 public import New.Spanning.Unfolding.Terms
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

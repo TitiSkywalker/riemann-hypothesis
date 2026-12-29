@@ -4,6 +4,7 @@ public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import Lib.Weil.DualPair.GaloisLaw
 public import New.Derivatives.Vacuum.ShortVectors
 public import New.UpperBound.Seesaw.AdmissibleCombinations
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

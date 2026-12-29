@@ -4,6 +4,7 @@ public import Lib.General.Combinatorics
 public import Lib.General.LinearAlgebra.BlockEmbeddings
 public import Lib.Weil.DualPair.FiniteAction
 public import Lib.Weil.Lift
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

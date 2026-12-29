@@ -3,6 +3,7 @@ public import Lib.Adelic.Landherr
 public import Lib.Cohomology.Etale.Basic
 public import Lib.General.LinearAlgebra.PolarDecomposition
 public import Lib.Weil.MixedModel.IsotropicSplitting
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

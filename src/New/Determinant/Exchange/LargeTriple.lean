@@ -4,6 +4,7 @@ public import Lib.SiegelWeil.Tower.LargeSideConstantTerm
 public import New.Determinant.Exchange.EquivariantDifference
 public import New.Determinant.Exchange.NegativeIndices
 public import New.Determinant.Exchange.StableSpacesStandardData
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

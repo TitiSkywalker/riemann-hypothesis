@@ -3,6 +3,7 @@ public import New.Determinant.Twist.FitTwists
 public import New.OneLift.ComparisonOperator.LineCoordinates
 public import New.UpperBound.Kernels.DefiniteKernelSize
 public import New.UpperBound.Size.Estimates
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

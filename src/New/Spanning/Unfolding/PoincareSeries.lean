@@ -2,6 +2,7 @@ module
 public import New.Spanning.Bessel.LargeFunction
 public import New.Spanning.Unfolding.AmplitudeSums
 public import New.UpperBound.Objects.Rows
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false

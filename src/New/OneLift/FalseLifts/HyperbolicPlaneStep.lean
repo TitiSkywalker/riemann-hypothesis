@@ -3,6 +3,7 @@ public import Lib.DiscreteSeries.Bruhat.ComplexPlace
 public import Lib.SiegelWeil.Formula.LagrangianZeroTerms
 public import New.OneLift.ComparisonOperator.GluedLattices
 public import New.OneLift.FalseLifts.BottomOfTower
+set_option backward.proofsInPublic true
 set_option Elab.async true
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
